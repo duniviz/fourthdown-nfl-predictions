@@ -1,23 +1,23 @@
 {
   "season": 2026,
   "week": 12,
-  "generated_at_utc": "2026-11-28T21:13:10.228572+00:00",
+  "generated_at_utc": "2026-11-29T21:54:56.283642+00:00",
   "status": "research_only_no_publication",
   "source": "DraftKings via existing ParlayAPI snapshot",
-  "odds_snapshot_generated_at": "2026-11-28T04:14:06.787775+00:00",
+  "odds_snapshot_generated_at": "2026-11-29T20:35:44.939065+00:00",
   "counts": {
     "total": 186,
-    "matched": 0,
-    "missing": 89,
-    "stale": 97,
+    "matched": 18,
+    "missing": 166,
+    "stale": 2,
     "ambiguous": 0,
     "unverified": 186
   },
   "coverage_diagnostics": {
     "market_inventory": {
-      "passing_yards": 24,
-      "rushing_yards": 70,
-      "receiving_yards": 141
+      "passing_yards": 11,
+      "rushing_yards": 36,
+      "receiving_yards": 69
     },
     "unmatched_examples": {
       "passing_yards": [
@@ -28,28 +28,16 @@
           "reason": "missing"
         },
         {
-          "player": "Baker Mayfield",
-          "team": "TB",
-          "opponent": "CAR",
-          "reason": "stale"
-        },
-        {
           "player": "Bo Nix",
           "team": "DEN",
           "opponent": "PIT",
           "reason": "missing"
         },
         {
-          "player": "Bryce Young",
-          "team": "CAR",
-          "opponent": "TB",
-          "reason": "stale"
-        },
-        {
           "player": "C.J. Stroud",
           "team": "HOU",
           "opponent": "BAL",
-          "reason": "stale"
+          "reason": "missing"
         },
         {
           "player": "Caleb Williams",
@@ -61,7 +49,7 @@
           "player": "Cam Ward",
           "team": "TEN",
           "opponent": "JAX",
-          "reason": "stale"
+          "reason": "missing"
         },
         {
           "player": "Carson Wentz",
@@ -80,6 +68,18 @@
           "team": "IND",
           "opponent": "NYG",
           "reason": "missing"
+        },
+        {
+          "player": "Drew Lock",
+          "team": "SEA",
+          "opponent": "SF",
+          "reason": "missing"
+        },
+        {
+          "player": "Geno Smith",
+          "team": "NYJ",
+          "opponent": "MIA",
+          "reason": "missing"
         }
       ],
       "rushing_yards": [
@@ -87,31 +87,25 @@
           "player": "Aaron Jones",
           "team": "MIN",
           "opponent": "ATL",
-          "reason": "stale"
-        },
-        {
-          "player": "Ashton Jeanty",
-          "team": "LV",
-          "opponent": "CLE",
-          "reason": "stale"
+          "reason": "missing"
         },
         {
           "player": "Austin Ekeler",
           "team": "WAS",
           "opponent": "ARI",
-          "reason": "stale"
+          "reason": "missing"
         },
         {
           "player": "Bam Knight",
           "team": "ARI",
           "opponent": "WAS",
-          "reason": "stale"
+          "reason": "missing"
         },
         {
           "player": "Bijan Robinson",
           "team": "ATL",
           "opponent": "MIN",
-          "reason": "stale"
+          "reason": "missing"
         },
         {
           "player": "Blake Corum",
@@ -129,18 +123,24 @@
           "player": "Braelon Allen",
           "team": "NYJ",
           "opponent": "MIA",
-          "reason": "stale"
+          "reason": "missing"
         },
         {
           "player": "Breece Hall",
           "team": "NYJ",
           "opponent": "MIA",
-          "reason": "stale"
+          "reason": "missing"
         },
         {
           "player": "Brian Robinson",
           "team": "ATL",
           "opponent": "MIN",
+          "reason": "missing"
+        },
+        {
+          "player": "Cam Skattebo",
+          "team": "NYG",
+          "opponent": "IND",
           "reason": "missing"
         }
       ],
@@ -149,7 +149,7 @@
           "player": "Adonai Mitchell",
           "team": "NYJ",
           "opponent": "MIA",
-          "reason": "stale"
+          "reason": "missing"
         },
         {
           "player": "Amon-Ra St. Brown",
@@ -161,19 +161,13 @@
           "player": "Antonio Williams",
           "team": "WAS",
           "opponent": "ARI",
-          "reason": "stale"
-        },
-        {
-          "player": "Ashton Jeanty",
-          "team": "LV",
-          "opponent": "CLE",
-          "reason": "stale"
+          "reason": "missing"
         },
         {
           "player": "Bijan Robinson",
           "team": "ATL",
           "opponent": "MIN",
-          "reason": "stale"
+          "reason": "missing"
         },
         {
           "player": "Brock Bowers",
@@ -185,13 +179,13 @@
           "player": "Caleb Douglas",
           "team": "MIA",
           "opponent": "NYJ",
-          "reason": "stale"
+          "reason": "missing"
         },
         {
           "player": "Carnell Tate",
           "team": "TEN",
           "opponent": "JAX",
-          "reason": "stale"
+          "reason": "missing"
         },
         {
           "player": "CeeDee Lamb",
@@ -203,11 +197,17 @@
           "player": "Chase Brown",
           "team": "CIN",
           "opponent": "NO",
-          "reason": "stale"
+          "reason": "missing"
+        },
+        {
+          "player": "Chig Okonkwo",
+          "team": "WAS",
+          "opponent": "ARI",
+          "reason": "missing"
         }
       ]
     },
-    "matched_pct": 0.0
+    "matched_pct": 9.7
   },
   "note": "Differences are not calibrated edges; stale, ambiguous, missing or unverified players are not betting recommendations",
   "comparisons": [
@@ -235,9 +235,12 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
-      "dk_line": null,
-      "difference_yards": null
+      "match_status": "matched",
+      "dk_line": 203.5,
+      "difference_yards": -57.3,
+      "over_price": -113,
+      "under_price": -111,
+      "last_update": "2026-11-29T20:14:15Z"
     },
     {
       "player_id": "00-0039732",
@@ -263,9 +266,12 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
-      "dk_line": null,
-      "difference_yards": null
+      "match_status": "matched",
+      "dk_line": 233.5,
+      "difference_yards": 1.9,
+      "over_price": -113,
+      "under_price": -111,
+      "last_update": "2026-11-29T20:28:32Z"
     },
     {
       "player_id": "00-0039163",
@@ -277,7 +283,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -305,7 +311,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -361,9 +367,12 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
-      "dk_line": null,
-      "difference_yards": null
+      "match_status": "matched",
+      "dk_line": 205.5,
+      "difference_yards": 44.1,
+      "over_price": -112,
+      "under_price": -112,
+      "last_update": "2026-11-29T20:26:59Z"
     },
     {
       "player_id": "00-0035704",
@@ -389,9 +398,12 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
-      "dk_line": null,
-      "difference_yards": null
+      "match_status": "matched",
+      "dk_line": 183.5,
+      "difference_yards": -33.3,
+      "over_price": -113,
+      "under_price": -111,
+      "last_update": "2026-11-29T20:26:59Z"
     },
     {
       "player_id": "00-0030565",
@@ -403,7 +415,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -417,7 +429,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -487,7 +499,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -501,7 +513,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -627,7 +639,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -655,7 +667,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -697,7 +709,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -711,7 +723,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -739,7 +751,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -767,7 +779,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -795,7 +807,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -809,9 +821,12 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
-      "dk_line": null,
-      "difference_yards": null
+      "match_status": "matched",
+      "dk_line": 30.5,
+      "difference_yards": 25.1,
+      "over_price": -115,
+      "under_price": -109,
+      "last_update": "2026-11-29T20:33:24Z"
     },
     {
       "player_id": "00-0038542",
@@ -823,7 +838,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -851,7 +866,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -865,7 +880,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -893,7 +908,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -907,7 +922,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -921,7 +936,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -935,7 +950,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -1033,7 +1048,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -1089,7 +1104,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -1103,7 +1118,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -1117,9 +1132,12 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
-      "dk_line": null,
-      "difference_yards": null
+      "match_status": "matched",
+      "dk_line": 38.5,
+      "difference_yards": -5.8,
+      "over_price": -109,
+      "under_price": -115,
+      "last_update": "2026-11-29T20:13:11Z"
     },
     {
       "player_id": "00-0037740",
@@ -1131,7 +1149,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -1145,7 +1163,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -1187,9 +1205,12 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
-      "dk_line": null,
-      "difference_yards": null
+      "match_status": "matched",
+      "dk_line": 51.5,
+      "difference_yards": 18.6,
+      "over_price": -111,
+      "under_price": -113,
+      "last_update": "2026-11-29T20:33:43Z"
     },
     {
       "player_id": "00-0037838",
@@ -1201,7 +1222,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -1215,7 +1236,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -1229,7 +1250,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -1243,9 +1264,12 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
-      "dk_line": null,
-      "difference_yards": null
+      "match_status": "matched",
+      "dk_line": 44.5,
+      "difference_yards": -11.8,
+      "over_price": -110,
+      "under_price": -114,
+      "last_update": "2026-11-29T20:21:00Z"
     },
     {
       "player_id": "00-0037240",
@@ -1271,7 +1295,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -1299,7 +1323,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -1327,7 +1351,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -1341,7 +1365,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -1355,9 +1379,12 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
-      "dk_line": null,
-      "difference_yards": null
+      "match_status": "matched",
+      "dk_line": 42.5,
+      "difference_yards": 14.4,
+      "over_price": -113,
+      "under_price": -111,
+      "last_update": "2026-11-29T20:28:47Z"
     },
     {
       "player_id": "00-0030279",
@@ -1411,7 +1438,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -1439,7 +1466,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -1467,7 +1494,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -1481,7 +1508,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -1523,7 +1550,7 @@
       "availability_status": "questionable",
       "provisional_research_eligible": false,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -1537,7 +1564,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -1607,7 +1634,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -1621,7 +1648,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -1635,7 +1662,7 @@
       "availability_status": "questionable",
       "provisional_research_eligible": false,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -1663,9 +1690,12 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
-      "dk_line": null,
-      "difference_yards": null
+      "match_status": "matched",
+      "dk_line": 56.5,
+      "difference_yards": 2.7,
+      "over_price": -111,
+      "under_price": -113,
+      "last_update": "2026-11-29T20:27:14Z"
     },
     {
       "player_id": "00-0030506",
@@ -1691,9 +1721,12 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
-      "dk_line": null,
-      "difference_yards": null
+      "match_status": "matched",
+      "dk_line": 30.5,
+      "difference_yards": 15.6,
+      "over_price": -115,
+      "under_price": -109,
+      "last_update": "2026-11-29T20:19:29Z"
     },
     {
       "player_id": "00-0037744",
@@ -1705,7 +1738,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -1733,7 +1766,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -1761,7 +1794,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -1789,7 +1822,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -1803,7 +1836,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -1817,9 +1850,12 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
-      "dk_line": null,
-      "difference_yards": null
+      "match_status": "matched",
+      "dk_line": 44.5,
+      "difference_yards": -9.9,
+      "over_price": -115,
+      "under_price": -109,
+      "last_update": "2026-11-29T20:27:01Z"
     },
     {
       "player_id": "00-0033699",
@@ -1831,7 +1867,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -1845,7 +1881,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -1859,7 +1895,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -1901,7 +1937,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -1915,7 +1951,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -1943,9 +1979,12 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
-      "dk_line": null,
-      "difference_yards": null
+      "match_status": "matched",
+      "dk_line": 81.5,
+      "difference_yards": 16.5,
+      "over_price": -114,
+      "under_price": -110,
+      "last_update": "2026-11-29T20:26:45Z"
     },
     {
       "player_id": "00-0040715",
@@ -1957,7 +1996,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -1971,7 +2010,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -1985,7 +2024,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -1999,7 +2038,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -2013,9 +2052,12 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
-      "dk_line": null,
-      "difference_yards": null
+      "match_status": "matched",
+      "dk_line": 64.5,
+      "difference_yards": 11.9,
+      "over_price": -113,
+      "under_price": -111,
+      "last_update": "2026-11-29T20:33:52Z"
     },
     {
       "player_id": "00-0040556",
@@ -2027,7 +2069,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -2069,7 +2111,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -2097,7 +2139,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -2111,9 +2153,12 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
-      "dk_line": null,
-      "difference_yards": null
+      "match_status": "matched",
+      "dk_line": 25.5,
+      "difference_yards": 5.2,
+      "over_price": -111,
+      "under_price": -113,
+      "last_update": "2026-11-29T20:27:01Z"
     },
     {
       "player_id": "00-0035250",
@@ -2125,7 +2170,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -2209,7 +2254,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -2223,7 +2268,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -2293,7 +2338,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -2349,7 +2394,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -2363,7 +2408,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -2391,7 +2436,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -2433,9 +2478,12 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
-      "dk_line": null,
-      "difference_yards": null
+      "match_status": "matched",
+      "dk_line": 22.5,
+      "difference_yards": 27.8,
+      "over_price": "-111",
+      "under_price": null,
+      "last_update": "2026-11-29T20:35:38.849000+00:00"
     },
     {
       "player_id": "00-0039391",
@@ -2447,7 +2495,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -2517,9 +2565,12 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
-      "dk_line": null,
-      "difference_yards": null
+      "match_status": "matched",
+      "dk_line": 31.5,
+      "difference_yards": 10.1,
+      "over_price": -111,
+      "under_price": -113,
+      "last_update": "2026-11-29T20:11:26Z"
     },
     {
       "player_id": "00-0036893",
@@ -2545,7 +2596,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -2559,7 +2610,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -2587,9 +2638,12 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
-      "dk_line": null,
-      "difference_yards": null
+      "match_status": "matched",
+      "dk_line": 61.5,
+      "difference_yards": -9.1,
+      "over_price": -111,
+      "under_price": -113,
+      "last_update": "2026-11-29T20:27:01Z"
     },
     {
       "player_id": "00-0037256",
@@ -2601,7 +2655,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -2615,7 +2669,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -2657,7 +2711,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -2713,7 +2767,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -2727,7 +2781,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -2755,7 +2809,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -2783,7 +2837,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -2797,7 +2851,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     },
@@ -2811,7 +2865,7 @@
       "availability_status": "presumed_available",
       "provisional_research_eligible": true,
       "recommendation_eligible": false,
-      "match_status": "stale",
+      "match_status": "missing",
       "dk_line": null,
       "difference_yards": null
     }
