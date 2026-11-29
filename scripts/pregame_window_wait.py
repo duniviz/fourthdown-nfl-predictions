@@ -95,16 +95,21 @@ def forecast_plan(games, generated, now):
 
 
 def capture_plan(games, now, later_only=False):
-    future = [kickoff for kickoff in kickoffs_of(games) if kickoff > now]
+    """One capture per kickoff group, and only while that group is inside T-45 to T-30.
+
+    After T-30 the group is locked. Returning "run" there made every follow-up
+    dispatch another capture, which committed and dispatched again.
+    """
+    future = [kickoff for kickoff in kickoffs_of(games) if (kickoff - now) > timedelta(minutes=30)]
     if later_only:
-        # The run that just finished waited through T-30, so drop kickoffs already inside that lock.
-        future = [kickoff for kickoff in future if (kickoff - now) > timedelta(minutes=30)]
+        # The group whose window already opened has its one run. Arm only later kickoffs.
+        future = [kickoff for kickoff in future if (kickoff - now) > timedelta(minutes=CAPTURE_OPEN_MINUTES)]
     if not future:
         return Decision("skip", 0, "no upcoming capture")
     earliest = future[0]
     remaining = (earliest - now).total_seconds() / 60
     if remaining <= CAPTURE_OPEN_MINUTES:
-        return Decision("run", 0, "inside T-45 to kickoff")
+        return Decision("run", 0, "inside T-45 to T-30")
     if (earliest - now).total_seconds() > HORIZON_SECONDS:
         return Decision("skip", 0, "next capture is outside the horizon")
     target = earliest - timedelta(minutes=CAPTURE_TARGET_MINUTES)
@@ -112,6 +117,11 @@ def capture_plan(games, now, later_only=False):
     if delay <= MAX_SLEEP_SECONDS:
         return Decision("sleep", delay, "waiting until T-42")
     return Decision("chain", MAX_SLEEP_SECONDS, "capture window is further out")
+
+
+def follow_up_arms(decision):
+    """Dispatch only to wait for a later window, never to rerun the group just captured."""
+    return decision.action in ("sleep", "chain")
 
 
 def should_wait(event, arm):
@@ -232,10 +242,9 @@ def main():
     if args.follow_up:
         decision, _, _, _ = decide_from_env(args.role, True)
         print(f"follow-up {decision}", flush=True)
-        # A capture can still need the next kickoff immediately. A forecast follow-up
-        # only chains forward; repeating "run" would republish the kickoff just saved.
-        arm_next = decision.action in ("sleep", "chain", "run") if args.role == "capture" else decision.action in ("sleep", "chain")
-        if arm_next:
+        # Sleep or chain waits for a later kickoff. "run" would dispatch an immediate
+        # second capture of the group this job just saved.
+        if follow_up_arms(decision):
             try:
                 dispatch(args.role)
             except (OSError, urllib.error.URLError, RuntimeError) as exc:
