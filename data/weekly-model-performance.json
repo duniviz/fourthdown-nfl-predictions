@@ -1,6 +1,6 @@
 {
   "status": "timestamped_pregame_accuracy_only",
-  "generated_at_utc": "2026-11-28T21:12:42.791072+00:00",
+  "generated_at_utc": "2026-11-29T21:54:31.899169+00:00",
   "graded_weeks": 5,
   "weekly_reports": [
     {
@@ -104,19 +104,19 @@
       "week": 12,
       "locked_at_utc": "2026-11-24T23:12:29.653731+00:00",
       "status": "graded_observed_only",
-      "completed_games": 5,
+      "completed_games": 11,
       "game_metrics": {
         "home_margin": {
-          "samples": 5,
-          "mae": 8.58,
-          "rmse": 10.75,
-          "bias": -3.69
+          "samples": 11,
+          "mae": 7.31,
+          "rmse": 8.99,
+          "bias": -2.09
         },
         "total": {
-          "samples": 5,
-          "mae": 19.37,
-          "rmse": 21.28,
-          "bias": -2.5
+          "samples": 11,
+          "mae": 14.23,
+          "rmse": 17.07,
+          "bias": -1.17
         }
       },
       "player_metrics": {
@@ -133,16 +133,17 @@
           "bias": -5.75
         },
         "receiving_yards": {
-          "samples": 22,
-          "mae": 30.08,
-          "rmse": 40.2,
-          "bias": 2.01
+          "samples": 23,
+          "mae": 29.62,
+          "rmse": 39.53,
+          "bias": 2.77
         }
       },
       "market_diagnostics": {
-        "spread_lines_present_not_graded": 5,
-        "total_lines_present": 5,
-        "total_side_incorrect": 5
+        "spread_lines_present_not_graded": 11,
+        "total_lines_present": 11,
+        "total_side_incorrect": 8,
+        "total_side_correct": 3
       },
       "note": "Only timestamped pre-kickoff snapshots are graded. Missing players/lines are not counted as misses. ATS omitted until sportsbook line sign and timestamp are verified."
     },
@@ -256,21 +257,21 @@
         "rmse": 33.79
       },
       "receiving_yards": {
-        "samples": 264,
-        "mae": 28.69,
-        "rmse": 37.78
+        "samples": 265,
+        "mae": 28.65,
+        "rmse": 37.73
       }
     },
     "game_metrics": {
       "home_margin": {
-        "samples": 61,
-        "mae": 11.03,
-        "rmse": 13.39
+        "samples": 67,
+        "mae": 10.6,
+        "rmse": 12.95
       },
       "total": {
-        "samples": 61,
-        "mae": 11.45,
-        "rmse": 15.01
+        "samples": 67,
+        "mae": 11.32,
+        "rmse": 14.8
       }
     }
   },
