@@ -1,29 +1,29 @@
 {
-  "updated_at_utc": "2026-11-29T19:30:45.096470+00:00",
+  "updated_at_utc": "2026-11-29T23:25:44.354925+00:00",
   "method": "Week-blocked walk-forward residual correction; zero-weight baseline, minimum 60 prior forecasts, 40 holdout forecasts across 4 weeks, >0.15 yards MAE improvement",
   "weights": {
     "passing_yards": {
       "weight": 0.0,
       "status": "insufficient_holdout",
-      "samples": 40,
+      "samples": 54,
       "weeks": 2
     },
     "receiving_yards": {
       "weight": 0.0,
       "status": "baseline_retained",
-      "samples": 812,
+      "samples": 919,
       "weeks": 4,
-      "baseline_mae": 17.444,
-      "candidate_mae": 17.444,
+      "baseline_mae": 17.357,
+      "candidate_mae": 17.357,
       "improvement_mae": 0.0
     },
     "rushing_yards": {
       "weight": 0.0,
       "status": "baseline_retained",
-      "samples": 495,
+      "samples": 559,
       "weeks": 4,
-      "baseline_mae": 11.693,
-      "candidate_mae": 11.693,
+      "baseline_mae": 11.549,
+      "candidate_mae": 11.549,
       "improvement_mae": 0.0
     }
   }
