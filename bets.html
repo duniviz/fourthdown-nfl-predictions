@@ -182,9 +182,9 @@ function propSideMarkup(p,q,unit=''){
   side=Math.abs(gap)<1e-9?'even':gap>0?'over':'under';
   label=side==='even'?'AT LINE '+line.toFixed(1):side.toUpperCase()+' '+line.toFixed(1);
   detail='Projection '+projection.toFixed(1)+(unit?' '+unit:'')+' · '+(Math.abs(gap)<1e-9?'matches the DK line':Math.abs(gap).toFixed(1)+(unit?' '+unit:'')+' '+(gap>0?'above':'below')+' the DK line')+(activeLine(q)?'':' · saved line may be stale; verify');
-  const draws=sims.get(key(p))?.sorted_draws;
+  const sim=sims.get(key(p)),draws=sim?.sorted_draws;
   const pct=side==='even'?null:simulatedSideHitPct(draws,line,side);
-  if(pct!==null)hit='<div class="fd-prop-sim-hit" role="img" aria-label="Simulation estimates '+pct.toFixed(1)+' percent chance the '+side+' hits; uncalibrated"><span><b>'+pct.toFixed(1)+'% simulated hit chance</b><small>Uncalibrated estimate · '+draws.length.toLocaleString()+' simulated outcomes, pushes excluded</small></span><i aria-hidden="true"><em style="width:'+Math.max(0,Math.min(100,pct)).toFixed(1)+'%"></em></i></div>';
+  if(pct!==null)hit='<div class="fd-prop-sim-hit" role="img" aria-label="Simulation estimates '+pct.toFixed(1)+' percent chance the '+side+' hits; uncalibrated"><span><b>'+pct.toFixed(1)+'% simulated hit chance</b><small>Uncalibrated · summary of '+Number(sim?.simulations||draws.length).toLocaleString()+' runs · pushes excluded</small></span><i aria-hidden="true"><em style="width:'+Math.max(0,Math.min(100,pct)).toFixed(1)+'%"></em></i></div>';
  }else if(hasProjection){detail='Projection '+projection.toFixed(1)+(unit?' '+unit:'')+' · no saved DK line to compare.';}
  return '<div class="fd-prop-side-callout" data-side="'+side+'"><span>MODEL LEAN VS DK</span><strong>'+label+'</strong>'+hit+'<small>'+detail+'</small></div>';
 }
