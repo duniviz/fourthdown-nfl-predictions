@@ -137,13 +137,14 @@ def simulate_players(players):
                 mean_projection=round(probability*100,1),anytime_td_probability=round(probability*100,1),
                 sorted_draws=compact_draws(vals)))
             continue
+        stat_key=str(player.get("stat_key") or "")
         mu=max(0,float(player.get("projection") or 0))
         sigma=max(.25,float(player.get("uncertainty") or player.get("uncertainty_yards") or mu*.5))
-        seed=int(hashlib.sha256((str(player.get("game_id"))+str(player.get("player_id"))+str(player.get("stat_key"))).encode()).hexdigest()[:16],16)
+        seed=int(hashlib.sha256((str(player.get("game_id"))+str(player.get("player_id"))+stat_key).encode()).hexdigest()[:16],16)
         rng=random.Random(seed)
-        vals=player_draws(rng,str(player.get("stat_key") or ""),mu,sigma)
+        vals=player_draws(rng,stat_key,mu,sigma)
         entry=dict(game_id=player.get("game_id"),player_id=player.get("player_id"),
-            stat_key=player.get("stat_key"),player=player.get("player"),
+            stat_key=stat_key,player=player.get("player"),
             simulations=DRAWS,mean_projection=round(mu,1),median=quantile(vals,.5),
             p10=quantile(vals,.1),p90=quantile(vals,.9))
         line=player.get("dk_line")
@@ -154,6 +155,26 @@ def simulate_players(players):
             entry["under_pct"]=round(100*sum(x<threshold for x in vals)/DRAWS,1)
             entry["push_pct"]=round(100*sum(x==threshold for x in vals)/DRAWS,1)
         entry["sorted_draws"]=compact_draws(vals)
+
+        # Research ML candidates currently provide alternate yardage point estimates,
+        # but no model-specific residual distribution. Reuse the current model's
+        # uncertainty width while centering the same outcome distribution on the ML
+        # candidate, and label this basis in the published feed for transparency.
+        shadow=player.get("player_ml_shadow") or {}
+        candidate=shadow.get("candidate")
+        if candidate is not None:
+            try:
+                ml_mu=float(candidate)
+            except (TypeError,ValueError):
+                ml_mu=float("nan")
+            if math.isfinite(ml_mu) and ml_mu>=0:
+                ml_seed=int(hashlib.sha256((str(player.get("game_id"))+str(player.get("player_id"))+stat_key+"|ml-candidate").encode()).hexdigest()[:16],16)
+                ml_rng=random.Random(ml_seed)
+                ml_vals=player_draws(ml_rng,stat_key,ml_mu,sigma)
+                entry.update(ml_candidate_projection=round(ml_mu,1),
+                    ml_simulations=DRAWS,ml_uncertainty_basis="shared_current_model_width",
+                    ml_median=quantile(ml_vals,.5),ml_p10=quantile(ml_vals,.1),ml_p90=quantile(ml_vals,.9),
+                    ml_sorted_draws=compact_draws(ml_vals))
         output.append(entry)
     return output
 
