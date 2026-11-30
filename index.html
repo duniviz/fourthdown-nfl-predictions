@@ -235,6 +235,9 @@ h1 span,h1 em{color:#baff25!important}
 .fd-sim-track span{display:block;height:100%;background:#baff25}
 .fd-sim-track span+span{background:#56b9ff}
 .fd-sim-labels{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:800;margin:8px 0}
+.fd-sim-choices{display:grid;gap:8px}.fd-sim-choice{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;padding:10px;border-radius:10px;background:#192327;border:1px solid #303d42}.fd-sim-choice>div{display:grid;gap:2px}.fd-sim-choice small{font-size:10px;color:#b9c6ca;letter-spacing:.07em;font-weight:800}.fd-sim-choice strong{font-size:14px;color:#eef6f4}.fd-sim-choice>b{color:#baff25;font-size:18px;white-space:nowrap}.fd-sim-choice>b small{font-size:10px}.fd-sim-choice>i{grid-column:1/-1;display:block;height:7px;background:#2a383d;border-radius:99px;overflow:hidden}.fd-sim-choice>i em{display:block;height:100%;background:linear-gradient(90deg,#48c98f,#baff25);border-radius:inherit}.fd-sim-choice .fd-sim-push{grid-column:1/-1;letter-spacing:0}
+.fd-prop-sim-side{display:grid;gap:6px;margin:8px 0;padding:9px 10px;border:1px solid #365247;border-radius:10px;background:#0e211f}.fd-prop-sim-side>small{font-size:10px;letter-spacing:.06em;color:#adc5bb;font-weight:800}.fd-prop-sim-side>div{display:flex;justify-content:space-between;gap:8px;font-size:11px;font-weight:850}.fd-prop-sim-side>div span{color:#d8e7df}.fd-prop-sim-side>div span:first-child b{color:#baff25}.fd-prop-sim-side>div span:last-child b{color:#75caff}.fd-prop-sim-side>i{display:flex;height:7px;overflow:hidden;border-radius:99px;background:#2b3940}.fd-prop-sim-side>i em{display:block;height:100%;background:#baff25}.fd-prop-sim-side>i b{display:block;height:100%;background:#56b9ff}
+
 .fd-adv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .fd-adv-item{background:#192327;border:1px solid #303d42;border-radius:10px;padding:10px}
 .fd-adv-item strong{display:block;font-size:13px}.fd-adv-item small{display:block;color:#b9c6ca;font-size:11px}
@@ -688,17 +691,54 @@ renderParlays();
 
  const hybridAvatar=x=>{const team=String(x.team||x.team_abbr||'').trim().toUpperCase();const aliases={'WSH':'WAS','JAX':'JAC','LA':'LAR'};const code=aliases[team]||team;const initials=String(x.player||'').split(/\\s+/).map(w=>w[0]||'').slice(0,2).join('').toUpperCase();const athlete=String(x.espn_athlete_id||x.espn_id||'').trim();const photo=/^\\d+$/.test(athlete)?'<img class="fd-player-headshot" loading="lazy" alt="'+esc(x.player||'Player')+'" src="https://a.espncdn.com/i/headshots/nfl/players/full/'+encodeURIComponent(athlete)+'.png" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="fd-team-fallback" hidden>'+esc(initials)+'</span>':(/^[A-Z]{2,3}$/.test(code)?'<img class="fd-team-fallback" loading="lazy" alt="'+esc(code)+' team logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/'+encodeURIComponent(code.toLowerCase())+'.png" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>'+esc(code)+'</span>':'<span>'+esc(initials)+'</span>');return '<div class="hybrid-avatar fd-team-avatar">'+photo+'</div>';};
  const hybridBars=x=>{const p=Number(x.projection),l=Number(x.dk_line);if(x.projection==null||x.projection===''||x.dk_line==null||x.dk_line===''||!Number.isFinite(p)||!Number.isFinite(l))return '';const max=Math.max(1,p,l)*1.08;return '<div class="hybrid-bars"><div class="hybrid-label"><span>DraftKings</span><b>'+esc(x.dk_line)+'</b></div><div class="hybrid-track"><span style="width:'+Math.max(0,Math.min(100,l/max*100))+'%"></span></div><div class="hybrid-label"><span>Model</span><b>'+esc(x.projection)+'</b></div><div class="hybrid-track model"><span style="width:'+Math.max(0,Math.min(100,p/max*100))+'%"></span></div></div>';};
-// Experience panels reuse published simulations, pregame metrics, and existing player forecasts.
-// No new random results or model calculations are introduced in the browser.
+// Show published simulation percentages against the exact saved DK line.
+function fdPlayerSideRates(sim,line){
+ const stored=Number(sim?.dk_line);
+ let over=null,under=null,push=0;
+ if(Number.isFinite(stored)&&Math.abs(stored-line)<0.0001&&Number.isFinite(Number(sim?.over_pct))&&Number.isFinite(Number(sim?.under_pct))){
+  over=Number(sim.over_pct);under=Number(sim.under_pct);push=Number(sim.push_pct)||0;
+ }else{
+  const draws=Array.isArray(sim?.sorted_draws)?sim.sorted_draws.map(Number).filter(Number.isFinite):[];
+  if(!draws.length)return null;
+  over=draws.filter(v=>v>line).length*100/draws.length;
+  under=draws.filter(v=>v<line).length*100/draws.length;
+  push=draws.filter(v=>v===line).length*100/draws.length;
+ }
+ const resolved=over+under;
+ return resolved>0?{over:100*over/resolved,under:100*under/resolved,push}:null;
+}
 function fdSimulationPanel(p,g){
  if(!p)return '';
  const sim=simulationGames.find(x=>x.game_id===p.game_id);
- const a=Number(sim?.away_win_pct),h=Number(sim?.home_win_pct);
- if(!sim||!Number.isFinite(a)||!Number.isFinite(h)||a<0||h<0||a+h<=0)return '';
- const awayPct=Math.max(0,Math.min(100,a)),homePct=Math.max(0,Math.min(100,h));
- const tiePct=Math.max(0,Math.min(100,Number(sim.tie_pct)||0));
- const showTies=tiePct>0;
- return '<section class="fd-experience"><h3>How often does each team win?</h3><div class="fd-sim-track" role="img" aria-label="'+esc(g.away.abbr)+' '+awayPct.toFixed(1)+' percent; '+esc(g.home.abbr)+' '+homePct.toFixed(1)+' percent'+(showTies?'; ties '+tiePct.toFixed(1)+' percent':'')+'"><span style="width:'+awayPct.toFixed(2)+'%"></span><span style="width:'+homePct.toFixed(2)+'%"></span>'+(showTies?'<span class="fd-sim-ties" style="width:'+tiePct.toFixed(2)+'%"></span>':'')+'</div><div class="fd-sim-labels"><span>'+esc(g.away.abbr)+' '+awayPct.toFixed(1)+'%</span><span>'+esc(g.home.abbr)+' '+homePct.toFixed(1)+'%</span>'+(showTies?'<span>Tie '+tiePct.toFixed(1)+'%</span>':'')+'</div><p>Based on our saved game simulations, including ties. These are model estimates, not guaranteed odds.</p></section>';
+ const awayPct=Number(sim?.away_win_pct),homePct=Number(sim?.home_win_pct);
+ if(!sim||!Number.isFinite(awayPct)||!Number.isFinite(homePct)||awayPct<0||homePct<0||awayPct+homePct<=0)return '';
+ const line=fdLatestPregameGameLine(p);
+ const validLine=v=>v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v));
+ const row=(kind,pick,rate,push=0)=>{
+  if(!Number.isFinite(rate))return '';
+  const shown=Math.max(0,Math.min(100,rate));
+  return '<div class="fd-sim-choice"><div><small>'+kind+'</small><strong>'+pick+'</strong></div><b>'+shown.toFixed(1)+'%<small> simulated</small></b><i><em style="width:'+shown.toFixed(1)+'%"></em></i>'+(push>0.05?'<small class="fd-sim-push">'+push.toFixed(1)+'% push</small>':'')+'</div>';
+ };
+ const winner=homePct>=awayPct?{team:g.home.abbr,pct:homePct}:{team:g.away.abbr,pct:awayPct};
+ let choices=row('WINNER',winner.team+' to win',winner.pct);
+ const spread=validLine(line?.home_spread)?Number(line.home_spread):null;
+ if(spread!==null&&validLine(sim.dk_home_spread)&&Math.abs(Number(sim.dk_home_spread)-spread)<0.0001){
+  const homeRaw=Number(sim.home_cover_pct),awayRaw=Number(sim.away_cover_pct),push=Number(sim.spread_push_pct)||0,den=homeRaw+awayRaw;
+  if(Number.isFinite(homeRaw)&&Number.isFinite(awayRaw)&&den>0){
+   const homeRate=homeRaw*100/den,awayRate=awayRaw*100/den,homePick=homeRate>=awayRate;
+   const team=homePick?g.home.abbr:g.away.abbr,teamLine=homePick?spread:-spread;
+   choices+=row('ATS',team+' '+(teamLine>0?'+':'')+teamLine.toFixed(1)+' to cover',homePick?homeRate:awayRate,push);
+  }
+ }
+ const total=validLine(line?.total)?Number(line.total):null;
+ if(total!==null&&validLine(sim.dk_total)&&Math.abs(Number(sim.dk_total)-total)<0.0001){
+  const overRaw=Number(sim.over_cover_pct),underRaw=Number(sim.under_cover_pct),push=Number(sim.total_push_pct)||0,den=overRaw+underRaw;
+  if(Number.isFinite(overRaw)&&Number.isFinite(underRaw)&&den>0){
+   const overRate=overRaw*100/den,underRate=underRaw*100/den,overPick=overRate>=underRate;
+   choices+=row('TOTAL', (overPick?'Over ':'Under ')+total.toFixed(1),overPick?overRate:underRate,push);
+  }
+ }
+ return '<section class="fd-experience"><h3>Game picks · simulated</h3><div class="fd-sim-choices">'+choices+'</div><p>Spread and total chances use the saved DK line only when it matches the simulation. Pushes are excluded from cover chances. Estimates, not guarantees.</p></section>';
 }
 function fdAdvantagesPanel(p,g){
  const rows=p?.analysis?.matchup_metrics;
@@ -902,6 +942,8 @@ async function fdOpenMatchup(g){
      const leanLabel=leanSide==='over'?'OVER':leanSide==='under'?'UNDER':leanSide==='pass'?'NO EDGE':'NO LINE';
      const leanDetail=leanSide==='none'?'No verified DK line':leanSide==='pass'?'Projection near the DK line':(edge>0?'+':'')+num(edge)+' vs DK line';
      const leanGraphic='<div class="fd-prop-pick fd-prop-pick--'+leanSide+'" aria-label="Model lean: '+leanLabel+'"><span class="fd-prop-pick-icon" aria-hidden="true">'+(leanSide==='over'?'&#8593;':leanSide==='under'?'&#8595;':leanSide==='pass'?'&#8212;':'?')+'</span><span class="fd-prop-pick-copy"><small>MODEL LEAN</small><strong>'+leanLabel+'</strong><em>'+leanDetail+'</em></span>'+(x.dk_quote_stale&&validLine?'<span class="fd-prop-pick-stale">OLDER LINE</span>':'')+'</div>';
+     const simRates=validLine&&sim?fdPlayerSideRates(sim,line):null;
+     const simSideMarkup=simRates?'<div class="fd-prop-sim-side" role="img" aria-label="Simulated at DK line: Over '+simRates.over.toFixed(1)+' percent, Under '+simRates.under.toFixed(1)+' percent, pushes excluded"><small>SIMULATED VS DK LINE</small><div><span>OVER <b>'+simRates.over.toFixed(1)+'%</b></span><span>UNDER <b>'+simRates.under.toFixed(1)+'%</b></span></div><i><em style="width:'+simRates.over.toFixed(1)+'%"></em><b style="width:'+simRates.under.toFixed(1)+'%"></b></i><small>Pushes excluded</small></div>':'';
      const workloadType=String(x.opportunity_type||'opportunities').replace(/_/g,' ');
      const expectedWorkload=Number(x.expected_opportunities),recentWorkload=Number(x.last_5_opportunities_avg),roleShare=Number(x.role_share);
      const hasWorkload=Number.isFinite(expectedWorkload),hasRecentWorkload=Number.isFinite(recentWorkload),hasRoleShare=Number.isFinite(roleShare);
@@ -917,7 +959,7 @@ async function fdOpenMatchup(g){
      const rawRecent=record.games||x.last_five_games||x.recent_game_values||x.last_5_actuals;
      const recentValues=Array.isArray(rawRecent)?rawRecent.map(v=>typeof v==='object'?Number(v.actual??v.value):Number(v)).filter(Number.isFinite).slice(-5):[];
      const recentSpark=recentValues.length?'<div class="fd-recent-spark" role="img" aria-label="Recent game results: '+recentValues.map(v=>v.toFixed(1)).join(', ')+'">'+recentValues.map(v=>'<span title="'+v.toFixed(1)+'" style="height:'+Math.max(5,Math.round(v/Math.max(1,...recentValues)*29))+'px"></span>').join('')+'</div><small class="fd-recent-spark-label">Recent results · oldest to newest</small>':'';
-     return '<article class="fd-mobile-prop-card'+(relevantIds.has(String(x.player).toLowerCase()+'|'+x.stat_key+'|'+canon(x.team))?'':' fd-low-priority')+'" data-fd-player="'+esc(x.player)+'" data-fd-team="'+esc(x.team||'')+'" data-fd-market="'+esc(x.stat_key)+'" data-fd-game-id="'+esc(g.id)+'" data-fd-game-state="'+esc(g.state)+'"><div class="fd-mobile-prop-name">'+hybridAvatar(x)+'<span><strong>'+esc(x.player)+'</strong><small>'+esc(x.team||'')+' · '+esc(x.market)+'</small>'+starterBadge+'</span></div>'+recentSpark+'<div class="fd-mobile-prop-numbers"><div><small>'+(x.verified_starter_only?'Estimate':'Projection')+'</small><b class="'+(validProjection&&validLine?(projection>line?'fd-current-up':projection<line?'fd-current-down':'fd-current-even'):'')+'" aria-label="'+(validProjection&&!validLine?'Projection '+num(projection)+' yards; no verified DK line':validProjection?'Projection '+num(projection)+' yards, '+(projection>line?'above':projection<line?'below':'equal to')+' DK line':'Projection unavailable')+'">'+(validProjection?(validLine?(projection>line?'↑ ':projection<line?'↓ ':'↔ ')+num(projection):num(projection)):'—')+'</b></div><div><small>DK line</small><b>'+(validLine?esc(x.dk_line):'—')+'</b></div><div><small>ML projection</small><b class="'+(mlCandidate!==null&&validLine?(mlCandidate>line?'fd-ml-up':mlCandidate<line?'fd-ml-down':'fd-ml-even'):'')+'" aria-label="'+(mlCandidate===null?'ML projection unavailable':!validLine?'ML projection '+num(mlCandidate)+' yards; no verified DK line':'ML projection '+num(mlCandidate)+' yards, '+(mlCandidate>line?'above':mlCandidate<line?'below':'equal to')+' DK line')+'">'+(mlCandidate===null?'—':validLine?(mlCandidate>line?'↑ ':mlCandidate<line?'↓ ':'↔ ')+num(mlCandidate):num(mlCandidate))+'</b></div></div>'+leanGraphic+mlProjection+weatherMarkup+'<p class="fd-refresh-schedule">'+fdRefreshScheduleText+'</p>'+starterOnlyNote+window.FDProjectionChanges.player(x)+'<details class="fd-prop-analysis"><summary>Trends &amp; analysis</summary><div class="fd-prop-analysis-body">'+(countLabels[x.stat_key]?'':hybridBars(x))+workloadCards+'<div class="fd-mobile-prop-bottom"><span>Last 5 avg: '+(x.last_5_avg==null?'—':num(x.last_5_avg))+'</span><strong>'+direction+'</strong></div>'+simNote+(countLabels[x.stat_key]?'<p class="fd-modal-muted">Count projection from the saved model. Compare with the DK line; this is not a calibrated hit probability.</p>':fdProjectionReliability(x,sim)+propExplanation(x,validLine?line:null,edge))+'</div></details></article>';
+     return '<article class="fd-mobile-prop-card'+(relevantIds.has(String(x.player).toLowerCase()+'|'+x.stat_key+'|'+canon(x.team))?'':' fd-low-priority')+'" data-fd-player="'+esc(x.player)+'" data-fd-team="'+esc(x.team||'')+'" data-fd-market="'+esc(x.stat_key)+'" data-fd-game-id="'+esc(g.id)+'" data-fd-game-state="'+esc(g.state)+'"><div class="fd-mobile-prop-name">'+hybridAvatar(x)+'<span><strong>'+esc(x.player)+'</strong><small>'+esc(x.team||'')+' · '+esc(x.market)+'</small>'+starterBadge+'</span></div>'+recentSpark+'<div class="fd-mobile-prop-numbers"><div><small>'+(x.verified_starter_only?'Estimate':'Projection')+'</small><b class="'+(validProjection&&validLine?(projection>line?'fd-current-up':projection<line?'fd-current-down':'fd-current-even'):'')+'" aria-label="'+(validProjection&&!validLine?'Projection '+num(projection)+' yards; no verified DK line':validProjection?'Projection '+num(projection)+' yards, '+(projection>line?'above':projection<line?'below':'equal to')+' DK line':'Projection unavailable')+'">'+(validProjection?(validLine?(projection>line?'↑ ':projection<line?'↓ ':'↔ ')+num(projection):num(projection)):'—')+'</b></div><div><small>DK line</small><b>'+(validLine?esc(x.dk_line):'—')+'</b></div><div><small>ML projection</small><b class="'+(mlCandidate!==null&&validLine?(mlCandidate>line?'fd-ml-up':mlCandidate<line?'fd-ml-down':'fd-ml-even'):'')+'" aria-label="'+(mlCandidate===null?'ML projection unavailable':!validLine?'ML projection '+num(mlCandidate)+' yards; no verified DK line':'ML projection '+num(mlCandidate)+' yards, '+(mlCandidate>line?'above':mlCandidate<line?'below':'equal to')+' DK line')+'">'+(mlCandidate===null?'—':validLine?(mlCandidate>line?'↑ ':mlCandidate<line?'↓ ':'↔ ')+num(mlCandidate):num(mlCandidate))+'</b></div></div>'+leanGraphic+simSideMarkup+mlProjection+weatherMarkup+'<p class="fd-refresh-schedule">'+fdRefreshScheduleText+'</p>'+starterOnlyNote+window.FDProjectionChanges.player(x)+'<details class="fd-prop-analysis"><summary>Trends &amp; analysis</summary><div class="fd-prop-analysis-body">'+(countLabels[x.stat_key]?'':hybridBars(x))+workloadCards+'<div class="fd-mobile-prop-bottom"><span>Last 5 avg: '+(x.last_5_avg==null?'—':num(x.last_5_avg))+'</span><strong>'+direction+'</strong></div>'+simNote+(countLabels[x.stat_key]?'<p class="fd-modal-muted">Count projection from the saved model. Compare with the DK line; this is not a calibrated hit probability.</p>':fdProjectionReliability(x,sim)+propExplanation(x,validLine?line:null,edge))+'</div></details></article>';
    }).join('')+'</div>';
  }).join('');
  // Expose only this game's stored forecast and verified quote data to the live stats display.
