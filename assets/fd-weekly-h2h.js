@@ -55,6 +55,54 @@
   const sides=market==='game_margin_home'?['Home team','Away team']:['Over','Under'];
   return '<div class="fd-h2h-trend-summary"><strong>'+esc(summary)+'</strong><span>Across '+valid.length+' matched '+(valid.length===1?'result':'results')+'</span></div><div class="fd-h2h-trend-counts"><div><b>Predicted too high</b><span>'+high+'</span></div><div><b>Predicted too low</b><span>'+low+'</span></div><div><b>Exactly right</b><span>'+exact+'</span></div></div><div class="fd-h2h-pick-breakdown"><strong>Pick accuracy against the DraftKings line</strong><p>Hit rate excludes pushes. A pick needs a saved line and a graded result.</p>'+sides.map(fmt).join('')+'</div><details class="fd-h2h-edge-details"><summary>See results by edge size</summary><div>'+['Under 2','2 to under 5','5 or more'].map(fmt).join('')+'</div></details>';
  }
+ function emptySide(){
+  return {hit:0,miss:0,push:0,no_pick:0,unavailable:0,ungraded:0};
+ }
+ function propDirectionSummary(weeks){
+  const markets=new Map(),seen=new Set();
+  for(const week of weeks||[]){
+   for(const market of week.markets||[]){
+    if(String(market.market||'').startsWith('game_'))continue;
+    const key=String(market.market||'unknown');
+    if(!markets.has(key))markets.set(key,{label:market.label||key.replace(/_/g,' '),
+     regular:{over:emptySide(),under:emptySide(),no_pick:0,unavailable:0,ungraded:0},
+     ml:{over:emptySide(),under:emptySide(),no_pick:0,unavailable:0,ungraded:0}});
+    const group=markets.get(key);
+    for(const d of market.details||[]){
+     const rowKey=[week.season,week.week,d.game_id,key,d.label].join('|');
+     if(seen.has(rowKey))continue;
+     seen.add(rowKey);
+     for(const field of ['regular','ml']){
+      const model=group[field],line=Number(d.dk_line),projection=Number(d[field]);
+      if(d.dk_line===null||d.dk_line===undefined||!Number.isFinite(line)){
+       model.unavailable++;continue;
+      }
+      if(!Number.isFinite(projection)){model.no_pick++;continue;}
+      const edge=projection-line;
+      if(Math.abs(edge)<1e-9){model.no_pick++;continue;}
+      const side=edge>0?'over':'under',counts=model[side];
+      let result=d[field+'_pick_result'];
+      if(!['hit','miss','push'].includes(result)){
+       const actual=Number(d.actual);
+       if(!Number.isFinite(actual)){model.ungraded++;continue;}
+       const outcome=actual-line;
+       result=Math.abs(outcome)<1e-9?'push':((outcome>0)===(side==='over')?'hit':'miss');
+      }
+      counts[result]++;
+     }
+    }
+   }
+  }
+  if(!markets.size)return '<section class="fd-h2h-prop-summary"><h3>Player prop Over/Under results</h3><p>No matched player props have been graded yet.</p></section>';
+  const rate=count=>{const n=count.hit+count.miss;return n?num(100*count.hit/n)+'%':'—';};
+  const modelCell=(name,count)=>'<div class="fd-h2h-prop-model"><span>'+name+'</span><strong>'+rate(count)+'</strong><small>'+count.hit+' hits / '+(count.hit+count.miss)+' graded'+(count.push?' · '+count.push+' pushes':'')+'</small></div>';
+  const rows=[...markets.entries()].map(([key,market])=>{
+   const coverage=field=>market[field].no_pick+' no pick · '+market[field].unavailable+' no saved line'+(market[field].ungraded?' · '+market[field].ungraded+' ungraded':'');
+   const side=label=>'<section class="fd-h2h-prop-side"><h5>'+label+'</h5><div class="fd-h2h-prop-models">'+modelCell('Regular',market.regular[label.toLowerCase()])+modelCell('ML',market.ml[label.toLowerCase()])+'</div></section>';
+   return '<article class="fd-h2h-prop-card"><div class="fd-h2h-prop-title"><h4>'+esc(market.label)+'</h4><strong>All graded weeks</strong></div><div class="fd-h2h-prop-sides">'+side('Over')+side('Under')+'</div><p>Regular: '+coverage('regular')+' · ML: '+coverage('ml')+'</p></article>';
+  }).join('');
+  return '<section class="fd-h2h-prop-summary" aria-label="Player prop over under hit rates"><div class="fd-h2h-prop-summary-head"><div><span class="fd-h2h-kicker">PLAYER PROPS</span><h3>Did the Over or Under hit?</h3></div><span class="fd-h2h-prop-period">'+(weeks||[]).length+' graded weeks</span></div><p>Hit rate uses the saved DraftKings line. Pushes are excluded. ML is the model saved with the forecast; no-picks and missing lines are listed below each prop.</p><div class="fd-h2h-prop-grid">'+rows+'</div></section>';
+ }
  function render(weeks,index,shadowWeeks,span=1,position='all'){
   const week=weeks[index];
   const options=weeks.map((w,i)=>'<option value="'+i+'"'+(i===index?' selected':'')+'>'+esc(w.season)+' · Week '+esc(w.week)+'</option>').join('');
@@ -65,11 +113,11 @@
    
    const winner=m.winner==='ml'?'Closer forecast: ML':m.winner==='regular'?'Closer forecast: Regular':'Forecasts about even';
    const details=(m.details||[]).map(d=>'<tr><td>'+esc(d.label)+(d.evidence_source==='recovered_pregame_observation'?' · Recovered pregame':'')+'</td><td>'+num(d.actual)+'</td><td>'+((d.dk_line==null)?'—':num(d.dk_line))+'</td><td>'+num(d.regular)+' · '+grade(d.regular_pick_result)+'</td><td>'+num(d.ml)+' · '+grade(d.ml_pick_result)+'</td></tr>').join('');
-   return '<article class="fd-h2h-card"><div class="fd-h2h-heading"><h3>'+esc(m.market==='game_margin_home'?'Against the spread':m.label)+'</h3><strong>'+winner+'</strong></div><p>Overall hit rate · all graded picks</p><div class="fd-h2h-values">'+hitCell('Regular',m.regular_hits)+hitCell('ML',m.ml_hits)+'</div><div class="fd-h2h-direction-summary"><h4>Hit rate by side <small>Selected week · pushes excluded</small></h4><div class="fd-h2h-direction-models"><section><h5>Regular model</h5><div class="fd-h2h-direction-sides">'+(m.market==='game_margin_home'?['Home','Away']:['Over','Under']).map(side=>sideHitCell(m.details,m.market,'regular',side)).join('')+'</div></section><section><h5>ML model</h5><div class="fd-h2h-direction-sides">'+(m.market==='game_margin_home'?['Home','Away']:['Over','Under']).map(side=>sideHitCell(m.details,m.market,'ml',side)).join('')+'</div></section></div></div><div class="fd-h2h-values"><div><span>Regular avg. miss</span><b>'+num(m.regular_mae)+'</b></div><div><span>ML avg. miss</span><b>'+num(m.ml_mae)+'</b></div></div><p>'+esc(m.samples)+' matched result'+(m.samples===1?'':'s')+'</p><details class="fd-h2h-trends"><summary>Was the projection usually too high or too low?</summary><p class="fd-h2h-trends-help">Compare each saved projection with the final result. “Too high” means the model predicted more than happened.</p><h4>Regular model</h4>'+trends(rows,m.market,'regular')+'<h4>ML model</h4>'+trends(rows,m.market,'ml')+'</details><details><summary>See individual results</summary><div class="fd-h2h-scroll"><table><thead><tr><th>Game or player</th><th>Actual</th><th>DK line</th><th>Regular · result</th><th>ML · result</th></tr></thead><tbody>'+details+'</tbody></table></div></details></article>';
+   return '<article class="fd-h2h-card"><div class="fd-h2h-heading"><h3>'+esc(m.market==='game_margin_home'?'Against the spread':m.label)+'</h3><strong>'+winner+'</strong></div><p>Overall hit rate · all graded picks</p><div class="fd-h2h-values">'+hitCell('Regular',m.regular_hits)+hitCell('ML',m.ml_hits)+'</div><div class="fd-h2h-direction-summary"><h4>Hit rate by side <small>Selected week · pushes excluded</small></h4><div class="fd-h2h-direction-models"><section><h5>Regular model</h5><div class="fd-h2h-direction-sides">'+(m.market==='game_margin_home'?['Home','Away']:['Over','Under']).map(side=>sideHitCell(m.details,m.market,'regular',side)).join('')+'</div></section><section><h5>ML model</h5><div class="fd-h2h-direction-sides">'+(m.market==='game_margin_home'?['Home','Away']:['Over','Under']).map(side=>sideHitCell(m.details,m.market,'ml',side)).join('')+'</div></section></div></div>'+(String(m.market||'').startsWith('game_')?'<div class="fd-h2h-values"><div><span>Regular avg. miss</span><b>'+num(m.regular_mae)+'</b></div><div><span>ML avg. miss</span><b>'+num(m.ml_mae)+'</b></div></div>':'')+'<p>'+esc(m.samples)+' matched result'+(m.samples===1?'':'s')+'</p><details class="fd-h2h-trends"><summary>Was the projection usually too high or too low?</summary><p class="fd-h2h-trends-help">Compare each saved projection with the final result. “Too high” means the model predicted more than happened.</p><h4>Regular model</h4>'+trends(rows,m.market,'regular')+'<h4>ML model</h4>'+trends(rows,m.market,'ml')+'</details><details><summary>See individual results</summary><div class="fd-h2h-scroll"><table><thead><tr><th>Game or player</th><th>Actual</th><th>DK line</th><th>Regular · result</th><th>ML · result</th></tr></thead><tbody>'+details+'</tbody></table></div></details></article>';
   }).join('');
   const shadowWeek=(shadowWeeks||[]).find(w=>w.season===week.season&&w.week===week.week);
   const shadows=(shadowWeek?.markets||[]).map(m=>'<article class="fd-h2h-card"><div class="fd-h2h-heading"><h3>'+esc(m.market==='game_margin_home'?'Game margin':'Game total')+' · Saved ML shadow</h3></div><div class="fd-h2h-values"><div><span>Regular avg. miss</span><b>'+num(m.regular_mae)+'</b></div><div><span>ML shadow avg. miss</span><b>'+num(m.shadow_mae)+'</b></div></div><p>'+esc(m.samples)+' saved game locks · Includes early locks</p><details><summary>See individual results</summary><div class="fd-h2h-scroll"><table><thead><tr><th>Game</th><th>Actual</th><th>Regular</th><th>ML shadow</th></tr></thead><tbody>'+(m.details||[]).map(d=>'<tr><td>'+esc(d.game_id)+'</td><td>'+num(d.actual)+'</td><td>'+num(d.regular)+'</td><td>'+num(d.shadow)+'</td></tr>').join('')+'</tbody></table></div></details></article>').join('');
-  root.innerHTML='<div class="fd-h2h-top"><div><span class="fd-h2h-kicker">SAVED PREGAME FORECASTS</span><h2>Regular vs ML: pick results</h2></div><label>Week <select id="fd-h2h-week">'+options+'</select></label></div><p class="fd-h2h-intro">Hit rate = hits ÷ (hits + misses), using saved pregame lines. Pushes are excluded. Every eligible pick counts, regardless of edge; hit rate is not the same as profit.</p><p class="fd-h2h-intro">Average miss shows how far the forecast was from the final result; lower means closer.</p><div class="fd-h2h-grid">'+(cards||'<p>Waiting for matched, finalized results.</p>')+'</div>'+(shadows?'<h3>Saved game-lock ML shadows</h3><p class="fd-h2h-intro">These estimates were saved with the game forecast. They may differ from the selected ML card model.</p><div class="fd-h2h-grid">'+shadows+'</div>':'')+'<p class="fd-h2h-intro">Only verified saved pairs are included. Player results appear after final stats are graded; early weeks may be incomplete.</p>';
+  root.innerHTML='<div class="fd-h2h-top"><div><span class="fd-h2h-kicker">SAVED PREGAME FORECASTS</span><h2>Regular vs ML: pick results</h2></div><label>Week <select id="fd-h2h-week">'+options+'</select></label></div><p class="fd-h2h-intro">Hit rate = hits ÷ (hits + misses), using saved pregame lines. Pushes are excluded. Every eligible pick counts, regardless of edge; hit rate is not the same as profit.</p><p class="fd-h2h-intro">Game score forecasts also show average miss below.</p>'+propDirectionSummary(weeks)+'<div class="fd-h2h-grid">'+(cards||'<p>Waiting for matched, finalized results.</p>')+'</div>'+(shadows?'<h3>Saved game-lock ML shadows</h3><p class="fd-h2h-intro">These estimates were saved with the game forecast. They may differ from the selected ML card model.</p><div class="fd-h2h-grid">'+shadows+'</div>':'')+'<p class="fd-h2h-intro">Only verified saved pairs are included. Player results appear after final stats are graded; early weeks may be incomplete.</p>';
   const intro=root.querySelector('.fd-h2h-intro');
   if(intro&&typeof document.createElement==='function'){
    const note=document.createElement('p');note.textContent='These filters affect the expanded high/low breakdowns only. Hit-rate cards above show the selected week. Positions without a verified saved position are excluded; game totals are unchanged.';
