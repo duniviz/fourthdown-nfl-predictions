@@ -3,10 +3,10 @@
   "research_only": true,
   "season": 2026,
   "week": 12,
-  "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
-  "forecast_generated_at_utc": "2026-11-30T04:08:35.000976+00:00",
-  "player_generated_at_utc": "2026-11-30T04:08:37.208671+00:00",
-  "count_generated_at_utc": "2026-11-30T03:43:31.221178+00:00",
+  "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
+  "forecast_generated_at_utc": "2026-11-30T23:20:40.125325+00:00",
+  "player_generated_at_utc": "2026-11-30T23:20:42.836959+00:00",
+  "count_generated_at_utc": "2026-11-30T04:09:21.395138+00:00",
   "training_coverage": {
     "player_yards": {
       "source": "2016-onward completed-game retrospective history",
@@ -38,98 +38,6 @@
     }
   },
   "decisions": {
-    "passing_yards": {
-      "model": "current",
-      "season": 2026,
-      "week": 11,
-      "samples": 27,
-      "mae": 34.415,
-      "errors": {
-        "ridge": 55.15,
-        "random_forest": 67.465,
-        "gradient_boosting": 69.276,
-        "xgboost": 66.955,
-        "ridge_recent": 57.813,
-        "random_forest_recent": 68.532,
-        "gradient_boosting_recent": 69.052,
-        "xgboost_recent": 67.689,
-        "ridge_form": 54.105,
-        "random_forest_form": 61.312,
-        "gradient_boosting_form": 61.155,
-        "xgboost_form": 60.944,
-        "ridge_form_recent": 58.284,
-        "random_forest_form_recent": 68.22,
-        "gradient_boosting_form_recent": 71.953,
-        "xgboost_form_recent": 68.394,
-        "current": 34.415
-      }
-    },
-    "receiving_yards": {
-      "model": "random_forest",
-      "season": 2026,
-      "week": 11,
-      "samples": 228,
-      "mae": 16.294,
-      "errors": {
-        "ridge": 16.937,
-        "random_forest": 16.294,
-        "gradient_boosting": 17.729,
-        "xgboost": 17.574,
-        "ridge_recent": 16.874,
-        "random_forest_recent": 17.714,
-        "gradient_boosting_recent": 17.834,
-        "xgboost_recent": 18.295,
-        "ridge_form": 16.681,
-        "random_forest_form": 17.033,
-        "gradient_boosting_form": 17.375,
-        "xgboost_form": 18.015,
-        "ridge_form_recent": 16.596,
-        "random_forest_form_recent": 18.509,
-        "gradient_boosting_form_recent": 17.696,
-        "xgboost_form_recent": 18.589,
-        "current": 16.426
-      }
-    },
-    "player_receptions": {
-      "model": "gradient_boosting",
-      "season": 2026,
-      "week": 11,
-      "samples": 107,
-      "mae": 1.47,
-      "errors": {
-        "ridge": 1.517,
-        "random_forest": 1.48,
-        "gradient_boosting": 1.47,
-        "xgboost": 1.476
-      }
-    },
-    "game_margin_home": {
-      "model": "random_forest",
-      "season": 2026,
-      "week": 11,
-      "samples": 13,
-      "mae": 9.048,
-      "errors": {
-        "ridge": 9.214,
-        "random_forest": 9.048,
-        "gradient_boosting": 9.234,
-        "xgboost": 9.267,
-        "current": 9.216
-      }
-    },
-    "player_pass_completions": {
-      "model": "random_forest",
-      "season": 2026,
-      "week": 11,
-      "samples": 25,
-      "mae": 4.769,
-      "errors": {
-        "ridge": 6.346,
-        "random_forest": 4.769,
-        "gradient_boosting": 5.092,
-        "xgboost": 5.325
-      }
-    },
     "player_rush_attempts": {
       "model": "random_forest",
       "season": 2026,
@@ -141,6 +49,20 @@
         "random_forest": 3.477,
         "gradient_boosting": 3.591,
         "xgboost": 3.612
+      }
+    },
+    "game_total": {
+      "model": "gradient_boosting",
+      "season": 2026,
+      "week": 11,
+      "samples": 13,
+      "mae": 11.499,
+      "errors": {
+        "ridge": 11.838,
+        "random_forest": 11.689,
+        "gradient_boosting": 11.499,
+        "xgboost": 11.626,
+        "current": 11.932
       }
     },
     "rushing_yards": {
@@ -169,52 +91,100 @@
         "current": 12.646
       }
     },
-    "game_total": {
-      "model": "gradient_boosting",
+    "passing_yards": {
+      "model": "current",
+      "season": 2026,
+      "week": 11,
+      "samples": 27,
+      "mae": 34.415,
+      "errors": {
+        "ridge": 55.15,
+        "random_forest": 67.465,
+        "gradient_boosting": 69.276,
+        "xgboost": 66.955,
+        "ridge_recent": 57.813,
+        "random_forest_recent": 68.532,
+        "gradient_boosting_recent": 69.052,
+        "xgboost_recent": 67.689,
+        "ridge_form": 54.105,
+        "random_forest_form": 61.312,
+        "gradient_boosting_form": 61.155,
+        "xgboost_form": 60.944,
+        "ridge_form_recent": 58.284,
+        "random_forest_form_recent": 68.22,
+        "gradient_boosting_form_recent": 71.953,
+        "xgboost_form_recent": 68.394,
+        "current": 34.415
+      }
+    },
+    "game_margin_home": {
+      "model": "random_forest",
       "season": 2026,
       "week": 11,
       "samples": 13,
-      "mae": 11.499,
+      "mae": 9.048,
       "errors": {
-        "ridge": 11.838,
-        "random_forest": 11.689,
-        "gradient_boosting": 11.499,
-        "xgboost": 11.626,
-        "current": 11.932
+        "ridge": 9.214,
+        "random_forest": 9.048,
+        "gradient_boosting": 9.234,
+        "xgboost": 9.267,
+        "current": 9.216
+      }
+    },
+    "player_receptions": {
+      "model": "gradient_boosting",
+      "season": 2026,
+      "week": 11,
+      "samples": 107,
+      "mae": 1.47,
+      "errors": {
+        "ridge": 1.517,
+        "random_forest": 1.48,
+        "gradient_boosting": 1.47,
+        "xgboost": 1.476
+      }
+    },
+    "receiving_yards": {
+      "model": "random_forest",
+      "season": 2026,
+      "week": 11,
+      "samples": 228,
+      "mae": 16.294,
+      "errors": {
+        "ridge": 16.937,
+        "random_forest": 16.294,
+        "gradient_boosting": 17.729,
+        "xgboost": 17.574,
+        "ridge_recent": 16.874,
+        "random_forest_recent": 17.714,
+        "gradient_boosting_recent": 17.834,
+        "xgboost_recent": 18.295,
+        "ridge_form": 16.681,
+        "random_forest_form": 17.033,
+        "gradient_boosting_form": 17.375,
+        "xgboost_form": 18.015,
+        "ridge_form_recent": 16.596,
+        "random_forest_form_recent": 18.509,
+        "gradient_boosting_form_recent": 17.696,
+        "xgboost_form_recent": 18.589,
+        "current": 16.426
+      }
+    },
+    "player_pass_completions": {
+      "model": "random_forest",
+      "season": 2026,
+      "week": 11,
+      "samples": 25,
+      "mae": 4.769,
+      "errors": {
+        "ridge": 6.346,
+        "random_forest": 4.769,
+        "gradient_boosting": 5.092,
+        "xgboost": 5.325
       }
     }
   },
   "candidates": [
-    {
-      "game_id": "2026_12_CAR_TB",
-      "player_id": "GAME",
-      "market": "game_margin_home",
-      "predictions": {
-        "ridge": 7.051,
-        "random_forest": 4.758,
-        "gradient_boosting": 5.145,
-        "xgboost": 4.945,
-        "current": 5.21
-      },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
-      "kickoff_utc": "2026-12-01T01:15:00+00:00",
-      "model_version": "same-refresh-v1",
-      "training_archive_sha256": null,
-      "selected": {
-        "model": "random_forest",
-        "season": 2026,
-        "week": 11,
-        "samples": 13,
-        "mae": 9.048,
-        "errors": {
-          "ridge": 9.214,
-          "random_forest": 9.048,
-          "gradient_boosting": 9.234,
-          "xgboost": 9.267,
-          "current": 9.216
-        }
-      }
-    },
     {
       "game_id": "2026_12_CAR_TB",
       "player_id": "GAME",
@@ -226,7 +196,7 @@
         "xgboost": 47.369,
         "current": 45.63
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v1",
       "training_archive_sha256": null,
@@ -242,6 +212,36 @@
           "gradient_boosting": 11.499,
           "xgboost": 11.626,
           "current": 11.932
+        }
+      }
+    },
+    {
+      "game_id": "2026_12_CAR_TB",
+      "player_id": "GAME",
+      "market": "game_margin_home",
+      "predictions": {
+        "ridge": 7.051,
+        "random_forest": 4.758,
+        "gradient_boosting": 5.145,
+        "xgboost": 4.945,
+        "current": 5.21
+      },
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
+      "kickoff_utc": "2026-12-01T01:15:00+00:00",
+      "model_version": "same-refresh-v1",
+      "training_archive_sha256": null,
+      "selected": {
+        "model": "random_forest",
+        "season": 2026,
+        "week": 11,
+        "samples": 13,
+        "mae": 9.048,
+        "errors": {
+          "ridge": 9.214,
+          "random_forest": 9.048,
+          "gradient_boosting": 9.234,
+          "xgboost": 9.267,
+          "current": 9.216
         }
       }
     },
@@ -268,7 +268,7 @@
         "xgboost_form_recent": 249.202,
         "current": 231.8
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -322,7 +322,7 @@
         "xgboost_form_recent": 237.259,
         "current": 223.1
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -376,7 +376,7 @@
         "xgboost_form_recent": 60.227,
         "current": 59.2
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -430,7 +430,7 @@
         "xgboost_form_recent": 39.648,
         "current": 39.8
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -484,7 +484,7 @@
         "xgboost_form_recent": 33.492,
         "current": 33.2
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -538,7 +538,7 @@
         "xgboost_form_recent": 28.446,
         "current": 25.2
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -592,7 +592,7 @@
         "xgboost_form_recent": 25.404,
         "current": 27.8
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -646,7 +646,7 @@
         "xgboost_form_recent": 21.733,
         "current": 20.0
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -700,7 +700,7 @@
         "xgboost_form_recent": 18.988,
         "current": 20.4
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -754,7 +754,7 @@
         "xgboost_form_recent": 19.593,
         "current": 9.8
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -808,7 +808,7 @@
         "xgboost_form_recent": 18.457,
         "current": 4.4
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -862,7 +862,7 @@
         "xgboost_form_recent": 38.292,
         "current": 40.9
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -916,7 +916,7 @@
         "xgboost_form_recent": 23.49,
         "current": 25.0
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -970,7 +970,7 @@
         "xgboost_form_recent": 21.866,
         "current": 24.1
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -1024,7 +1024,7 @@
         "xgboost_form_recent": 20.246,
         "current": 23.9
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -1078,7 +1078,7 @@
         "xgboost_form_recent": 18.179,
         "current": 21.5
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -1132,7 +1132,7 @@
         "xgboost_form_recent": 18.937,
         "current": 14.7
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -1186,7 +1186,7 @@
         "xgboost_form_recent": 18.503,
         "current": 16.0
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -1240,7 +1240,7 @@
         "xgboost_form_recent": 18.457,
         "current": 1.8
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -1294,7 +1294,7 @@
         "xgboost_form_recent": 18.457,
         "current": 2.6
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -1348,7 +1348,7 @@
         "xgboost_form_recent": 73.771,
         "current": 79.1
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -1402,7 +1402,7 @@
         "xgboost_form_recent": 18.331,
         "current": 7.5
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -1456,7 +1456,7 @@
         "xgboost_form_recent": 21.089,
         "current": 5.1
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -1510,7 +1510,7 @@
         "xgboost_form_recent": 20.226,
         "current": 1.6
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -1564,7 +1564,7 @@
         "xgboost_form_recent": 19.321,
         "current": 1.5
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -1618,7 +1618,7 @@
         "xgboost_form_recent": 102.152,
         "current": 86.3
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -1672,7 +1672,7 @@
         "xgboost_form_recent": 48.593,
         "current": 44.5
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -1726,7 +1726,7 @@
         "xgboost_form_recent": 19.321,
         "current": 12.2
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -1780,7 +1780,7 @@
         "xgboost_form_recent": 21.089,
         "current": 2.5
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -1834,7 +1834,7 @@
         "xgboost_form_recent": 19.321,
         "current": 2.1
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -1888,7 +1888,7 @@
         "xgboost_form_recent": 21.089,
         "current": 1.0
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -1929,7 +1929,7 @@
         "gradient_boosting": 14.291,
         "xgboost": 14.027
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v1",
       "training_archive_sha256": null,
@@ -1957,7 +1957,7 @@
         "gradient_boosting": 22.038,
         "xgboost": 21.291
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v1",
       "training_archive_sha256": null,
@@ -1985,7 +1985,7 @@
         "gradient_boosting": 10.912,
         "xgboost": 12.866
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v1",
       "training_archive_sha256": null,
@@ -2013,7 +2013,7 @@
         "gradient_boosting": 0.112,
         "xgboost": 3.456
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v1",
       "training_archive_sha256": null,
@@ -2041,7 +2041,7 @@
         "gradient_boosting": 0.909,
         "xgboost": 0.954
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v1",
       "training_archive_sha256": null,
@@ -2069,7 +2069,7 @@
         "gradient_boosting": 2.386,
         "xgboost": 2.444
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v1",
       "training_archive_sha256": null,
@@ -2097,7 +2097,7 @@
         "gradient_boosting": 0.375,
         "xgboost": 0.473
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v1",
       "training_archive_sha256": null,
@@ -2125,7 +2125,7 @@
         "gradient_boosting": 3.154,
         "xgboost": 3.287
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v1",
       "training_archive_sha256": null,
@@ -2153,7 +2153,7 @@
         "gradient_boosting": 2.386,
         "xgboost": 2.444
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v1",
       "training_archive_sha256": null,
@@ -2181,7 +2181,7 @@
         "gradient_boosting": 1.821,
         "xgboost": 1.832
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v1",
       "training_archive_sha256": null,
@@ -2209,7 +2209,7 @@
         "gradient_boosting": 0.375,
         "xgboost": 0.473
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v1",
       "training_archive_sha256": null,
@@ -2237,7 +2237,7 @@
         "gradient_boosting": 1.821,
         "xgboost": 1.832
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v1",
       "training_archive_sha256": null,
@@ -2265,7 +2265,7 @@
         "gradient_boosting": 4.48,
         "xgboost": 4.34
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v1",
       "training_archive_sha256": null,
@@ -2293,7 +2293,7 @@
         "gradient_boosting": 1.821,
         "xgboost": 1.832
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v1",
       "training_archive_sha256": null,
@@ -2321,7 +2321,7 @@
         "gradient_boosting": 4.069,
         "xgboost": 4.165
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v1",
       "training_archive_sha256": null,
@@ -2349,7 +2349,7 @@
         "gradient_boosting": 0.423,
         "xgboost": 0.5
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v1",
       "training_archive_sha256": null,
@@ -2377,7 +2377,7 @@
         "gradient_boosting": 20.723,
         "xgboost": 17.479
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v1",
       "training_archive_sha256": null,
@@ -2405,7 +2405,7 @@
         "gradient_boosting": 19.838,
         "xgboost": 17.479
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v1",
       "training_archive_sha256": null,
@@ -2433,7 +2433,7 @@
         "gradient_boosting": 6.917,
         "xgboost": 7.702
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v1",
       "training_archive_sha256": null,
@@ -2461,7 +2461,7 @@
         "gradient_boosting": 2.674,
         "xgboost": 3.023
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v1",
       "training_archive_sha256": null,
@@ -2489,7 +2489,7 @@
         "gradient_boosting": 2.779,
         "xgboost": 3.023
       },
-      "generated_at_utc": "2026-11-30T04:08:53.024500+00:00",
+      "generated_at_utc": "2026-11-30T23:20:58.863660+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v1",
       "training_archive_sha256": null,
