@@ -3,10 +3,10 @@
   "research_only": true,
   "season": 2026,
   "week": 12,
-  "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-  "forecast_generated_at_utc": "2026-11-29T23:26:49.993717+00:00",
-  "player_generated_at_utc": "2026-11-29T23:26:52.803239+00:00",
-  "count_generated_at_utc": "2026-11-29T21:50:59.598732+00:00",
+  "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
+  "forecast_generated_at_utc": "2026-11-30T03:42:41.770505+00:00",
+  "player_generated_at_utc": "2026-11-30T03:42:44.097570+00:00",
+  "count_generated_at_utc": "2026-11-30T00:16:08.642074+00:00",
   "training_coverage": {
     "player_yards": {
       "source": "2016-onward completed-game retrospective history",
@@ -64,46 +64,6 @@
         "current": 16.426
       }
     },
-    "player_pass_completions": {
-      "model": "random_forest",
-      "season": 2026,
-      "week": 11,
-      "samples": 25,
-      "mae": 4.769,
-      "errors": {
-        "ridge": 6.346,
-        "random_forest": 4.769,
-        "gradient_boosting": 5.092,
-        "xgboost": 5.325
-      }
-    },
-    "player_rush_attempts": {
-      "model": "random_forest",
-      "season": 2026,
-      "week": 11,
-      "samples": 68,
-      "mae": 3.477,
-      "errors": {
-        "ridge": 3.614,
-        "random_forest": 3.477,
-        "gradient_boosting": 3.591,
-        "xgboost": 3.612
-      }
-    },
-    "game_total": {
-      "model": "gradient_boosting",
-      "season": 2026,
-      "week": 11,
-      "samples": 13,
-      "mae": 11.499,
-      "errors": {
-        "ridge": 11.838,
-        "random_forest": 11.689,
-        "gradient_boosting": 11.499,
-        "xgboost": 11.626,
-        "current": 11.932
-      }
-    },
     "passing_yards": {
       "model": "current",
       "season": 2026,
@@ -128,6 +88,60 @@
         "gradient_boosting_form_recent": 71.953,
         "xgboost_form_recent": 68.394,
         "current": 34.415
+      }
+    },
+    "player_rush_attempts": {
+      "model": "random_forest",
+      "season": 2026,
+      "week": 11,
+      "samples": 68,
+      "mae": 3.477,
+      "errors": {
+        "ridge": 3.614,
+        "random_forest": 3.477,
+        "gradient_boosting": 3.591,
+        "xgboost": 3.612
+      }
+    },
+    "game_margin_home": {
+      "model": "random_forest",
+      "season": 2026,
+      "week": 11,
+      "samples": 13,
+      "mae": 9.048,
+      "errors": {
+        "ridge": 9.214,
+        "random_forest": 9.048,
+        "gradient_boosting": 9.234,
+        "xgboost": 9.267,
+        "current": 9.216
+      }
+    },
+    "game_total": {
+      "model": "gradient_boosting",
+      "season": 2026,
+      "week": 11,
+      "samples": 13,
+      "mae": 11.499,
+      "errors": {
+        "ridge": 11.838,
+        "random_forest": 11.689,
+        "gradient_boosting": 11.499,
+        "xgboost": 11.626,
+        "current": 11.932
+      }
+    },
+    "player_pass_completions": {
+      "model": "random_forest",
+      "season": 2026,
+      "week": 11,
+      "samples": 25,
+      "mae": 4.769,
+      "errors": {
+        "ridge": 6.346,
+        "random_forest": 4.769,
+        "gradient_boosting": 5.092,
+        "xgboost": 5.325
       }
     },
     "player_receptions": {
@@ -168,66 +182,22 @@
         "xgboost_form_recent": 21.071,
         "current": 12.646
       }
-    },
-    "game_margin_home": {
-      "model": "random_forest",
-      "season": 2026,
-      "week": 11,
-      "samples": 13,
-      "mae": 9.048,
-      "errors": {
-        "ridge": 9.214,
-        "random_forest": 9.048,
-        "gradient_boosting": 9.234,
-        "xgboost": 9.267,
-        "current": 9.216
-      }
     }
   },
   "candidates": [
     {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "GAME",
-      "market": "game_total",
-      "predictions": {
-        "ridge": 45.284,
-        "random_forest": 43.672,
-        "gradient_boosting": 42.357,
-        "xgboost": 43.447,
-        "current": 45.19
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
-      "model_version": "same-refresh-v1",
-      "training_archive_sha256": null,
-      "selected": {
-        "model": "gradient_boosting",
-        "season": 2026,
-        "week": 11,
-        "samples": 13,
-        "mae": 11.499,
-        "errors": {
-          "ridge": 11.838,
-          "random_forest": 11.689,
-          "gradient_boosting": 11.499,
-          "xgboost": 11.626,
-          "current": 11.932
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
+      "game_id": "2026_12_CAR_TB",
       "player_id": "GAME",
       "market": "game_margin_home",
       "predictions": {
-        "ridge": 3.926,
-        "random_forest": 2.976,
-        "gradient_boosting": 1.032,
-        "xgboost": 3.743,
-        "current": 3.9
+        "ridge": 7.051,
+        "random_forest": 4.758,
+        "gradient_boosting": 5.145,
+        "xgboost": 4.945,
+        "current": 5.21
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
+      "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v1",
       "training_archive_sha256": null,
       "selected": {
@@ -256,7 +226,7 @@
         "xgboost": 47.369,
         "current": 45.63
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v1",
       "training_archive_sha256": null,
@@ -272,36 +242,6 @@
           "gradient_boosting": 11.499,
           "xgboost": 11.626,
           "current": 11.932
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_CAR_TB",
-      "player_id": "GAME",
-      "market": "game_margin_home",
-      "predictions": {
-        "ridge": 7.051,
-        "random_forest": 4.758,
-        "gradient_boosting": 5.145,
-        "xgboost": 4.945,
-        "current": 5.21
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-12-01T01:15:00+00:00",
-      "model_version": "same-refresh-v1",
-      "training_archive_sha256": null,
-      "selected": {
-        "model": "random_forest",
-        "season": 2026,
-        "week": 11,
-        "samples": 13,
-        "mae": 9.048,
-        "errors": {
-          "ridge": 9.214,
-          "random_forest": 9.048,
-          "gradient_boosting": 9.234,
-          "xgboost": 9.267,
-          "current": 9.216
         }
       }
     },
@@ -328,7 +268,7 @@
         "xgboost_form_recent": 249.202,
         "current": 231.8
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -382,170 +322,8 @@
         "xgboost_form_recent": 237.259,
         "current": 223.1
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
-      "model_version": "same-refresh-v2",
-      "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
-      "selected": {
-        "model": "current",
-        "season": 2026,
-        "week": 11,
-        "samples": 27,
-        "mae": 34.415,
-        "errors": {
-          "ridge": 55.15,
-          "random_forest": 67.465,
-          "gradient_boosting": 69.276,
-          "xgboost": 66.955,
-          "ridge_recent": 57.813,
-          "random_forest_recent": 68.532,
-          "gradient_boosting_recent": 69.052,
-          "xgboost_recent": 67.689,
-          "ridge_form": 54.105,
-          "random_forest_form": 61.312,
-          "gradient_boosting_form": 61.155,
-          "xgboost_form": 60.944,
-          "ridge_form_recent": 58.284,
-          "random_forest_form_recent": 68.22,
-          "gradient_boosting_form_recent": 71.953,
-          "xgboost_form_recent": 68.394,
-          "current": 34.415
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0033537",
-      "market": "passing_yards",
-      "predictions": {
-        "ridge": 242.584,
-        "random_forest": 248.662,
-        "gradient_boosting": 243.825,
-        "xgboost": 243.455,
-        "ridge_recent": 239.322,
-        "random_forest_recent": 241.91,
-        "gradient_boosting_recent": 241.119,
-        "xgboost_recent": 242.448,
-        "ridge_form": 244.169,
-        "random_forest_form": 245.503,
-        "gradient_boosting_form": 237.317,
-        "xgboost_form": 244.51,
-        "ridge_form_recent": 245.487,
-        "random_forest_form_recent": 249.446,
-        "gradient_boosting_form_recent": 234.576,
-        "xgboost_form_recent": 239.551,
-        "current": 238.0
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
-      "model_version": "same-refresh-v2",
-      "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
-      "selected": {
-        "model": "current",
-        "season": 2026,
-        "week": 11,
-        "samples": 27,
-        "mae": 34.415,
-        "errors": {
-          "ridge": 55.15,
-          "random_forest": 67.465,
-          "gradient_boosting": 69.276,
-          "xgboost": 66.955,
-          "ridge_recent": 57.813,
-          "random_forest_recent": 68.532,
-          "gradient_boosting_recent": 69.052,
-          "xgboost_recent": 67.689,
-          "ridge_form": 54.105,
-          "random_forest_form": 61.312,
-          "gradient_boosting_form": 61.155,
-          "xgboost_form": 60.944,
-          "ridge_form_recent": 58.284,
-          "random_forest_form_recent": 68.22,
-          "gradient_boosting_form_recent": 71.953,
-          "xgboost_form_recent": 68.394,
-          "current": 34.415
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0041562",
-      "market": "passing_yards",
-      "predictions": {
-        "ridge": 216.347,
-        "random_forest": 209.284,
-        "gradient_boosting": 207.974,
-        "xgboost": 209.369,
-        "ridge_recent": 214.794,
-        "random_forest_recent": 200.201,
-        "gradient_boosting_recent": 197.285,
-        "xgboost_recent": 205.801,
-        "ridge_form": 194.775,
-        "random_forest_form": 198.882,
-        "gradient_boosting_form": 200.501,
-        "xgboost_form": 200.374,
-        "ridge_form_recent": 205.12,
-        "random_forest_form_recent": 221.538,
-        "gradient_boosting_form_recent": 224.605,
-        "xgboost_form_recent": 223.343,
-        "current": 210.3
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
-      "model_version": "same-refresh-v2",
-      "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
-      "selected": {
-        "model": "current",
-        "season": 2026,
-        "week": 11,
-        "samples": 27,
-        "mae": 34.415,
-        "errors": {
-          "ridge": 55.15,
-          "random_forest": 67.465,
-          "gradient_boosting": 69.276,
-          "xgboost": 66.955,
-          "ridge_recent": 57.813,
-          "random_forest_recent": 68.532,
-          "gradient_boosting_recent": 69.052,
-          "xgboost_recent": 67.689,
-          "ridge_form": 54.105,
-          "random_forest_form": 61.312,
-          "gradient_boosting_form": 61.155,
-          "xgboost_form": 60.944,
-          "ridge_form_recent": 58.284,
-          "random_forest_form_recent": 68.22,
-          "gradient_boosting_form_recent": 71.953,
-          "xgboost_form_recent": 68.394,
-          "current": 34.415
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0035190",
-      "market": "passing_yards",
-      "predictions": {
-        "ridge": 109.802,
-        "random_forest": 169.122,
-        "gradient_boosting": 169.533,
-        "xgboost": 167.792,
-        "ridge_recent": 115.189,
-        "random_forest_recent": 174.466,
-        "gradient_boosting_recent": 161.853,
-        "xgboost_recent": 177.723,
-        "ridge_form": 118.94,
-        "random_forest_form": 145.613,
-        "gradient_boosting_form": 153.536,
-        "xgboost_form": 145.024,
-        "ridge_form_recent": 123.308,
-        "random_forest_form_recent": 137.399,
-        "gradient_boosting_form_recent": 149.555,
-        "xgboost_form_recent": 149.185,
-        "current": 0.9
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
       "selected": {
@@ -598,7 +376,7 @@
         "xgboost_form_recent": 60.227,
         "current": 59.2
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -652,7 +430,7 @@
         "xgboost_form_recent": 39.648,
         "current": 39.8
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -706,7 +484,7 @@
         "xgboost_form_recent": 33.492,
         "current": 33.2
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -760,7 +538,7 @@
         "xgboost_form_recent": 28.446,
         "current": 25.2
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -814,7 +592,7 @@
         "xgboost_form_recent": 25.404,
         "current": 27.8
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -868,7 +646,7 @@
         "xgboost_form_recent": 21.733,
         "current": 20.0
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -922,7 +700,7 @@
         "xgboost_form_recent": 18.988,
         "current": 20.4
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -976,7 +754,7 @@
         "xgboost_form_recent": 19.593,
         "current": 9.8
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -1030,7 +808,7 @@
         "xgboost_form_recent": 18.457,
         "current": 4.4
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -1084,7 +862,7 @@
         "xgboost_form_recent": 38.292,
         "current": 40.9
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -1138,7 +916,7 @@
         "xgboost_form_recent": 23.49,
         "current": 25.0
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -1192,7 +970,7 @@
         "xgboost_form_recent": 21.866,
         "current": 24.1
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -1246,7 +1024,7 @@
         "xgboost_form_recent": 20.246,
         "current": 23.9
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -1300,7 +1078,7 @@
         "xgboost_form_recent": 18.179,
         "current": 21.5
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -1354,7 +1132,7 @@
         "xgboost_form_recent": 18.937,
         "current": 14.7
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -1408,7 +1186,7 @@
         "xgboost_form_recent": 18.503,
         "current": 16.0
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -1462,7 +1240,7 @@
         "xgboost_form_recent": 18.457,
         "current": 1.8
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -1516,1196 +1294,8 @@
         "xgboost_form_recent": 18.457,
         "current": 2.6
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
-      "model_version": "same-refresh-v2",
-      "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
-      "selected": {
-        "model": "random_forest",
-        "season": 2026,
-        "week": 11,
-        "samples": 228,
-        "mae": 16.294,
-        "errors": {
-          "ridge": 16.937,
-          "random_forest": 16.294,
-          "gradient_boosting": 17.729,
-          "xgboost": 17.574,
-          "ridge_recent": 16.874,
-          "random_forest_recent": 17.714,
-          "gradient_boosting_recent": 17.834,
-          "xgboost_recent": 18.295,
-          "ridge_form": 16.681,
-          "random_forest_form": 17.033,
-          "gradient_boosting_form": 17.375,
-          "xgboost_form": 18.015,
-          "ridge_form_recent": 16.596,
-          "random_forest_form_recent": 18.509,
-          "gradient_boosting_form_recent": 17.696,
-          "xgboost_form_recent": 18.589,
-          "current": 16.426
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0040663",
-      "market": "receiving_yards",
-      "predictions": {
-        "ridge": 51.518,
-        "random_forest": 55.267,
-        "gradient_boosting": 54.87,
-        "xgboost": 55.477,
-        "ridge_recent": 52.276,
-        "random_forest_recent": 49.185,
-        "gradient_boosting_recent": 49.194,
-        "xgboost_recent": 51.741,
-        "ridge_form": 54.576,
-        "random_forest_form": 62.142,
-        "gradient_boosting_form": 60.332,
-        "xgboost_form": 61.366,
-        "ridge_form_recent": 56.292,
-        "random_forest_form_recent": 55.455,
-        "gradient_boosting_form_recent": 53.211,
-        "xgboost_form_recent": 48.647,
-        "current": 55.8
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
-      "model_version": "same-refresh-v2",
-      "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
-      "selected": {
-        "model": "random_forest",
-        "season": 2026,
-        "week": 11,
-        "samples": 228,
-        "mae": 16.294,
-        "errors": {
-          "ridge": 16.937,
-          "random_forest": 16.294,
-          "gradient_boosting": 17.729,
-          "xgboost": 17.574,
-          "ridge_recent": 16.874,
-          "random_forest_recent": 17.714,
-          "gradient_boosting_recent": 17.834,
-          "xgboost_recent": 18.295,
-          "ridge_form": 16.681,
-          "random_forest_form": 17.033,
-          "gradient_boosting_form": 17.375,
-          "xgboost_form": 18.015,
-          "ridge_form_recent": 16.596,
-          "random_forest_form_recent": 18.509,
-          "gradient_boosting_form_recent": 17.696,
-          "xgboost_form_recent": 18.589,
-          "current": 16.426
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0041547",
-      "market": "receiving_yards",
-      "predictions": {
-        "ridge": 45.175,
-        "random_forest": 47.249,
-        "gradient_boosting": 47.173,
-        "xgboost": 47.881,
-        "ridge_recent": 45.738,
-        "random_forest_recent": 47.102,
-        "gradient_boosting_recent": 48.391,
-        "xgboost_recent": 46.739,
-        "ridge_form": 49.379,
-        "random_forest_form": 49.535,
-        "gradient_boosting_form": 51.291,
-        "xgboost_form": 53.657,
-        "ridge_form_recent": 50.547,
-        "random_forest_form_recent": 54.114,
-        "gradient_boosting_form_recent": 57.422,
-        "xgboost_form_recent": 55.792,
-        "current": 53.1
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
-      "model_version": "same-refresh-v2",
-      "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
-      "selected": {
-        "model": "random_forest",
-        "season": 2026,
-        "week": 11,
-        "samples": 228,
-        "mae": 16.294,
-        "errors": {
-          "ridge": 16.937,
-          "random_forest": 16.294,
-          "gradient_boosting": 17.729,
-          "xgboost": 17.574,
-          "ridge_recent": 16.874,
-          "random_forest_recent": 17.714,
-          "gradient_boosting_recent": 17.834,
-          "xgboost_recent": 18.295,
-          "ridge_form": 16.681,
-          "random_forest_form": 17.033,
-          "gradient_boosting_form": 17.375,
-          "xgboost_form": 18.015,
-          "ridge_form_recent": 16.596,
-          "random_forest_form_recent": 18.509,
-          "gradient_boosting_form_recent": 17.696,
-          "xgboost_form_recent": 18.589,
-          "current": 16.426
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0041037",
-      "market": "receiving_yards",
-      "predictions": {
-        "ridge": 43.839,
-        "random_forest": 42.885,
-        "gradient_boosting": 42.79,
-        "xgboost": 43.957,
-        "ridge_recent": 44.362,
-        "random_forest_recent": 42.984,
-        "gradient_boosting_recent": 43.689,
-        "xgboost_recent": 42.866,
-        "ridge_form": 43.744,
-        "random_forest_form": 44.733,
-        "gradient_boosting_form": 45.735,
-        "xgboost_form": 43.204,
-        "ridge_form_recent": 44.29,
-        "random_forest_form_recent": 42.849,
-        "gradient_boosting_form_recent": 42.105,
-        "xgboost_form_recent": 42.88,
-        "current": 46.6
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
-      "model_version": "same-refresh-v2",
-      "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
-      "selected": {
-        "model": "random_forest",
-        "season": 2026,
-        "week": 11,
-        "samples": 228,
-        "mae": 16.294,
-        "errors": {
-          "ridge": 16.937,
-          "random_forest": 16.294,
-          "gradient_boosting": 17.729,
-          "xgboost": 17.574,
-          "ridge_recent": 16.874,
-          "random_forest_recent": 17.714,
-          "gradient_boosting_recent": 17.834,
-          "xgboost_recent": 18.295,
-          "ridge_form": 16.681,
-          "random_forest_form": 17.033,
-          "gradient_boosting_form": 17.375,
-          "xgboost_form": 18.015,
-          "ridge_form_recent": 16.596,
-          "random_forest_form_recent": 18.509,
-          "gradient_boosting_form_recent": 17.696,
-          "xgboost_form_recent": 18.589,
-          "current": 16.426
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0036407",
-      "market": "receiving_yards",
-      "predictions": {
-        "ridge": 29.985,
-        "random_forest": 30.151,
-        "gradient_boosting": 29.791,
-        "xgboost": 30.115,
-        "ridge_recent": 30.081,
-        "random_forest_recent": 32.003,
-        "gradient_boosting_recent": 33.967,
-        "xgboost_recent": 31.741,
-        "ridge_form": 30.306,
-        "random_forest_form": 30.045,
-        "gradient_boosting_form": 29.696,
-        "xgboost_form": 28.783,
-        "ridge_form_recent": 30.31,
-        "random_forest_form_recent": 30.677,
-        "gradient_boosting_form_recent": 32.537,
-        "xgboost_form_recent": 30.222,
-        "current": 29.4
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
-      "model_version": "same-refresh-v2",
-      "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
-      "selected": {
-        "model": "random_forest",
-        "season": 2026,
-        "week": 11,
-        "samples": 228,
-        "mae": 16.294,
-        "errors": {
-          "ridge": 16.937,
-          "random_forest": 16.294,
-          "gradient_boosting": 17.729,
-          "xgboost": 17.574,
-          "ridge_recent": 16.874,
-          "random_forest_recent": 17.714,
-          "gradient_boosting_recent": 17.834,
-          "xgboost_recent": 18.295,
-          "ridge_form": 16.681,
-          "random_forest_form": 17.033,
-          "gradient_boosting_form": 17.375,
-          "xgboost_form": 18.015,
-          "ridge_form_recent": 16.596,
-          "random_forest_form_recent": 18.509,
-          "gradient_boosting_form_recent": 17.696,
-          "xgboost_form_recent": 18.589,
-          "current": 16.426
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0040162",
-      "market": "receiving_yards",
-      "predictions": {
-        "ridge": 29.484,
-        "random_forest": 28.946,
-        "gradient_boosting": 29.434,
-        "xgboost": 28.513,
-        "ridge_recent": 29.565,
-        "random_forest_recent": 27.864,
-        "gradient_boosting_recent": 28.984,
-        "xgboost_recent": 27.791,
-        "ridge_form": 28.767,
-        "random_forest_form": 30.144,
-        "gradient_boosting_form": 30.976,
-        "xgboost_form": 29.527,
-        "ridge_form_recent": 29.214,
-        "random_forest_form_recent": 28.581,
-        "gradient_boosting_form_recent": 33.79,
-        "xgboost_form_recent": 28.615,
-        "current": 20.7
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
-      "model_version": "same-refresh-v2",
-      "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
-      "selected": {
-        "model": "random_forest",
-        "season": 2026,
-        "week": 11,
-        "samples": 228,
-        "mae": 16.294,
-        "errors": {
-          "ridge": 16.937,
-          "random_forest": 16.294,
-          "gradient_boosting": 17.729,
-          "xgboost": 17.574,
-          "ridge_recent": 16.874,
-          "random_forest_recent": 17.714,
-          "gradient_boosting_recent": 17.834,
-          "xgboost_recent": 18.295,
-          "ridge_form": 16.681,
-          "random_forest_form": 17.033,
-          "gradient_boosting_form": 17.375,
-          "xgboost_form": 18.015,
-          "ridge_form_recent": 16.596,
-          "random_forest_form_recent": 18.509,
-          "gradient_boosting_form_recent": 17.696,
-          "xgboost_form_recent": 18.589,
-          "current": 16.426
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0040784",
-      "market": "receiving_yards",
-      "predictions": {
-        "ridge": 21.055,
-        "random_forest": 18.345,
-        "gradient_boosting": 18.755,
-        "xgboost": 18.594,
-        "ridge_recent": 20.876,
-        "random_forest_recent": 16.73,
-        "gradient_boosting_recent": 17.255,
-        "xgboost_recent": 17.62,
-        "ridge_form": 19.509,
-        "random_forest_form": 18.228,
-        "gradient_boosting_form": 18.702,
-        "xgboost_form": 18.562,
-        "ridge_form_recent": 18.853,
-        "random_forest_form_recent": 15.543,
-        "gradient_boosting_form_recent": 17.966,
-        "xgboost_form_recent": 18.503,
-        "current": 12.9
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
-      "model_version": "same-refresh-v2",
-      "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
-      "selected": {
-        "model": "random_forest",
-        "season": 2026,
-        "week": 11,
-        "samples": 228,
-        "mae": 16.294,
-        "errors": {
-          "ridge": 16.937,
-          "random_forest": 16.294,
-          "gradient_boosting": 17.729,
-          "xgboost": 17.574,
-          "ridge_recent": 16.874,
-          "random_forest_recent": 17.714,
-          "gradient_boosting_recent": 17.834,
-          "xgboost_recent": 18.295,
-          "ridge_form": 16.681,
-          "random_forest_form": 17.033,
-          "gradient_boosting_form": 17.375,
-          "xgboost_form": 18.015,
-          "ridge_form_recent": 16.596,
-          "random_forest_form_recent": 18.509,
-          "gradient_boosting_form_recent": 17.696,
-          "xgboost_form_recent": 18.589,
-          "current": 16.426
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0040782",
-      "market": "receiving_yards",
-      "predictions": {
-        "ridge": 12.041,
-        "random_forest": 5.309,
-        "gradient_boosting": 14.79,
-        "xgboost": 13.86,
-        "ridge_recent": 11.585,
-        "random_forest_recent": 14.528,
-        "gradient_boosting_recent": 14.09,
-        "xgboost_recent": 16.271,
-        "ridge_form": 12.206,
-        "random_forest_form": 10.494,
-        "gradient_boosting_form": 16.28,
-        "xgboost_form": 15.721,
-        "ridge_form_recent": 11.636,
-        "random_forest_form_recent": 17.163,
-        "gradient_boosting_form_recent": 14.168,
-        "xgboost_form_recent": 18.457,
-        "current": 8.0
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
-      "model_version": "same-refresh-v2",
-      "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
-      "selected": {
-        "model": "random_forest",
-        "season": 2026,
-        "week": 11,
-        "samples": 228,
-        "mae": 16.294,
-        "errors": {
-          "ridge": 16.937,
-          "random_forest": 16.294,
-          "gradient_boosting": 17.729,
-          "xgboost": 17.574,
-          "ridge_recent": 16.874,
-          "random_forest_recent": 17.714,
-          "gradient_boosting_recent": 17.834,
-          "xgboost_recent": 18.295,
-          "ridge_form": 16.681,
-          "random_forest_form": 17.033,
-          "gradient_boosting_form": 17.375,
-          "xgboost_form": 18.015,
-          "ridge_form_recent": 16.596,
-          "random_forest_form_recent": 18.509,
-          "gradient_boosting_form_recent": 17.696,
-          "xgboost_form_recent": 18.589,
-          "current": 16.426
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0038710",
-      "market": "receiving_yards",
-      "predictions": {
-        "ridge": 11.874,
-        "random_forest": 5.309,
-        "gradient_boosting": 14.79,
-        "xgboost": 13.86,
-        "ridge_recent": 11.413,
-        "random_forest_recent": 14.528,
-        "gradient_boosting_recent": 14.09,
-        "xgboost_recent": 16.271,
-        "ridge_form": 8.646,
-        "random_forest_form": 10.494,
-        "gradient_boosting_form": 15.132,
-        "xgboost_form": 15.507,
-        "ridge_form_recent": 7.413,
-        "random_forest_form_recent": 17.06,
-        "gradient_boosting_form_recent": 14.168,
-        "xgboost_form_recent": 18.457,
-        "current": 4.7
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
-      "model_version": "same-refresh-v2",
-      "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
-      "selected": {
-        "model": "random_forest",
-        "season": 2026,
-        "week": 11,
-        "samples": 228,
-        "mae": 16.294,
-        "errors": {
-          "ridge": 16.937,
-          "random_forest": 16.294,
-          "gradient_boosting": 17.729,
-          "xgboost": 17.574,
-          "ridge_recent": 16.874,
-          "random_forest_recent": 17.714,
-          "gradient_boosting_recent": 17.834,
-          "xgboost_recent": 18.295,
-          "ridge_form": 16.681,
-          "random_forest_form": 17.033,
-          "gradient_boosting_form": 17.375,
-          "xgboost_form": 18.015,
-          "ridge_form_recent": 16.596,
-          "random_forest_form_recent": 18.509,
-          "gradient_boosting_form_recent": 17.696,
-          "xgboost_form_recent": 18.589,
-          "current": 16.426
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0036630",
-      "market": "receiving_yards",
-      "predictions": {
-        "ridge": 11.791,
-        "random_forest": 5.309,
-        "gradient_boosting": 14.79,
-        "xgboost": 13.86,
-        "ridge_recent": 11.327,
-        "random_forest_recent": 14.528,
-        "gradient_boosting_recent": 14.09,
-        "xgboost_recent": 16.271,
-        "ridge_form": 8.595,
-        "random_forest_form": 10.494,
-        "gradient_boosting_form": 14.883,
-        "xgboost_form": 15.253,
-        "ridge_form_recent": 7.627,
-        "random_forest_form_recent": 16.921,
-        "gradient_boosting_form_recent": 14.168,
-        "xgboost_form_recent": 18.457,
-        "current": 4.6
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
-      "model_version": "same-refresh-v2",
-      "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
-      "selected": {
-        "model": "random_forest",
-        "season": 2026,
-        "week": 11,
-        "samples": 228,
-        "mae": 16.294,
-        "errors": {
-          "ridge": 16.937,
-          "random_forest": 16.294,
-          "gradient_boosting": 17.729,
-          "xgboost": 17.574,
-          "ridge_recent": 16.874,
-          "random_forest_recent": 17.714,
-          "gradient_boosting_recent": 17.834,
-          "xgboost_recent": 18.295,
-          "ridge_form": 16.681,
-          "random_forest_form": 17.033,
-          "gradient_boosting_form": 17.375,
-          "xgboost_form": 18.015,
-          "ridge_form_recent": 16.596,
-          "random_forest_form_recent": 18.509,
-          "gradient_boosting_form_recent": 17.696,
-          "xgboost_form_recent": 18.589,
-          "current": 16.426
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0039920",
-      "market": "receiving_yards",
-      "predictions": {
-        "ridge": 11.541,
-        "random_forest": 5.309,
-        "gradient_boosting": 14.79,
-        "xgboost": 13.86,
-        "ridge_recent": 11.069,
-        "random_forest_recent": 14.528,
-        "gradient_boosting_recent": 14.09,
-        "xgboost_recent": 16.271,
-        "ridge_form": 10.025,
-        "random_forest_form": 10.677,
-        "gradient_boosting_form": 15.329,
-        "xgboost_form": 15.986,
-        "ridge_form_recent": 8.883,
-        "random_forest_form_recent": 17.32,
-        "gradient_boosting_form_recent": 15.71,
-        "xgboost_form_recent": 19.593,
-        "current": 4.3
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
-      "model_version": "same-refresh-v2",
-      "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
-      "selected": {
-        "model": "random_forest",
-        "season": 2026,
-        "week": 11,
-        "samples": 228,
-        "mae": 16.294,
-        "errors": {
-          "ridge": 16.937,
-          "random_forest": 16.294,
-          "gradient_boosting": 17.729,
-          "xgboost": 17.574,
-          "ridge_recent": 16.874,
-          "random_forest_recent": 17.714,
-          "gradient_boosting_recent": 17.834,
-          "xgboost_recent": 18.295,
-          "ridge_form": 16.681,
-          "random_forest_form": 17.033,
-          "gradient_boosting_form": 17.375,
-          "xgboost_form": 18.015,
-          "ridge_form_recent": 16.596,
-          "random_forest_form_recent": 18.509,
-          "gradient_boosting_form_recent": 17.696,
-          "xgboost_form_recent": 18.589,
-          "current": 16.426
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0039338",
-      "market": "receiving_yards",
-      "predictions": {
-        "ridge": 61.032,
-        "random_forest": 65.017,
-        "gradient_boosting": 66.457,
-        "xgboost": 66.467,
-        "ridge_recent": 62.083,
-        "random_forest_recent": 67.716,
-        "gradient_boosting_recent": 68.355,
-        "xgboost_recent": 67.219,
-        "ridge_form": 59.881,
-        "random_forest_form": 66.466,
-        "gradient_boosting_form": 66.299,
-        "xgboost_form": 66.702,
-        "ridge_form_recent": 60.965,
-        "random_forest_form_recent": 62.795,
-        "gradient_boosting_form_recent": 65.432,
-        "xgboost_form_recent": 62.945,
-        "current": 61.7
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
-      "model_version": "same-refresh-v2",
-      "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
-      "selected": {
-        "model": "random_forest",
-        "season": 2026,
-        "week": 11,
-        "samples": 228,
-        "mae": 16.294,
-        "errors": {
-          "ridge": 16.937,
-          "random_forest": 16.294,
-          "gradient_boosting": 17.729,
-          "xgboost": 17.574,
-          "ridge_recent": 16.874,
-          "random_forest_recent": 17.714,
-          "gradient_boosting_recent": 17.834,
-          "xgboost_recent": 18.295,
-          "ridge_form": 16.681,
-          "random_forest_form": 17.033,
-          "gradient_boosting_form": 17.375,
-          "xgboost_form": 18.015,
-          "ridge_form_recent": 16.596,
-          "random_forest_form_recent": 18.509,
-          "gradient_boosting_form_recent": 17.696,
-          "xgboost_form_recent": 18.589,
-          "current": 16.426
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0038563",
-      "market": "receiving_yards",
-      "predictions": {
-        "ridge": 42.087,
-        "random_forest": 43.222,
-        "gradient_boosting": 43.482,
-        "xgboost": 42.76,
-        "ridge_recent": 42.555,
-        "random_forest_recent": 42.65,
-        "gradient_boosting_recent": 43.638,
-        "xgboost_recent": 42.074,
-        "ridge_form": 44.493,
-        "random_forest_form": 44.919,
-        "gradient_boosting_form": 47.207,
-        "xgboost_form": 45.529,
-        "ridge_form_recent": 45.13,
-        "random_forest_form_recent": 42.567,
-        "gradient_boosting_form_recent": 42.421,
-        "xgboost_form_recent": 42.869,
-        "current": 43.0
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
-      "model_version": "same-refresh-v2",
-      "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
-      "selected": {
-        "model": "random_forest",
-        "season": 2026,
-        "week": 11,
-        "samples": 228,
-        "mae": 16.294,
-        "errors": {
-          "ridge": 16.937,
-          "random_forest": 16.294,
-          "gradient_boosting": 17.729,
-          "xgboost": 17.574,
-          "ridge_recent": 16.874,
-          "random_forest_recent": 17.714,
-          "gradient_boosting_recent": 17.834,
-          "xgboost_recent": 18.295,
-          "ridge_form": 16.681,
-          "random_forest_form": 17.033,
-          "gradient_boosting_form": 17.375,
-          "xgboost_form": 18.015,
-          "ridge_form_recent": 16.596,
-          "random_forest_form_recent": 18.509,
-          "gradient_boosting_form_recent": 17.696,
-          "xgboost_form_recent": 18.589,
-          "current": 16.426
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0040122",
-      "market": "receiving_yards",
-      "predictions": {
-        "ridge": 40.334,
-        "random_forest": 42.188,
-        "gradient_boosting": 42.171,
-        "xgboost": 42.109,
-        "ridge_recent": 40.748,
-        "random_forest_recent": 42.348,
-        "gradient_boosting_recent": 43.638,
-        "xgboost_recent": 42.486,
-        "ridge_form": 44.154,
-        "random_forest_form": 42.743,
-        "gradient_boosting_form": 44.085,
-        "xgboost_form": 44.32,
-        "ridge_form_recent": 45.034,
-        "random_forest_form_recent": 46.225,
-        "gradient_boosting_form_recent": 49.02,
-        "xgboost_form_recent": 49.028,
-        "current": 35.6
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
-      "model_version": "same-refresh-v2",
-      "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
-      "selected": {
-        "model": "random_forest",
-        "season": 2026,
-        "week": 11,
-        "samples": 228,
-        "mae": 16.294,
-        "errors": {
-          "ridge": 16.937,
-          "random_forest": 16.294,
-          "gradient_boosting": 17.729,
-          "xgboost": 17.574,
-          "ridge_recent": 16.874,
-          "random_forest_recent": 17.714,
-          "gradient_boosting_recent": 17.834,
-          "xgboost_recent": 18.295,
-          "ridge_form": 16.681,
-          "random_forest_form": 17.033,
-          "gradient_boosting_form": 17.375,
-          "xgboost_form": 18.015,
-          "ridge_form_recent": 16.596,
-          "random_forest_form_recent": 18.509,
-          "gradient_boosting_form_recent": 17.696,
-          "xgboost_form_recent": 18.589,
-          "current": 16.426
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0039066",
-      "market": "receiving_yards",
-      "predictions": {
-        "ridge": 30.987,
-        "random_forest": 28.209,
-        "gradient_boosting": 29.23,
-        "xgboost": 29.448,
-        "ridge_recent": 31.113,
-        "random_forest_recent": 27.563,
-        "gradient_boosting_recent": 29.868,
-        "xgboost_recent": 29.24,
-        "ridge_form": 30.799,
-        "random_forest_form": 30.065,
-        "gradient_boosting_form": 30.615,
-        "xgboost_form": 30.288,
-        "ridge_form_recent": 30.351,
-        "random_forest_form_recent": 31.645,
-        "gradient_boosting_form_recent": 32.322,
-        "xgboost_form_recent": 30.34,
-        "current": 33.2
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
-      "model_version": "same-refresh-v2",
-      "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
-      "selected": {
-        "model": "random_forest",
-        "season": 2026,
-        "week": 11,
-        "samples": 228,
-        "mae": 16.294,
-        "errors": {
-          "ridge": 16.937,
-          "random_forest": 16.294,
-          "gradient_boosting": 17.729,
-          "xgboost": 17.574,
-          "ridge_recent": 16.874,
-          "random_forest_recent": 17.714,
-          "gradient_boosting_recent": 17.834,
-          "xgboost_recent": 18.295,
-          "ridge_form": 16.681,
-          "random_forest_form": 17.033,
-          "gradient_boosting_form": 17.375,
-          "xgboost_form": 18.015,
-          "ridge_form_recent": 16.596,
-          "random_forest_form_recent": 18.509,
-          "gradient_boosting_form_recent": 17.696,
-          "xgboost_form_recent": 18.589,
-          "current": 16.426
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0040729",
-      "market": "receiving_yards",
-      "predictions": {
-        "ridge": 29.985,
-        "random_forest": 30.151,
-        "gradient_boosting": 29.791,
-        "xgboost": 30.115,
-        "ridge_recent": 30.081,
-        "random_forest_recent": 32.003,
-        "gradient_boosting_recent": 33.967,
-        "xgboost_recent": 31.741,
-        "ridge_form": 29.695,
-        "random_forest_form": 30.855,
-        "gradient_boosting_form": 31.932,
-        "xgboost_form": 31.841,
-        "ridge_form_recent": 30.176,
-        "random_forest_form_recent": 31.955,
-        "gradient_boosting_form_recent": 35.082,
-        "xgboost_form_recent": 31.514,
-        "current": 29.8
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
-      "model_version": "same-refresh-v2",
-      "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
-      "selected": {
-        "model": "random_forest",
-        "season": 2026,
-        "week": 11,
-        "samples": 228,
-        "mae": 16.294,
-        "errors": {
-          "ridge": 16.937,
-          "random_forest": 16.294,
-          "gradient_boosting": 17.729,
-          "xgboost": 17.574,
-          "ridge_recent": 16.874,
-          "random_forest_recent": 17.714,
-          "gradient_boosting_recent": 17.834,
-          "xgboost_recent": 18.295,
-          "ridge_form": 16.681,
-          "random_forest_form": 17.033,
-          "gradient_boosting_form": 17.375,
-          "xgboost_form": 18.015,
-          "ridge_form_recent": 16.596,
-          "random_forest_form_recent": 18.509,
-          "gradient_boosting_form_recent": 17.696,
-          "xgboost_form_recent": 18.589,
-          "current": 16.426
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0037291",
-      "market": "receiving_yards",
-      "predictions": {
-        "ridge": 21.723,
-        "random_forest": 19.977,
-        "gradient_boosting": 20.168,
-        "xgboost": 20.053,
-        "ridge_recent": 21.564,
-        "random_forest_recent": 17.587,
-        "gradient_boosting_recent": 18.677,
-        "xgboost_recent": 18.738,
-        "ridge_form": 23.817,
-        "random_forest_form": 23.85,
-        "gradient_boosting_form": 21.609,
-        "xgboost_form": 21.341,
-        "ridge_form_recent": 23.797,
-        "random_forest_form_recent": 20.209,
-        "gradient_boosting_form_recent": 17.777,
-        "xgboost_form_recent": 20.787,
-        "current": 22.5
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
-      "model_version": "same-refresh-v2",
-      "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
-      "selected": {
-        "model": "random_forest",
-        "season": 2026,
-        "week": 11,
-        "samples": 228,
-        "mae": 16.294,
-        "errors": {
-          "ridge": 16.937,
-          "random_forest": 16.294,
-          "gradient_boosting": 17.729,
-          "xgboost": 17.574,
-          "ridge_recent": 16.874,
-          "random_forest_recent": 17.714,
-          "gradient_boosting_recent": 17.834,
-          "xgboost_recent": 18.295,
-          "ridge_form": 16.681,
-          "random_forest_form": 17.033,
-          "gradient_boosting_form": 17.375,
-          "xgboost_form": 18.015,
-          "ridge_form_recent": 16.596,
-          "random_forest_form_recent": 18.509,
-          "gradient_boosting_form_recent": 17.696,
-          "xgboost_form_recent": 18.589,
-          "current": 16.426
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0035891",
-      "market": "receiving_yards",
-      "predictions": {
-        "ridge": 16.882,
-        "random_forest": 16.202,
-        "gradient_boosting": 16.525,
-        "xgboost": 16.366,
-        "ridge_recent": 16.574,
-        "random_forest_recent": 14.193,
-        "gradient_boosting_recent": 14.09,
-        "xgboost_recent": 16.271,
-        "ridge_form": 16.301,
-        "random_forest_form": 17.622,
-        "gradient_boosting_form": 16.655,
-        "xgboost_form": 16.84,
-        "ridge_form_recent": 15.533,
-        "random_forest_form_recent": 17.398,
-        "gradient_boosting_form_recent": 15.71,
-        "xgboost_form_recent": 19.593,
-        "current": 15.2
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
-      "model_version": "same-refresh-v2",
-      "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
-      "selected": {
-        "model": "random_forest",
-        "season": 2026,
-        "week": 11,
-        "samples": 228,
-        "mae": 16.294,
-        "errors": {
-          "ridge": 16.937,
-          "random_forest": 16.294,
-          "gradient_boosting": 17.729,
-          "xgboost": 17.574,
-          "ridge_recent": 16.874,
-          "random_forest_recent": 17.714,
-          "gradient_boosting_recent": 17.834,
-          "xgboost_recent": 18.295,
-          "ridge_form": 16.681,
-          "random_forest_form": 17.033,
-          "gradient_boosting_form": 17.375,
-          "xgboost_form": 18.015,
-          "ridge_form_recent": 16.596,
-          "random_forest_form_recent": 18.509,
-          "gradient_boosting_form_recent": 17.696,
-          "xgboost_form_recent": 18.589,
-          "current": 16.426
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0034365",
-      "market": "receiving_yards",
-      "predictions": {
-        "ridge": 14.712,
-        "random_forest": 10.866,
-        "gradient_boosting": 14.79,
-        "xgboost": 13.86,
-        "ridge_recent": 14.338,
-        "random_forest_recent": 14.528,
-        "gradient_boosting_recent": 14.09,
-        "xgboost_recent": 16.271,
-        "ridge_form": 12.68,
-        "random_forest_form": 11.842,
-        "gradient_boosting_form": 14.636,
-        "xgboost_form": 15.507,
-        "ridge_form_recent": 11.927,
-        "random_forest_form_recent": 13.423,
-        "gradient_boosting_form_recent": 14.168,
-        "xgboost_form_recent": 15.212,
-        "current": 7.9
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
-      "model_version": "same-refresh-v2",
-      "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
-      "selected": {
-        "model": "random_forest",
-        "season": 2026,
-        "week": 11,
-        "samples": 228,
-        "mae": 16.294,
-        "errors": {
-          "ridge": 16.937,
-          "random_forest": 16.294,
-          "gradient_boosting": 17.729,
-          "xgboost": 17.574,
-          "ridge_recent": 16.874,
-          "random_forest_recent": 17.714,
-          "gradient_boosting_recent": 17.834,
-          "xgboost_recent": 18.295,
-          "ridge_form": 16.681,
-          "random_forest_form": 17.033,
-          "gradient_boosting_form": 17.375,
-          "xgboost_form": 18.015,
-          "ridge_form_recent": 16.596,
-          "random_forest_form_recent": 18.509,
-          "gradient_boosting_form_recent": 17.696,
-          "xgboost_form_recent": 18.589,
-          "current": 16.426
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0040894",
-      "market": "receiving_yards",
-      "predictions": {
-        "ridge": 11.123,
-        "random_forest": 5.309,
-        "gradient_boosting": 14.79,
-        "xgboost": 13.86,
-        "ridge_recent": 10.638,
-        "random_forest_recent": 14.528,
-        "gradient_boosting_recent": 14.09,
-        "xgboost_recent": 16.271,
-        "ridge_form": 8.591,
-        "random_forest_form": 10.494,
-        "gradient_boosting_form": 15.132,
-        "xgboost_form": 15.507,
-        "ridge_form_recent": 7.498,
-        "random_forest_form_recent": 17.06,
-        "gradient_boosting_form_recent": 14.168,
-        "xgboost_form_recent": 18.457,
-        "current": 4.0
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
-      "model_version": "same-refresh-v2",
-      "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
-      "selected": {
-        "model": "random_forest",
-        "season": 2026,
-        "week": 11,
-        "samples": 228,
-        "mae": 16.294,
-        "errors": {
-          "ridge": 16.937,
-          "random_forest": 16.294,
-          "gradient_boosting": 17.729,
-          "xgboost": 17.574,
-          "ridge_recent": 16.874,
-          "random_forest_recent": 17.714,
-          "gradient_boosting_recent": 17.834,
-          "xgboost_recent": 18.295,
-          "ridge_form": 16.681,
-          "random_forest_form": 17.033,
-          "gradient_boosting_form": 17.375,
-          "xgboost_form": 18.015,
-          "ridge_form_recent": 16.596,
-          "random_forest_form_recent": 18.509,
-          "gradient_boosting_form_recent": 17.696,
-          "xgboost_form_recent": 18.589,
-          "current": 16.426
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0037304",
-      "market": "receiving_yards",
-      "predictions": {
-        "ridge": 10.122,
-        "random_forest": 5.309,
-        "gradient_boosting": 14.79,
-        "xgboost": 13.86,
-        "ridge_recent": 9.606,
-        "random_forest_recent": 14.528,
-        "gradient_boosting_recent": 14.09,
-        "xgboost_recent": 16.271,
-        "ridge_form": 8.536,
-        "random_forest_form": 10.677,
-        "gradient_boosting_form": 15.329,
-        "xgboost_form": 15.986,
-        "ridge_form_recent": 7.208,
-        "random_forest_form_recent": 17.32,
-        "gradient_boosting_form_recent": 15.71,
-        "xgboost_form_recent": 19.593,
-        "current": 3.1
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
-      "model_version": "same-refresh-v2",
-      "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
-      "selected": {
-        "model": "random_forest",
-        "season": 2026,
-        "week": 11,
-        "samples": 228,
-        "mae": 16.294,
-        "errors": {
-          "ridge": 16.937,
-          "random_forest": 16.294,
-          "gradient_boosting": 17.729,
-          "xgboost": 17.574,
-          "ridge_recent": 16.874,
-          "random_forest_recent": 17.714,
-          "gradient_boosting_recent": 17.834,
-          "xgboost_recent": 18.295,
-          "ridge_form": 16.681,
-          "random_forest_form": 17.033,
-          "gradient_boosting_form": 17.375,
-          "xgboost_form": 18.015,
-          "ridge_form_recent": 16.596,
-          "random_forest_form_recent": 18.509,
-          "gradient_boosting_form_recent": 17.696,
-          "xgboost_form_recent": 18.589,
-          "current": 16.426
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0040878",
-      "market": "receiving_yards",
-      "predictions": {
-        "ridge": 8.703,
-        "random_forest": 5.309,
-        "gradient_boosting": 14.79,
-        "xgboost": 13.86,
-        "ridge_recent": 8.144,
-        "random_forest_recent": 14.528,
-        "gradient_boosting_recent": 14.09,
-        "xgboost_recent": 16.271,
-        "ridge_form": 7.193,
-        "random_forest_form": 10.677,
-        "gradient_boosting_form": 15.329,
-        "xgboost_form": 15.986,
-        "ridge_form_recent": 5.737,
-        "random_forest_form_recent": 17.576,
-        "gradient_boosting_form_recent": 15.71,
-        "xgboost_form_recent": 19.593,
-        "current": 1.8
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
-      "model_version": "same-refresh-v2",
-      "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
-      "selected": {
-        "model": "random_forest",
-        "season": 2026,
-        "week": 11,
-        "samples": 228,
-        "mae": 16.294,
-        "errors": {
-          "ridge": 16.937,
-          "random_forest": 16.294,
-          "gradient_boosting": 17.729,
-          "xgboost": 17.574,
-          "ridge_recent": 16.874,
-          "random_forest_recent": 17.714,
-          "gradient_boosting_recent": 17.834,
-          "xgboost_recent": 18.295,
-          "ridge_form": 16.681,
-          "random_forest_form": 17.033,
-          "gradient_boosting_form": 17.375,
-          "xgboost_form": 18.015,
-          "ridge_form_recent": 16.596,
-          "random_forest_form_recent": 18.509,
-          "gradient_boosting_form_recent": 17.696,
-          "xgboost_form_recent": 18.589,
-          "current": 16.426
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0037093",
-      "market": "receiving_yards",
-      "predictions": {
-        "ridge": 8.119,
-        "random_forest": 5.309,
-        "gradient_boosting": 14.79,
-        "xgboost": 13.86,
-        "ridge_recent": 7.541,
-        "random_forest_recent": 14.528,
-        "gradient_boosting_recent": 14.09,
-        "xgboost_recent": 16.271,
-        "ridge_form": 5.955,
-        "random_forest_form": 10.677,
-        "gradient_boosting_form": 15.132,
-        "xgboost_form": 15.88,
-        "ridge_form_recent": 4.669,
-        "random_forest_form_recent": 17.06,
-        "gradient_boosting_form_recent": 14.168,
-        "xgboost_form_recent": 18.457,
-        "current": 1.3
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
       "selected": {
@@ -2758,7 +1348,7 @@
         "xgboost_form_recent": 73.771,
         "current": 79.1
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -2812,7 +1402,7 @@
         "xgboost_form_recent": 18.331,
         "current": 7.5
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -2866,7 +1456,7 @@
         "xgboost_form_recent": 21.089,
         "current": 5.1
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -2920,7 +1510,7 @@
         "xgboost_form_recent": 20.226,
         "current": 1.6
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -2974,7 +1564,7 @@
         "xgboost_form_recent": 19.321,
         "current": 1.5
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -3028,7 +1618,7 @@
         "xgboost_form_recent": 102.152,
         "current": 86.3
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -3082,7 +1672,7 @@
         "xgboost_form_recent": 48.593,
         "current": 44.5
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -3136,7 +1726,7 @@
         "xgboost_form_recent": 19.321,
         "current": 12.2
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -3190,7 +1780,7 @@
         "xgboost_form_recent": 21.089,
         "current": 2.5
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -3244,7 +1834,7 @@
         "xgboost_form_recent": 19.321,
         "current": 2.1
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
@@ -3298,548 +1888,8 @@
         "xgboost_form_recent": 21.089,
         "current": 1.0
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
-      "model_version": "same-refresh-v2",
-      "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
-      "selected": {
-        "model": "current",
-        "season": 2026,
-        "week": 11,
-        "samples": 140,
-        "mae": 12.646,
-        "errors": {
-          "ridge": 16.123,
-          "random_forest": 14.08,
-          "gradient_boosting": 15.514,
-          "xgboost": 17.132,
-          "ridge_recent": 15.994,
-          "random_forest_recent": 19.513,
-          "gradient_boosting_recent": 17.741,
-          "xgboost_recent": 20.017,
-          "ridge_form": 15.566,
-          "random_forest_form": 15.558,
-          "gradient_boosting_form": 16.349,
-          "xgboost_form": 18.16,
-          "ridge_form_recent": 15.307,
-          "random_forest_form_recent": 18.967,
-          "gradient_boosting_form_recent": 19.541,
-          "xgboost_form_recent": 21.071,
-          "current": 12.646
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0040784",
-      "market": "rushing_yards",
-      "predictions": {
-        "ridge": 60.092,
-        "random_forest": 62.535,
-        "gradient_boosting": 62.091,
-        "xgboost": 63.099,
-        "ridge_recent": 59.866,
-        "random_forest_recent": 58.447,
-        "gradient_boosting_recent": 59.147,
-        "xgboost_recent": 55.61,
-        "ridge_form": 56.187,
-        "random_forest_form": 56.137,
-        "gradient_boosting_form": 57.052,
-        "xgboost_form": 57.662,
-        "ridge_form_recent": 56.206,
-        "random_forest_form_recent": 56.307,
-        "gradient_boosting_form_recent": 53.757,
-        "xgboost_form_recent": 57.013,
-        "current": 59.8
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
-      "model_version": "same-refresh-v2",
-      "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
-      "selected": {
-        "model": "current",
-        "season": 2026,
-        "week": 11,
-        "samples": 140,
-        "mae": 12.646,
-        "errors": {
-          "ridge": 16.123,
-          "random_forest": 14.08,
-          "gradient_boosting": 15.514,
-          "xgboost": 17.132,
-          "ridge_recent": 15.994,
-          "random_forest_recent": 19.513,
-          "gradient_boosting_recent": 17.741,
-          "xgboost_recent": 20.017,
-          "ridge_form": 15.566,
-          "random_forest_form": 15.558,
-          "gradient_boosting_form": 16.349,
-          "xgboost_form": 18.16,
-          "ridge_form_recent": 15.307,
-          "random_forest_form_recent": 18.967,
-          "gradient_boosting_form_recent": 19.541,
-          "xgboost_form_recent": 21.071,
-          "current": 12.646
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0033537",
-      "market": "rushing_yards",
-      "predictions": {
-        "ridge": 34.103,
-        "random_forest": 38.228,
-        "gradient_boosting": 36.896,
-        "xgboost": 34.926,
-        "ridge_recent": 33.808,
-        "random_forest_recent": 39.195,
-        "gradient_boosting_recent": 33.292,
-        "xgboost_recent": 34.047,
-        "ridge_form": 30.763,
-        "random_forest_form": 30.917,
-        "gradient_boosting_form": 30.944,
-        "xgboost_form": 30.099,
-        "ridge_form_recent": 30.625,
-        "random_forest_form_recent": 31.359,
-        "gradient_boosting_form_recent": 32.386,
-        "xgboost_form_recent": 30.285,
-        "current": 33.7
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
-      "model_version": "same-refresh-v2",
-      "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
-      "selected": {
-        "model": "current",
-        "season": 2026,
-        "week": 11,
-        "samples": 140,
-        "mae": 12.646,
-        "errors": {
-          "ridge": 16.123,
-          "random_forest": 14.08,
-          "gradient_boosting": 15.514,
-          "xgboost": 17.132,
-          "ridge_recent": 15.994,
-          "random_forest_recent": 19.513,
-          "gradient_boosting_recent": 17.741,
-          "xgboost_recent": 20.017,
-          "ridge_form": 15.566,
-          "random_forest_form": 15.558,
-          "gradient_boosting_form": 16.349,
-          "xgboost_form": 18.16,
-          "ridge_form_recent": 15.307,
-          "random_forest_form_recent": 18.967,
-          "gradient_boosting_form_recent": 19.541,
-          "xgboost_form_recent": 21.071,
-          "current": 12.646
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0040162",
-      "market": "rushing_yards",
-      "predictions": {
-        "ridge": 26.631,
-        "random_forest": 24.901,
-        "gradient_boosting": 25.946,
-        "xgboost": 25.671,
-        "ridge_recent": 26.315,
-        "random_forest_recent": 26.868,
-        "gradient_boosting_recent": 25.258,
-        "xgboost_recent": 25.128,
-        "ridge_form": 22.054,
-        "random_forest_form": 26.305,
-        "gradient_boosting_form": 24.77,
-        "xgboost_form": 25.693,
-        "ridge_form_recent": 20.118,
-        "random_forest_form_recent": 27.199,
-        "gradient_boosting_form_recent": 26.324,
-        "xgboost_form_recent": 24.465,
-        "current": 27.0
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
-      "model_version": "same-refresh-v2",
-      "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
-      "selected": {
-        "model": "current",
-        "season": 2026,
-        "week": 11,
-        "samples": 140,
-        "mae": 12.646,
-        "errors": {
-          "ridge": 16.123,
-          "random_forest": 14.08,
-          "gradient_boosting": 15.514,
-          "xgboost": 17.132,
-          "ridge_recent": 15.994,
-          "random_forest_recent": 19.513,
-          "gradient_boosting_recent": 17.741,
-          "xgboost_recent": 20.017,
-          "ridge_form": 15.566,
-          "random_forest_form": 15.558,
-          "gradient_boosting_form": 16.349,
-          "xgboost_form": 18.16,
-          "ridge_form_recent": 15.307,
-          "random_forest_form_recent": 18.967,
-          "gradient_boosting_form_recent": 19.541,
-          "xgboost_form_recent": 21.071,
-          "current": 12.646
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0041547",
-      "market": "rushing_yards",
-      "predictions": {
-        "ridge": 13.263,
-        "random_forest": 5.909,
-        "gradient_boosting": 9.592,
-        "xgboost": 15.044,
-        "ridge_recent": 12.911,
-        "random_forest_recent": 17.089,
-        "gradient_boosting_recent": 14.68,
-        "xgboost_recent": 18.98,
-        "ridge_form": 11.741,
-        "random_forest_form": 8.665,
-        "gradient_boosting_form": 10.058,
-        "xgboost_form": 14.147,
-        "ridge_form_recent": 11.627,
-        "random_forest_form_recent": 16.08,
-        "gradient_boosting_form_recent": 15.092,
-        "xgboost_form_recent": 21.089,
-        "current": 6.9
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
-      "model_version": "same-refresh-v2",
-      "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
-      "selected": {
-        "model": "current",
-        "season": 2026,
-        "week": 11,
-        "samples": 140,
-        "mae": 12.646,
-        "errors": {
-          "ridge": 16.123,
-          "random_forest": 14.08,
-          "gradient_boosting": 15.514,
-          "xgboost": 17.132,
-          "ridge_recent": 15.994,
-          "random_forest_recent": 19.513,
-          "gradient_boosting_recent": 17.741,
-          "xgboost_recent": 20.017,
-          "ridge_form": 15.566,
-          "random_forest_form": 15.558,
-          "gradient_boosting_form": 16.349,
-          "xgboost_form": 18.16,
-          "ridge_form_recent": 15.307,
-          "random_forest_form_recent": 18.967,
-          "gradient_boosting_form_recent": 19.541,
-          "xgboost_form_recent": 21.071,
-          "current": 12.646
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0040122",
-      "market": "rushing_yards",
-      "predictions": {
-        "ridge": 41.161,
-        "random_forest": 40.312,
-        "gradient_boosting": 40.719,
-        "xgboost": 41.129,
-        "ridge_recent": 40.884,
-        "random_forest_recent": 35.36,
-        "gradient_boosting_recent": 33.893,
-        "xgboost_recent": 35.426,
-        "ridge_form": 38.921,
-        "random_forest_form": 40.502,
-        "gradient_boosting_form": 40.596,
-        "xgboost_form": 39.736,
-        "ridge_form_recent": 38.347,
-        "random_forest_form_recent": 39.788,
-        "gradient_boosting_form_recent": 38.406,
-        "xgboost_form_recent": 39.296,
-        "current": 43.8
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
-      "model_version": "same-refresh-v2",
-      "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
-      "selected": {
-        "model": "current",
-        "season": 2026,
-        "week": 11,
-        "samples": 140,
-        "mae": 12.646,
-        "errors": {
-          "ridge": 16.123,
-          "random_forest": 14.08,
-          "gradient_boosting": 15.514,
-          "xgboost": 17.132,
-          "ridge_recent": 15.994,
-          "random_forest_recent": 19.513,
-          "gradient_boosting_recent": 17.741,
-          "xgboost_recent": 20.017,
-          "ridge_form": 15.566,
-          "random_forest_form": 15.558,
-          "gradient_boosting_form": 16.349,
-          "xgboost_form": 18.16,
-          "ridge_form_recent": 15.307,
-          "random_forest_form_recent": 18.967,
-          "gradient_boosting_form_recent": 19.541,
-          "xgboost_form_recent": 21.071,
-          "current": 12.646
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0040878",
-      "market": "rushing_yards",
-      "predictions": {
-        "ridge": 38.836,
-        "random_forest": 40.847,
-        "gradient_boosting": 40.719,
-        "xgboost": 41.226,
-        "ridge_recent": 38.553,
-        "random_forest_recent": 37.102,
-        "gradient_boosting_recent": 34.876,
-        "xgboost_recent": 35.426,
-        "ridge_form": 39.692,
-        "random_forest_form": 40.075,
-        "gradient_boosting_form": 38.542,
-        "xgboost_form": 40.168,
-        "ridge_form_recent": 40.303,
-        "random_forest_form_recent": 40.332,
-        "gradient_boosting_form_recent": 38.39,
-        "xgboost_form_recent": 40.707,
-        "current": 42.2
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
-      "model_version": "same-refresh-v2",
-      "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
-      "selected": {
-        "model": "current",
-        "season": 2026,
-        "week": 11,
-        "samples": 140,
-        "mae": 12.646,
-        "errors": {
-          "ridge": 16.123,
-          "random_forest": 14.08,
-          "gradient_boosting": 15.514,
-          "xgboost": 17.132,
-          "ridge_recent": 15.994,
-          "random_forest_recent": 19.513,
-          "gradient_boosting_recent": 17.741,
-          "xgboost_recent": 20.017,
-          "ridge_form": 15.566,
-          "random_forest_form": 15.558,
-          "gradient_boosting_form": 16.349,
-          "xgboost_form": 18.16,
-          "ridge_form_recent": 15.307,
-          "random_forest_form_recent": 18.967,
-          "gradient_boosting_form_recent": 19.541,
-          "xgboost_form_recent": 21.071,
-          "current": 12.646
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0041562",
-      "market": "rushing_yards",
-      "predictions": {
-        "ridge": 22.977,
-        "random_forest": 20.712,
-        "gradient_boosting": 20.354,
-        "xgboost": 20.939,
-        "ridge_recent": 22.652,
-        "random_forest_recent": 18.735,
-        "gradient_boosting_recent": 17.363,
-        "xgboost_recent": 18.98,
-        "ridge_form": 19.783,
-        "random_forest_form": 20.309,
-        "gradient_boosting_form": 19.4,
-        "xgboost_form": 20.434,
-        "ridge_form_recent": 16.95,
-        "random_forest_form_recent": 16.276,
-        "gradient_boosting_form_recent": 16.64,
-        "xgboost_form_recent": 18.676,
-        "current": 15.7
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
-      "model_version": "same-refresh-v2",
-      "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
-      "selected": {
-        "model": "current",
-        "season": 2026,
-        "week": 11,
-        "samples": 140,
-        "mae": 12.646,
-        "errors": {
-          "ridge": 16.123,
-          "random_forest": 14.08,
-          "gradient_boosting": 15.514,
-          "xgboost": 17.132,
-          "ridge_recent": 15.994,
-          "random_forest_recent": 19.513,
-          "gradient_boosting_recent": 17.741,
-          "xgboost_recent": 20.017,
-          "ridge_form": 15.566,
-          "random_forest_form": 15.558,
-          "gradient_boosting_form": 16.349,
-          "xgboost_form": 18.16,
-          "ridge_form_recent": 15.307,
-          "random_forest_form_recent": 18.967,
-          "gradient_boosting_form_recent": 19.541,
-          "xgboost_form_recent": 21.071,
-          "current": 12.646
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0039066",
-      "market": "rushing_yards",
-      "predictions": {
-        "ridge": 10.025,
-        "random_forest": 5.909,
-        "gradient_boosting": 9.592,
-        "xgboost": 15.044,
-        "ridge_recent": 9.664,
-        "random_forest_recent": 17.089,
-        "gradient_boosting_recent": 14.68,
-        "xgboost_recent": 18.98,
-        "ridge_form": 8.405,
-        "random_forest_form": 8.665,
-        "gradient_boosting_form": 10.058,
-        "xgboost_form": 14.147,
-        "ridge_form_recent": 8.275,
-        "random_forest_form_recent": 16.08,
-        "gradient_boosting_form_recent": 15.092,
-        "xgboost_form_recent": 21.089,
-        "current": 2.0
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
-      "model_version": "same-refresh-v2",
-      "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
-      "selected": {
-        "model": "current",
-        "season": 2026,
-        "week": 11,
-        "samples": 140,
-        "mae": 12.646,
-        "errors": {
-          "ridge": 16.123,
-          "random_forest": 14.08,
-          "gradient_boosting": 15.514,
-          "xgboost": 17.132,
-          "ridge_recent": 15.994,
-          "random_forest_recent": 19.513,
-          "gradient_boosting_recent": 17.741,
-          "xgboost_recent": 20.017,
-          "ridge_form": 15.566,
-          "random_forest_form": 15.558,
-          "gradient_boosting_form": 16.349,
-          "xgboost_form": 18.16,
-          "ridge_form_recent": 15.307,
-          "random_forest_form_recent": 18.967,
-          "gradient_boosting_form_recent": 19.541,
-          "xgboost_form_recent": 21.071,
-          "current": 12.646
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0037304",
-      "market": "rushing_yards",
-      "predictions": {
-        "ridge": 9.61,
-        "random_forest": 5.909,
-        "gradient_boosting": 9.592,
-        "xgboost": 15.044,
-        "ridge_recent": 9.248,
-        "random_forest_recent": 17.089,
-        "gradient_boosting_recent": 14.68,
-        "xgboost_recent": 18.98,
-        "ridge_form": 7.863,
-        "random_forest_form": 8.665,
-        "gradient_boosting_form": 10.058,
-        "xgboost_form": 14.147,
-        "ridge_form_recent": 7.363,
-        "random_forest_form_recent": 16.08,
-        "gradient_boosting_form_recent": 15.092,
-        "xgboost_form_recent": 21.089,
-        "current": 1.4
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
-      "model_version": "same-refresh-v2",
-      "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
-      "selected": {
-        "model": "current",
-        "season": 2026,
-        "week": 11,
-        "samples": 140,
-        "mae": 12.646,
-        "errors": {
-          "ridge": 16.123,
-          "random_forest": 14.08,
-          "gradient_boosting": 15.514,
-          "xgboost": 17.132,
-          "ridge_recent": 15.994,
-          "random_forest_recent": 19.513,
-          "gradient_boosting_recent": 17.741,
-          "xgboost_recent": 20.017,
-          "ridge_form": 15.566,
-          "random_forest_form": 15.558,
-          "gradient_boosting_form": 16.349,
-          "xgboost_form": 18.16,
-          "ridge_form_recent": 15.307,
-          "random_forest_form_recent": 18.967,
-          "gradient_boosting_form_recent": 19.541,
-          "xgboost_form_recent": 21.071,
-          "current": 12.646
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0039338",
-      "market": "rushing_yards",
-      "predictions": {
-        "ridge": 9.36,
-        "random_forest": 5.909,
-        "gradient_boosting": 9.592,
-        "xgboost": 15.044,
-        "ridge_recent": 8.998,
-        "random_forest_recent": 17.089,
-        "gradient_boosting_recent": 14.68,
-        "xgboost_recent": 18.98,
-        "ridge_form": 7.317,
-        "random_forest_form": 8.596,
-        "gradient_boosting_form": 9.569,
-        "xgboost_form": 14.326,
-        "ridge_form_recent": 6.113,
-        "random_forest_form_recent": 15.545,
-        "gradient_boosting_form_recent": 15.102,
-        "xgboost_form_recent": 19.321,
-        "current": 1.0
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
       "model_version": "same-refresh-v2",
       "training_archive_sha256": "f1a84537b792c4862924fdcce0a181ec57d7d96deefca2546a2dd626ec760bf2",
       "selected": {
@@ -3879,7 +1929,7 @@
         "gradient_boosting": 14.291,
         "xgboost": 14.027
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v1",
       "training_archive_sha256": null,
@@ -3907,64 +1957,8 @@
         "gradient_boosting": 22.038,
         "xgboost": 21.291
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
-      "model_version": "same-refresh-v1",
-      "training_archive_sha256": null,
-      "selected": {
-        "model": "random_forest",
-        "season": 2026,
-        "week": 11,
-        "samples": 25,
-        "mae": 4.769,
-        "errors": {
-          "ridge": 6.346,
-          "random_forest": 4.769,
-          "gradient_boosting": 5.092,
-          "xgboost": 5.325
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0033537",
-      "market": "player_pass_completions",
-      "predictions": {
-        "ridge": 18.321,
-        "random_forest": 22.017,
-        "gradient_boosting": 22.038,
-        "xgboost": 21.291
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
-      "model_version": "same-refresh-v1",
-      "training_archive_sha256": null,
-      "selected": {
-        "model": "random_forest",
-        "season": 2026,
-        "week": 11,
-        "samples": 25,
-        "mae": 4.769,
-        "errors": {
-          "ridge": 6.346,
-          "random_forest": 4.769,
-          "gradient_boosting": 5.092,
-          "xgboost": 5.325
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0041562",
-      "market": "player_pass_completions",
-      "predictions": {
-        "ridge": 14.891,
-        "random_forest": 13.729,
-        "gradient_boosting": 14.291,
-        "xgboost": 14.027
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
       "model_version": "same-refresh-v1",
       "training_archive_sha256": null,
       "selected": {
@@ -3991,7 +1985,7 @@
         "gradient_boosting": 10.912,
         "xgboost": 12.866
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v1",
       "training_archive_sha256": null,
@@ -4019,36 +2013,8 @@
         "gradient_boosting": 0.112,
         "xgboost": 3.456
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
-      "model_version": "same-refresh-v1",
-      "training_archive_sha256": null,
-      "selected": {
-        "model": "random_forest",
-        "season": 2026,
-        "week": 11,
-        "samples": 25,
-        "mae": 4.769,
-        "errors": {
-          "ridge": 6.346,
-          "random_forest": 4.769,
-          "gradient_boosting": 5.092,
-          "xgboost": 5.325
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0040668",
-      "market": "player_pass_completions",
-      "predictions": {
-        "ridge": 12.155,
-        "random_forest": 7.443,
-        "gradient_boosting": 9.171,
-        "xgboost": 10.782
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
       "model_version": "same-refresh-v1",
       "training_archive_sha256": null,
       "selected": {
@@ -4075,7 +2041,7 @@
         "gradient_boosting": 0.909,
         "xgboost": 0.954
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v1",
       "training_archive_sha256": null,
@@ -4103,64 +2069,8 @@
         "gradient_boosting": 2.386,
         "xgboost": 2.444
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
-      "model_version": "same-refresh-v1",
-      "training_archive_sha256": null,
-      "selected": {
-        "model": "gradient_boosting",
-        "season": 2026,
-        "week": 11,
-        "samples": 107,
-        "mae": 1.47,
-        "errors": {
-          "ridge": 1.517,
-          "random_forest": 1.48,
-          "gradient_boosting": 1.47,
-          "xgboost": 1.476
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0035891",
-      "market": "player_receptions",
-      "predictions": {
-        "ridge": 1.354,
-        "random_forest": 1.704,
-        "gradient_boosting": 1.821,
-        "xgboost": 1.542
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
-      "model_version": "same-refresh-v1",
-      "training_archive_sha256": null,
-      "selected": {
-        "model": "gradient_boosting",
-        "season": 2026,
-        "week": 11,
-        "samples": 107,
-        "mae": 1.47,
-        "errors": {
-          "ridge": 1.517,
-          "random_forest": 1.48,
-          "gradient_boosting": 1.47,
-          "xgboost": 1.476
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0037093",
-      "market": "player_receptions",
-      "predictions": {
-        "ridge": 0.85,
-        "random_forest": 0.345,
-        "gradient_boosting": 0.375,
-        "xgboost": 0.473
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
       "model_version": "same-refresh-v1",
       "training_archive_sha256": null,
       "selected": {
@@ -4187,36 +2097,8 @@
         "gradient_boosting": 0.375,
         "xgboost": 0.473
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
-      "model_version": "same-refresh-v1",
-      "training_archive_sha256": null,
-      "selected": {
-        "model": "gradient_boosting",
-        "season": 2026,
-        "week": 11,
-        "samples": 107,
-        "mae": 1.47,
-        "errors": {
-          "ridge": 1.517,
-          "random_forest": 1.48,
-          "gradient_boosting": 1.47,
-          "xgboost": 1.476
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0041037",
-      "market": "player_receptions",
-      "predictions": {
-        "ridge": 3.153,
-        "random_forest": 3.754,
-        "gradient_boosting": 3.696,
-        "xgboost": 3.567
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
       "model_version": "same-refresh-v1",
       "training_archive_sha256": null,
       "selected": {
@@ -4243,64 +2125,8 @@
         "gradient_boosting": 3.154,
         "xgboost": 3.287
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
-      "model_version": "same-refresh-v1",
-      "training_archive_sha256": null,
-      "selected": {
-        "model": "gradient_boosting",
-        "season": 2026,
-        "week": 11,
-        "samples": 107,
-        "mae": 1.47,
-        "errors": {
-          "ridge": 1.517,
-          "random_forest": 1.48,
-          "gradient_boosting": 1.47,
-          "xgboost": 1.476
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0040782",
-      "market": "player_receptions",
-      "predictions": {
-        "ridge": 1.21,
-        "random_forest": 1.17,
-        "gradient_boosting": 1.059,
-        "xgboost": 1.082
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
-      "model_version": "same-refresh-v1",
-      "training_archive_sha256": null,
-      "selected": {
-        "model": "gradient_boosting",
-        "season": 2026,
-        "week": 11,
-        "samples": 107,
-        "mae": 1.47,
-        "errors": {
-          "ridge": 1.517,
-          "random_forest": 1.48,
-          "gradient_boosting": 1.47,
-          "xgboost": 1.476
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0040729",
-      "market": "player_receptions",
-      "predictions": {
-        "ridge": 3.081,
-        "random_forest": 3.694,
-        "gradient_boosting": 3.59,
-        "xgboost": 3.567
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
       "model_version": "same-refresh-v1",
       "training_archive_sha256": null,
       "selected": {
@@ -4327,64 +2153,8 @@
         "gradient_boosting": 2.386,
         "xgboost": 2.444
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
-      "model_version": "same-refresh-v1",
-      "training_archive_sha256": null,
-      "selected": {
-        "model": "gradient_boosting",
-        "season": 2026,
-        "week": 11,
-        "samples": 107,
-        "mae": 1.47,
-        "errors": {
-          "ridge": 1.517,
-          "random_forest": 1.48,
-          "gradient_boosting": 1.47,
-          "xgboost": 1.476
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0037291",
-      "market": "player_receptions",
-      "predictions": {
-        "ridge": 2.002,
-        "random_forest": 2.417,
-        "gradient_boosting": 2.439,
-        "xgboost": 2.345
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
-      "model_version": "same-refresh-v1",
-      "training_archive_sha256": null,
-      "selected": {
-        "model": "gradient_boosting",
-        "season": 2026,
-        "week": 11,
-        "samples": 107,
-        "mae": 1.47,
-        "errors": {
-          "ridge": 1.517,
-          "random_forest": 1.48,
-          "gradient_boosting": 1.47,
-          "xgboost": 1.476
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0036407",
-      "market": "player_receptions",
-      "predictions": {
-        "ridge": 2.218,
-        "random_forest": 2.271,
-        "gradient_boosting": 2.336,
-        "xgboost": 2.319
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
       "model_version": "same-refresh-v1",
       "training_archive_sha256": null,
       "selected": {
@@ -4411,36 +2181,8 @@
         "gradient_boosting": 1.821,
         "xgboost": 1.832
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
-      "model_version": "same-refresh-v1",
-      "training_archive_sha256": null,
-      "selected": {
-        "model": "gradient_boosting",
-        "season": 2026,
-        "week": 11,
-        "samples": 107,
-        "mae": 1.47,
-        "errors": {
-          "ridge": 1.517,
-          "random_forest": 1.48,
-          "gradient_boosting": 1.47,
-          "xgboost": 1.476
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0041547",
-      "market": "player_receptions",
-      "predictions": {
-        "ridge": 3.657,
-        "random_forest": 3.193,
-        "gradient_boosting": 3.154,
-        "xgboost": 3.287
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
       "model_version": "same-refresh-v1",
       "training_archive_sha256": null,
       "selected": {
@@ -4467,64 +2209,8 @@
         "gradient_boosting": 0.375,
         "xgboost": 0.473
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
-      "model_version": "same-refresh-v1",
-      "training_archive_sha256": null,
-      "selected": {
-        "model": "gradient_boosting",
-        "season": 2026,
-        "week": 11,
-        "samples": 107,
-        "mae": 1.47,
-        "errors": {
-          "ridge": 1.517,
-          "random_forest": 1.48,
-          "gradient_boosting": 1.47,
-          "xgboost": 1.476
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0039920",
-      "market": "player_receptions",
-      "predictions": {
-        "ridge": 1.066,
-        "random_forest": 0.833,
-        "gradient_boosting": 0.909,
-        "xgboost": 0.954
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
-      "model_version": "same-refresh-v1",
-      "training_archive_sha256": null,
-      "selected": {
-        "model": "gradient_boosting",
-        "season": 2026,
-        "week": 11,
-        "samples": 107,
-        "mae": 1.47,
-        "errors": {
-          "ridge": 1.517,
-          "random_forest": 1.48,
-          "gradient_boosting": 1.47,
-          "xgboost": 1.476
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0040894",
-      "market": "player_receptions",
-      "predictions": {
-        "ridge": 0.922,
-        "random_forest": 0.545,
-        "gradient_boosting": 0.662,
-        "xgboost": 0.713
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
       "model_version": "same-refresh-v1",
       "training_archive_sha256": null,
       "selected": {
@@ -4551,7 +2237,7 @@
         "gradient_boosting": 1.821,
         "xgboost": 1.832
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v1",
       "training_archive_sha256": null,
@@ -4579,7 +2265,7 @@
         "gradient_boosting": 4.48,
         "xgboost": 4.34
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v1",
       "training_archive_sha256": null,
@@ -4607,64 +2293,8 @@
         "gradient_boosting": 1.821,
         "xgboost": 1.832
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
-      "model_version": "same-refresh-v1",
-      "training_archive_sha256": null,
-      "selected": {
-        "model": "gradient_boosting",
-        "season": 2026,
-        "week": 11,
-        "samples": 107,
-        "mae": 1.47,
-        "errors": {
-          "ridge": 1.517,
-          "random_forest": 1.48,
-          "gradient_boosting": 1.47,
-          "xgboost": 1.476
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0038563",
-      "market": "player_receptions",
-      "predictions": {
-        "ridge": 2.865,
-        "random_forest": 2.316,
-        "gradient_boosting": 2.386,
-        "xgboost": 2.444
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
-      "model_version": "same-refresh-v1",
-      "training_archive_sha256": null,
-      "selected": {
-        "model": "gradient_boosting",
-        "season": 2026,
-        "week": 11,
-        "samples": 107,
-        "mae": 1.47,
-        "errors": {
-          "ridge": 1.517,
-          "random_forest": 1.48,
-          "gradient_boosting": 1.47,
-          "xgboost": 1.476
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0036630",
-      "market": "player_receptions",
-      "predictions": {
-        "ridge": 1.426,
-        "random_forest": 1.557,
-        "gradient_boosting": 1.642,
-        "xgboost": 1.511
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
       "model_version": "same-refresh-v1",
       "training_archive_sha256": null,
       "selected": {
@@ -4691,7 +2321,7 @@
         "gradient_boosting": 4.069,
         "xgboost": 4.165
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v1",
       "training_archive_sha256": null,
@@ -4719,36 +2349,8 @@
         "gradient_boosting": 0.423,
         "xgboost": 0.5
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
-      "model_version": "same-refresh-v1",
-      "training_archive_sha256": null,
-      "selected": {
-        "model": "random_forest",
-        "season": 2026,
-        "week": 11,
-        "samples": 68,
-        "mae": 3.477,
-        "errors": {
-          "ridge": 3.614,
-          "random_forest": 3.477,
-          "gradient_boosting": 3.591,
-          "xgboost": 3.612
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0040122",
-      "market": "player_rush_attempts",
-      "predictions": {
-        "ridge": 7.384,
-        "random_forest": 7.619,
-        "gradient_boosting": 6.869,
-        "xgboost": 7.702
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
       "model_version": "same-refresh-v1",
       "training_archive_sha256": null,
       "selected": {
@@ -4775,7 +2377,7 @@
         "gradient_boosting": 20.723,
         "xgboost": 17.479
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v1",
       "training_archive_sha256": null,
@@ -4803,92 +2405,8 @@
         "gradient_boosting": 19.838,
         "xgboost": 17.479
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
-      "model_version": "same-refresh-v1",
-      "training_archive_sha256": null,
-      "selected": {
-        "model": "random_forest",
-        "season": 2026,
-        "week": 11,
-        "samples": 68,
-        "mae": 3.477,
-        "errors": {
-          "ridge": 3.614,
-          "random_forest": 3.477,
-          "gradient_boosting": 3.591,
-          "xgboost": 3.612
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0039407",
-      "market": "player_rush_attempts",
-      "predictions": {
-        "ridge": 0.907,
-        "random_forest": 0.195,
-        "gradient_boosting": 0.271,
-        "xgboost": 0.395
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
-      "model_version": "same-refresh-v1",
-      "training_archive_sha256": null,
-      "selected": {
-        "model": "random_forest",
-        "season": 2026,
-        "week": 11,
-        "samples": 68,
-        "mae": 3.477,
-        "errors": {
-          "ridge": 3.614,
-          "random_forest": 3.477,
-          "gradient_boosting": 3.591,
-          "xgboost": 3.612
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0040162",
-      "market": "player_rush_attempts",
-      "predictions": {
-        "ridge": 3.811,
-        "random_forest": 4.212,
-        "gradient_boosting": 4.069,
-        "xgboost": 4.165
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
-      "model_version": "same-refresh-v1",
-      "training_archive_sha256": null,
-      "selected": {
-        "model": "random_forest",
-        "season": 2026,
-        "week": 11,
-        "samples": 68,
-        "mae": 3.477,
-        "errors": {
-          "ridge": 3.614,
-          "random_forest": 3.477,
-          "gradient_boosting": 3.591,
-          "xgboost": 3.612
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0038794",
-      "market": "player_rush_attempts",
-      "predictions": {
-        "ridge": 2.619,
-        "random_forest": 3.137,
-        "gradient_boosting": 3.391,
-        "xgboost": 3.165
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
       "model_version": "same-refresh-v1",
       "training_archive_sha256": null,
       "selected": {
@@ -4915,92 +2433,8 @@
         "gradient_boosting": 6.917,
         "xgboost": 7.702
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
-      "model_version": "same-refresh-v1",
-      "training_archive_sha256": null,
-      "selected": {
-        "model": "random_forest",
-        "season": 2026,
-        "week": 11,
-        "samples": 68,
-        "mae": 3.477,
-        "errors": {
-          "ridge": 3.614,
-          "random_forest": 3.477,
-          "gradient_boosting": 3.591,
-          "xgboost": 3.612
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0040878",
-      "market": "player_rush_attempts",
-      "predictions": {
-        "ridge": 8.5,
-        "random_forest": 13.769,
-        "gradient_boosting": 15.131,
-        "xgboost": 12.984
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
-      "model_version": "same-refresh-v1",
-      "training_archive_sha256": null,
-      "selected": {
-        "model": "random_forest",
-        "season": 2026,
-        "week": 11,
-        "samples": 68,
-        "mae": 3.477,
-        "errors": {
-          "ridge": 3.614,
-          "random_forest": 3.477,
-          "gradient_boosting": 3.591,
-          "xgboost": 3.612
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0040784",
-      "market": "player_rush_attempts",
-      "predictions": {
-        "ridge": 11.031,
-        "random_forest": 11.658,
-        "gradient_boosting": 12.039,
-        "xgboost": 11.525
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
-      "model_version": "same-refresh-v1",
-      "training_archive_sha256": null,
-      "selected": {
-        "model": "random_forest",
-        "season": 2026,
-        "week": 11,
-        "samples": 68,
-        "mae": 3.477,
-        "errors": {
-          "ridge": 3.614,
-          "random_forest": 3.477,
-          "gradient_boosting": 3.591,
-          "xgboost": 3.612
-        }
-      }
-    },
-    {
-      "game_id": "2026_12_LV_CLE",
-      "player_id": "00-0040466",
-      "market": "player_rush_attempts",
-      "predictions": {
-        "ridge": 2.173,
-        "random_forest": 3.904,
-        "gradient_boosting": 3.157,
-        "xgboost": 3.165
-      },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
-      "kickoff_utc": "2026-11-30T01:20:00+00:00",
       "model_version": "same-refresh-v1",
       "training_archive_sha256": null,
       "selected": {
@@ -5027,7 +2461,7 @@
         "gradient_boosting": 2.674,
         "xgboost": 3.023
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v1",
       "training_archive_sha256": null,
@@ -5055,7 +2489,7 @@
         "gradient_boosting": 2.779,
         "xgboost": 3.023
       },
-      "generated_at_utc": "2026-11-29T23:27:04.969946+00:00",
+      "generated_at_utc": "2026-11-30T03:42:59.964970+00:00",
       "kickoff_utc": "2026-12-01T01:15:00+00:00",
       "model_version": "same-refresh-v1",
       "training_archive_sha256": null,
