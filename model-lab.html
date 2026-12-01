@@ -215,6 +215,7 @@ function renderWeeklyLearning(evidence,decisions,player,game){
   return {market,change,n:Number(best.matched_observations)||0};
  });
  const better=outcomes.filter(x=>x.change>0.05),worse=outcomes.filter(x=>x.change< -0.05),even=outcomes.filter(x=>Math.abs(x.change)<=0.05);
+ if(!outcomes.length){out.innerHTML='<div class="fd-lab-simple">No comparable challenger results were published for this week.</div>';return;}
  const list=items=>items.length?'<ul>'+items.map(x=>'<li><strong>'+safe(labels[x.market]||x.market.replace(/_/g,' '))+'</strong> · '+(x.change>0?Math.abs(x.change).toFixed(1)+'% lower miss':Math.abs(x.change).toFixed(1)+'% higher miss')+' ('+x.n+' matched)</li>').join('')+'</ul>':'<p>'+ (items===better?'No market beat the current model.':items===worse?'No market fell behind the current model.':'No result.')+'</p>';
  const playerModels=Object.values(player?.models||{}),gameModels=Object.values(game?.models||{});
  const weekInfo=models=>models.filter(m=>Number.isFinite(Number(m.trained_week))).map(m=>({season:Number(m.trained_season)||0,week:Number(m.trained_week)})).sort((a,b)=>b.season-a.season||b.week-a.week)[0];
@@ -229,7 +230,7 @@ function renderWeeklyLearning(evidence,decisions,player,game){
  '<p class="fd-lab-weekly-training">'+safe(training)+'</p>'+
  '<div class="fd-lab-weekly-columns"><article class="fd-lab-weekly-good"><h3>Doing better in this test</h3>'+(better.length?list(better):'<p>No challenger beat the current model on this week’s sample.</p>')+'</article><article class="fd-lab-weekly-needs"><h3>Needs more work</h3>'+(worse.length?list(worse):'<p>No market had higher average miss than the current model.</p>')+'</article></div>'+
  (even.length?'<p class="fd-lab-weekly-even">About even: '+even.map(x=>safe(labels[x.market]||x.market.replace(/_/g,' '))).join(', ')+'.</p>':'')+
- '<p class="fd-lab-weekly-decision"><strong>Live status:</strong> '+safe(decisionsText)+' Candidate results are one-week evidence, not a promise of future performance.</p>':'<div class="fd-lab-simple">No comparable challenger results were published for this week.</div>');
+ '<p class="fd-lab-weekly-decision"><strong>Live status:</strong> '+safe(decisionsText)+' Candidate results are one-week evidence, not a promise of future performance.</p>';
 }
 function renderWeeklyML(ml){
  const date=document.getElementById('weekly-ml-updated'),overview=document.getElementById('weekly-ml-overview'),out=document.getElementById('weekly-ml-recommendations');
