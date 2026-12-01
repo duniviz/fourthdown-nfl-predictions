@@ -109,7 +109,7 @@ def collect(data, now, game_ids=None):
   for p in feed.get("players",[]):
    mk=canonical_market(p.get("market_key"))
    if mk not in STATS or not p.get("player_id"):continue
-   key=(p.get("game_id"),p["player_id"],LABELS[STATS[mk]])
+   key=(p.get("game_id"),p["player_id"],mk)
    sources[key]={**p,"market_key":mk,"stat_key":STATS[mk],"market":LABELS[STATS[mk]],"generated_at_utc":feed.get("generated_at_utc")}
  odds=read("dk-odds.json")
  quotes=odds.get("rows",[]) if odds.get("bookmaker")=="draftkings" else []
