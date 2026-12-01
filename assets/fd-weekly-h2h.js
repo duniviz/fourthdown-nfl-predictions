@@ -65,43 +65,59 @@
     if(String(market.market||'').startsWith('game_'))continue;
     const key=String(market.market||'unknown');
     if(!markets.has(key))markets.set(key,{label:market.label||key.replace(/_/g,' '),
-     regular:{over:emptySide(),under:emptySide(),no_pick:0,unavailable:0,ungraded:0},
-     ml:{over:emptySide(),under:emptySide(),no_pick:0,unavailable:0,ungraded:0}});
+     regular:{over:emptySide(),under:emptySide(),no_pick:0,unavailable:0,ungraded:0,hit:0,miss:0,push:0},
+     ml:{over:emptySide(),under:emptySide(),no_pick:0,unavailable:0,ungraded:0,hit:0,miss:0,push:0},
+     paired:{regular_error:0,ml_error:0,n:0}});
     const group=markets.get(key);
     for(const d of market.details||[]){
      const rowKey=[week.season,week.week,d.game_id,key,d.label].join('|');
      if(seen.has(rowKey))continue;
      seen.add(rowKey);
+     const lineValid=d.dk_line!==null&&d.dk_line!==undefined&&Number.isFinite(Number(d.dk_line));
+     const actualValid=d.actual!==null&&d.actual!==undefined&&Number.isFinite(Number(d.actual));
+     const line=lineValid?Number(d.dk_line):NaN,actual=actualValid?Number(d.actual):NaN;
+     const projections={regular:d.regular===null||d.regular===undefined?NaN:Number(d.regular),ml:d.ml===null||d.ml===undefined?NaN:Number(d.ml)};
+     if(actualValid&&lineValid&&Number.isFinite(projections.regular)&&Number.isFinite(projections.ml)){
+      group.paired.regular_error+=Math.abs(actual-projections.regular);
+      group.paired.ml_error+=Math.abs(actual-projections.ml);
+      group.paired.n++;
+     }
      for(const field of ['regular','ml']){
-      const model=group[field],line=Number(d.dk_line),projection=Number(d[field]);
-      if(d.dk_line===null||d.dk_line===undefined||!Number.isFinite(line)){
-       model.unavailable++;continue;
-      }
+      const model=group[field],projection=projections[field];
+      if(!lineValid){model.unavailable++;continue;}
       if(!Number.isFinite(projection)){model.no_pick++;continue;}
       const edge=projection-line;
       if(Math.abs(edge)<1e-9){model.no_pick++;continue;}
       const side=edge>0?'over':'under',counts=model[side];
       let result=d[field+'_pick_result'];
       if(!['hit','miss','push'].includes(result)){
-       const actual=Number(d.actual);
-       if(!Number.isFinite(actual)){model.ungraded++;continue;}
+       if(!actualValid){model.ungraded++;continue;}
        const outcome=actual-line;
        result=Math.abs(outcome)<1e-9?'push':((outcome>0)===(side==='over')?'hit':'miss');
       }
       counts[result]++;
+      model[result]++;
      }
     }
    }
   }
-  if(!markets.size)return '<section class="fd-h2h-prop-summary"><h3>Player prop Over/Under results</h3><p>No matched player props have been graded yet.</p></section>';
-  const rate=count=>{const n=count.hit+count.miss;return n?num(100*count.hit/n)+'%':'—';};
-  const modelCell=(name,count)=>'<div class="fd-h2h-prop-model"><span>'+name+'</span><strong>'+rate(count)+'</strong><small>'+count.hit+' hits / '+(count.hit+count.miss)+' graded'+(count.push?' · '+count.push+' pushes':'')+'</small></div>';
+  if(!markets.size)return '<section class="fd-h2h-prop-summary"><h3>Player prop results</h3><p>No matched player props have been graded yet.</p></section>';
+  const rate=count=>{const n=count.hit+count.miss;return n?100*count.hit/n:null;};
+  const pct=count=>rate(count)===null?'—':num(rate(count))+'%';
+  const unit=key=>key.includes('yards')?'yds':key.includes('receptions')?'recs':key.includes('completions')?'completions':key.includes('attempts')||key.includes('carries')?'attempts':'stats';
+  const lead=(a,b,higher)=>{const x=rate(a),y=rate(b);if(x===null||y===null)return 'Not enough data';if(Math.abs(x-y)<0.05)return 'Tied';return (higher?(x>y?'Regular':'ML'):(x<y?'Regular':'ML'))+' model';};
+  const missLead=pair=>{if(!pair.n)return 'Not enough matched results';const a=pair.regular_error/pair.n,b=pair.ml_error/pair.n;if(Math.abs(a-b)<0.05)return 'Tied';return (a<b?'Regular':'ML')+' model';};
+  const modelCell=(name,count)=>'<div class="fd-h2h-prop-model"><span>'+name+'</span><strong>'+pct(count)+'</strong><small>'+count.hit+' hits / '+(count.hit+count.miss)+' graded'+(count.push?' · '+count.push+' pushes':'')+'</small></div>';
   const rows=[...markets.entries()].map(([key,market])=>{
    const coverage=field=>market[field].no_pick+' no pick · '+market[field].unavailable+' no saved line'+(market[field].ungraded?' · '+market[field].ungraded+' ungraded':'');
    const side=label=>'<section class="fd-h2h-prop-side"><h5>'+label+'</h5><div class="fd-h2h-prop-models">'+modelCell('Regular',market.regular[label.toLowerCase()])+modelCell('ML',market.ml[label.toLowerCase()])+'</div></section>';
-   return '<article class="fd-h2h-prop-card"><div class="fd-h2h-prop-title"><h4>'+esc(market.label)+'</h4><strong>All graded weeks</strong></div><div class="fd-h2h-prop-sides">'+side('Over')+side('Under')+'</div><p>Regular: '+coverage('regular')+' · ML: '+coverage('ml')+'</p></article>';
+   const pair=market.paired,n=pair.n;
+   const hitN=count=>count.hit+count.miss;
+   const avg=count=>n?num(pair[count+'_error']/n)+' '+unit(key):'—';
+   const stat=(name,count)=>'<div class="fd-h2h-prop-overall-stat"><span>'+name+' hit rate</span><strong>'+pct(count)+'</strong><small>'+count.hit+' hits / '+hitN(count)+' decisions</small><div class="fd-h2h-prop-track"><i style="width:'+(rate(count)===null?0:rate(count).toFixed(1))+'%"></i></div></div>';
+   return '<article class="fd-h2h-prop-card"><div class="fd-h2h-prop-title"><h4>'+esc(market.label)+'</h4><strong>All graded weeks</strong></div><div class="fd-h2h-prop-overall">'+stat('Regular',market.regular)+stat('ML',market.ml)+'</div><div class="fd-h2h-prop-leaders"><span>Hit-rate lead: <b>'+lead(market.regular,market.ml,true)+'</b></span><span>Average miss: <b>Regular '+avg('regular')+' · ML '+avg('ml')+'</b></span><span>Closer forecast: <b>'+missLead(pair)+'</b></span><small>Average miss uses the same '+n+' props for both models; lower is better.</small></div><div class="fd-h2h-prop-sides">'+side('Over')+side('Under')+'</div><p>Regular: '+coverage('regular')+' · ML: '+coverage('ml')+'</p></article>';
   }).join('');
-  return '<section class="fd-h2h-prop-summary" aria-label="Player prop over under hit rates"><div class="fd-h2h-prop-summary-head"><div><span class="fd-h2h-kicker">PLAYER PROPS</span><h3>Did the Over or Under hit?</h3></div><span class="fd-h2h-prop-period">'+(weeks||[]).length+' graded weeks</span></div><p>Hit rate uses the saved DraftKings line. Pushes are excluded. ML is the model saved with the forecast; no-picks and missing lines are listed below each prop.</p><div class="fd-h2h-prop-grid">'+rows+'</div></section>';
+  return '<section class="fd-h2h-prop-summary" aria-label="Player prop hit rates and forecast errors"><div class="fd-h2h-prop-summary-head"><div><span class="fd-h2h-kicker">PLAYER PROPS</span><h3>Which model picked better?</h3></div><span class="fd-h2h-prop-period">'+(weeks||[]).length+' graded weeks</span></div><p>Hit rate shows how often each model’s Over/Under pick beat the saved DraftKings line. Average miss shows how far the projected stat was from the final stat. The average miss uses the exact same matched props for both models.</p><div class="fd-h2h-prop-grid">'+rows+'</div></section>';
  }
  function render(weeks,index,shadowWeeks,span=1,position='all'){
   const week=weeks[index];
