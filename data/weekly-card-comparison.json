@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-01T15:56:33.062980+00:00",
+  "generated_at_utc": "2026-12-01T23:18:47.623241+00:00",
   "weeks": [
     {
       "season": 2026,
@@ -8,28 +8,28 @@
         {
           "market": "game_margin_home",
           "label": "Game margin",
-          "samples": 10,
-          "regular_mae": 9.61,
-          "ml_mae": 9.53,
-          "winner": "ml",
-          "regular_wins": 6,
+          "samples": 11,
+          "regular_mae": 10.57,
+          "ml_mae": 10.74,
+          "winner": "regular",
+          "regular_wins": 7,
           "ml_wins": 4,
           "ties": 0,
           "regular_hits": {
-            "hits": 3,
+            "hits": 4,
             "misses": 7,
             "pushes": 0,
             "no_picks": 0,
             "unavailable": 0,
-            "hit_pct": 30.0
+            "hit_pct": 36.4
           },
           "ml_hits": {
             "hits": 3,
-            "misses": 7,
+            "misses": 8,
             "pushes": 0,
             "no_picks": 0,
             "unavailable": 0,
-            "hit_pct": 30.0
+            "hit_pct": 27.3
           },
           "details": [
             {
@@ -201,34 +201,51 @@
               "position": null,
               "regular_pick_result": "hit",
               "ml_pick_result": "hit"
+            },
+            {
+              "game_id": "2026_12_CAR_TB",
+              "market": "game_margin_home",
+              "label": "CAR @ TB",
+              "actual": -18.0,
+              "regular": 2.21,
+              "ml": 4.76,
+              "regular_error": 20.21,
+              "ml_error": 22.76,
+              "winner": "regular",
+              "ml_model": "random forest",
+              "dk_line": -3.5,
+              "evidence_source": "official_lock",
+              "position": null,
+              "regular_pick_result": "hit",
+              "ml_pick_result": "miss"
             }
           ]
         },
         {
           "market": "game_total",
           "label": "Game total",
-          "samples": 10,
-          "regular_mae": 13.13,
-          "ml_mae": 11.86,
+          "samples": 11,
+          "regular_mae": 13.42,
+          "ml_mae": 11.62,
           "winner": "ml",
           "regular_wins": 3,
-          "ml_wins": 6,
+          "ml_wins": 7,
           "ties": 1,
           "regular_hits": {
             "hits": 1,
-            "misses": 9,
+            "misses": 10,
             "pushes": 0,
             "no_picks": 0,
             "unavailable": 0,
-            "hit_pct": 10.0
+            "hit_pct": 9.1
           },
           "ml_hits": {
-            "hits": 2,
+            "hits": 3,
             "misses": 8,
             "pushes": 0,
             "no_picks": 0,
             "unavailable": 0,
-            "hit_pct": 20.0
+            "hit_pct": 27.3
           },
           "details": [
             {
@@ -400,6 +417,23 @@
               "position": null,
               "regular_pick_result": "miss",
               "ml_pick_result": "miss"
+            },
+            {
+              "game_id": "2026_12_CAR_TB",
+              "market": "game_total",
+              "label": "CAR @ TB",
+              "actual": 58.0,
+              "regular": 41.63,
+              "ml": 48.8,
+              "regular_error": 16.37,
+              "ml_error": 9.2,
+              "winner": "ml",
+              "ml_model": "gradient boosting",
+              "dk_line": 43.5,
+              "evidence_source": "official_lock",
+              "position": null,
+              "regular_pick_result": "miss",
+              "ml_pick_result": "hit"
             }
           ]
         },
@@ -12774,9 +12808,9 @@
       "markets": [
         {
           "market": "game_margin_home",
-          "samples": 11,
-          "regular_mae": 9.34,
-          "shadow_mae": 9.54,
+          "samples": 12,
+          "regular_mae": 10.24,
+          "shadow_mae": 10.67,
           "details": [
             {
               "game_id": "2026_12_GB_LA",
@@ -12898,14 +12932,25 @@
               "shadow_error": 6.9,
               "lock_status": "official",
               "captured_at_utc": "2026-11-30T00:50:02.259861+00:00"
+            },
+            {
+              "game_id": "2026_12_CAR_TB",
+              "market": "game_margin_home",
+              "actual": -18.0,
+              "regular": 2.21,
+              "shadow": 5.21,
+              "regular_error": 20.21,
+              "shadow_error": 23.21,
+              "lock_status": "official",
+              "captured_at_utc": "2026-12-01T00:45:03.510216+00:00"
             }
           ]
         },
         {
           "market": "game_total",
-          "samples": 11,
-          "regular_mae": 12.13,
-          "shadow_mae": 11.33,
+          "samples": 12,
+          "regular_mae": 12.48,
+          "shadow_mae": 11.42,
           "details": [
             {
               "game_id": "2026_12_GB_LA",
@@ -13027,6 +13072,17 @@
               "shadow_error": 16.19,
               "lock_status": "official",
               "captured_at_utc": "2026-11-30T00:50:02.259861+00:00"
+            },
+            {
+              "game_id": "2026_12_CAR_TB",
+              "market": "game_total",
+              "actual": 58.0,
+              "regular": 41.63,
+              "shadow": 45.63,
+              "regular_error": 16.37,
+              "shadow_error": 12.37,
+              "lock_status": "official",
+              "captured_at_utc": "2026-12-01T00:45:03.510216+00:00"
             }
           ]
         }
