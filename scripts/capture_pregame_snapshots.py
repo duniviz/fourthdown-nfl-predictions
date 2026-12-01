@@ -109,7 +109,7 @@ def collect(data, now, game_ids=None):
   for p in feed.get("players",[]):
    mk=canonical_market(p.get("market_key"))
    if mk not in STATS or not p.get("player_id"):continue
-   key=(p.get("game_id"),p["player_id"],mk)
+   key=(p.get("game_id"),p["player_id"],LABELS[STATS[mk]])
    sources[key]={**p,"market_key":mk,"stat_key":STATS[mk],"market":LABELS[STATS[mk]],"generated_at_utc":feed.get("generated_at_utc")}
  odds=read("dk-odds.json")
  quotes=odds.get("rows",[]) if odds.get("bookmaker")=="draftkings" else []
@@ -120,29 +120,80 @@ def collect(data, now, game_ids=None):
  if rows!=old:
   (data/"pregame-snapshots.json").write_text(json.dumps({**snapshots,"schema_version":2,"records":rows},indent=2)+"\n")
  history=read("player-history.json")
- players=history.get("players",[])
- def observation(x):
-  return (x.get("game_id"),x.get("player_id"),x.get("stat_key"),dt(x.get("forecast_captured_at_utc")),dt(x.get("dk_quote_time")))
- seen={observation(x) for x in players}
- added=0
+ old_players=history.get("players",[])
+ def compact_record(source):
+  row={
+   "game_id":source.get("game_id"),
+   "player_id":source.get("player_id"),
+   "player":source.get("player"),
+   "team":source.get("team"),
+   "opponent":source.get("opponent"),
+   "market":source.get("market"),
+   "stat_key":source.get("stat_key"),
+   "projection":source.get("projection"),
+   "dk_line":source.get("dk_line"),
+   "recommended_side":source.get("recommended_side"),
+   "kickoff_utc":source.get("kickoff_utc") or source.get("kickoff"),
+   "forecast_captured_at_utc":source.get("forecast_captured_at_utc") or source.get("captured_at"),
+   "dk_quote_time":source.get("dk_quote_time") or source.get("dk_captured_at"),
+   "dk_provider_updated_at_utc":source.get("dk_provider_updated_at_utc"),
+   "saved_at_utc":source.get("saved_at_utc"),
+  }
+  for field in ("player_ml_shadow","qb_replacement_trial"):
+   if isinstance(source.get(field),dict):row[field]=source[field]
+  return row
+ def record_key(source):
+  values=(source.get("game_id"),source.get("player_id"),source.get("stat_key"))
+  return tuple(str(value or "") for value in values)
+ def record_order(source):
+  fields=("saved_at_utc","forecast_captured_at_utc","dk_quote_time")
+  return tuple(dt(source.get(field)).timestamp() if dt(source.get(field)) else float("-inf")
+               for field in fields)
+ def material_values(source):
+  return tuple(json.dumps(source.get(field),sort_keys=True,separators=(",",":"))
+               for field in ("projection","dk_line","recommended_side","player_ml_shadow","qb_replacement_trial"))
+ latest={}
+ for previous in old_players:
+  if not isinstance(previous,dict):continue
+  compact=compact_record(previous)
+  identity=record_key(compact)
+  if not all(identity) or compact.get("projection") is None:continue
+  if identity not in latest or record_order(compact)>record_order(latest[identity]):
+   latest[identity]=compact
+ updated=0
  for row in rows:
-  key=(row["game_id"],row["player_id"],row["market"])
-  p=sources.get(key)
-  if not p or schedule.get(key[0])!=dt(row["kickoff"]) or not now<dt(row["kickoff"]):continue
-  if dt(row["captured_at"])!=dt(p.get("generated_at_utc")):continue
-  line=row["dk_line"]
+  p=sources.get((row.get("game_id"),row.get("player_id"),row.get("market")))
+  if not p:continue
+  identity=(str(row.get("game_id") or ""),str(p.get("player_id") or ""),str(p.get("stat_key") or ""))
+  if not all(identity) or schedule.get(identity[0])!=dt(row.get("kickoff")):continue
+  if not now<dt(row.get("kickoff")) or dt(row.get("captured_at"))!=dt(p.get("generated_at_utc")):continue
+  line=row.get("dk_line")
   side=None if line is None else ("OVER" if row["projection"]>line else "UNDER" if row["projection"]<line else "NO_PICK")
-  record={**p,"kickoff_utc":row["kickoff"],"forecast_captured_at_utc":row["captured_at"],
-          "dk_quote_time":row["dk_captured_at"],"dk_provider_updated_at_utc":row.get("dk_provider_updated_at_utc"),
-          "dk_line":line,"saved_at_utc":now.isoformat(),
-          "recommended_side":side,"snapshot_source":"matched_published_pregame_card"}
-  if observation(record) not in seen:
-   seen.add(observation(record))
-   players.append(record)
-   added+=1
- if added:
+  candidate={
+   "game_id":identity[0],"player_id":p["player_id"],"player":p.get("player"),
+   "team":p.get("team"),"opponent":p.get("opponent"),"market":p.get("market"),
+   "stat_key":identity[2],"projection":row.get("projection"),"dk_line":line,
+   "recommended_side":side,"kickoff_utc":row.get("kickoff"),
+   "forecast_captured_at_utc":row.get("captured_at"),"dk_quote_time":row.get("dk_captured_at"),
+   "dk_provider_updated_at_utc":row.get("dk_provider_updated_at_utc"),
+   "saved_at_utc":now.isoformat(),
+  }
+  for field in ("player_ml_shadow","qb_replacement_trial"):
+   if isinstance(p.get(field),dict):candidate[field]=p[field]
+  previous=latest.get(identity)
+  if previous:
+   cutoff=dt(candidate["kickoff_utc"])-datetime.timedelta(minutes=15)
+   previous_saved=dt(previous.get("saved_at_utc"))
+   final_lock_refresh=bool(cutoff and now>=cutoff and (not previous_saved or previous_saved<cutoff))
+   values_changed=material_values(candidate)!=material_values(previous)
+   if record_order(candidate)<record_order(previous) or (not values_changed and not final_lock_refresh):
+    continue
+  latest[identity]=candidate
+  updated+=1
+ players=sorted(latest.values(),key=lambda item:(str(item.get("game_id")),str(item.get("player_id")),str(item.get("stat_key"))))
+ if players!=old_players:
   (data/"player-history.json").write_text(json.dumps({**history,"players":players},indent=2)+"\n")
- print(f"Frozen player records: {len(rows)}, new observations: {added}")
+ print(f"Frozen player records: {len(rows)}, changed or finalized records: {updated}")
  return rows
 
 def main():
