@@ -1,6 +1,6 @@
 {
   "status": "timestamped_pregame_accuracy_only",
-  "generated_at_utc": "2026-11-29T21:54:31.899169+00:00",
+  "generated_at_utc": "2026-12-02T11:56:28.762925+00:00",
   "graded_weeks": 5,
   "weekly_reports": [
     {
@@ -104,47 +104,77 @@
       "week": 12,
       "locked_at_utc": "2026-11-24T23:12:29.653731+00:00",
       "status": "graded_observed_only",
-      "completed_games": 11,
+      "completed_games": 16,
       "game_metrics": {
         "home_margin": {
-          "samples": 11,
-          "mae": 7.31,
-          "rmse": 8.99,
-          "bias": -2.09
+          "samples": 16,
+          "mae": 8.82,
+          "rmse": 11.27,
+          "bias": 2.36
         },
         "total": {
-          "samples": 11,
-          "mae": 14.23,
-          "rmse": 17.07,
-          "bias": -1.17
+          "samples": 16,
+          "mae": 12.34,
+          "rmse": 15.3,
+          "bias": 0.4
         }
       },
       "player_metrics": {
         "passing_yards": {
-          "samples": 8,
-          "mae": 77.56,
-          "rmse": 89.69,
-          "bias": 40.49
+          "samples": 27,
+          "mae": 72.57,
+          "rmse": 89.23,
+          "bias": 9.45
         },
         "rushing_yards": {
-          "samples": 17,
-          "mae": 31.96,
-          "rmse": 43.85,
-          "bias": -5.75
+          "samples": 57,
+          "mae": 26.7,
+          "rmse": 37.94,
+          "bias": -5.56
         },
         "receiving_yards": {
-          "samples": 23,
-          "mae": 29.62,
-          "rmse": 39.53,
-          "bias": 2.77
+          "samples": 64,
+          "mae": 28.73,
+          "rmse": 39.62,
+          "bias": -3.43
         }
       },
       "market_diagnostics": {
-        "spread_lines_present_not_graded": 11,
-        "total_lines_present": 11,
-        "total_side_incorrect": 8,
-        "total_side_correct": 3
+        "spread_lines_present_not_graded": 16,
+        "total_lines_present": 16,
+        "total_side_incorrect": 10,
+        "total_side_correct": 6
       },
+      "note": "Only timestamped pre-kickoff snapshots are graded. Missing players/lines are not counted as misses. ATS omitted until sportsbook line sign and timestamp are verified."
+    },
+    {
+      "season": 2026,
+      "week": 13,
+      "locked_at_utc": "2026-12-02T11:56:28.762925+00:00",
+      "status": "awaiting_completed_games",
+      "completed_games": 0,
+      "game_metrics": {},
+      "player_metrics": {
+        "passing_yards": {
+          "samples": 0,
+          "mae": null,
+          "rmse": null,
+          "bias": null
+        },
+        "rushing_yards": {
+          "samples": 0,
+          "mae": null,
+          "rmse": null,
+          "bias": null
+        },
+        "receiving_yards": {
+          "samples": 0,
+          "mae": null,
+          "rmse": null,
+          "bias": null
+        }
+      },
+      "market_diagnostics": {},
       "note": "Only timestamped pre-kickoff snapshots are graded. Missing players/lines are not counted as misses. ATS omitted until sportsbook line sign and timestamp are verified."
     },
     {
@@ -247,31 +277,31 @@
   "season_to_date": {
     "player_metrics": {
       "passing_yards": {
-        "samples": 111,
-        "mae": 68.36,
-        "rmse": 83.83
+        "samples": 130,
+        "mae": 68.67,
+        "rmse": 84.61
       },
       "rushing_yards": {
-        "samples": 208,
-        "mae": 26.03,
-        "rmse": 33.79
+        "samples": 248,
+        "mae": 25.77,
+        "rmse": 34.01
       },
       "receiving_yards": {
-        "samples": 265,
-        "mae": 28.65,
-        "rmse": 37.73
+        "samples": 306,
+        "mae": 28.6,
+        "rmse": 38.0
       }
     },
     "game_metrics": {
       "home_margin": {
-        "samples": 67,
-        "mae": 10.6,
-        "rmse": 12.95
+        "samples": 72,
+        "mae": 10.71,
+        "rmse": 13.12
       },
       "total": {
-        "samples": 67,
-        "mae": 11.32,
-        "rmse": 14.8
+        "samples": 72,
+        "mae": 11.1,
+        "rmse": 14.54
       }
     }
   },
