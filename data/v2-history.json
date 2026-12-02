@@ -23182,6 +23182,5287 @@
         "method": "Recency-weighted, opponent-adjusted EPA per play with shrinkage; recent form uses last five completed prior games."
       },
       "published_at_utc": "2026-11-24T22:03:04.138249+00:00"
+    },
+    {
+      "game_id": "2026_13_KC_LA",
+      "season": 2026,
+      "week": 13,
+      "kickoff_utc": "2026-12-04T01:15:00+00:00",
+      "home": "LA",
+      "away": "KC",
+      "projected_home_score": 21.7,
+      "projected_away_score": 20.0,
+      "projected_margin_home": 1.7,
+      "projected_total": 41.65,
+      "predicted_winner": "LA",
+      "injury_adjustments": {
+        "LA": {
+          "points": 0.0,
+          "status": "insufficient_verified_replacement_data",
+          "players": [],
+          "reported_out": 4,
+          "unmodeled_injuries": [
+            {
+              "player": "Coleman Shelton",
+              "position": "C",
+              "status": "Out"
+            },
+            {
+              "player": "Bill Murray",
+              "position": "G",
+              "status": "Injured Reserve"
+            },
+            {
+              "player": "Davis Allen",
+              "position": "TE",
+              "status": "Injured Reserve"
+            },
+            {
+              "player": "Davante Adams",
+              "position": "WR",
+              "status": "Injured Reserve"
+            }
+          ]
+        },
+        "KC": {
+          "points": 0.0,
+          "status": "no_confirmed_out_in_feed",
+          "players": [],
+          "reported_out": 0,
+          "unmodeled_injuries": []
+        }
+      },
+      "qb_starter_adjustments": {
+        "LA": {
+          "points": 0.0,
+          "status": "starter_already_in_team_baseline",
+          "players": [],
+          "confidence": "low"
+        },
+        "KC": {
+          "points": 0.0,
+          "status": "starter_already_in_team_baseline",
+          "players": [],
+          "confidence": "low"
+        }
+      },
+      "analysis": {
+        "home": {
+          "team": "LA",
+          "games_used": 11,
+          "offense_epa_rating": 0.0355,
+          "defense_epa_rating": -0.0948,
+          "offense_rank": 9,
+          "defense_rank": 1,
+          "ranked_teams": 32,
+          "recent_form": {
+            "games": 5,
+            "wins": 5,
+            "avg_points_for": 27.8,
+            "avg_points_against": 12.4,
+            "avg_margin": 15.4,
+            "results": [
+              {
+                "week": 7,
+                "points_for": 35,
+                "points_against": 21,
+                "result": "W"
+              },
+              {
+                "week": 8,
+                "points_for": 24,
+                "points_against": 9,
+                "result": "W"
+              },
+              {
+                "week": 9,
+                "points_for": 20,
+                "points_against": 13,
+                "result": "W"
+              },
+              {
+                "week": 10,
+                "points_for": 34,
+                "points_against": 6,
+                "result": "W"
+              },
+              {
+                "week": 12,
+                "points_for": 26,
+                "points_against": 13,
+                "result": "W"
+              }
+            ]
+          }
+        },
+        "away": {
+          "team": "KC",
+          "games_used": 11,
+          "offense_epa_rating": 0.0664,
+          "defense_epa_rating": -0.0593,
+          "offense_rank": 5,
+          "defense_rank": 3,
+          "ranked_teams": 32,
+          "recent_form": {
+            "games": 5,
+            "wins": 3,
+            "avg_points_for": 27.6,
+            "avg_points_against": 14.6,
+            "avg_margin": 13.0,
+            "results": [
+              {
+                "week": 8,
+                "points_for": 24,
+                "points_against": 28,
+                "result": "L"
+              },
+              {
+                "week": 9,
+                "points_for": 35,
+                "points_against": 12,
+                "result": "W"
+              },
+              {
+                "week": 10,
+                "points_for": 35,
+                "points_against": 13,
+                "result": "W"
+              },
+              {
+                "week": 11,
+                "points_for": 34,
+                "points_against": 7,
+                "result": "W"
+              },
+              {
+                "week": 12,
+                "points_for": 10,
+                "points_against": 13,
+                "result": "L"
+              }
+            ]
+          }
+        },
+        "matchup_metrics": [
+          {
+            "category": "total",
+            "label": "Points / game",
+            "unit": "pts/g",
+            "away_offense": {
+              "rank": 10,
+              "value": 25.55
+            },
+            "home_defense": {
+              "rank": 5,
+              "value": 18.18
+            },
+            "home_offense": {
+              "rank": 11,
+              "value": 24.91
+            },
+            "away_defense": {
+              "rank": 2,
+              "value": 16.0
+            }
+          },
+          {
+            "category": "total",
+            "label": "Yards / play",
+            "unit": "yds/play",
+            "away_offense": {
+              "rank": 2,
+              "value": 6.33
+            },
+            "home_defense": {
+              "rank": 5,
+              "value": 4.94
+            },
+            "home_offense": {
+              "rank": 9,
+              "value": 5.75
+            },
+            "away_defense": {
+              "rank": 2,
+              "value": 4.75
+            }
+          },
+          {
+            "category": "epa",
+            "label": "EPA / play",
+            "unit": "EPA/play",
+            "away_offense": {
+              "rank": 5,
+              "value": 0.13
+            },
+            "home_defense": {
+              "rank": 1,
+              "value": -0.1
+            },
+            "home_offense": {
+              "rank": 8,
+              "value": 0.08
+            },
+            "away_defense": {
+              "rank": 3,
+              "value": -0.09
+            }
+          },
+          {
+            "category": "epa",
+            "label": "EPA / pass",
+            "unit": "EPA/pass",
+            "away_offense": {
+              "rank": 6,
+              "value": 0.17
+            },
+            "home_defense": {
+              "rank": 1,
+              "value": -0.13
+            },
+            "home_offense": {
+              "rank": 9,
+              "value": 0.09
+            },
+            "away_defense": {
+              "rank": 2,
+              "value": -0.12
+            }
+          },
+          {
+            "category": "epa",
+            "label": "EPA / rush",
+            "unit": "EPA/rush",
+            "away_offense": {
+              "rank": 3,
+              "value": 0.07
+            },
+            "home_defense": {
+              "rank": 3,
+              "value": -0.06
+            },
+            "home_offense": {
+              "rank": 6,
+              "value": 0.06
+            },
+            "away_defense": {
+              "rank": 6,
+              "value": -0.04
+            }
+          },
+          {
+            "category": "negative",
+            "label": "Sacks / game",
+            "unit": "sacks/g",
+            "away_offense": {
+              "rank": 1,
+              "value": 1.27
+            },
+            "home_defense": {
+              "rank": 22,
+              "value": 2.0
+            },
+            "home_offense": {
+              "rank": 4,
+              "value": 1.45
+            },
+            "away_defense": {
+              "rank": 26,
+              "value": 2.0
+            }
+          },
+          {
+            "category": "negative",
+            "label": "Turnovers / game",
+            "unit": "TO/g",
+            "away_offense": {
+              "rank": 2,
+              "value": 0.55
+            },
+            "home_defense": {
+              "rank": 9,
+              "value": 1.36
+            },
+            "home_offense": {
+              "rank": 22,
+              "value": 1.45
+            },
+            "away_defense": {
+              "rank": 14,
+              "value": 1.27
+            }
+          },
+          {
+            "category": "conversion",
+            "label": "3rd down conversion",
+            "unit": "%",
+            "away_offense": {
+              "rank": 15,
+              "value": 40.2
+            },
+            "home_defense": {
+              "rank": 2,
+              "value": 30.5
+            },
+            "home_offense": {
+              "rank": 5,
+              "value": 45.9
+            },
+            "away_defense": {
+              "rank": 15,
+              "value": 39.0
+            }
+          },
+          {
+            "category": "conversion",
+            "label": "4th down conversion",
+            "unit": "%",
+            "away_offense": {
+              "rank": 11,
+              "value": 62.5
+            },
+            "home_defense": {
+              "rank": 3,
+              "value": 33.3
+            },
+            "home_offense": {
+              "rank": 6,
+              "value": 66.7
+            },
+            "away_defense": {
+              "rank": 7,
+              "value": 40.9
+            }
+          },
+          {
+            "category": "conversion",
+            "label": "Red-zone TD rate",
+            "unit": "%",
+            "away_offense": {
+              "rank": 9,
+              "value": 63.4
+            },
+            "home_defense": {
+              "rank": 5,
+              "value": 46.7
+            },
+            "home_offense": {
+              "rank": 3,
+              "value": 65.9
+            },
+            "away_defense": {
+              "rank": 2,
+              "value": 36.7
+            }
+          }
+        ],
+        "estimated_home_advantage_points": 1.5,
+        "scoring_edge_components": {
+          "home_offense_vs_away_defense": -1.07,
+          "away_offense_vs_home_defense": -1.28,
+          "home_field_points": 1.5,
+          "home_qb_adjustment_points": 0.0,
+          "away_qb_adjustment_points": 0.0
+        },
+        "method": "Recency-weighted, opponent-adjusted EPA per play with shrinkage; recent form uses last five completed prior games."
+      },
+      "published_at_utc": "2026-12-02T10:21:53.330875+00:00"
+    },
+    {
+      "game_id": "2026_13_DET_ATL",
+      "season": 2026,
+      "week": 13,
+      "kickoff_utc": "2026-12-06T18:00:00+00:00",
+      "home": "ATL",
+      "away": "DET",
+      "projected_home_score": 21.5,
+      "projected_away_score": 26.6,
+      "projected_margin_home": -5.17,
+      "projected_total": 48.13,
+      "predicted_winner": "DET",
+      "injury_adjustments": {
+        "ATL": {
+          "points": 0.0,
+          "status": "insufficient_verified_replacement_data",
+          "players": [],
+          "reported_out": 1,
+          "unmodeled_injuries": [
+            {
+              "player": "Delarrin Turner-Yell",
+              "position": "S",
+              "status": "Injured Reserve"
+            }
+          ]
+        },
+        "DET": {
+          "points": 0.0,
+          "status": "insufficient_verified_replacement_data",
+          "players": [],
+          "reported_out": 2,
+          "unmodeled_injuries": [
+            {
+              "player": "Jack Campbell",
+              "position": "LB",
+              "status": "Injured Reserve"
+            },
+            {
+              "player": "Skyler Gill-Howard",
+              "position": "DT",
+              "status": "Injured Reserve"
+            }
+          ]
+        }
+      },
+      "qb_starter_adjustments": {
+        "ATL": {
+          "points": 0.0,
+          "status": "starter_already_in_team_baseline",
+          "players": [],
+          "confidence": "low"
+        },
+        "DET": {
+          "points": 0.0,
+          "status": "starter_already_in_team_baseline",
+          "players": [],
+          "confidence": "low"
+        }
+      },
+      "analysis": {
+        "home": {
+          "team": "ATL",
+          "games_used": 11,
+          "offense_epa_rating": -0.0425,
+          "defense_epa_rating": 0.0336,
+          "offense_rank": 25,
+          "defense_rank": 26,
+          "ranked_teams": 32,
+          "recent_form": {
+            "games": 5,
+            "wins": 1,
+            "avg_points_for": 14.6,
+            "avg_points_against": 26.6,
+            "avg_margin": -12.0,
+            "results": [
+              {
+                "week": 7,
+                "points_for": 29,
+                "points_against": 20,
+                "result": "W"
+              },
+              {
+                "week": 8,
+                "points_for": 0,
+                "points_against": 16,
+                "result": "L"
+              },
+              {
+                "week": 9,
+                "points_for": 17,
+                "points_against": 34,
+                "result": "L"
+              },
+              {
+                "week": 10,
+                "points_for": 13,
+                "points_against": 35,
+                "result": "L"
+              },
+              {
+                "week": 12,
+                "points_for": 14,
+                "points_against": 28,
+                "result": "L"
+              }
+            ]
+          }
+        },
+        "away": {
+          "team": "DET",
+          "games_used": 11,
+          "offense_epa_rating": 0.0864,
+          "defense_epa_rating": 0.0143,
+          "offense_rank": 4,
+          "defense_rank": 22,
+          "ranked_teams": 32,
+          "recent_form": {
+            "games": 5,
+            "wins": 4,
+            "avg_points_for": 27.8,
+            "avg_points_against": 18.8,
+            "avg_margin": 9.0,
+            "results": [
+              {
+                "week": 8,
+                "points_for": 19,
+                "points_against": 15,
+                "result": "W"
+              },
+              {
+                "week": 9,
+                "points_for": 19,
+                "points_against": 9,
+                "result": "W"
+              },
+              {
+                "week": 10,
+                "points_for": 35,
+                "points_against": 10,
+                "result": "W"
+              },
+              {
+                "week": 11,
+                "points_for": 31,
+                "points_against": 21,
+                "result": "W"
+              },
+              {
+                "week": 12,
+                "points_for": 35,
+                "points_against": 39,
+                "result": "L"
+              }
+            ]
+          }
+        },
+        "matchup_metrics": [
+          {
+            "category": "total",
+            "label": "Points / game",
+            "unit": "pts/g",
+            "away_offense": {
+              "rank": 5,
+              "value": 29.36
+            },
+            "home_defense": {
+              "rank": 24,
+              "value": 26.0
+            },
+            "home_offense": {
+              "rank": 26,
+              "value": 19.55
+            },
+            "away_defense": {
+              "rank": 18,
+              "value": 23.55
+            }
+          },
+          {
+            "category": "total",
+            "label": "Yards / play",
+            "unit": "yds/play",
+            "away_offense": {
+              "rank": 3,
+              "value": 6.32
+            },
+            "home_defense": {
+              "rank": 24,
+              "value": 5.65
+            },
+            "home_offense": {
+              "rank": 14,
+              "value": 5.57
+            },
+            "away_defense": {
+              "rank": 12,
+              "value": 5.26
+            }
+          },
+          {
+            "category": "epa",
+            "label": "EPA / play",
+            "unit": "EPA/play",
+            "away_offense": {
+              "rank": 3,
+              "value": 0.14
+            },
+            "home_defense": {
+              "rank": 22,
+              "value": 0.04
+            },
+            "home_offense": {
+              "rank": 27,
+              "value": -0.07
+            },
+            "away_defense": {
+              "rank": 27,
+              "value": 0.06
+            }
+          },
+          {
+            "category": "epa",
+            "label": "EPA / pass",
+            "unit": "EPA/pass",
+            "away_offense": {
+              "rank": 4,
+              "value": 0.19
+            },
+            "home_defense": {
+              "rank": 22,
+              "value": 0.07
+            },
+            "home_offense": {
+              "rank": 30,
+              "value": -0.17
+            },
+            "away_defense": {
+              "rank": 26,
+              "value": 0.09
+            }
+          },
+          {
+            "category": "epa",
+            "label": "EPA / rush",
+            "unit": "EPA/rush",
+            "away_offense": {
+              "rank": 5,
+              "value": 0.07
+            },
+            "home_defense": {
+              "rank": 16,
+              "value": -0.01
+            },
+            "home_offense": {
+              "rank": 9,
+              "value": 0.04
+            },
+            "away_defense": {
+              "rank": 19,
+              "value": 0.01
+            }
+          },
+          {
+            "category": "negative",
+            "label": "Sacks / game",
+            "unit": "sacks/g",
+            "away_offense": {
+              "rank": 10,
+              "value": 2.09
+            },
+            "home_defense": {
+              "rank": 23,
+              "value": 2.0
+            },
+            "home_offense": {
+              "rank": 8,
+              "value": 2.0
+            },
+            "away_defense": {
+              "rank": 2,
+              "value": 3.64
+            }
+          },
+          {
+            "category": "negative",
+            "label": "Turnovers / game",
+            "unit": "TO/g",
+            "away_offense": {
+              "rank": 3,
+              "value": 0.73
+            },
+            "home_defense": {
+              "rank": 23,
+              "value": 1.0
+            },
+            "home_offense": {
+              "rank": 31,
+              "value": 1.91
+            },
+            "away_defense": {
+              "rank": 25,
+              "value": 0.91
+            }
+          },
+          {
+            "category": "conversion",
+            "label": "3rd down conversion",
+            "unit": "%",
+            "away_offense": {
+              "rank": 11,
+              "value": 41.2
+            },
+            "home_defense": {
+              "rank": 20,
+              "value": 41.8
+            },
+            "home_offense": {
+              "rank": 24,
+              "value": 35.8
+            },
+            "away_defense": {
+              "rank": 25,
+              "value": 45.3
+            }
+          },
+          {
+            "category": "conversion",
+            "label": "4th down conversion",
+            "unit": "%",
+            "away_offense": {
+              "rank": 5,
+              "value": 68.4
+            },
+            "home_defense": {
+              "rank": 19,
+              "value": 55.6
+            },
+            "home_offense": {
+              "rank": 29,
+              "value": 33.3
+            },
+            "away_defense": {
+              "rank": 26,
+              "value": 65.0
+            }
+          },
+          {
+            "category": "conversion",
+            "label": "Red-zone TD rate",
+            "unit": "%",
+            "away_offense": {
+              "rank": 6,
+              "value": 65.9
+            },
+            "home_defense": {
+              "rank": 28,
+              "value": 70.0
+            },
+            "home_offense": {
+              "rank": 17,
+              "value": 57.6
+            },
+            "away_defense": {
+              "rank": 23,
+              "value": 64.1
+            }
+          }
+        ],
+        "estimated_home_advantage_points": 1.5,
+        "scoring_edge_components": {
+          "home_offense_vs_away_defense": -1.27,
+          "away_offense_vs_home_defense": 5.4,
+          "home_field_points": 1.5,
+          "home_qb_adjustment_points": 0.0,
+          "away_qb_adjustment_points": 0.0
+        },
+        "method": "Recency-weighted, opponent-adjusted EPA per play with shrinkage; recent form uses last five completed prior games."
+      },
+      "published_at_utc": "2026-12-02T10:21:53.330875+00:00"
+    },
+    {
+      "game_id": "2026_13_JAX_CHI",
+      "season": 2026,
+      "week": 13,
+      "kickoff_utc": "2026-12-06T18:00:00+00:00",
+      "home": "CHI",
+      "away": "JAX",
+      "projected_home_score": 21.2,
+      "projected_away_score": 23.0,
+      "projected_margin_home": -1.74,
+      "projected_total": 44.19,
+      "predicted_winner": "JAX",
+      "injury_adjustments": {
+        "CHI": {
+          "points": 0.0,
+          "status": "insufficient_verified_replacement_data",
+          "players": [],
+          "reported_out": 3,
+          "unmodeled_injuries": [
+            {
+              "player": "Hayden Large",
+              "position": "TE",
+              "status": "Injured Reserve"
+            },
+            {
+              "player": "Coby Bryant",
+              "position": "S",
+              "status": "Injured Reserve"
+            },
+            {
+              "player": "Colston Loveland",
+              "position": "TE",
+              "status": "Out"
+            }
+          ]
+        },
+        "JAX": {
+          "points": 0.0,
+          "status": "insufficient_verified_replacement_data",
+          "players": [],
+          "reported_out": 3,
+          "unmodeled_injuries": [
+            {
+              "player": "Jarrian Jones",
+              "position": "CB",
+              "status": "Out"
+            },
+            {
+              "player": "Walker Little",
+              "position": "OT",
+              "status": "Out"
+            },
+            {
+              "player": "Patrick Mekari",
+              "position": "G",
+              "status": "Injured Reserve"
+            }
+          ]
+        }
+      },
+      "qb_starter_adjustments": {
+        "CHI": {
+          "points": 0.0,
+          "status": "starter_already_in_team_baseline",
+          "players": [],
+          "confidence": "low"
+        },
+        "JAX": {
+          "points": 0.0,
+          "status": "starter_already_in_team_baseline",
+          "players": [],
+          "confidence": "low"
+        }
+      },
+      "analysis": {
+        "home": {
+          "team": "CHI",
+          "games_used": 11,
+          "offense_epa_rating": 0.0198,
+          "defense_epa_rating": -0.0161,
+          "offense_rank": 12,
+          "defense_rank": 11,
+          "ranked_teams": 32,
+          "recent_form": {
+            "games": 5,
+            "wins": 5,
+            "avg_points_for": 30.2,
+            "avg_points_against": 22.6,
+            "avg_margin": 7.6,
+            "results": [
+              {
+                "week": 7,
+                "points_for": 30,
+                "points_against": 24,
+                "result": "W"
+              },
+              {
+                "week": 8,
+                "points_for": 34,
+                "points_against": 17,
+                "result": "W"
+              },
+              {
+                "week": 9,
+                "points_for": 27,
+                "points_against": 24,
+                "result": "W"
+              },
+              {
+                "week": 11,
+                "points_for": 21,
+                "points_against": 13,
+                "result": "W"
+              },
+              {
+                "week": 12,
+                "points_for": 39,
+                "points_against": 35,
+                "result": "W"
+              }
+            ]
+          }
+        },
+        "away": {
+          "team": "JAX",
+          "games_used": 11,
+          "offense_epa_rating": 0.0541,
+          "defense_epa_rating": -0.0537,
+          "offense_rank": 6,
+          "defense_rank": 4,
+          "ranked_teams": 32,
+          "recent_form": {
+            "games": 5,
+            "wins": 4,
+            "avg_points_for": 34.0,
+            "avg_points_against": 16.6,
+            "avg_margin": 17.4,
+            "results": [
+              {
+                "week": 8,
+                "points_for": 42,
+                "points_against": 7,
+                "result": "W"
+              },
+              {
+                "week": 9,
+                "points_for": 33,
+                "points_against": 10,
+                "result": "W"
+              },
+              {
+                "week": 10,
+                "points_for": 40,
+                "points_against": 23,
+                "result": "W"
+              },
+              {
+                "week": 11,
+                "points_for": 18,
+                "points_against": 23,
+                "result": "L"
+              },
+              {
+                "week": 12,
+                "points_for": 37,
+                "points_against": 20,
+                "result": "W"
+              }
+            ]
+          }
+        },
+        "matchup_metrics": [
+          {
+            "category": "total",
+            "label": "Points / game",
+            "unit": "pts/g",
+            "away_offense": {
+              "rank": 4,
+              "value": 29.45
+            },
+            "home_defense": {
+              "rank": 10,
+              "value": 21.09
+            },
+            "home_offense": {
+              "rank": 7,
+              "value": 27.36
+            },
+            "away_defense": {
+              "rank": 3,
+              "value": 17.0
+            }
+          },
+          {
+            "category": "total",
+            "label": "Yards / play",
+            "unit": "yds/play",
+            "away_offense": {
+              "rank": 5,
+              "value": 5.99
+            },
+            "home_defense": {
+              "rank": 28,
+              "value": 5.98
+            },
+            "home_offense": {
+              "rank": 13,
+              "value": 5.62
+            },
+            "away_defense": {
+              "rank": 16,
+              "value": 5.34
+            }
+          },
+          {
+            "category": "epa",
+            "label": "EPA / play",
+            "unit": "EPA/play",
+            "away_offense": {
+              "rank": 6,
+              "value": 0.12
+            },
+            "home_defense": {
+              "rank": 11,
+              "value": -0.02
+            },
+            "home_offense": {
+              "rank": 11,
+              "value": 0.04
+            },
+            "away_defense": {
+              "rank": 2,
+              "value": -0.09
+            }
+          },
+          {
+            "category": "epa",
+            "label": "EPA / pass",
+            "unit": "EPA/pass",
+            "away_offense": {
+              "rank": 3,
+              "value": 0.2
+            },
+            "home_defense": {
+              "rank": 8,
+              "value": -0.05
+            },
+            "home_offense": {
+              "rank": 14,
+              "value": 0.05
+            },
+            "away_defense": {
+              "rank": 4,
+              "value": -0.1
+            }
+          },
+          {
+            "category": "epa",
+            "label": "EPA / rush",
+            "unit": "EPA/rush",
+            "away_offense": {
+              "rank": 12,
+              "value": 0.03
+            },
+            "home_defense": {
+              "rank": 25,
+              "value": 0.02
+            },
+            "home_offense": {
+              "rank": 11,
+              "value": 0.03
+            },
+            "away_defense": {
+              "rank": 2,
+              "value": -0.07
+            }
+          },
+          {
+            "category": "negative",
+            "label": "Sacks / game",
+            "unit": "sacks/g",
+            "away_offense": {
+              "rank": 6,
+              "value": 1.64
+            },
+            "home_defense": {
+              "rank": 4,
+              "value": 3.0
+            },
+            "home_offense": {
+              "rank": 16,
+              "value": 2.36
+            },
+            "away_defense": {
+              "rank": 28,
+              "value": 1.91
+            }
+          },
+          {
+            "category": "negative",
+            "label": "Turnovers / game",
+            "unit": "TO/g",
+            "away_offense": {
+              "rank": 6,
+              "value": 0.82
+            },
+            "home_defense": {
+              "rank": 17,
+              "value": 1.18
+            },
+            "home_offense": {
+              "rank": 29,
+              "value": 1.82
+            },
+            "away_defense": {
+              "rank": 7,
+              "value": 1.45
+            }
+          },
+          {
+            "category": "conversion",
+            "label": "3rd down conversion",
+            "unit": "%",
+            "away_offense": {
+              "rank": 8,
+              "value": 44.0
+            },
+            "home_defense": {
+              "rank": 1,
+              "value": 27.5
+            },
+            "home_offense": {
+              "rank": 6,
+              "value": 45.5
+            },
+            "away_defense": {
+              "rank": 6,
+              "value": 33.8
+            }
+          },
+          {
+            "category": "conversion",
+            "label": "4th down conversion",
+            "unit": "%",
+            "away_offense": {
+              "rank": 8,
+              "value": 63.6
+            },
+            "home_defense": {
+              "rank": 5,
+              "value": 35.3
+            },
+            "home_offense": {
+              "rank": 13,
+              "value": 59.1
+            },
+            "away_defense": {
+              "rank": 6,
+              "value": 40.9
+            }
+          },
+          {
+            "category": "conversion",
+            "label": "Red-zone TD rate",
+            "unit": "%",
+            "away_offense": {
+              "rank": 15,
+              "value": 59.0
+            },
+            "home_defense": {
+              "rank": 16,
+              "value": 58.1
+            },
+            "home_offense": {
+              "rank": 19,
+              "value": 55.6
+            },
+            "away_defense": {
+              "rank": 10,
+              "value": 51.7
+            }
+          }
+        ],
+        "estimated_home_advantage_points": 1.5,
+        "scoring_edge_components": {
+          "home_offense_vs_away_defense": -1.53,
+          "away_offense_vs_home_defense": 1.71,
+          "home_field_points": 1.5,
+          "home_qb_adjustment_points": 0.0,
+          "away_qb_adjustment_points": 0.0
+        },
+        "method": "Recency-weighted, opponent-adjusted EPA per play with shrinkage; recent form uses last five completed prior games."
+      },
+      "published_at_utc": "2026-12-02T10:21:53.330875+00:00"
+    },
+    {
+      "game_id": "2026_13_CIN_CLE",
+      "season": 2026,
+      "week": 13,
+      "kickoff_utc": "2026-12-06T18:00:00+00:00",
+      "home": "CLE",
+      "away": "CIN",
+      "projected_home_score": 22.3,
+      "projected_away_score": 24.4,
+      "projected_margin_home": -2.17,
+      "projected_total": 46.67,
+      "predicted_winner": "CIN",
+      "injury_adjustments": {
+        "CLE": {
+          "points": 0.0,
+          "status": "starter_confirmation_required",
+          "players": [],
+          "reported_out": 1,
+          "unmodeled_injuries": []
+        },
+        "CIN": {
+          "points": 0.0,
+          "status": "insufficient_verified_replacement_data",
+          "players": [],
+          "reported_out": 2,
+          "unmodeled_injuries": [
+            {
+              "player": "Jalen Davis",
+              "position": "CB",
+              "status": "Injured Reserve"
+            },
+            {
+              "player": "Oren Burks",
+              "position": "LB",
+              "status": "Injured Reserve"
+            }
+          ]
+        }
+      },
+      "qb_starter_adjustments": {
+        "CLE": {
+          "points": 0.0,
+          "status": "incoming_starter_insufficient_prior_games",
+          "players": [],
+          "confidence": "low"
+        },
+        "CIN": {
+          "points": 0.0,
+          "status": "starter_already_in_team_baseline",
+          "players": [],
+          "confidence": "low"
+        }
+      },
+      "analysis": {
+        "home": {
+          "team": "CLE",
+          "games_used": 11,
+          "offense_epa_rating": -0.022,
+          "defense_epa_rating": -0.0164,
+          "offense_rank": 21,
+          "defense_rank": 10,
+          "ranked_teams": 32,
+          "recent_form": {
+            "games": 5,
+            "wins": 2,
+            "avg_points_for": 19.0,
+            "avg_points_against": 22.8,
+            "avg_margin": -3.8,
+            "results": [
+              {
+                "week": 7,
+                "points_for": 27,
+                "points_against": 24,
+                "result": "W"
+              },
+              {
+                "week": 8,
+                "points_for": 6,
+                "points_against": 27,
+                "result": "L"
+              },
+              {
+                "week": 9,
+                "points_for": 22,
+                "points_against": 23,
+                "result": "L"
+              },
+              {
+                "week": 10,
+                "points_for": 27,
+                "points_against": 24,
+                "result": "W"
+              },
+              {
+                "week": 12,
+                "points_for": 13,
+                "points_against": 16,
+                "result": "L"
+              }
+            ]
+          }
+        },
+        "away": {
+          "team": "CIN",
+          "games_used": 11,
+          "offense_epa_rating": 0.0867,
+          "defense_epa_rating": 0.0109,
+          "offense_rank": 3,
+          "defense_rank": 20,
+          "ranked_teams": 32,
+          "recent_form": {
+            "games": 5,
+            "wins": 4,
+            "avg_points_for": 30.8,
+            "avg_points_against": 20.4,
+            "avg_margin": 10.4,
+            "results": [
+              {
+                "week": 8,
+                "points_for": 43,
+                "points_against": 36,
+                "result": "W"
+              },
+              {
+                "week": 9,
+                "points_for": 34,
+                "points_against": 17,
+                "result": "W"
+              },
+              {
+                "week": 10,
+                "points_for": 38,
+                "points_against": 18,
+                "result": "W"
+              },
+              {
+                "week": 11,
+                "points_for": 20,
+                "points_against": 22,
+                "result": "L"
+              },
+              {
+                "week": 12,
+                "points_for": 19,
+                "points_against": 9,
+                "result": "W"
+              }
+            ]
+          }
+        },
+        "matchup_metrics": [
+          {
+            "category": "total",
+            "label": "Points / game",
+            "unit": "pts/g",
+            "away_offense": {
+              "rank": 6,
+              "value": 28.82
+            },
+            "home_defense": {
+              "rank": 11,
+              "value": 21.45
+            },
+            "home_offense": {
+              "rank": 29,
+              "value": 18.27
+            },
+            "away_defense": {
+              "rank": 9,
+              "value": 20.36
+            }
+          },
+          {
+            "category": "total",
+            "label": "Yards / play",
+            "unit": "yds/play",
+            "away_offense": {
+              "rank": 4,
+              "value": 6.15
+            },
+            "home_defense": {
+              "rank": 9,
+              "value": 5.16
+            },
+            "home_offense": {
+              "rank": 21,
+              "value": 5.17
+            },
+            "away_defense": {
+              "rank": 20,
+              "value": 5.61
+            }
+          },
+          {
+            "category": "epa",
+            "label": "EPA / play",
+            "unit": "EPA/play",
+            "away_offense": {
+              "rank": 2,
+              "value": 0.14
+            },
+            "home_defense": {
+              "rank": 12,
+              "value": -0.02
+            },
+            "home_offense": {
+              "rank": 22,
+              "value": -0.04
+            },
+            "away_defense": {
+              "rank": 16,
+              "value": 0.0
+            }
+          },
+          {
+            "category": "epa",
+            "label": "EPA / pass",
+            "unit": "EPA/pass",
+            "away_offense": {
+              "rank": 2,
+              "value": 0.23
+            },
+            "home_defense": {
+              "rank": 12,
+              "value": -0.02
+            },
+            "home_offense": {
+              "rank": 19,
+              "value": -0.01
+            },
+            "away_defense": {
+              "rank": 13,
+              "value": -0.02
+            }
+          },
+          {
+            "category": "epa",
+            "label": "EPA / rush",
+            "unit": "EPA/rush",
+            "away_offense": {
+              "rank": 21,
+              "value": -0.03
+            },
+            "home_defense": {
+              "rank": 14,
+              "value": -0.01
+            },
+            "home_offense": {
+              "rank": 28,
+              "value": -0.09
+            },
+            "away_defense": {
+              "rank": 29,
+              "value": 0.03
+            }
+          },
+          {
+            "category": "negative",
+            "label": "Sacks / game",
+            "unit": "sacks/g",
+            "away_offense": {
+              "rank": 7,
+              "value": 1.91
+            },
+            "home_defense": {
+              "rank": 5,
+              "value": 3.0
+            },
+            "home_offense": {
+              "rank": 32,
+              "value": 4.09
+            },
+            "away_defense": {
+              "rank": 9,
+              "value": 2.82
+            }
+          },
+          {
+            "category": "negative",
+            "label": "Turnovers / game",
+            "unit": "TO/g",
+            "away_offense": {
+              "rank": 5,
+              "value": 0.82
+            },
+            "home_defense": {
+              "rank": 20,
+              "value": 1.09
+            },
+            "home_offense": {
+              "rank": 14,
+              "value": 1.0
+            },
+            "away_defense": {
+              "rank": 18,
+              "value": 1.18
+            }
+          },
+          {
+            "category": "conversion",
+            "label": "3rd down conversion",
+            "unit": "%",
+            "away_offense": {
+              "rank": 1,
+              "value": 51.6
+            },
+            "home_defense": {
+              "rank": 14,
+              "value": 38.4
+            },
+            "home_offense": {
+              "rank": 26,
+              "value": 35.4
+            },
+            "away_defense": {
+              "rank": 24,
+              "value": 44.2
+            }
+          },
+          {
+            "category": "conversion",
+            "label": "4th down conversion",
+            "unit": "%",
+            "away_offense": {
+              "rank": 15,
+              "value": 55.6
+            },
+            "home_defense": {
+              "rank": 1,
+              "value": 25.0
+            },
+            "home_offense": {
+              "rank": 31,
+              "value": 28.6
+            },
+            "away_defense": {
+              "rank": 2,
+              "value": 26.7
+            }
+          },
+          {
+            "category": "conversion",
+            "label": "Red-zone TD rate",
+            "unit": "%",
+            "away_offense": {
+              "rank": 5,
+              "value": 65.9
+            },
+            "home_defense": {
+              "rank": 8,
+              "value": 51.5
+            },
+            "home_offense": {
+              "rank": 30,
+              "value": 46.4
+            },
+            "away_defense": {
+              "rank": 1,
+              "value": 35.9
+            }
+          }
+        ],
+        "estimated_home_advantage_points": 1.5,
+        "scoring_edge_components": {
+          "home_offense_vs_away_defense": -0.5,
+          "away_offense_vs_home_defense": 3.17,
+          "home_field_points": 1.5,
+          "home_qb_adjustment_points": 0.0,
+          "away_qb_adjustment_points": 0.0
+        },
+        "method": "Recency-weighted, opponent-adjusted EPA per play with shrinkage; recent form uses last five completed prior games."
+      },
+      "published_at_utc": "2026-12-02T10:21:53.330875+00:00"
+    },
+    {
+      "game_id": "2026_13_GB_NO",
+      "season": 2026,
+      "week": 13,
+      "kickoff_utc": "2026-12-06T18:00:00+00:00",
+      "home": "NO",
+      "away": "GB",
+      "projected_home_score": 19.9,
+      "projected_away_score": 20.7,
+      "projected_margin_home": -0.83,
+      "projected_total": 40.54,
+      "predicted_winner": "GB",
+      "injury_adjustments": {
+        "NO": {
+          "points": 0.0,
+          "status": "starter_confirmation_required",
+          "players": [],
+          "reported_out": 1,
+          "unmodeled_injuries": []
+        },
+        "GB": {
+          "points": 0.0,
+          "status": "no_confirmed_out_in_feed",
+          "players": [],
+          "reported_out": 0,
+          "unmodeled_injuries": []
+        }
+      },
+      "qb_starter_adjustments": {
+        "NO": {
+          "points": 0.0,
+          "status": "incoming_starter_insufficient_prior_games",
+          "players": [],
+          "confidence": "low"
+        },
+        "GB": {
+          "points": 0.0,
+          "status": "starter_already_in_team_baseline",
+          "players": [],
+          "confidence": "low"
+        }
+      },
+      "analysis": {
+        "home": {
+          "team": "NO",
+          "games_used": 11,
+          "offense_epa_rating": -0.0468,
+          "defense_epa_rating": -0.0031,
+          "offense_rank": 26,
+          "defense_rank": 16,
+          "ranked_teams": 32,
+          "recent_form": {
+            "games": 5,
+            "wins": 1,
+            "avg_points_for": 14.4,
+            "avg_points_against": 19.6,
+            "avg_margin": -5.2,
+            "results": [
+              {
+                "week": 7,
+                "points_for": 10,
+                "points_against": 16,
+                "result": "L"
+              },
+              {
+                "week": 9,
+                "points_for": 23,
+                "points_against": 22,
+                "result": "W"
+              },
+              {
+                "week": 10,
+                "points_for": 17,
+                "points_against": 20,
+                "result": "L"
+              },
+              {
+                "week": 11,
+                "points_for": 13,
+                "points_against": 21,
+                "result": "L"
+              },
+              {
+                "week": 12,
+                "points_for": 9,
+                "points_against": 19,
+                "result": "L"
+              }
+            ]
+          }
+        },
+        "away": {
+          "team": "GB",
+          "games_used": 11,
+          "offense_epa_rating": -0.0095,
+          "defense_epa_rating": -0.0175,
+          "offense_rank": 15,
+          "defense_rank": 9,
+          "ranked_teams": 32,
+          "recent_form": {
+            "games": 5,
+            "wins": 2,
+            "avg_points_for": 22.4,
+            "avg_points_against": 24.4,
+            "avg_margin": -2.0,
+            "results": [
+              {
+                "week": 7,
+                "points_for": 17,
+                "points_against": 20,
+                "result": "L"
+              },
+              {
+                "week": 8,
+                "points_for": 27,
+                "points_against": 19,
+                "result": "W"
+              },
+              {
+                "week": 9,
+                "points_for": 45,
+                "points_against": 27,
+                "result": "W"
+              },
+              {
+                "week": 10,
+                "points_for": 10,
+                "points_against": 30,
+                "result": "L"
+              },
+              {
+                "week": 12,
+                "points_for": 13,
+                "points_against": 26,
+                "result": "L"
+              }
+            ]
+          }
+        },
+        "matchup_metrics": [
+          {
+            "category": "total",
+            "label": "Points / game",
+            "unit": "pts/g",
+            "away_offense": {
+              "rank": 21,
+              "value": 21.73
+            },
+            "home_defense": {
+              "rank": 23,
+              "value": 25.09
+            },
+            "home_offense": {
+              "rank": 22,
+              "value": 20.36
+            },
+            "away_defense": {
+              "rank": 16,
+              "value": 22.45
+            }
+          },
+          {
+            "category": "total",
+            "label": "Yards / play",
+            "unit": "yds/play",
+            "away_offense": {
+              "rank": 15,
+              "value": 5.54
+            },
+            "home_defense": {
+              "rank": 21,
+              "value": 5.62
+            },
+            "home_offense": {
+              "rank": 27,
+              "value": 4.74
+            },
+            "away_defense": {
+              "rank": 6,
+              "value": 4.95
+            }
+          },
+          {
+            "category": "epa",
+            "label": "EPA / play",
+            "unit": "EPA/play",
+            "away_offense": {
+              "rank": 16,
+              "value": 0.0
+            },
+            "home_defense": {
+              "rank": 21,
+              "value": 0.03
+            },
+            "home_offense": {
+              "rank": 24,
+              "value": -0.05
+            },
+            "away_defense": {
+              "rank": 10,
+              "value": -0.03
+            }
+          },
+          {
+            "category": "epa",
+            "label": "EPA / pass",
+            "unit": "EPA/pass",
+            "away_offense": {
+              "rank": 10,
+              "value": 0.08
+            },
+            "home_defense": {
+              "rank": 19,
+              "value": 0.04
+            },
+            "home_offense": {
+              "rank": 20,
+              "value": -0.02
+            },
+            "away_defense": {
+              "rank": 9,
+              "value": -0.04
+            }
+          },
+          {
+            "category": "epa",
+            "label": "EPA / rush",
+            "unit": "EPA/rush",
+            "away_offense": {
+              "rank": 32,
+              "value": -0.15
+            },
+            "home_defense": {
+              "rank": 24,
+              "value": 0.02
+            },
+            "home_offense": {
+              "rank": 29,
+              "value": -0.09
+            },
+            "away_defense": {
+              "rank": 13,
+              "value": -0.01
+            }
+          },
+          {
+            "category": "negative",
+            "label": "Sacks / game",
+            "unit": "sacks/g",
+            "away_offense": {
+              "rank": 18,
+              "value": 2.36
+            },
+            "home_defense": {
+              "rank": 10,
+              "value": 2.73
+            },
+            "home_offense": {
+              "rank": 23,
+              "value": 2.82
+            },
+            "away_defense": {
+              "rank": 11,
+              "value": 2.73
+            }
+          },
+          {
+            "category": "negative",
+            "label": "Turnovers / game",
+            "unit": "TO/g",
+            "away_offense": {
+              "rank": 24,
+              "value": 1.45
+            },
+            "home_defense": {
+              "rank": 29,
+              "value": 0.82
+            },
+            "home_offense": {
+              "rank": 27,
+              "value": 1.64
+            },
+            "away_defense": {
+              "rank": 1,
+              "value": 1.91
+            }
+          },
+          {
+            "category": "conversion",
+            "label": "3rd down conversion",
+            "unit": "%",
+            "away_offense": {
+              "rank": 23,
+              "value": 36.8
+            },
+            "home_defense": {
+              "rank": 31,
+              "value": 47.5
+            },
+            "home_offense": {
+              "rank": 9,
+              "value": 43.0
+            },
+            "away_defense": {
+              "rank": 26,
+              "value": 45.3
+            }
+          },
+          {
+            "category": "conversion",
+            "label": "4th down conversion",
+            "unit": "%",
+            "away_offense": {
+              "rank": 7,
+              "value": 66.7
+            },
+            "home_defense": {
+              "rank": 4,
+              "value": 33.3
+            },
+            "home_offense": {
+              "rank": 14,
+              "value": 58.3
+            },
+            "away_defense": {
+              "rank": 9,
+              "value": 45.0
+            }
+          },
+          {
+            "category": "conversion",
+            "label": "Red-zone TD rate",
+            "unit": "%",
+            "away_offense": {
+              "rank": 20,
+              "value": 54.1
+            },
+            "home_defense": {
+              "rank": 11,
+              "value": 53.3
+            },
+            "home_offense": {
+              "rank": 10,
+              "value": 62.2
+            },
+            "away_defense": {
+              "rank": 15,
+              "value": 57.1
+            }
+          }
+        ],
+        "estimated_home_advantage_points": 1.5,
+        "scoring_edge_components": {
+          "home_offense_vs_away_defense": -2.89,
+          "away_offense_vs_home_defense": -0.57,
+          "home_field_points": 1.5,
+          "home_qb_adjustment_points": 0.0,
+          "away_qb_adjustment_points": 0.0
+        },
+        "method": "Recency-weighted, opponent-adjusted EPA per play with shrinkage; recent form uses last five completed prior games."
+      },
+      "published_at_utc": "2026-12-02T10:21:53.330875+00:00"
+    },
+    {
+      "game_id": "2026_13_SF_NYG",
+      "season": 2026,
+      "week": 13,
+      "kickoff_utc": "2026-12-06T18:00:00+00:00",
+      "home": "NYG",
+      "away": "SF",
+      "projected_home_score": 21.7,
+      "projected_away_score": 25.6,
+      "projected_margin_home": -3.87,
+      "projected_total": 47.26,
+      "predicted_winner": "SF",
+      "injury_adjustments": {
+        "NYG": {
+          "points": 0.0,
+          "status": "insufficient_verified_replacement_data",
+          "players": [],
+          "reported_out": 1,
+          "unmodeled_injuries": [
+            {
+              "player": "Tyrone Tracy Jr.",
+              "position": "RB",
+              "status": "Injured Reserve"
+            }
+          ]
+        },
+        "SF": {
+          "points": 0.0,
+          "status": "no_confirmed_out_in_feed",
+          "players": [],
+          "reported_out": 0,
+          "unmodeled_injuries": []
+        }
+      },
+      "qb_starter_adjustments": {
+        "NYG": {
+          "points": 0.0,
+          "status": "starter_already_in_team_baseline",
+          "players": [],
+          "confidence": "low"
+        },
+        "SF": {
+          "points": 0.0,
+          "status": "starter_already_in_team_baseline",
+          "players": [],
+          "confidence": "low"
+        }
+      },
+      "analysis": {
+        "home": {
+          "team": "NYG",
+          "games_used": 11,
+          "offense_epa_rating": 0.0033,
+          "defense_epa_rating": -0.0104,
+          "offense_rank": 13,
+          "defense_rank": 15,
+          "ranked_teams": 32,
+          "recent_form": {
+            "games": 5,
+            "wins": 4,
+            "avg_points_for": 24.8,
+            "avg_points_against": 20.8,
+            "avg_margin": 4.0,
+            "results": [
+              {
+                "week": 7,
+                "points_for": 27,
+                "points_against": 21,
+                "result": "W"
+              },
+              {
+                "week": 9,
+                "points_for": 19,
+                "points_against": 11,
+                "result": "W"
+              },
+              {
+                "week": 10,
+                "points_for": 21,
+                "points_against": 24,
+                "result": "L"
+              },
+              {
+                "week": 11,
+                "points_for": 23,
+                "points_against": 18,
+                "result": "W"
+              },
+              {
+                "week": 12,
+                "points_for": 34,
+                "points_against": 30,
+                "result": "W"
+              }
+            ]
+          }
+        },
+        "away": {
+          "team": "SF",
+          "games_used": 11,
+          "offense_epa_rating": 0.1062,
+          "defense_epa_rating": -0.0268,
+          "offense_rank": 1,
+          "defense_rank": 7,
+          "ranked_teams": 32,
+          "recent_form": {
+            "games": 5,
+            "wins": 4,
+            "avg_points_for": 31.8,
+            "avg_points_against": 22.6,
+            "avg_margin": 9.2,
+            "results": [
+              {
+                "week": 7,
+                "points_for": 20,
+                "points_against": 29,
+                "result": "L"
+              },
+              {
+                "week": 9,
+                "points_for": 38,
+                "points_against": 17,
+                "result": "W"
+              },
+              {
+                "week": 10,
+                "points_for": 46,
+                "points_against": 40,
+                "result": "W"
+              },
+              {
+                "week": 11,
+                "points_for": 35,
+                "points_against": 10,
+                "result": "W"
+              },
+              {
+                "week": 12,
+                "points_for": 20,
+                "points_against": 17,
+                "result": "W"
+              }
+            ]
+          }
+        },
+        "matchup_metrics": [
+          {
+            "category": "total",
+            "label": "Points / game",
+            "unit": "pts/g",
+            "away_offense": {
+              "rank": 2,
+              "value": 30.55
+            },
+            "home_defense": {
+              "rank": 13,
+              "value": 22.18
+            },
+            "home_offense": {
+              "rank": 13,
+              "value": 23.64
+            },
+            "away_defense": {
+              "rank": 8,
+              "value": 20.27
+            }
+          },
+          {
+            "category": "total",
+            "label": "Yards / play",
+            "unit": "yds/play",
+            "away_offense": {
+              "rank": 1,
+              "value": 6.66
+            },
+            "home_defense": {
+              "rank": 11,
+              "value": 5.25
+            },
+            "home_offense": {
+              "rank": 19,
+              "value": 5.32
+            },
+            "away_defense": {
+              "rank": 4,
+              "value": 4.92
+            }
+          },
+          {
+            "category": "epa",
+            "label": "EPA / play",
+            "unit": "EPA/play",
+            "away_offense": {
+              "rank": 1,
+              "value": 0.19
+            },
+            "home_defense": {
+              "rank": 13,
+              "value": -0.01
+            },
+            "home_offense": {
+              "rank": 14,
+              "value": 0.01
+            },
+            "away_defense": {
+              "rank": 8,
+              "value": -0.03
+            }
+          },
+          {
+            "category": "epa",
+            "label": "EPA / pass",
+            "unit": "EPA/pass",
+            "away_offense": {
+              "rank": 1,
+              "value": 0.27
+            },
+            "home_defense": {
+              "rank": 11,
+              "value": -0.03
+            },
+            "home_offense": {
+              "rank": 17,
+              "value": 0.03
+            },
+            "away_defense": {
+              "rank": 15,
+              "value": -0.01
+            }
+          },
+          {
+            "category": "epa",
+            "label": "EPA / rush",
+            "unit": "EPA/rush",
+            "away_offense": {
+              "rank": 2,
+              "value": 0.09
+            },
+            "home_defense": {
+              "rank": 20,
+              "value": 0.01
+            },
+            "home_offense": {
+              "rank": 20,
+              "value": -0.03
+            },
+            "away_defense": {
+              "rank": 1,
+              "value": -0.07
+            }
+          },
+          {
+            "category": "negative",
+            "label": "Sacks / game",
+            "unit": "sacks/g",
+            "away_offense": {
+              "rank": 2,
+              "value": 1.36
+            },
+            "home_defense": {
+              "rank": 30,
+              "value": 1.82
+            },
+            "home_offense": {
+              "rank": 26,
+              "value": 3.0
+            },
+            "away_defense": {
+              "rank": 16,
+              "value": 2.36
+            }
+          },
+          {
+            "category": "negative",
+            "label": "Turnovers / game",
+            "unit": "TO/g",
+            "away_offense": {
+              "rank": 9,
+              "value": 0.91
+            },
+            "home_defense": {
+              "rank": 13,
+              "value": 1.27
+            },
+            "home_offense": {
+              "rank": 21,
+              "value": 1.27
+            },
+            "away_defense": {
+              "rank": 5,
+              "value": 1.55
+            }
+          },
+          {
+            "category": "conversion",
+            "label": "3rd down conversion",
+            "unit": "%",
+            "away_offense": {
+              "rank": 2,
+              "value": 51.2
+            },
+            "home_defense": {
+              "rank": 11,
+              "value": 38.1
+            },
+            "home_offense": {
+              "rank": 19,
+              "value": 37.9
+            },
+            "away_defense": {
+              "rank": 21,
+              "value": 42.2
+            }
+          },
+          {
+            "category": "conversion",
+            "label": "4th down conversion",
+            "unit": "%",
+            "away_offense": {
+              "rank": 4,
+              "value": 72.7
+            },
+            "home_defense": {
+              "rank": 8,
+              "value": 41.7
+            },
+            "home_offense": {
+              "rank": 2,
+              "value": 85.7
+            },
+            "away_defense": {
+              "rank": 11,
+              "value": 50.0
+            }
+          },
+          {
+            "category": "conversion",
+            "label": "Red-zone TD rate",
+            "unit": "%",
+            "away_offense": {
+              "rank": 1,
+              "value": 79.5
+            },
+            "home_defense": {
+              "rank": 24,
+              "value": 65.5
+            },
+            "home_offense": {
+              "rank": 16,
+              "value": 58.8
+            },
+            "away_defense": {
+              "rank": 7,
+              "value": 51.5
+            }
+          }
+        ],
+        "estimated_home_advantage_points": 1.5,
+        "scoring_edge_components": {
+          "home_offense_vs_away_defense": -1.05,
+          "away_offense_vs_home_defense": 4.31,
+          "home_field_points": 1.5,
+          "home_qb_adjustment_points": 0.0,
+          "away_qb_adjustment_points": 0.0
+        },
+        "method": "Recency-weighted, opponent-adjusted EPA per play with shrinkage; recent form uses last five completed prior games."
+      },
+      "published_at_utc": "2026-12-02T10:21:53.330875+00:00"
+    },
+    {
+      "game_id": "2026_13_LAC_TB",
+      "season": 2026,
+      "week": 13,
+      "kickoff_utc": "2026-12-06T18:00:00+00:00",
+      "home": "TB",
+      "away": "LAC",
+      "projected_home_score": 24.4,
+      "projected_away_score": 17.8,
+      "projected_margin_home": 6.64,
+      "projected_total": 42.16,
+      "predicted_winner": "TB",
+      "injury_adjustments": {
+        "TB": {
+          "points": 0.0,
+          "status": "insufficient_verified_replacement_data",
+          "players": [],
+          "reported_out": 3,
+          "unmodeled_injuries": [
+            {
+              "player": "Jalen McMillan",
+              "position": "WR",
+              "status": "Injured Reserve"
+            },
+            {
+              "player": "Josh Hayes",
+              "position": "CB",
+              "status": "Injured Reserve"
+            },
+            {
+              "player": "Benjamin Morrison",
+              "position": "CB",
+              "status": "Injured Reserve"
+            }
+          ]
+        },
+        "LAC": {
+          "points": 0.0,
+          "status": "insufficient_verified_replacement_data",
+          "players": [],
+          "reported_out": 2,
+          "unmodeled_injuries": [
+            {
+              "player": "Rashawn Slater",
+              "position": "OT",
+              "status": "Injured Reserve"
+            },
+            {
+              "player": "Derwin James Jr.",
+              "position": "S",
+              "status": "Injured Reserve"
+            }
+          ]
+        }
+      },
+      "qb_starter_adjustments": {
+        "TB": {
+          "points": 0.0,
+          "status": "starter_already_in_team_baseline",
+          "players": [],
+          "confidence": "low"
+        },
+        "LAC": {
+          "points": 0.0,
+          "status": "starter_already_in_team_baseline",
+          "players": [],
+          "confidence": "low"
+        }
+      },
+      "analysis": {
+        "home": {
+          "team": "TB",
+          "games_used": 11,
+          "offense_epa_rating": -0.0156,
+          "defense_epa_rating": -0.0008,
+          "offense_rank": 19,
+          "defense_rank": 17,
+          "ranked_teams": 32,
+          "recent_form": {
+            "games": 5,
+            "wins": 2,
+            "avg_points_for": 24.8,
+            "avg_points_against": 21.8,
+            "avg_margin": 3.0,
+            "results": [
+              {
+                "week": 7,
+                "points_for": 43,
+                "points_against": 13,
+                "result": "W"
+              },
+              {
+                "week": 8,
+                "points_for": 16,
+                "points_against": 0,
+                "result": "W"
+              },
+              {
+                "week": 9,
+                "points_for": 24,
+                "points_against": 27,
+                "result": "L"
+              },
+              {
+                "week": 11,
+                "points_for": 21,
+                "points_against": 31,
+                "result": "L"
+              },
+              {
+                "week": 12,
+                "points_for": 20,
+                "points_against": 38,
+                "result": "L"
+              }
+            ]
+          }
+        },
+        "away": {
+          "team": "LAC",
+          "games_used": 11,
+          "offense_epa_rating": -0.0767,
+          "defense_epa_rating": 0.0523,
+          "offense_rank": 29,
+          "defense_rank": 28,
+          "ranked_teams": 32,
+          "recent_form": {
+            "games": 5,
+            "wins": 1,
+            "avg_points_for": 17.6,
+            "avg_points_against": 30.0,
+            "avg_margin": -12.4,
+            "results": [
+              {
+                "week": 8,
+                "points_for": 9,
+                "points_against": 24,
+                "result": "L"
+              },
+              {
+                "week": 9,
+                "points_for": 22,
+                "points_against": 44,
+                "result": "L"
+              },
+              {
+                "week": 10,
+                "points_for": 23,
+                "points_against": 20,
+                "result": "W"
+              },
+              {
+                "week": 11,
+                "points_for": 24,
+                "points_against": 27,
+                "result": "L"
+              },
+              {
+                "week": 12,
+                "points_for": 10,
+                "points_against": 35,
+                "result": "L"
+              }
+            ]
+          }
+        },
+        "matchup_metrics": [
+          {
+            "category": "total",
+            "label": "Points / game",
+            "unit": "pts/g",
+            "away_offense": {
+              "rank": 31,
+              "value": 16.18
+            },
+            "home_defense": {
+              "rank": 15,
+              "value": 22.45
+            },
+            "home_offense": {
+              "rank": 16,
+              "value": 22.09
+            },
+            "away_defense": {
+              "rank": 27,
+              "value": 27.36
+            }
+          },
+          {
+            "category": "total",
+            "label": "Yards / play",
+            "unit": "yds/play",
+            "away_offense": {
+              "rank": 28,
+              "value": 4.72
+            },
+            "home_defense": {
+              "rank": 22,
+              "value": 5.62
+            },
+            "home_offense": {
+              "rank": 24,
+              "value": 5.03
+            },
+            "away_defense": {
+              "rank": 27,
+              "value": 5.8
+            }
+          },
+          {
+            "category": "epa",
+            "label": "EPA / play",
+            "unit": "EPA/play",
+            "away_offense": {
+              "rank": 32,
+              "value": -0.15
+            },
+            "home_defense": {
+              "rank": 7,
+              "value": -0.05
+            },
+            "home_offense": {
+              "rank": 25,
+              "value": -0.06
+            },
+            "away_defense": {
+              "rank": 25,
+              "value": 0.06
+            }
+          },
+          {
+            "category": "epa",
+            "label": "EPA / pass",
+            "unit": "EPA/pass",
+            "away_offense": {
+              "rank": 32,
+              "value": -0.2
+            },
+            "home_defense": {
+              "rank": 5,
+              "value": -0.1
+            },
+            "home_offense": {
+              "rank": 29,
+              "value": -0.16
+            },
+            "away_defense": {
+              "rank": 27,
+              "value": 0.09
+            }
+          },
+          {
+            "category": "epa",
+            "label": "EPA / rush",
+            "unit": "EPA/rush",
+            "away_offense": {
+              "rank": 30,
+              "value": -0.09
+            },
+            "home_defense": {
+              "rank": 28,
+              "value": 0.03
+            },
+            "home_offense": {
+              "rank": 8,
+              "value": 0.05
+            },
+            "away_defense": {
+              "rank": 22,
+              "value": 0.02
+            }
+          },
+          {
+            "category": "negative",
+            "label": "Sacks / game",
+            "unit": "sacks/g",
+            "away_offense": {
+              "rank": 31,
+              "value": 3.73
+            },
+            "home_defense": {
+              "rank": 29,
+              "value": 1.82
+            },
+            "home_offense": {
+              "rank": 29,
+              "value": 3.36
+            },
+            "away_defense": {
+              "rank": 31,
+              "value": 1.64
+            }
+          },
+          {
+            "category": "negative",
+            "label": "Turnovers / game",
+            "unit": "TO/g",
+            "away_offense": {
+              "rank": 32,
+              "value": 1.91
+            },
+            "home_defense": {
+              "rank": 2,
+              "value": 1.73
+            },
+            "home_offense": {
+              "rank": 23,
+              "value": 1.45
+            },
+            "away_defense": {
+              "rank": 12,
+              "value": 1.27
+            }
+          },
+          {
+            "category": "conversion",
+            "label": "3rd down conversion",
+            "unit": "%",
+            "away_offense": {
+              "rank": 25,
+              "value": 35.5
+            },
+            "home_defense": {
+              "rank": 13,
+              "value": 38.3
+            },
+            "home_offense": {
+              "rank": 14,
+              "value": 40.5
+            },
+            "away_defense": {
+              "rank": 17,
+              "value": 40.3
+            }
+          },
+          {
+            "category": "conversion",
+            "label": "4th down conversion",
+            "unit": "%",
+            "away_offense": {
+              "rank": 25,
+              "value": 43.5
+            },
+            "home_defense": {
+              "rank": 12,
+              "value": 50.0
+            },
+            "home_offense": {
+              "rank": 26,
+              "value": 41.2
+            },
+            "away_defense": {
+              "rank": 28,
+              "value": 75.0
+            }
+          },
+          {
+            "category": "conversion",
+            "label": "Red-zone TD rate",
+            "unit": "%",
+            "away_offense": {
+              "rank": 26,
+              "value": 51.9
+            },
+            "home_defense": {
+              "rank": 19,
+              "value": 59.4
+            },
+            "home_offense": {
+              "rank": 25,
+              "value": 52.8
+            },
+            "away_defense": {
+              "rank": 20,
+              "value": 61.4
+            }
+          }
+        ],
+        "estimated_home_advantage_points": 1.5,
+        "scoring_edge_components": {
+          "home_offense_vs_away_defense": 1.65,
+          "away_offense_vs_home_defense": -3.49,
+          "home_field_points": 1.5,
+          "home_qb_adjustment_points": 0.0,
+          "away_qb_adjustment_points": 0.0
+        },
+        "method": "Recency-weighted, opponent-adjusted EPA per play with shrinkage; recent form uses last five completed prior games."
+      },
+      "published_at_utc": "2026-12-02T10:21:53.330875+00:00"
+    },
+    {
+      "game_id": "2026_13_WAS_TEN",
+      "season": 2026,
+      "week": 13,
+      "kickoff_utc": "2026-12-06T18:00:00+00:00",
+      "home": "TEN",
+      "away": "WAS",
+      "projected_home_score": 21.6,
+      "projected_away_score": 24.8,
+      "projected_margin_home": -3.19,
+      "projected_total": 46.34,
+      "predicted_winner": "WAS",
+      "injury_adjustments": {
+        "TEN": {
+          "points": 0.0,
+          "status": "insufficient_verified_replacement_data",
+          "players": [],
+          "reported_out": 1,
+          "unmodeled_injuries": [
+            {
+              "player": "Fernando Carmona",
+              "position": "G",
+              "status": "Injured Reserve"
+            }
+          ]
+        },
+        "WAS": {
+          "points": 0.0,
+          "status": "insufficient_verified_replacement_data",
+          "players": [],
+          "reported_out": 1,
+          "unmodeled_injuries": [
+            {
+              "player": "Dyami Brown",
+              "position": "WR",
+              "status": "Injured Reserve"
+            }
+          ]
+        }
+      },
+      "qb_starter_adjustments": {
+        "TEN": {
+          "points": 0.0,
+          "status": "starter_already_in_team_baseline",
+          "players": [],
+          "confidence": "low"
+        },
+        "WAS": {
+          "points": 0.0,
+          "status": "starter_already_in_team_baseline",
+          "players": [],
+          "confidence": "low"
+        }
+      },
+      "analysis": {
+        "home": {
+          "team": "TEN",
+          "games_used": 11,
+          "offense_epa_rating": -0.0149,
+          "defense_epa_rating": 0.0893,
+          "offense_rank": 18,
+          "defense_rank": 32,
+          "ranked_teams": 32,
+          "recent_form": {
+            "games": 5,
+            "wins": 0,
+            "avg_points_for": 26.6,
+            "avg_points_against": 39.6,
+            "avg_margin": -13.0,
+            "results": [
+              {
+                "week": 7,
+                "points_for": 24,
+                "points_against": 27,
+                "result": "L"
+              },
+              {
+                "week": 8,
+                "points_for": 36,
+                "points_against": 43,
+                "result": "L"
+              },
+              {
+                "week": 10,
+                "points_for": 23,
+                "points_against": 40,
+                "result": "L"
+              },
+              {
+                "week": 11,
+                "points_for": 30,
+                "points_against": 51,
+                "result": "L"
+              },
+              {
+                "week": 12,
+                "points_for": 20,
+                "points_against": 37,
+                "result": "L"
+              }
+            ]
+          }
+        },
+        "away": {
+          "team": "WAS",
+          "games_used": 11,
+          "offense_epa_rating": -0.0113,
+          "defense_epa_rating": -0.0113,
+          "offense_rank": 17,
+          "defense_rank": 14,
+          "ranked_teams": 32,
+          "recent_form": {
+            "games": 5,
+            "wins": 4,
+            "avg_points_for": 22.6,
+            "avg_points_against": 17.6,
+            "avg_margin": 5.0,
+            "results": [
+              {
+                "week": 8,
+                "points_for": 27,
+                "points_against": 10,
+                "result": "W"
+              },
+              {
+                "week": 9,
+                "points_for": 13,
+                "points_against": 20,
+                "result": "L"
+              },
+              {
+                "week": 10,
+                "points_for": 24,
+                "points_against": 21,
+                "result": "W"
+              },
+              {
+                "week": 11,
+                "points_for": 22,
+                "points_against": 20,
+                "result": "W"
+              },
+              {
+                "week": 12,
+                "points_for": 27,
+                "points_against": 17,
+                "result": "W"
+              }
+            ]
+          }
+        },
+        "matchup_metrics": [
+          {
+            "category": "total",
+            "label": "Points / game",
+            "unit": "pts/g",
+            "away_offense": {
+              "rank": 15,
+              "value": 22.27
+            },
+            "home_defense": {
+              "rank": 32,
+              "value": 29.73
+            },
+            "home_offense": {
+              "rank": 25,
+              "value": 19.73
+            },
+            "away_defense": {
+              "rank": 19,
+              "value": 23.64
+            }
+          },
+          {
+            "category": "total",
+            "label": "Yards / play",
+            "unit": "yds/play",
+            "away_offense": {
+              "rank": 17,
+              "value": 5.36
+            },
+            "home_defense": {
+              "rank": 29,
+              "value": 6.11
+            },
+            "home_offense": {
+              "rank": 22,
+              "value": 5.05
+            },
+            "away_defense": {
+              "rank": 18,
+              "value": 5.41
+            }
+          },
+          {
+            "category": "epa",
+            "label": "EPA / play",
+            "unit": "EPA/play",
+            "away_offense": {
+              "rank": 17,
+              "value": -0.01
+            },
+            "home_defense": {
+              "rank": 32,
+              "value": 0.13
+            },
+            "home_offense": {
+              "rank": 23,
+              "value": -0.05
+            },
+            "away_defense": {
+              "rank": 17,
+              "value": 0.01
+            }
+          },
+          {
+            "category": "epa",
+            "label": "EPA / pass",
+            "unit": "EPA/pass",
+            "away_offense": {
+              "rank": 21,
+              "value": -0.02
+            },
+            "home_defense": {
+              "rank": 32,
+              "value": 0.21
+            },
+            "home_offense": {
+              "rank": 25,
+              "value": -0.09
+            },
+            "away_defense": {
+              "rank": 18,
+              "value": 0.01
+            }
+          },
+          {
+            "category": "epa",
+            "label": "EPA / rush",
+            "unit": "EPA/rush",
+            "away_offense": {
+              "rank": 13,
+              "value": 0.01
+            },
+            "home_defense": {
+              "rank": 23,
+              "value": 0.02
+            },
+            "home_offense": {
+              "rank": 14,
+              "value": 0.01
+            },
+            "away_defense": {
+              "rank": 18,
+              "value": 0.01
+            }
+          },
+          {
+            "category": "negative",
+            "label": "Sacks / game",
+            "unit": "sacks/g",
+            "away_offense": {
+              "rank": 13,
+              "value": 2.27
+            },
+            "home_defense": {
+              "rank": 24,
+              "value": 2.0
+            },
+            "home_offense": {
+              "rank": 9,
+              "value": 2.0
+            },
+            "away_defense": {
+              "rank": 25,
+              "value": 2.0
+            }
+          },
+          {
+            "category": "negative",
+            "label": "Turnovers / game",
+            "unit": "TO/g",
+            "away_offense": {
+              "rank": 4,
+              "value": 0.73
+            },
+            "home_defense": {
+              "rank": 21,
+              "value": 1.09
+            },
+            "home_offense": {
+              "rank": 16,
+              "value": 1.09
+            },
+            "away_defense": {
+              "rank": 4,
+              "value": 1.73
+            }
+          },
+          {
+            "category": "conversion",
+            "label": "3rd down conversion",
+            "unit": "%",
+            "away_offense": {
+              "rank": 32,
+              "value": 33.8
+            },
+            "home_defense": {
+              "rank": 23,
+              "value": 44.2
+            },
+            "home_offense": {
+              "rank": 29,
+              "value": 34.9
+            },
+            "away_defense": {
+              "rank": 18,
+              "value": 40.4
+            }
+          },
+          {
+            "category": "conversion",
+            "label": "4th down conversion",
+            "unit": "%",
+            "away_offense": {
+              "rank": 28,
+              "value": 38.5
+            },
+            "home_defense": {
+              "rank": 29,
+              "value": 76.9
+            },
+            "home_offense": {
+              "rank": 23,
+              "value": 45.0
+            },
+            "away_defense": {
+              "rank": 30,
+              "value": 78.6
+            }
+          },
+          {
+            "category": "conversion",
+            "label": "Red-zone TD rate",
+            "unit": "%",
+            "away_offense": {
+              "rank": 22,
+              "value": 53.3
+            },
+            "home_defense": {
+              "rank": 25,
+              "value": 66.0
+            },
+            "home_offense": {
+              "rank": 24,
+              "value": 53.1
+            },
+            "away_defense": {
+              "rank": 31,
+              "value": 70.3
+            }
+          }
+        ],
+        "estimated_home_advantage_points": 1.5,
+        "scoring_edge_components": {
+          "home_offense_vs_away_defense": -1.18,
+          "away_offense_vs_home_defense": 3.51,
+          "home_field_points": 1.5,
+          "home_qb_adjustment_points": 0.0,
+          "away_qb_adjustment_points": 0.0
+        },
+        "method": "Recency-weighted, opponent-adjusted EPA per play with shrinkage; recent form uses last five completed prior games."
+      },
+      "published_at_utc": "2026-12-02T10:21:53.330875+00:00"
+    },
+    {
+      "game_id": "2026_13_PHI_ARI",
+      "season": 2026,
+      "week": 13,
+      "kickoff_utc": "2026-12-06T21:05:00+00:00",
+      "home": "ARI",
+      "away": "PHI",
+      "projected_home_score": 20.1,
+      "projected_away_score": 21.2,
+      "projected_margin_home": -1.15,
+      "projected_total": 41.31,
+      "predicted_winner": "PHI",
+      "injury_adjustments": {
+        "ARI": {
+          "points": 0.0,
+          "status": "insufficient_verified_replacement_data",
+          "players": [],
+          "reported_out": 2,
+          "unmodeled_injuries": [
+            {
+              "player": "Cody Simon",
+              "position": "LB",
+              "status": "Out"
+            },
+            {
+              "player": "Jeremiyah Love",
+              "position": "RB",
+              "status": "Injured Reserve"
+            }
+          ]
+        },
+        "PHI": {
+          "points": 0.0,
+          "status": "no_confirmed_out_in_feed",
+          "players": [],
+          "reported_out": 0,
+          "unmodeled_injuries": []
+        }
+      },
+      "qb_starter_adjustments": {
+        "ARI": {
+          "points": 0.0,
+          "status": "incoming_starter_insufficient_prior_games",
+          "players": [],
+          "confidence": "low"
+        },
+        "PHI": {
+          "points": 0.0,
+          "status": "starter_already_in_team_baseline",
+          "players": [],
+          "confidence": "low"
+        }
+      },
+      "analysis": {
+        "home": {
+          "team": "ARI",
+          "games_used": 12,
+          "offense_epa_rating": -0.0807,
+          "defense_epa_rating": 0.0532,
+          "offense_rank": 32,
+          "defense_rank": 29,
+          "ranked_teams": 32,
+          "recent_form": {
+            "games": 5,
+            "wins": 1,
+            "avg_points_for": 13.2,
+            "avg_points_against": 28.4,
+            "avg_margin": -15.2,
+            "results": [
+              {
+                "week": 8,
+                "points_for": 33,
+                "points_against": 30,
+                "result": "W"
+              },
+              {
+                "week": 9,
+                "points_for": 3,
+                "points_against": 17,
+                "result": "L"
+              },
+              {
+                "week": 10,
+                "points_for": 6,
+                "points_against": 34,
+                "result": "L"
+              },
+              {
+                "week": 11,
+                "points_for": 7,
+                "points_against": 34,
+                "result": "L"
+              },
+              {
+                "week": 12,
+                "points_for": 17,
+                "points_against": 27,
+                "result": "L"
+              }
+            ]
+          }
+        },
+        "away": {
+          "team": "PHI",
+          "games_used": 11,
+          "offense_epa_rating": -0.0536,
+          "defense_epa_rating": 0.0213,
+          "offense_rank": 27,
+          "defense_rank": 24,
+          "ranked_teams": 32,
+          "recent_form": {
+            "games": 5,
+            "wins": 2,
+            "avg_points_for": 20.0,
+            "avg_points_against": 27.6,
+            "avg_margin": -7.6,
+            "results": [
+              {
+                "week": 7,
+                "points_for": 21,
+                "points_against": 38,
+                "result": "L"
+              },
+              {
+                "week": 8,
+                "points_for": 10,
+                "points_against": 27,
+                "result": "L"
+              },
+              {
+                "week": 9,
+                "points_for": 11,
+                "points_against": 19,
+                "result": "L"
+              },
+              {
+                "week": 11,
+                "points_for": 19,
+                "points_against": 16,
+                "result": "W"
+              },
+              {
+                "week": 12,
+                "points_for": 39,
+                "points_against": 38,
+                "result": "W"
+              }
+            ]
+          }
+        },
+        "matchup_metrics": [
+          {
+            "category": "total",
+            "label": "Points / game",
+            "unit": "pts/g",
+            "away_offense": {
+              "rank": 28,
+              "value": 18.73
+            },
+            "home_defense": {
+              "rank": 30,
+              "value": 29.17
+            },
+            "home_offense": {
+              "rank": 30,
+              "value": 17.33
+            },
+            "away_defense": {
+              "rank": 22,
+              "value": 25.0
+            }
+          },
+          {
+            "category": "total",
+            "label": "Yards / play",
+            "unit": "yds/play",
+            "away_offense": {
+              "rank": 32,
+              "value": 4.53
+            },
+            "home_defense": {
+              "rank": 25,
+              "value": 5.67
+            },
+            "home_offense": {
+              "rank": 30,
+              "value": 4.67
+            },
+            "away_defense": {
+              "rank": 15,
+              "value": 5.31
+            }
+          },
+          {
+            "category": "epa",
+            "label": "EPA / play",
+            "unit": "EPA/play",
+            "away_offense": {
+              "rank": 29,
+              "value": -0.09
+            },
+            "home_defense": {
+              "rank": 30,
+              "value": 0.1
+            },
+            "home_offense": {
+              "rank": 26,
+              "value": -0.06
+            },
+            "away_defense": {
+              "rank": 28,
+              "value": 0.07
+            }
+          },
+          {
+            "category": "epa",
+            "label": "EPA / pass",
+            "unit": "EPA/pass",
+            "away_offense": {
+              "rank": 27,
+              "value": -0.1
+            },
+            "home_defense": {
+              "rank": 31,
+              "value": 0.21
+            },
+            "home_offense": {
+              "rank": 24,
+              "value": -0.08
+            },
+            "away_defense": {
+              "rank": 25,
+              "value": 0.09
+            }
+          },
+          {
+            "category": "epa",
+            "label": "EPA / rush",
+            "unit": "EPA/rush",
+            "away_offense": {
+              "rank": 26,
+              "value": -0.07
+            },
+            "home_defense": {
+              "rank": 12,
+              "value": -0.01
+            },
+            "home_offense": {
+              "rank": 23,
+              "value": -0.04
+            },
+            "away_defense": {
+              "rank": 30,
+              "value": 0.04
+            }
+          },
+          {
+            "category": "negative",
+            "label": "Sacks / game",
+            "unit": "sacks/g",
+            "away_offense": {
+              "rank": 30,
+              "value": 3.45
+            },
+            "home_defense": {
+              "rank": 27,
+              "value": 1.92
+            },
+            "home_offense": {
+              "rank": 21,
+              "value": 2.67
+            },
+            "away_defense": {
+              "rank": 19,
+              "value": 2.18
+            }
+          },
+          {
+            "category": "negative",
+            "label": "Turnovers / game",
+            "unit": "TO/g",
+            "away_offense": {
+              "rank": 10,
+              "value": 0.91
+            },
+            "home_defense": {
+              "rank": 31,
+              "value": 0.75
+            },
+            "home_offense": {
+              "rank": 19,
+              "value": 1.25
+            },
+            "away_defense": {
+              "rank": 32,
+              "value": 0.45
+            }
+          },
+          {
+            "category": "conversion",
+            "label": "3rd down conversion",
+            "unit": "%",
+            "away_offense": {
+              "rank": 27,
+              "value": 35.3
+            },
+            "home_defense": {
+              "rank": 27,
+              "value": 45.6
+            },
+            "home_offense": {
+              "rank": 18,
+              "value": 38.1
+            },
+            "away_defense": {
+              "rank": 19,
+              "value": 40.9
+            }
+          },
+          {
+            "category": "conversion",
+            "label": "4th down conversion",
+            "unit": "%",
+            "away_offense": {
+              "rank": 30,
+              "value": 31.6
+            },
+            "home_defense": {
+              "rank": 14,
+              "value": 50.0
+            },
+            "home_offense": {
+              "rank": 16,
+              "value": 55.6
+            },
+            "away_defense": {
+              "rank": 27,
+              "value": 68.4
+            }
+          },
+          {
+            "category": "conversion",
+            "label": "Red-zone TD rate",
+            "unit": "%",
+            "away_offense": {
+              "rank": 8,
+              "value": 64.0
+            },
+            "home_defense": {
+              "rank": 26,
+              "value": 66.7
+            },
+            "home_offense": {
+              "rank": 27,
+              "value": 50.0
+            },
+            "away_defense": {
+              "rank": 21,
+              "value": 61.5
+            }
+          }
+        ],
+        "estimated_home_advantage_points": 1.5,
+        "scoring_edge_components": {
+          "home_offense_vs_away_defense": -2.67,
+          "away_offense_vs_home_defense": -0.02,
+          "home_field_points": 1.5,
+          "home_qb_adjustment_points": 0.0,
+          "away_qb_adjustment_points": 0.0
+        },
+        "method": "Recency-weighted, opponent-adjusted EPA per play with shrinkage; recent form uses last five completed prior games."
+      },
+      "published_at_utc": "2026-12-02T10:21:53.330875+00:00"
+    },
+    {
+      "game_id": "2026_13_MIA_DEN",
+      "season": 2026,
+      "week": 13,
+      "kickoff_utc": "2026-12-06T21:05:00+00:00",
+      "home": "DEN",
+      "away": "MIA",
+      "projected_home_score": 21.9,
+      "projected_away_score": 17.1,
+      "projected_margin_home": 4.81,
+      "projected_total": 38.97,
+      "predicted_winner": "DEN",
+      "injury_adjustments": {
+        "DEN": {
+          "points": 0.0,
+          "status": "insufficient_verified_replacement_data",
+          "players": [],
+          "reported_out": 2,
+          "unmodeled_injuries": [
+            {
+              "player": "Sai'vion Jones",
+              "position": "DE",
+              "status": "Injured Reserve"
+            },
+            {
+              "player": "Caleb Lohner",
+              "position": "TE",
+              "status": "Injured Reserve"
+            }
+          ]
+        },
+        "MIA": {
+          "points": 0.0,
+          "status": "starter_confirmation_required",
+          "players": [],
+          "reported_out": 3,
+          "unmodeled_injuries": [
+            {
+              "player": "Ronnie Harrison Jr.",
+              "position": "LB",
+              "status": "Injured Reserve"
+            },
+            {
+              "player": "Malik Washington",
+              "position": "WR",
+              "status": "Injured Reserve"
+            }
+          ]
+        }
+      },
+      "qb_starter_adjustments": {
+        "DEN": {
+          "points": 0.0,
+          "status": "starter_already_in_team_baseline",
+          "players": [],
+          "confidence": "low"
+        },
+        "MIA": {
+          "points": 0.0,
+          "status": "starter_already_in_team_baseline",
+          "players": [],
+          "confidence": "low"
+        }
+      },
+      "analysis": {
+        "home": {
+          "team": "DEN",
+          "games_used": 11,
+          "offense_epa_rating": -0.0265,
+          "defense_epa_rating": -0.0149,
+          "offense_rank": 24,
+          "defense_rank": 12,
+          "ranked_teams": 32,
+          "recent_form": {
+            "games": 5,
+            "wins": 4,
+            "avg_points_for": 25.4,
+            "avg_points_against": 22.4,
+            "avg_margin": 3.0,
+            "results": [
+              {
+                "week": 7,
+                "points_for": 30,
+                "points_against": 16,
+                "result": "W"
+              },
+              {
+                "week": 8,
+                "points_for": 28,
+                "points_against": 24,
+                "result": "W"
+              },
+              {
+                "week": 9,
+                "points_for": 26,
+                "points_against": 21,
+                "result": "W"
+              },
+              {
+                "week": 11,
+                "points_for": 38,
+                "points_against": 24,
+                "result": "W"
+              },
+              {
+                "week": 12,
+                "points_for": 5,
+                "points_against": 27,
+                "result": "L"
+              }
+            ]
+          }
+        },
+        "away": {
+          "team": "MIA",
+          "games_used": 11,
+          "offense_epa_rating": -0.0777,
+          "defense_epa_rating": 0.0073,
+          "offense_rank": 30,
+          "defense_rank": 18,
+          "ranked_teams": 32,
+          "recent_form": {
+            "games": 5,
+            "wins": 0,
+            "avg_points_for": 14.2,
+            "avg_points_against": 23.2,
+            "avg_margin": -9.0,
+            "results": [
+              {
+                "week": 8,
+                "points_for": 19,
+                "points_against": 24,
+                "result": "L"
+              },
+              {
+                "week": 9,
+                "points_for": 9,
+                "points_against": 19,
+                "result": "L"
+              },
+              {
+                "week": 10,
+                "points_for": 22,
+                "points_against": 24,
+                "result": "L"
+              },
+              {
+                "week": 11,
+                "points_for": 9,
+                "points_against": 26,
+                "result": "L"
+              },
+              {
+                "week": 12,
+                "points_for": 12,
+                "points_against": 23,
+                "result": "L"
+              }
+            ]
+          }
+        },
+        "matchup_metrics": [
+          {
+            "category": "total",
+            "label": "Points / game",
+            "unit": "pts/g",
+            "away_offense": {
+              "rank": 32,
+              "value": 15.36
+            },
+            "home_defense": {
+              "rank": 12,
+              "value": 21.55
+            },
+            "home_offense": {
+              "rank": 19,
+              "value": 21.91
+            },
+            "away_defense": {
+              "rank": 21,
+              "value": 24.82
+            }
+          },
+          {
+            "category": "total",
+            "label": "Yards / play",
+            "unit": "yds/play",
+            "away_offense": {
+              "rank": 26,
+              "value": 4.76
+            },
+            "home_defense": {
+              "rank": 13,
+              "value": 5.3
+            },
+            "home_offense": {
+              "rank": 29,
+              "value": 4.7
+            },
+            "away_defense": {
+              "rank": 26,
+              "value": 5.71
+            }
+          },
+          {
+            "category": "epa",
+            "label": "EPA / play",
+            "unit": "EPA/play",
+            "away_offense": {
+              "rank": 30,
+              "value": -0.09
+            },
+            "home_defense": {
+              "rank": 15,
+              "value": -0.01
+            },
+            "home_offense": {
+              "rank": 20,
+              "value": -0.03
+            },
+            "away_defense": {
+              "rank": 26,
+              "value": 0.06
+            }
+          },
+          {
+            "category": "epa",
+            "label": "EPA / pass",
+            "unit": "EPA/pass",
+            "away_offense": {
+              "rank": 28,
+              "value": -0.15
+            },
+            "home_defense": {
+              "rank": 14,
+              "value": -0.01
+            },
+            "home_offense": {
+              "rank": 22,
+              "value": -0.03
+            },
+            "away_defense": {
+              "rank": 28,
+              "value": 0.14
+            }
+          },
+          {
+            "category": "epa",
+            "label": "EPA / rush",
+            "unit": "EPA/rush",
+            "away_offense": {
+              "rank": 19,
+              "value": -0.03
+            },
+            "home_defense": {
+              "rank": 17,
+              "value": 0.0
+            },
+            "home_offense": {
+              "rank": 18,
+              "value": -0.02
+            },
+            "away_defense": {
+              "rank": 10,
+              "value": -0.03
+            }
+          },
+          {
+            "category": "negative",
+            "label": "Sacks / game",
+            "unit": "sacks/g",
+            "away_offense": {
+              "rank": 28,
+              "value": 3.09
+            },
+            "home_defense": {
+              "rank": 7,
+              "value": 2.91
+            },
+            "home_offense": {
+              "rank": 3,
+              "value": 1.36
+            },
+            "away_defense": {
+              "rank": 32,
+              "value": 1.64
+            }
+          },
+          {
+            "category": "negative",
+            "label": "Turnovers / game",
+            "unit": "TO/g",
+            "away_offense": {
+              "rank": 20,
+              "value": 1.27
+            },
+            "home_defense": {
+              "rank": 15,
+              "value": 1.27
+            },
+            "home_offense": {
+              "rank": 11,
+              "value": 0.91
+            },
+            "away_defense": {
+              "rank": 22,
+              "value": 1.09
+            }
+          },
+          {
+            "category": "conversion",
+            "label": "3rd down conversion",
+            "unit": "%",
+            "away_offense": {
+              "rank": 28,
+              "value": 35.3
+            },
+            "home_defense": {
+              "rank": 22,
+              "value": 43.5
+            },
+            "home_offense": {
+              "rank": 30,
+              "value": 34.8
+            },
+            "away_defense": {
+              "rank": 28,
+              "value": 45.9
+            }
+          },
+          {
+            "category": "conversion",
+            "label": "4th down conversion",
+            "unit": "%",
+            "away_offense": {
+              "rank": 24,
+              "value": 45.0
+            },
+            "home_defense": {
+              "rank": 20,
+              "value": 55.6
+            },
+            "home_offense": {
+              "rank": 12,
+              "value": 62.5
+            },
+            "away_defense": {
+              "rank": 32,
+              "value": 85.7
+            }
+          },
+          {
+            "category": "conversion",
+            "label": "Red-zone TD rate",
+            "unit": "%",
+            "away_offense": {
+              "rank": 29,
+              "value": 48.0
+            },
+            "home_defense": {
+              "rank": 9,
+              "value": 51.5
+            },
+            "home_offense": {
+              "rank": 7,
+              "value": 65.6
+            },
+            "away_defense": {
+              "rank": 14,
+              "value": 57.1
+            }
+          }
+        ],
+        "estimated_home_advantage_points": 1.5,
+        "scoring_edge_components": {
+          "home_offense_vs_away_defense": -0.86,
+          "away_offense_vs_home_defense": -4.17,
+          "home_field_points": 1.5,
+          "home_qb_adjustment_points": 0.0,
+          "away_qb_adjustment_points": 0.0
+        },
+        "method": "Recency-weighted, opponent-adjusted EPA per play with shrinkage; recent form uses last five completed prior games."
+      },
+      "published_at_utc": "2026-12-02T10:21:53.330875+00:00"
+    },
+    {
+      "game_id": "2026_13_CAR_MIN",
+      "season": 2026,
+      "week": 13,
+      "kickoff_utc": "2026-12-06T21:25:00+00:00",
+      "home": "MIN",
+      "away": "CAR",
+      "projected_home_score": 20.6,
+      "projected_away_score": 21.8,
+      "projected_margin_home": -1.14,
+      "projected_total": 42.4,
+      "predicted_winner": "CAR",
+      "injury_adjustments": {
+        "MIN": {
+          "points": 0.0,
+          "status": "no_confirmed_out_in_feed",
+          "players": [],
+          "reported_out": 0,
+          "unmodeled_injuries": []
+        },
+        "CAR": {
+          "points": 0.0,
+          "status": "insufficient_verified_replacement_data",
+          "players": [],
+          "reported_out": 2,
+          "unmodeled_injuries": [
+            {
+              "player": "Jaycee Horn",
+              "position": "CB",
+              "status": "Injured Reserve"
+            },
+            {
+              "player": "Jonathon Brooks",
+              "position": "RB",
+              "status": "Injured Reserve"
+            }
+          ]
+        }
+      },
+      "qb_starter_adjustments": {
+        "MIN": {
+          "points": 0.0,
+          "status": "starter_already_in_team_baseline",
+          "players": [],
+          "confidence": "low"
+        },
+        "CAR": {
+          "points": 0.0,
+          "status": "starter_already_in_team_baseline",
+          "players": [],
+          "confidence": "low"
+        }
+      },
+      "analysis": {
+        "home": {
+          "team": "MIN",
+          "games_used": 11,
+          "offense_epa_rating": -0.0562,
+          "defense_epa_rating": -0.0267,
+          "offense_rank": 28,
+          "defense_rank": 8,
+          "ranked_teams": 32,
+          "recent_form": {
+            "games": 5,
+            "wins": 2,
+            "avg_points_for": 17.8,
+            "avg_points_against": 20.2,
+            "avg_margin": -2.4,
+            "results": [
+              {
+                "week": 8,
+                "points_for": 15,
+                "points_against": 19,
+                "result": "L"
+              },
+              {
+                "week": 9,
+                "points_for": 6,
+                "points_against": 23,
+                "result": "L"
+              },
+              {
+                "week": 10,
+                "points_for": 30,
+                "points_against": 10,
+                "result": "W"
+              },
+              {
+                "week": 11,
+                "points_for": 10,
+                "points_against": 35,
+                "result": "L"
+              },
+              {
+                "week": 12,
+                "points_for": 28,
+                "points_against": 14,
+                "result": "W"
+              }
+            ]
+          }
+        },
+        "away": {
+          "team": "CAR",
+          "games_used": 11,
+          "offense_epa_rating": 0.0383,
+          "defense_epa_rating": 0.0092,
+          "offense_rank": 8,
+          "defense_rank": 19,
+          "ranked_teams": 32,
+          "recent_form": {
+            "games": 5,
+            "wins": 3,
+            "avg_points_for": 26.6,
+            "avg_points_against": 24.6,
+            "avg_margin": 2.0,
+            "results": [
+              {
+                "week": 8,
+                "points_for": 19,
+                "points_against": 27,
+                "result": "L"
+              },
+              {
+                "week": 9,
+                "points_for": 21,
+                "points_against": 26,
+                "result": "L"
+              },
+              {
+                "week": 10,
+                "points_for": 20,
+                "points_against": 17,
+                "result": "W"
+              },
+              {
+                "week": 11,
+                "points_for": 35,
+                "points_against": 33,
+                "result": "W"
+              },
+              {
+                "week": 12,
+                "points_for": 38,
+                "points_against": 20,
+                "result": "W"
+              }
+            ]
+          }
+        },
+        "matchup_metrics": [
+          {
+            "category": "total",
+            "label": "Points / game",
+            "unit": "pts/g",
+            "away_offense": {
+              "rank": 8,
+              "value": 26.55
+            },
+            "home_defense": {
+              "rank": 1,
+              "value": 15.91
+            },
+            "home_offense": {
+              "rank": 27,
+              "value": 19.45
+            },
+            "away_defense": {
+              "rank": 25,
+              "value": 26.27
+            }
+          },
+          {
+            "category": "total",
+            "label": "Yards / play",
+            "unit": "yds/play",
+            "away_offense": {
+              "rank": 11,
+              "value": 5.7
+            },
+            "home_defense": {
+              "rank": 3,
+              "value": 4.89
+            },
+            "home_offense": {
+              "rank": 25,
+              "value": 4.9
+            },
+            "away_defense": {
+              "rank": 19,
+              "value": 5.42
+            }
+          },
+          {
+            "category": "epa",
+            "label": "EPA / play",
+            "unit": "EPA/play",
+            "away_offense": {
+              "rank": 9,
+              "value": 0.05
+            },
+            "home_defense": {
+              "rank": 4,
+              "value": -0.08
+            },
+            "home_offense": {
+              "rank": 28,
+              "value": -0.08
+            },
+            "away_defense": {
+              "rank": 18,
+              "value": 0.02
+            }
+          },
+          {
+            "category": "epa",
+            "label": "EPA / pass",
+            "unit": "EPA/pass",
+            "away_offense": {
+              "rank": 13,
+              "value": 0.05
+            },
+            "home_defense": {
+              "rank": 3,
+              "value": -0.11
+            },
+            "home_offense": {
+              "rank": 26,
+              "value": -0.1
+            },
+            "away_defense": {
+              "rank": 17,
+              "value": 0.01
+            }
+          },
+          {
+            "category": "epa",
+            "label": "EPA / rush",
+            "unit": "EPA/rush",
+            "away_offense": {
+              "rank": 7,
+              "value": 0.06
+            },
+            "home_defense": {
+              "rank": 8,
+              "value": -0.03
+            },
+            "home_offense": {
+              "rank": 24,
+              "value": -0.06
+            },
+            "away_defense": {
+              "rank": 26,
+              "value": 0.03
+            }
+          },
+          {
+            "category": "negative",
+            "label": "Sacks / game",
+            "unit": "sacks/g",
+            "away_offense": {
+              "rank": 27,
+              "value": 3.09
+            },
+            "home_defense": {
+              "rank": 1,
+              "value": 3.73
+            },
+            "home_offense": {
+              "rank": 20,
+              "value": 2.55
+            },
+            "away_defense": {
+              "rank": 21,
+              "value": 2.09
+            }
+          },
+          {
+            "category": "negative",
+            "label": "Turnovers / game",
+            "unit": "TO/g",
+            "away_offense": {
+              "rank": 13,
+              "value": 1.0
+            },
+            "home_defense": {
+              "rank": 3,
+              "value": 1.73
+            },
+            "home_offense": {
+              "rank": 17,
+              "value": 1.09
+            },
+            "away_defense": {
+              "rank": 6,
+              "value": 1.45
+            }
+          },
+          {
+            "category": "conversion",
+            "label": "3rd down conversion",
+            "unit": "%",
+            "away_offense": {
+              "rank": 21,
+              "value": 37.3
+            },
+            "home_defense": {
+              "rank": 5,
+              "value": 33.8
+            },
+            "home_offense": {
+              "rank": 16,
+              "value": 39.2
+            },
+            "away_defense": {
+              "rank": 30,
+              "value": 46.9
+            }
+          },
+          {
+            "category": "conversion",
+            "label": "4th down conversion",
+            "unit": "%",
+            "away_offense": {
+              "rank": 17,
+              "value": 54.5
+            },
+            "home_defense": {
+              "rank": 18,
+              "value": 52.9
+            },
+            "home_offense": {
+              "rank": 21,
+              "value": 50.0
+            },
+            "away_defense": {
+              "rank": 17,
+              "value": 52.6
+            }
+          },
+          {
+            "category": "conversion",
+            "label": "Red-zone TD rate",
+            "unit": "%",
+            "away_offense": {
+              "rank": 4,
+              "value": 65.9
+            },
+            "home_defense": {
+              "rank": 3,
+              "value": 42.3
+            },
+            "home_offense": {
+              "rank": 21,
+              "value": 53.3
+            },
+            "away_defense": {
+              "rank": 32,
+              "value": 75.0
+            }
+          }
+        ],
+        "estimated_home_advantage_points": 1.5,
+        "scoring_edge_components": {
+          "home_offense_vs_away_defense": -2.12,
+          "away_offense_vs_home_defense": 0.52,
+          "home_field_points": 1.5,
+          "home_qb_adjustment_points": 0.0,
+          "away_qb_adjustment_points": 0.0
+        },
+        "method": "Recency-weighted, opponent-adjusted EPA per play with shrinkage; recent form uses last five completed prior games."
+      },
+      "published_at_utc": "2026-12-02T10:21:53.330875+00:00"
+    },
+    {
+      "game_id": "2026_13_BUF_NE",
+      "season": 2026,
+      "week": 13,
+      "kickoff_utc": "2026-12-06T21:25:00+00:00",
+      "home": "NE",
+      "away": "BUF",
+      "projected_home_score": 20.3,
+      "projected_away_score": 23.7,
+      "projected_margin_home": -3.3,
+      "projected_total": 44.0,
+      "predicted_winner": "BUF",
+      "injury_adjustments": {
+        "NE": {
+          "points": 0.0,
+          "status": "starter_confirmation_required",
+          "players": [],
+          "reported_out": 3,
+          "unmodeled_injuries": [
+            {
+              "player": "A.J. Brown",
+              "position": "WR",
+              "status": "Injured Reserve"
+            },
+            {
+              "player": "Romeo Doubs",
+              "position": "WR",
+              "status": "Injured Reserve"
+            }
+          ]
+        },
+        "BUF": {
+          "points": 0.0,
+          "status": "no_confirmed_out_in_feed",
+          "players": [],
+          "reported_out": 0,
+          "unmodeled_injuries": []
+        }
+      },
+      "qb_starter_adjustments": {
+        "NE": {
+          "points": 0.0,
+          "status": "starter_already_in_team_baseline",
+          "players": [],
+          "confidence": "low"
+        },
+        "BUF": {
+          "points": 0.0,
+          "status": "starter_already_in_team_baseline",
+          "players": [],
+          "confidence": "low"
+        }
+      },
+      "analysis": {
+        "home": {
+          "team": "NE",
+          "games_used": 11,
+          "offense_epa_rating": 0.0224,
+          "defense_epa_rating": 0.0121,
+          "offense_rank": 11,
+          "defense_rank": 21,
+          "ranked_teams": 32,
+          "recent_form": {
+            "games": 5,
+            "wins": 2,
+            "avg_points_for": 24.0,
+            "avg_points_against": 27.8,
+            "avg_margin": -3.8,
+            "results": [
+              {
+                "week": 7,
+                "points_for": 24,
+                "points_against": 30,
+                "result": "L"
+              },
+              {
+                "week": 8,
+                "points_for": 24,
+                "points_against": 19,
+                "result": "W"
+              },
+              {
+                "week": 9,
+                "points_for": 27,
+                "points_against": 45,
+                "result": "L"
+              },
+              {
+                "week": 10,
+                "points_for": 10,
+                "points_against": 35,
+                "result": "L"
+              },
+              {
+                "week": 12,
+                "points_for": 35,
+                "points_against": 10,
+                "result": "W"
+              }
+            ]
+          }
+        },
+        "away": {
+          "team": "BUF",
+          "games_used": 11,
+          "offense_epa_rating": 0.0413,
+          "defense_epa_rating": -0.0757,
+          "offense_rank": 7,
+          "defense_rank": 2,
+          "ranked_teams": 32,
+          "recent_form": {
+            "games": 5,
+            "wins": 5,
+            "avg_points_for": 25.8,
+            "avg_points_against": 9.4,
+            "avg_margin": 16.4,
+            "results": [
+              {
+                "week": 8,
+                "points_for": 36,
+                "points_against": 10,
+                "result": "W"
+              },
+              {
+                "week": 9,
+                "points_for": 23,
+                "points_against": 6,
+                "result": "W"
+              },
+              {
+                "week": 10,
+                "points_for": 31,
+                "points_against": 12,
+                "result": "W"
+              },
+              {
+                "week": 11,
+                "points_for": 26,
+                "points_against": 9,
+                "result": "W"
+              },
+              {
+                "week": 12,
+                "points_for": 13,
+                "points_against": 10,
+                "result": "W"
+              }
+            ]
+          }
+        },
+        "matchup_metrics": [
+          {
+            "category": "total",
+            "label": "Points / game",
+            "unit": "pts/g",
+            "away_offense": {
+              "rank": 3,
+              "value": 29.64
+            },
+            "home_defense": {
+              "rank": 17,
+              "value": 22.91
+            },
+            "home_offense": {
+              "rank": 14,
+              "value": 23.27
+            },
+            "away_defense": {
+              "rank": 7,
+              "value": 19.82
+            }
+          },
+          {
+            "category": "total",
+            "label": "Yards / play",
+            "unit": "yds/play",
+            "away_offense": {
+              "rank": 6,
+              "value": 5.94
+            },
+            "home_defense": {
+              "rank": 23,
+              "value": 5.64
+            },
+            "home_offense": {
+              "rank": 7,
+              "value": 5.83
+            },
+            "away_defense": {
+              "rank": 8,
+              "value": 5.1
+            }
+          },
+          {
+            "category": "epa",
+            "label": "EPA / play",
+            "unit": "EPA/play",
+            "away_offense": {
+              "rank": 7,
+              "value": 0.11
+            },
+            "home_defense": {
+              "rank": 19,
+              "value": 0.03
+            },
+            "home_offense": {
+              "rank": 12,
+              "value": 0.03
+            },
+            "away_defense": {
+              "rank": 9,
+              "value": -0.03
+            }
+          },
+          {
+            "category": "epa",
+            "label": "EPA / pass",
+            "unit": "EPA/pass",
+            "away_offense": {
+              "rank": 8,
+              "value": 0.09
+            },
+            "home_defense": {
+              "rank": 23,
+              "value": 0.07
+            },
+            "home_offense": {
+              "rank": 12,
+              "value": 0.05
+            },
+            "away_defense": {
+              "rank": 10,
+              "value": -0.04
+            }
+          },
+          {
+            "category": "epa",
+            "label": "EPA / rush",
+            "unit": "EPA/rush",
+            "away_offense": {
+              "rank": 1,
+              "value": 0.12
+            },
+            "home_defense": {
+              "rank": 7,
+              "value": -0.04
+            },
+            "home_offense": {
+              "rank": 15,
+              "value": 0.01
+            },
+            "away_defense": {
+              "rank": 15,
+              "value": -0.01
+            }
+          },
+          {
+            "category": "negative",
+            "label": "Sacks / game",
+            "unit": "sacks/g",
+            "away_offense": {
+              "rank": 11,
+              "value": 2.09
+            },
+            "home_defense": {
+              "rank": 13,
+              "value": 2.64
+            },
+            "home_offense": {
+              "rank": 19,
+              "value": 2.45
+            },
+            "away_defense": {
+              "rank": 18,
+              "value": 2.18
+            }
+          },
+          {
+            "category": "negative",
+            "label": "Turnovers / game",
+            "unit": "TO/g",
+            "away_offense": {
+              "rank": 25,
+              "value": 1.55
+            },
+            "home_defense": {
+              "rank": 16,
+              "value": 1.18
+            },
+            "home_offense": {
+              "rank": 30,
+              "value": 1.91
+            },
+            "away_defense": {
+              "rank": 10,
+              "value": 1.36
+            }
+          },
+          {
+            "category": "conversion",
+            "label": "3rd down conversion",
+            "unit": "%",
+            "away_offense": {
+              "rank": 4,
+              "value": 46.3
+            },
+            "home_defense": {
+              "rank": 12,
+              "value": 38.2
+            },
+            "home_offense": {
+              "rank": 10,
+              "value": 42.2
+            },
+            "away_defense": {
+              "rank": 3,
+              "value": 33.3
+            }
+          },
+          {
+            "category": "conversion",
+            "label": "4th down conversion",
+            "unit": "%",
+            "away_offense": {
+              "rank": 1,
+              "value": 86.7
+            },
+            "home_defense": {
+              "rank": 10,
+              "value": 50.0
+            },
+            "home_offense": {
+              "rank": 3,
+              "value": 76.9
+            },
+            "away_defense": {
+              "rank": 24,
+              "value": 63.2
+            }
+          },
+          {
+            "category": "conversion",
+            "label": "Red-zone TD rate",
+            "unit": "%",
+            "away_offense": {
+              "rank": 12,
+              "value": 60.0
+            },
+            "home_defense": {
+              "rank": 6,
+              "value": 50.0
+            },
+            "home_offense": {
+              "rank": 11,
+              "value": 60.6
+            },
+            "away_defense": {
+              "rank": 12,
+              "value": 55.6
+            }
+          }
+        ],
+        "estimated_home_advantage_points": 1.5,
+        "scoring_edge_components": {
+          "home_offense_vs_away_defense": -2.4,
+          "away_offense_vs_home_defense": 2.4,
+          "home_field_points": 1.5,
+          "home_qb_adjustment_points": 0.0,
+          "away_qb_adjustment_points": 0.0
+        },
+        "method": "Recency-weighted, opponent-adjusted EPA per play with shrinkage; recent form uses last five completed prior games."
+      },
+      "published_at_utc": "2026-12-02T10:21:53.330875+00:00"
+    },
+    {
+      "game_id": "2026_13_HOU_PIT",
+      "season": 2026,
+      "week": 13,
+      "kickoff_utc": "2026-12-07T01:20:00+00:00",
+      "home": "PIT",
+      "away": "HOU",
+      "projected_home_score": 21.3,
+      "projected_away_score": 20.9,
+      "projected_margin_home": 0.38,
+      "projected_total": 42.17,
+      "predicted_winner": "PIT",
+      "injury_adjustments": {
+        "PIT": {
+          "points": 0.0,
+          "status": "insufficient_verified_replacement_data",
+          "players": [],
+          "reported_out": 1,
+          "unmodeled_injuries": [
+            {
+              "player": "Derrick Harmon",
+              "position": "DT",
+              "status": "Injured Reserve"
+            }
+          ]
+        },
+        "HOU": {
+          "points": 0.0,
+          "status": "insufficient_verified_replacement_data",
+          "players": [],
+          "reported_out": 1,
+          "unmodeled_injuries": [
+            {
+              "player": "Azeez Al-Shaair",
+              "position": "LB",
+              "status": "Injured Reserve"
+            }
+          ]
+        }
+      },
+      "qb_starter_adjustments": {
+        "PIT": {
+          "points": 0.0,
+          "status": "incoming_starter_insufficient_prior_games",
+          "players": [],
+          "confidence": "low"
+        },
+        "HOU": {
+          "points": 0.0,
+          "status": "starter_already_in_team_baseline",
+          "players": [],
+          "confidence": "low"
+        }
+      },
+      "analysis": {
+        "home": {
+          "team": "PIT",
+          "games_used": 11,
+          "offense_epa_rating": -0.0186,
+          "defense_epa_rating": -0.0395,
+          "offense_rank": 20,
+          "defense_rank": 6,
+          "ranked_teams": 32,
+          "recent_form": {
+            "games": 5,
+            "wins": 3,
+            "avg_points_for": 20.8,
+            "avg_points_against": 15.6,
+            "avg_margin": 5.2,
+            "results": [
+              {
+                "week": 7,
+                "points_for": 16,
+                "points_against": 10,
+                "result": "W"
+              },
+              {
+                "week": 8,
+                "points_for": 27,
+                "points_against": 6,
+                "result": "W"
+              },
+              {
+                "week": 10,
+                "points_for": 18,
+                "points_against": 38,
+                "result": "L"
+              },
+              {
+                "week": 11,
+                "points_for": 16,
+                "points_against": 19,
+                "result": "L"
+              },
+              {
+                "week": 12,
+                "points_for": 27,
+                "points_against": 5,
+                "result": "W"
+              }
+            ]
+          }
+        },
+        "away": {
+          "team": "HOU",
+          "games_used": 11,
+          "offense_epa_rating": 0.0316,
+          "defense_epa_rating": -0.0141,
+          "offense_rank": 10,
+          "defense_rank": 13,
+          "ranked_teams": 32,
+          "recent_form": {
+            "games": 5,
+            "wins": 3,
+            "avg_points_for": 28.2,
+            "avg_points_against": 20.4,
+            "avg_margin": 7.8,
+            "results": [
+              {
+                "week": 7,
+                "points_for": 21,
+                "points_against": 27,
+                "result": "L"
+              },
+              {
+                "week": 9,
+                "points_for": 44,
+                "points_against": 22,
+                "result": "W"
+              },
+              {
+                "week": 10,
+                "points_for": 24,
+                "points_against": 27,
+                "result": "L"
+              },
+              {
+                "week": 11,
+                "points_for": 26,
+                "points_against": 3,
+                "result": "W"
+              },
+              {
+                "week": 12,
+                "points_for": 26,
+                "points_against": 23,
+                "result": "W"
+              }
+            ]
+          }
+        },
+        "matchup_metrics": [
+          {
+            "category": "total",
+            "label": "Points / game",
+            "unit": "pts/g",
+            "away_offense": {
+              "rank": 9,
+              "value": 25.91
+            },
+            "home_defense": {
+              "rank": 6,
+              "value": 18.73
+            },
+            "home_offense": {
+              "rank": 18,
+              "value": 21.91
+            },
+            "away_defense": {
+              "rank": 14,
+              "value": 22.27
+            }
+          },
+          {
+            "category": "total",
+            "label": "Yards / play",
+            "unit": "yds/play",
+            "away_offense": {
+              "rank": 12,
+              "value": 5.63
+            },
+            "home_defense": {
+              "rank": 7,
+              "value": 5.04
+            },
+            "home_offense": {
+              "rank": 23,
+              "value": 5.04
+            },
+            "away_defense": {
+              "rank": 14,
+              "value": 5.3
+            }
+          },
+          {
+            "category": "epa",
+            "label": "EPA / play",
+            "unit": "EPA/play",
+            "away_offense": {
+              "rank": 10,
+              "value": 0.05
+            },
+            "home_defense": {
+              "rank": 6,
+              "value": -0.06
+            },
+            "home_offense": {
+              "rank": 21,
+              "value": -0.03
+            },
+            "away_defense": {
+              "rank": 14,
+              "value": -0.01
+            }
+          },
+          {
+            "category": "epa",
+            "label": "EPA / pass",
+            "unit": "EPA/pass",
+            "away_offense": {
+              "rank": 7,
+              "value": 0.12
+            },
+            "home_defense": {
+              "rank": 7,
+              "value": -0.05
+            },
+            "home_offense": {
+              "rank": 23,
+              "value": -0.07
+            },
+            "away_defense": {
+              "rank": 16,
+              "value": 0.0
+            }
+          },
+          {
+            "category": "epa",
+            "label": "EPA / rush",
+            "unit": "EPA/rush",
+            "away_offense": {
+              "rank": 25,
+              "value": -0.06
+            },
+            "home_defense": {
+              "rank": 4,
+              "value": -0.06
+            },
+            "home_offense": {
+              "rank": 10,
+              "value": 0.04
+            },
+            "away_defense": {
+              "rank": 9,
+              "value": -0.03
+            }
+          },
+          {
+            "category": "negative",
+            "label": "Sacks / game",
+            "unit": "sacks/g",
+            "away_offense": {
+              "rank": 17,
+              "value": 2.36
+            },
+            "home_defense": {
+              "rank": 6,
+              "value": 3.0
+            },
+            "home_offense": {
+              "rank": 24,
+              "value": 2.91
+            },
+            "away_defense": {
+              "rank": 3,
+              "value": 3.18
+            }
+          },
+          {
+            "category": "negative",
+            "label": "Turnovers / game",
+            "unit": "TO/g",
+            "away_offense": {
+              "rank": 1,
+              "value": 0.55
+            },
+            "home_defense": {
+              "rank": 11,
+              "value": 1.36
+            },
+            "home_offense": {
+              "rank": 7,
+              "value": 0.82
+            },
+            "away_defense": {
+              "rank": 26,
+              "value": 0.91
+            }
+          },
+          {
+            "category": "conversion",
+            "label": "3rd down conversion",
+            "unit": "%",
+            "away_offense": {
+              "rank": 12,
+              "value": 41.1
+            },
+            "home_defense": {
+              "rank": 7,
+              "value": 34.3
+            },
+            "home_offense": {
+              "rank": 17,
+              "value": 38.6
+            },
+            "away_defense": {
+              "rank": 9,
+              "value": 36.4
+            }
+          },
+          {
+            "category": "conversion",
+            "label": "4th down conversion",
+            "unit": "%",
+            "away_offense": {
+              "rank": 32,
+              "value": 27.3
+            },
+            "home_defense": {
+              "rank": 22,
+              "value": 60.0
+            },
+            "home_offense": {
+              "rank": 9,
+              "value": 63.6
+            },
+            "away_defense": {
+              "rank": 21,
+              "value": 56.2
+            }
+          },
+          {
+            "category": "conversion",
+            "label": "Red-zone TD rate",
+            "unit": "%",
+            "away_offense": {
+              "rank": 14,
+              "value": 59.0
+            },
+            "home_defense": {
+              "rank": 4,
+              "value": 45.8
+            },
+            "home_offense": {
+              "rank": 31,
+              "value": 40.6
+            },
+            "away_defense": {
+              "rank": 13,
+              "value": 56.2
+            }
+          }
+        ],
+        "estimated_home_advantage_points": 1.5,
+        "scoring_edge_components": {
+          "home_offense_vs_away_defense": -1.47,
+          "away_offense_vs_home_defense": -0.35,
+          "home_field_points": 1.5,
+          "home_qb_adjustment_points": 0.0,
+          "away_qb_adjustment_points": 0.0
+        },
+        "method": "Recency-weighted, opponent-adjusted EPA per play with shrinkage; recent form uses last five completed prior games."
+      },
+      "published_at_utc": "2026-12-02T10:21:53.330875+00:00"
+    },
+    {
+      "game_id": "2026_13_DAL_SEA",
+      "season": 2026,
+      "week": 13,
+      "kickoff_utc": "2026-12-08T01:15:00+00:00",
+      "home": "SEA",
+      "away": "DAL",
+      "projected_home_score": 25.3,
+      "projected_away_score": 23.2,
+      "projected_margin_home": 2.17,
+      "projected_total": 48.48,
+      "predicted_winner": "SEA",
+      "injury_adjustments": {
+        "SEA": {
+          "points": 0.0,
+          "status": "starter_confirmation_required",
+          "players": [],
+          "reported_out": 1,
+          "unmodeled_injuries": []
+        },
+        "DAL": {
+          "points": 0.0,
+          "status": "insufficient_verified_replacement_data",
+          "players": [],
+          "reported_out": 1,
+          "unmodeled_injuries": [
+            {
+              "player": "Malachi Lawrence",
+              "position": "LB",
+              "status": "Injured Reserve"
+            }
+          ]
+        }
+      },
+      "qb_starter_adjustments": {
+        "SEA": {
+          "points": 0.0,
+          "status": "starter_already_in_team_baseline",
+          "players": [],
+          "confidence": "low"
+        },
+        "DAL": {
+          "points": 0.0,
+          "status": "starter_already_in_team_baseline",
+          "players": [],
+          "confidence": "low"
+        }
+      },
+      "analysis": {
+        "home": {
+          "team": "SEA",
+          "games_used": 11,
+          "offense_epa_rating": -0.0103,
+          "defense_epa_rating": -0.0491,
+          "offense_rank": 16,
+          "defense_rank": 5,
+          "ranked_teams": 32,
+          "recent_form": {
+            "games": 5,
+            "wins": 3,
+            "avg_points_for": 18.4,
+            "avg_points_against": 14.6,
+            "avg_margin": 3.8,
+            "results": [
+              {
+                "week": 7,
+                "points_for": 20,
+                "points_against": 3,
+                "result": "W"
+              },
+              {
+                "week": 8,
+                "points_for": 17,
+                "points_against": 34,
+                "result": "L"
+              },
+              {
+                "week": 9,
+                "points_for": 17,
+                "points_against": 3,
+                "result": "W"
+              },
+              {
+                "week": 10,
+                "points_for": 21,
+                "points_against": 13,
+                "result": "W"
+              },
+              {
+                "week": 12,
+                "points_for": 17,
+                "points_against": 20,
+                "result": "L"
+              }
+            ]
+          }
+        },
+        "away": {
+          "team": "DAL",
+          "games_used": 12,
+          "offense_epa_rating": 0.0914,
+          "defense_epa_rating": 0.0675,
+          "offense_rank": 2,
+          "defense_rank": 31,
+          "ranked_teams": 32,
+          "recent_form": {
+            "games": 5,
+            "wins": 2,
+            "avg_points_for": 37.2,
+            "avg_points_against": 34.2,
+            "avg_margin": 3.0,
+            "results": [
+              {
+                "week": 8,
+                "points_for": 30,
+                "points_against": 33,
+                "result": "L"
+              },
+              {
+                "week": 9,
+                "points_for": 27,
+                "points_against": 23,
+                "result": "W"
+              },
+              {
+                "week": 10,
+                "points_for": 40,
+                "points_against": 46,
+                "result": "L"
+              },
+              {
+                "week": 11,
+                "points_for": 51,
+                "points_against": 30,
+                "result": "W"
+              },
+              {
+                "week": 12,
+                "points_for": 38,
+                "points_against": 39,
+                "result": "L"
+              }
+            ]
+          }
+        },
+        "matchup_metrics": [
+          {
+            "category": "total",
+            "label": "Points / game",
+            "unit": "pts/g",
+            "away_offense": {
+              "rank": 1,
+              "value": 31.25
+            },
+            "home_defense": {
+              "rank": 4,
+              "value": 17.73
+            },
+            "home_offense": {
+              "rank": 20,
+              "value": 21.82
+            },
+            "away_defense": {
+              "rank": 31,
+              "value": 29.25
+            }
+          },
+          {
+            "category": "total",
+            "label": "Yards / play",
+            "unit": "yds/play",
+            "away_offense": {
+              "rank": 8,
+              "value": 5.79
+            },
+            "home_defense": {
+              "rank": 1,
+              "value": 4.15
+            },
+            "home_offense": {
+              "rank": 18,
+              "value": 5.36
+            },
+            "away_defense": {
+              "rank": 32,
+              "value": 6.24
+            }
+          },
+          {
+            "category": "epa",
+            "label": "EPA / play",
+            "unit": "EPA/play",
+            "away_offense": {
+              "rank": 4,
+              "value": 0.13
+            },
+            "home_defense": {
+              "rank": 5,
+              "value": -0.07
+            },
+            "home_offense": {
+              "rank": 19,
+              "value": -0.02
+            },
+            "away_defense": {
+              "rank": 31,
+              "value": 0.11
+            }
+          },
+          {
+            "category": "epa",
+            "label": "EPA / pass",
+            "unit": "EPA/pass",
+            "away_offense": {
+              "rank": 5,
+              "value": 0.17
+            },
+            "home_defense": {
+              "rank": 6,
+              "value": -0.09
+            },
+            "home_offense": {
+              "rank": 16,
+              "value": 0.04
+            },
+            "away_defense": {
+              "rank": 30,
+              "value": 0.17
+            }
+          },
+          {
+            "category": "epa",
+            "label": "EPA / rush",
+            "unit": "EPA/rush",
+            "away_offense": {
+              "rank": 4,
+              "value": 0.07
+            },
+            "home_defense": {
+              "rank": 5,
+              "value": -0.05
+            },
+            "home_offense": {
+              "rank": 27,
+              "value": -0.09
+            },
+            "away_defense": {
+              "rank": 31,
+              "value": 0.05
+            }
+          },
+          {
+            "category": "negative",
+            "label": "Sacks / game",
+            "unit": "sacks/g",
+            "away_offense": {
+              "rank": 5,
+              "value": 1.5
+            },
+            "home_defense": {
+              "rank": 14,
+              "value": 2.55
+            },
+            "home_offense": {
+              "rank": 22,
+              "value": 2.82
+            },
+            "away_defense": {
+              "rank": 12,
+              "value": 2.67
+            }
+          },
+          {
+            "category": "negative",
+            "label": "Turnovers / game",
+            "unit": "TO/g",
+            "away_offense": {
+              "rank": 12,
+              "value": 0.92
+            },
+            "home_defense": {
+              "rank": 19,
+              "value": 1.09
+            },
+            "home_offense": {
+              "rank": 26,
+              "value": 1.64
+            },
+            "away_defense": {
+              "rank": 28,
+              "value": 0.83
+            }
+          },
+          {
+            "category": "conversion",
+            "label": "3rd down conversion",
+            "unit": "%",
+            "away_offense": {
+              "rank": 3,
+              "value": 47.7
+            },
+            "home_defense": {
+              "rank": 8,
+              "value": 35.5
+            },
+            "home_offense": {
+              "rank": 13,
+              "value": 41.0
+            },
+            "away_defense": {
+              "rank": 32,
+              "value": 47.9
+            }
+          },
+          {
+            "category": "conversion",
+            "label": "4th down conversion",
+            "unit": "%",
+            "away_offense": {
+              "rank": 10,
+              "value": 63.2
+            },
+            "home_defense": {
+              "rank": 31,
+              "value": 85.7
+            },
+            "home_offense": {
+              "rank": 22,
+              "value": 45.5
+            },
+            "away_defense": {
+              "rank": 16,
+              "value": 50.0
+            }
+          },
+          {
+            "category": "conversion",
+            "label": "Red-zone TD rate",
+            "unit": "%",
+            "away_offense": {
+              "rank": 2,
+              "value": 76.0
+            },
+            "home_defense": {
+              "rank": 27,
+              "value": 69.2
+            },
+            "home_offense": {
+              "rank": 23,
+              "value": 53.1
+            },
+            "away_defense": {
+              "rank": 22,
+              "value": 63.0
+            }
+          }
+        ],
+        "estimated_home_advantage_points": 1.5,
+        "scoring_edge_components": {
+          "home_offense_vs_away_defense": 2.58,
+          "away_offense_vs_home_defense": 1.9,
+          "home_field_points": 1.5,
+          "home_qb_adjustment_points": 0.0,
+          "away_qb_adjustment_points": 0.0
+        },
+        "method": "Recency-weighted, opponent-adjusted EPA per play with shrinkage; recent form uses last five completed prior games."
+      },
+      "published_at_utc": "2026-12-02T10:21:53.330875+00:00"
     }
   ]
 }
