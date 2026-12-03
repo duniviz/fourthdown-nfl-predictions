@@ -253,6 +253,7 @@ def run(now=None):
         candidates.append({'game_id':gid,'player_id':pid,'market':market,
             'predictions':{n:round(max(0,v) if market!='game_margin_home' else v,3) for n,v in values.items()},
             'generated_at_utc':now.isoformat(),'kickoff_utc':kick.isoformat(),
+            **({'source_forecast_at_utc':live_time.isoformat()} if pid=='GAME' else {}),
             'model_version':versions.get(market,'same-refresh-v1'),
             'training_archive_sha256':yard_coverage.get('archive_sha256') if market in YARDS else None})
     for gid,g in games_by_id.items():

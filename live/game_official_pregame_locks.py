@@ -1,7 +1,7 @@
 """Freeze one official game forecast and DK quote from pre-kickoff observations.
 
-A qualifying official pair must be observed within 90 minutes before the
-30-minute cutoff. Otherwise the active kickoff window saves an early
+An official pair needs a forecast from at most 90 minutes before the
+30-minute cutoff and a fresh verified quote. Otherwise the active window saves an early
 checkpoint and replaces it, once, with the freshest pre-kickoff quote at
 about T-30 (last_available). Games outside that window, and every lock whose
 kickoff has already passed, are left unchanged.
@@ -9,7 +9,8 @@ kickoff has already passed, are left unchanged.
 import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from live.game_pregame_observations import dt
+from live.game_pregame_observations import committed_game_cards, dt
+from tools.weekly_card_comparison import published_game_cards
 from live.pregame_capture_guard import ACTIVE_WINDOW, LOCK_LEAD, LOCK_TOLERANCE, QUOTE_MAX_AGE
 
 ROOT=Path("data")
@@ -34,7 +35,7 @@ def select(records, existing, now):
         # At the T-30 trigger, use the freshest observation captured by
         # this run. A delayed runner can still lock a newer snapshot any time
         # before kickoff; never include a post-kick observation.
-        if not (earliest<=forecast<=now and earliest<=quote<=now and captured<=now):
+        if not (earliest<=forecast<=captured<=now and _fresh(quote,kickoff) and quote<=captured):
             continue
         if row.get("projected_margin_home") is None or row.get("projected_total") is None:
             continue
@@ -43,7 +44,7 @@ def select(records, existing, now):
         key=str(row["game_id"])
         if key in locked:
             continue
-        rank=(min(forecast,quote),max(forecast,quote))
+        rank=(min(forecast,quote),max(forecast,quote),len(row.get('game_ml_card_evidence') or {}))
         if key not in grouped or rank>grouped[key][0]:
             grouped[key]=(rank,row)
     for key,(_,row) in grouped.items():
@@ -66,16 +67,16 @@ def _best_quote(observations, gid, kickoff, cutoff, now):
             continue
         captured=dt(row.get("captured_at_utc"))
         quote=_quote_at(row)
-        if not captured or not quote or captured>now or captured>=kickoff or quote>=kickoff:
+        if not captured or not quote or not quote<=captured<=now<kickoff:
             continue
         eligible.append(row)
     if not eligible:
         return None
-    pre=[row for row in eligible if dt(row["captured_at_utc"])<=cutoff and _quote_at(row)<=cutoff]
+    pre=[row for row in eligible if dt(row["captured_at_utc"])<=cutoff and _fresh(_quote_at(row),kickoff)]
     pool=pre or (eligible if now+LOCK_TOLERANCE>=cutoff else [])
     return max(pool, key=_quote_at)
 
-def freeze(live, observations, old, now):
+def freeze(live, observations, old, now, card_batches=()):
     indexed={r["game_id"]:r for r in old if isinstance(r,dict) and r.get("game_id")}
     final=[r for r in old if isinstance(r,dict) and r.get("lock_status")!="early_pregame"]
     for row in select(observations, final, now):
@@ -127,20 +128,27 @@ def freeze(live, observations, old, now):
         row={k:g.get(k) for k in ("game_id","season","week","home","away","predicted_winner","projected_home_score",
              "projected_away_score","projected_margin_home","projected_total")}
         row.update(kickoff_utc=kickoff.isoformat(),forecast_at_utc=stamp.isoformat(),dk_total=None,dk_home_spread=None,dk_at_utc=None)
+        if isinstance(g.get("game_ml_shadow"),dict):
+            row["game_ml_shadow"]=g["game_ml_shadow"]
+        cards=published_game_cards(g,stamp,now,kickoff,card_batches)
+        if cards:
+            row["game_ml_card_evidence"]=cards
         if quote_fresh and chosen:
-            row.update({k:chosen.get(k) for k in ("dk_total","dk_home_spread","dk_at_utc")})
+            row.update({k:chosen.get(k) for k in ("dk_total","dk_home_spread","dk_at_utc",
+                        "dk_total_observed_at_utc","dk_home_spread_observed_at_utc") if k in chosen})
         row.update(lock_status=status,lock_cutoff_utc=cutoff.isoformat(),captured_at_utc=now.isoformat(),
                    source="published pregame forecast and available verified DK observations")
         if not old_row or any(old_row.get(k)!=v for k,v in row.items() if k!="captured_at_utc"):
             indexed[gid]=row
     return list(indexed.values())
 
-def main():
+def main(card_batches=None):
     now=datetime.now(timezone.utc)
     observations=json.loads(SOURCE.read_text()).get("records",[])
     old=json.loads(OUT.read_text()).get("records",[]) if OUT.exists() else []
     live=json.loads((ROOT/"live-v2.json").read_text())
-    records=freeze(live, observations, old, now)
+    records=freeze(live, observations, old, now,
+                   committed_game_cards() if card_batches is None else card_batches)
     records.sort(key=lambda r:(str(r.get("kickoff_utc")),str(r.get("game_id"))))
     OUT.write_text(json.dumps({"schema_version":1,"records":records},indent=2)+"\n")
     print(f"Official game locks: {len(records)} total; {len(records)-len(old)} new")

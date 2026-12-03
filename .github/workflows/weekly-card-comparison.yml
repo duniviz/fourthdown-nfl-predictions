@@ -3,14 +3,14 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/weekly-card-comparison.yml', 'tools/weekly_card_comparison.py']
+    paths: ['.github/workflows/weekly-card-comparison.yml', 'tools/weekly_card_comparison.py', 'data/ml-card-batch-recovered-week12.json']
   workflow_run:
     workflows: [Publish weekly v2 forecasts, Grade completed NFL game predictions at 11 PM Central, Publish count prop projections]
     types: [completed]
   schedule:
     - cron: '15 5,6,13 * * *'
   pull_request:
-    paths: ['.github/workflows/weekly-card-comparison.yml', 'tools/weekly_card_comparison.py', 'tests/test_weekly_card_comparison.py', 'assets/fd-weekly-h2h.js', 'tests/test_weekly_card_comparison_ui.js', 'tests/test_weekly_h2h_trends.js', 'model-lab.html']
+    paths: ['.github/workflows/weekly-card-comparison.yml', 'tools/weekly_card_comparison.py', 'tests/test_weekly_card_comparison.py', 'assets/fd-weekly-h2h.js', 'tests/test_weekly_card_comparison_ui.js', 'tests/test_weekly_h2h_trends.js', 'model-lab.html', 'live/game_pregame_observations.py', 'live/game_official_pregame_locks.py', 'live/pregame_cycle.py', 'tests/test_game_pregame_observations.py', 'tests/test_game_official_pregame_locks.py', 'data/ml-card-batch-recovered-week12.json']
 permissions:
   contents: write
 concurrency:
@@ -28,7 +28,10 @@ jobs:
         with:
           python-version: '3.12'
       - name: Test saved-pair and outcome safeguards
-        run: python -m unittest discover -s tests -p test_weekly_card_comparison.py -v
+        run: |
+          python -m unittest discover -s tests -p test_weekly_card_comparison.py -v
+          python -m unittest discover -s tests -p test_game_pregame_observations.py -v
+          python -m unittest discover -s tests -p test_game_official_pregame_locks.py -v
       - name: Test weekly scoreboard rendering
         run: |
           node tests/test_weekly_card_comparison_ui.js

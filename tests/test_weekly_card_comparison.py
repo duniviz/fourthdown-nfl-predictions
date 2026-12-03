@@ -16,6 +16,31 @@ class WeeklyCardComparisonTests(unittest.TestCase):
         self.assertEqual(build([self.game],[self.lock],[],[],[],[recovered],[obs])['weeks'],[])
         recovered['published_at_utc']='2026-11-20T00:01:00+00:00';obs['captured_at_utc']=self.kick
         self.assertEqual(build([self.game],[self.lock],[],[],[],[recovered],[obs])['weeks'],[])
+    def test_embedded_card_survives_archive_rotation(self):
+        evidence={**self.batch,'published_at_utc':'2026-11-20T00:01:00+00:00',
+                  'selected':{'model':'ridge','samples':4}}
+        self.lock.update(game_ml_card_evidence={'game_total':evidence},dk_total=44.5,
+                         dk_at_utc='2026-11-20T00:52:00+00:00')
+        report=build([self.game],[self.lock],[],[],[],[])
+        self.assertEqual(report['weeks'][0]['markets'][0]['details'][0]['ml'],45)
+        evidence['source_forecast_at_utc']='2026-11-19T23:45:00+00:00'
+        self.assertEqual(build([self.game],[self.lock],[],[],[],[])['weeks'],[])
+        evidence['source_forecast_at_utc']=self.forecast
+        evidence['kickoff_utc']='2026-11-20T02:15:00+00:00'
+        self.assertEqual(build([self.game],[self.lock],[],[],[],[])['weeks'],[])
+
+    def test_official_match_without_quote_does_not_block_verified_backup(self):
+        evidence={**self.batch,'published_at_utc':'2026-11-20T00:01:00+00:00'}
+        obs={**self.lock,'game_ml_card_evidence':{'game_total':evidence},'dk_total':44.5,
+             'dk_at_utc':'2026-11-20T00:52:00+00:00'}
+        report=build([self.game],[self.lock],[],[],[],[self.batch],[obs])
+        row=report['weeks'][0]['markets'][0]['details'][0]
+        self.assertEqual((row['evidence_source'],row['dk_line']),('recovered_pregame_observation',44.5))
+        obs['dk_total_observed_at_utc']='2026-11-20T00:54:00+00:00'
+        report=build([self.game],[self.lock],[],[],[],[self.batch],[obs])
+        row=report['weeks'][0]['markets'][0]['details'][0]
+        self.assertEqual((row['evidence_source'],row['dk_line']),('official_lock',None))
+
     def test_pick_grading_push_no_pick_and_spread_direction(self):
         self.assertEqual(pick_result('game_margin_home',7,10,-3.5),'hit')
         self.assertEqual(pick_result('game_margin_home',2,10,-3.5),'miss')
