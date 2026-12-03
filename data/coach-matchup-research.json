@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-11-26T01:02:51.675481+00:00",
+  "generated_at_utc": "2026-12-03T18:55:49.042756+00:00",
   "research_only": true,
   "production_changed": false,
   "description": "Ridge scoring research baseline, not live-card forecasts; season holdouts train on earlier seasons only.",
@@ -57,10 +57,10 @@
       "matched_player_rows": 2933
     },
     "2026": {
-      "plays": 28467,
-      "baseline_games": 115,
-      "matched_games": 103,
-      "matched_player_rows": 1379
+      "plays": 31236,
+      "baseline_games": 131,
+      "matched_games": 119,
+      "matched_player_rows": 1596
     }
   },
   "game_results": [
@@ -229,9 +229,9 @@
       "market": "total",
       "variant": "baseline",
       "training_games": 1396,
-      "matched_games": 103,
-      "mae": 10.79,
-      "baseline_mae": 10.79,
+      "matched_games": 119,
+      "mae": 10.9995,
+      "baseline_mae": 10.9995,
       "improvement_pct": 0.0
     },
     {
@@ -239,39 +239,39 @@
       "market": "total",
       "variant": "coach",
       "training_games": 1396,
-      "matched_games": 103,
-      "mae": 10.8099,
-      "baseline_mae": 10.79,
-      "improvement_pct": -0.185
+      "matched_games": 119,
+      "mae": 11.0365,
+      "baseline_mae": 10.9995,
+      "improvement_pct": -0.336
     },
     {
       "season": 2026,
       "market": "total",
       "variant": "defense",
       "training_games": 1396,
-      "matched_games": 103,
-      "mae": 10.774,
-      "baseline_mae": 10.79,
-      "improvement_pct": 0.148
+      "matched_games": 119,
+      "mae": 10.9983,
+      "baseline_mae": 10.9995,
+      "improvement_pct": 0.011
     },
     {
       "season": 2026,
       "market": "total",
       "variant": "combined",
       "training_games": 1396,
-      "matched_games": 103,
-      "mae": 10.8068,
-      "baseline_mae": 10.79,
-      "improvement_pct": -0.157
+      "matched_games": 119,
+      "mae": 11.0406,
+      "baseline_mae": 10.9995,
+      "improvement_pct": -0.373
     },
     {
       "season": 2026,
       "market": "margin",
       "variant": "baseline",
       "training_games": 1396,
-      "matched_games": 103,
-      "mae": 9.8958,
-      "baseline_mae": 9.8958,
+      "matched_games": 119,
+      "mae": 9.8553,
+      "baseline_mae": 9.8553,
       "improvement_pct": 0.0
     },
     {
@@ -279,30 +279,30 @@
       "market": "margin",
       "variant": "coach",
       "training_games": 1396,
-      "matched_games": 103,
-      "mae": 9.9207,
-      "baseline_mae": 9.8958,
-      "improvement_pct": -0.252
+      "matched_games": 119,
+      "mae": 9.8662,
+      "baseline_mae": 9.8553,
+      "improvement_pct": -0.11
     },
     {
       "season": 2026,
       "market": "margin",
       "variant": "defense",
       "training_games": 1396,
-      "matched_games": 103,
-      "mae": 9.9029,
-      "baseline_mae": 9.8958,
-      "improvement_pct": -0.072
+      "matched_games": 119,
+      "mae": 9.8424,
+      "baseline_mae": 9.8553,
+      "improvement_pct": 0.132
     },
     {
       "season": 2026,
       "market": "margin",
       "variant": "combined",
       "training_games": 1396,
-      "matched_games": 103,
-      "mae": 9.8839,
-      "baseline_mae": 9.8958,
-      "improvement_pct": 0.121
+      "matched_games": 119,
+      "mae": 9.8154,
+      "baseline_mae": 9.8553,
+      "improvement_pct": 0.405
     }
   ],
   "player_results": [
@@ -551,9 +551,9 @@
       "market": "passing_yards",
       "variant": "baseline",
       "training_rows": 2451,
-      "matched_rows": 178,
-      "mae": 63.3765,
-      "baseline_mae": 63.3765,
+      "matched_rows": 199,
+      "mae": 63.5808,
+      "baseline_mae": 63.5808,
       "improvement_pct": 0.0
     },
     {
@@ -561,39 +561,39 @@
       "market": "passing_yards",
       "variant": "coach",
       "training_rows": 2451,
-      "matched_rows": 178,
-      "mae": 63.2998,
-      "baseline_mae": 63.3765,
-      "improvement_pct": 0.121
+      "matched_rows": 199,
+      "mae": 63.6161,
+      "baseline_mae": 63.5808,
+      "improvement_pct": -0.056
     },
     {
       "season": 2026,
       "market": "passing_yards",
       "variant": "defense",
       "training_rows": 2451,
-      "matched_rows": 178,
-      "mae": 63.8217,
-      "baseline_mae": 63.3765,
-      "improvement_pct": -0.702
+      "matched_rows": 199,
+      "mae": 63.961,
+      "baseline_mae": 63.5808,
+      "improvement_pct": -0.598
     },
     {
       "season": 2026,
       "market": "passing_yards",
       "variant": "combined",
       "training_rows": 2451,
-      "matched_rows": 178,
-      "mae": 63.6935,
-      "baseline_mae": 63.3765,
-      "improvement_pct": -0.5
+      "matched_rows": 199,
+      "mae": 63.9265,
+      "baseline_mae": 63.5808,
+      "improvement_pct": -0.544
     },
     {
       "season": 2026,
       "market": "rushing_yards",
       "variant": "baseline",
       "training_rows": 5186,
-      "matched_rows": 349,
-      "mae": 24.4843,
-      "baseline_mae": 24.4843,
+      "matched_rows": 409,
+      "mae": 24.556,
+      "baseline_mae": 24.556,
       "improvement_pct": 0.0
     },
     {
@@ -601,39 +601,39 @@
       "market": "rushing_yards",
       "variant": "coach",
       "training_rows": 5186,
-      "matched_rows": 349,
-      "mae": 24.3575,
-      "baseline_mae": 24.4843,
-      "improvement_pct": 0.518
+      "matched_rows": 409,
+      "mae": 24.4545,
+      "baseline_mae": 24.556,
+      "improvement_pct": 0.413
     },
     {
       "season": 2026,
       "market": "rushing_yards",
       "variant": "defense",
       "training_rows": 5186,
-      "matched_rows": 349,
-      "mae": 24.0685,
-      "baseline_mae": 24.4843,
-      "improvement_pct": 1.698
+      "matched_rows": 409,
+      "mae": 24.2189,
+      "baseline_mae": 24.556,
+      "improvement_pct": 1.373
     },
     {
       "season": 2026,
       "market": "rushing_yards",
       "variant": "combined",
       "training_rows": 5186,
-      "matched_rows": 349,
-      "mae": 23.8637,
-      "baseline_mae": 24.4843,
-      "improvement_pct": 2.535
+      "matched_rows": 409,
+      "mae": 24.0574,
+      "baseline_mae": 24.556,
+      "improvement_pct": 2.03
     },
     {
       "season": 2026,
       "market": "receiving_yards",
       "variant": "baseline",
       "training_rows": 12140,
-      "matched_rows": 852,
-      "mae": 24.2566,
-      "baseline_mae": 24.2566,
+      "matched_rows": 988,
+      "mae": 24.166,
+      "baseline_mae": 24.166,
       "improvement_pct": 0.0
     },
     {
@@ -641,30 +641,30 @@
       "market": "receiving_yards",
       "variant": "coach",
       "training_rows": 12140,
-      "matched_rows": 852,
-      "mae": 24.2376,
-      "baseline_mae": 24.2566,
-      "improvement_pct": 0.078
+      "matched_rows": 988,
+      "mae": 24.133,
+      "baseline_mae": 24.166,
+      "improvement_pct": 0.137
     },
     {
       "season": 2026,
       "market": "receiving_yards",
       "variant": "defense",
       "training_rows": 12140,
-      "matched_rows": 852,
-      "mae": 24.3141,
-      "baseline_mae": 24.2566,
-      "improvement_pct": -0.237
+      "matched_rows": 988,
+      "mae": 24.2015,
+      "baseline_mae": 24.166,
+      "improvement_pct": -0.147
     },
     {
       "season": 2026,
       "market": "receiving_yards",
       "variant": "combined",
       "training_rows": 12140,
-      "matched_rows": 852,
-      "mae": 24.2987,
-      "baseline_mae": 24.2566,
-      "improvement_pct": -0.173
+      "matched_rows": 988,
+      "mae": 24.1746,
+      "baseline_mae": 24.166,
+      "improvement_pct": -0.036
     }
   ]
 }
