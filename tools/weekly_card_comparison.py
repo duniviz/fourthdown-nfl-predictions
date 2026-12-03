@@ -43,6 +43,7 @@ def batch_value(batch, incumbent, forecast_at, saved_at, kickoff):
     """Only use the same saved candidate as the captured source feed."""
     generated = stamp(batch.get('generated_at_utc')) if batch else None
     if not generated or not forecast_at or not saved_at or not (forecast_at <= generated <= saved_at < kickoff): return None
+    if batch.get('source_forecast_at_utc') is not None and stamp(batch['source_forecast_at_utc']) != forecast_at: return None
     if batch.get('published_at_utc') is not None:
         published=stamp(batch['published_at_utc'])
         if not published or not (generated<=published<=saved_at): return None
@@ -72,6 +73,44 @@ def saved_batch_value(batches, incumbent, forecast_at, saved_at, kickoff):
     latest=max(t for t,_ in eligible)
     values={value for t,value in eligible if t==latest}
     return next(iter(values)) if len(values)==1 else None
+
+def published_game_cards(game, forecast, captured, kickoff, batches):
+    """Keep only the unambiguous card version already published at this capture."""
+    evidence = {}
+    for market, raw in (game.get('game_ml_shadow') or {}).get('markets', {}).items():
+        if market not in ('game_margin_home', 'game_total'):
+            continue
+        current = number(raw.get('candidate'))
+        if current is None:
+            continue
+        eligible = [(b, batch_value(b, current, forecast, captured, kickoff))
+                    for b in batches if b.get('game_id') == game.get('game_id')
+                    and b.get('player_id') == 'GAME' and b.get('market') == market
+                    and stamp(b.get('kickoff_utc')) == kickoff and b.get('published_at_utc')]
+        eligible = [(b, value) for b, value in eligible if value is not None]
+        if not eligible:
+            continue
+        latest = max(stamp(b['generated_at_utc']) for b, _ in eligible)
+        newest = [(b, value) for b, value in eligible if stamp(b['generated_at_utc']) == latest]
+        if len({value for _, value in newest}) == 1:
+            evidence[market] = newest[0][0]
+    return evidence
+
+
+def embedded_game_cards(row, market, kickoff):
+    batch = (row.get('game_ml_card_evidence') or {}).get(market)
+    if (isinstance(batch, dict) and batch.get('game_id') == row.get('game_id')
+            and batch.get('player_id') == 'GAME' and batch.get('market') == market
+            and stamp(batch.get('kickoff_utc')) == kickoff and stamp(batch.get('published_at_utc'))):
+        return [batch]
+    return []
+
+
+def saved_game_line(row, market, captured):
+    field = 'dk_home_spread' if market == 'game_margin_home' else 'dk_total'
+    observed = stamp(row.get(field + '_observed_at_utc') or row.get('dk_at_utc'))
+    return number(row.get(field)) if observed and observed <= captured else None
+
 
 def pick_result(market, projection, actual, line):
     """Grade an over/under or home/away spread using the saved line."""
@@ -138,11 +177,12 @@ def build(game_results, locks, player_results, snapshots, history, batches, obse
                     'shadow_error':round(abs(incumbent-actual),2),
                     'lock_status':lock.get('lock_status'),
                     'captured_at_utc':lock.get('captured_at_utc')})
-            ml=saved_batch_value(batch,incumbent,forecast,captured,kick) if batch and incumbent is not None and lock.get('lock_status') in ('official','last_available','forecast_only') else None
-            line_time=stamp(lock.get('dk_at_utc'))
-            line=number(lock.get('dk_home_spread' if market=='game_margin_home' else 'dk_total'))
-            if not line_time or not (line_time<=captured<kick):line=None
-            if ml:
+            ml=None
+            if incumbent is not None and lock.get('lock_status') in ('official','last_available','forecast_only'):
+                # The card captured alongside this lock is stronger evidence than an archive lookup.
+                ml=saved_batch_value(embedded_game_cards(lock,market,kick) or batch,incumbent,forecast,captured,kick)
+            line=saved_game_line(lock,market,captured)
+            if ml and line is not None:
                 add(gid,market,f"{lock.get('away')} @ {lock.get('home')}",actual,regular,ml[0],ml[1],line)
                 continue
             # Keep official locks immutable. Recover a separate pregame
@@ -154,19 +194,21 @@ def build(game_results, locks, player_results, snapshots, history, batches, obse
                 okick=stamp(obs.get('kickoff_utc')); reg=number(obs.get(field))
                 shadow=number((obs.get('game_ml_shadow') or {}).get('markets',{}).get(market,{}).get('candidate'))
                 if not at or not ft or okick!=kick or not (ft<=at<kick) or reg is None or shadow is None:continue
-                committed=[b for b in batch if b.get('published_at_utc')]
+                committed=embedded_game_cards(obs,market,kick) or [b for b in batch if b.get('published_at_utc') and stamp(b.get('kickoff_utc'))==kick]
                 paired=saved_batch_value(committed,shadow,ft,at,kick)
                 if not paired:continue
-                dt=stamp(obs.get('dk_at_utc'))
-                price_line=number(obs.get('dk_home_spread' if market=='game_margin_home' else 'dk_total'))
-                if not dt or not (dt<=at<kick):price_line=None
+                price_line=saved_game_line(obs,market,at)
+                if ml and price_line is None:continue
                 candidates.append((at,reg,paired,price_line))
             if candidates:
-                latest=max(c[0] for c in candidates)
-                choices={(reg,paired,ln) for at,reg,paired,ln in candidates if at==latest}
+                latest=max((ln is not None,at) for at,_,_,ln in candidates)
+                choices={(reg,paired,ln) for at,reg,paired,ln in candidates if (ln is not None,at)==latest}
                 if len(choices)==1:
                     reg,paired,ln=next(iter(choices))
                     add(gid,market,f"{lock.get('away')} @ {lock.get('home')}",actual,reg,paired[0],paired[1],ln,'recovered_pregame_observation')
+                    continue
+            if ml:
+                add(gid,market,f"{lock.get('away')} @ {lock.get('home')}",actual,regular,ml[0],ml[1],line)
     unique_snapshots=unique_map(snapshots,lambda r:(str(r.get('game_id')),str(r.get('player_id')),str(r.get('market'))))
     for s in unique_snapshots.values():
         gid=str(s.get('game_id')); pid=str(s.get('player_id')); market=MARKETS.get(s.get('market'))
@@ -223,8 +265,9 @@ def main():
         return value
     history_path=DATA/'ml-card-batch-history.json'
     historical=read('ml-card-batch-history.json','rows') if history_path.exists() else []
-    if (DATA/'ml-card-batch-recovered.json').exists():
-        historical+=read('ml-card-batch-recovered.json','rows')
+    for name in ('ml-card-batch-recovered.json', 'ml-card-batch-recovered-week12.json'):
+        if (DATA/name).exists():
+            historical+=read(name,'rows')
     report=build(read('game-official-results.json','rows'),read('game-official-pregame-locks.json','records'),
       read('player-results.json','rows'),read('pregame-snapshots.json','records'),read('player-history.json','players'),historical+read('ml-card-batches.json','rows'),read('game-pregame-observations.json','records'))
     (DATA/'weekly-card-comparison.json').write_text(json.dumps(report,indent=2)+'\n')

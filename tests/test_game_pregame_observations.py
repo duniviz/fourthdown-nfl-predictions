@@ -23,6 +23,28 @@ class GameObservationTests(unittest.TestCase):
         late={**game,"_forecast_generated_at":(now+timedelta(minutes=1)).isoformat()}
         self.assertEqual(collect([late],[quote],[],now),[])
 
+    def test_same_quote_can_add_new_published_card_without_rewriting_first_capture(self):
+        now=datetime(2026,11,8,18,tzinfo=timezone.utc)
+        kickoff=(now+timedelta(minutes=30)).isoformat()
+        forecast=(now-timedelta(minutes=5)).isoformat()
+        game={"game_id":"g","home":"GB","away":"CHI","kickoff_utc":kickoff,
+              "_forecast_generated_at":forecast,"projected_margin_home":4,"projected_total":45,
+              "game_ml_shadow":{"markets":{"game_total":{"candidate":46}}}}
+        quote={"bookmaker":"draftkings","home":"GB","away":"CHI","commence_time":kickoff,
+               "observed_at_utc":forecast,"home_spread":-3.5,"total":44.5}
+        batch={"game_id":"g","player_id":"GAME","market":"game_total","kickoff_utc":kickoff,
+               "generated_at_utc":now.isoformat(),"predictions":{"current":46},
+               "published_at_utc":(now+timedelta(seconds=30)).isoformat()}
+        first=collect([game],[quote],[],now,[batch])
+        self.assertNotIn("game_ml_card_evidence",first[0])
+        later=now+timedelta(minutes=1)
+        saved=collect([game],[quote],first,later,[batch])
+        self.assertEqual(len(saved),2)
+        self.assertEqual(saved[0],first[0])
+        self.assertEqual(saved[1]["game_ml_card_evidence"]["game_total"],batch)
+        self.assertEqual(collect([game],[quote],saved,later,[batch]),saved)
+        self.assertEqual(select(saved,[],later)[0]["game_ml_card_evidence"]["game_total"],batch)
+
     def test_requires_draftkings_and_valid_market(self):
         now=datetime(2026,11,8,18,tzinfo=timezone.utc)
         kickoff=(now+timedelta(hours=1)).isoformat()

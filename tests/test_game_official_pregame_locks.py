@@ -60,6 +60,23 @@ class OfficialGameLockTests(unittest.TestCase):
         self.assertEqual(row["dk_home_spread"],-5)
         self.assertEqual(row["lock_cutoff_utc"],(self.kickoff-timedelta(minutes=30)).isoformat())
         self.assertEqual(freeze(self.live(now),[fresh],[row],self.kickoff-timedelta(minutes=4)),[row])
+    def test_fallback_keeps_live_ml_and_prefers_fresh_late_line_over_stale_early_line(self):
+        now=self.kickoff-timedelta(minutes=15)
+        stale=self.row(125,-2)
+        # The quote is new, but the regular forecast on this observation is too old
+        # for select(). The live projection and the independently verified quote still qualify.
+        late={**self.row(18,-5),"forecast_at_utc":stale["forecast_at_utc"]}
+        live=self.live(now)
+        live["games"][0]["game_ml_shadow"]={"markets":{"game_total":{"candidate":46}}}
+        batch={"game_id":"g","player_id":"GAME","market":"game_total",
+               "kickoff_utc":self.kickoff.isoformat(),"generated_at_utc":live["generated_at_utc"],
+               "published_at_utc":now.isoformat(),"predictions":{"current":46}}
+        row=freeze(live,[stale,late],[],now,[batch])[0]
+        self.assertEqual((row["lock_status"],row["dk_home_spread"]),("last_available",-5))
+        self.assertEqual(row["game_ml_shadow"],live["games"][0]["game_ml_shadow"])
+        self.assertEqual(row["game_ml_card_evidence"]["game_total"],batch)
+        self.assertEqual(freeze(live,[stale,late],[row],self.kickoff,[batch]),[row])
+
     def test_fresh_final_lock_is_not_replaced(self):
         old={**self.row(25,-4),"lock_status":"last_available"}
         now=self.kickoff-timedelta(minutes=5)
