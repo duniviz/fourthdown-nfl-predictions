@@ -7,6 +7,7 @@ import csv, gzip, hashlib, json, math, zlib
 from collections import defaultdict
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
+from tools.count_prop_lineage import count_row_hash
 import numpy as np
 from scripts.freeze_game_ml_predictions import train as train_games
 from scripts.freeze_player_ml_predictions import fit as train_yards
@@ -244,7 +245,7 @@ def run(now=None):
     count=count_models(read('weekly-shadow-forecasts.json',{}).get('rows',[]),read('player-results.json',{}).get('rows',[]),target)
     games_by_id={str(g.get('game_id')):g for g in live.get('games',[])}
     candidates=[]
-    def add(gid,pid,market,values,kick,current=None):
+    def add(gid,pid,market,values,kick,current=None,count_source=None):
         if values is None or not kick or now>=kick:return
         if market in REQUIRED_CURRENT:
             incumbent=number(current)
@@ -254,6 +255,7 @@ def run(now=None):
             'predictions':{n:round(max(0,v) if market!='game_margin_home' else v,3) for n,v in values.items()},
             'generated_at_utc':now.isoformat(),'kickoff_utc':kick.isoformat(),
             **({'source_forecast_at_utc':live_time.isoformat()} if pid=='GAME' else {}),
+            **(count_source or {}),
             'model_version':versions.get(market,'same-refresh-v1'),
             'training_archive_sha256':yard_coverage.get('archive_sha256') if market in YARDS else None})
     for gid,g in games_by_id.items():
@@ -290,12 +292,13 @@ def run(now=None):
         for p in counts.get('players',[]):
             gid=str(p.get('game_id'));pid=str(p.get('player_id') or '');market=p.get('market_key');base=number(p.get('projection'));g=games_by_id.get(gid)
             if not g or not pid or market not in count or base is None or base<0:continue
-            count_groups[market].append((gid,pid,g,[base,float(week)]))
+            count_groups[market].append((gid,pid,g,[base,float(week)],count_row_hash(p)))
         for market,group in count_groups.items():
             scored=predict_batch(count[market],[r[3] for r in group])
             if scored is None:continue
-            for i,(gid,pid,g,_) in enumerate(group):
-                add(gid,pid,market,{n:float(scored[n][i]) for n in NAMES},stamp(g.get('kickoff_utc')))
+            for i,(gid,pid,g,_,digest) in enumerate(group):
+                add(gid,pid,market,{n:float(scored[n][i]) for n in NAMES},stamp(g.get('kickoff_utc')),
+                    count_source={'source_forecast_at_utc':counts['generated_at_utc'],'count_source_sha256':digest})
     # Use the actual completion time, not the time before model training began.
     finished=datetime.now(timezone.utc) if realtime else now
     candidates=[r for r in candidates if finished<stamp(r['kickoff_utc'])]

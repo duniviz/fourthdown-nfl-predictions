@@ -1,9 +1,11 @@
 """Grade saved card estimates against verified results, never reconstruct forecasts."""
 import json
 import math
+import re
 from collections import defaultdict
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
+from tools.count_prop_lineage import COUNT_MARKETS
 
 DATA = Path('data')
 MARKETS = {'player_pass_yds': 'passing_yards', 'player_rush_yds': 'rushing_yards',
@@ -112,6 +114,45 @@ def saved_game_line(row, market, captured):
     return number(row.get(field)) if observed and observed <= captured else None
 
 
+def count_pair(row, batch):
+    """Accept a republished count forecast only with exact, on-time lineage."""
+    if not isinstance(batch, dict) or row.get('market') not in COUNT_MARKETS:
+        return None
+    if any(str(row.get(k)) != str(batch.get(k)) for k in ('game_id','player_id','market')):
+        return None
+    digest = row.get('count_source_sha256')
+    commit=batch.get('source_commit')
+    if not (isinstance(digest,str) and re.fullmatch(r'[0-9a-f]{64}',digest)
+            and digest == batch.get('count_source_sha256') and isinstance(commit,str)
+            and re.fullmatch(r'[0-9a-f]{40}',commit)):
+        return None
+    source = stamp(batch.get('source_forecast_at_utc'))
+    forecast = stamp(row.get('captured_at'))
+    saved = stamp(row.get('saved_at_utc'))
+    kick = stamp(row.get('kickoff'))
+    published = stamp(batch.get('published_at_utc'))
+    if not all((source,forecast,saved,kick,published)) or not (
+            stamp(batch.get('kickoff_utc')) == kick and source <= forecast <= saved < kick):
+        return None
+    return batch_value(batch, None, source, saved, kick)
+
+
+def verified_count_card(row, batches):
+    candidates = [(b, count_pair(row,b)) for b in batches]
+    eligible = [(b,v) for b,v in candidates if v is not None]
+    if not eligible:
+        return None
+    freshest = max(stamp(b['generated_at_utc']) for b,_ in eligible)
+    eligible = [(b,v) for b,v in eligible if stamp(b['generated_at_utc']) == freshest]
+    # Conflicting predictions at one generation time are not evidence.
+    return eligible[0][0] if len({v for _,v in eligible}) == 1 else None
+
+
+def count_lock_key(row):
+    return tuple(str(row.get(k)) for k in
+                 ('game_id','player_id','market','projection','captured_at','saved_at_utc','kickoff'))
+
+
 def pick_result(market, projection, actual, line):
     """Grade an over/under or home/away spread using the saved line."""
     if line is None:return 'unavailable'
@@ -128,7 +169,7 @@ def hit_summary(items, field):
             'no_picks':results.count('no_pick'),'unavailable':results.count('unavailable'),
             'hit_pct':round(100*hits/(hits+misses),1) if hits+misses else None}
 
-def build(game_results, locks, player_results, snapshots, history, batches, observations=()):
+def build(game_results, locks, player_results, snapshots, history, batches, observations=(), count_recoveries=()):
     games = unique_map(game_results, lambda r: str(r.get('game_id')))
     locks = unique_map(locks, lambda r: str(r.get('game_id')))
     batch_versions = defaultdict(list)
@@ -209,6 +250,7 @@ def build(game_results, locks, player_results, snapshots, history, batches, obse
                     continue
             if ml:
                 add(gid,market,f"{lock.get('away')} @ {lock.get('home')}",actual,regular,ml[0],ml[1],line)
+    recoveries=unique_map(count_recoveries,lambda r:count_lock_key(r.get('lock') or {}))
     unique_snapshots=unique_map(snapshots,lambda r:(str(r.get('game_id')),str(r.get('player_id')),str(r.get('market'))))
     for s in unique_snapshots.values():
         gid=str(s.get('game_id')); pid=str(s.get('player_id')); market=MARKETS.get(s.get('market'))
@@ -224,10 +266,19 @@ def build(game_results, locks, player_results, snapshots, history, batches, obse
         shadows.discard(None)
         if len(shadows)>1: continue
         incumbent=next(iter(shadows),None); batch=batch_versions.get((gid,pid,BATCH_MARKETS.get(market,market)),[])
-        ml=saved_batch_value(batch,incumbent,forecast,saved,kick) if batch and (incumbent is not None or market in BATCH_MARKETS) else None
+        evidence='official_lock'
+        if s.get('count_source_sha256') and s.get('market') in COUNT_MARKETS:
+            # New count-feed rows carry the exact published batch frozen at capture.
+            ml=count_pair(s,s.get('count_ml_card_evidence'))
+        else:
+            ml=saved_batch_value(batch,incumbent,forecast,saved,kick) if batch and (incumbent is not None or market in BATCH_MARKETS) else None
+            if not ml and s.get('market') in COUNT_MARKETS and (recovered:=recoveries.get(count_lock_key(s))):
+                ml=count_pair({**s,'count_source_sha256':recovered.get('count_source_sha256')},recovered.get('batch'))
+                if ml:
+                    evidence='recovered_count_source'
         line_time=stamp(s.get('dk_captured_at'));line=number(s.get('dk_line'))
         if not line_time or not (line_time<=saved<kick):line=None
-        if ml: add(gid,market,str(s.get('player') or pid),number(actual.get('actual')),regular,ml[0],ml[1],line,position=position)
+        if ml: add(gid,market,str(s.get('player') or pid),number(actual.get('actual')),regular,ml[0],ml[1],line,evidence=evidence,position=position)
     weeks=[]
     for (season,week), rows in sorted(byweek.items(),reverse=True):
         groups=[]
@@ -268,8 +319,10 @@ def main():
     for name in ('ml-card-batch-recovered.json', 'ml-card-batch-recovered-week12.json'):
         if (DATA/name).exists():
             historical+=read(name,'rows')
+    backfill='count-prop-lineage-recovered.json'
+    count_recoveries=read(backfill,'records') if (DATA/backfill).exists() else []
     report=build(read('game-official-results.json','rows'),read('game-official-pregame-locks.json','records'),
-      read('player-results.json','rows'),read('pregame-snapshots.json','records'),read('player-history.json','players'),historical+read('ml-card-batches.json','rows'),read('game-pregame-observations.json','records'))
+      read('player-results.json','rows'),read('pregame-snapshots.json','records'),read('player-history.json','players'),historical+read('ml-card-batches.json','rows'),read('game-pregame-observations.json','records'),count_recoveries)
     (DATA/'weekly-card-comparison.json').write_text(json.dumps(report,indent=2)+'\n')
     print('Weekly matched card comparisons:',[(w['season'],w['week'],sum(m['samples'] for m in w['markets'])) for w in report['weeks']])
 

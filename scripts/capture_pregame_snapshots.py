@@ -5,7 +5,9 @@ Uses only published source timestamps; never backfills post-kickoff estimates.
 import json, pathlib, datetime, urllib.request, sys
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]))
 from live.dk_identity import QuoteIndex, market as canonical_market, finite
-from live.game_pregame_observations import dt
+from live.game_pregame_observations import committed_cards, dt
+from tools.count_prop_lineage import COUNT_MARKETS, count_row_hash
+from tools.weekly_card_comparison import verified_count_card
 from tools.weather_adjustment_template import scenario, adjusted_projection
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 DATA=ROOT/"data"
@@ -13,11 +15,14 @@ def read(name):
  path=DATA/name
  return json.loads(path.read_text()) if path.exists() else {}
 
-def capture(existing,projections,quotes,games,now,weather_feed=None):
+def capture(existing,projections,quotes,games,now,weather_feed=None,count_batches=()):
  records={tuple(str(r.get(k,"")) for k in ("game_id","player_id","market")):r for r in existing}
  index=QuoteIndex(quotes,now)
  from collections import defaultdict
  from live.dk_identity import norm, team as team_code
+ by_player=defaultdict(list)
+ for batch in count_batches:
+  by_player[(str(batch.get('game_id')),str(batch.get('player_id')),str(batch.get('market')))].append(batch)
  names=defaultdict(set)
  for item in projections:
   k=(norm(item.get("player")),canonical_market(item.get("market_key")),team_code(item.get("team")),str(item.get("game_id")))
@@ -60,6 +65,7 @@ def capture(existing,projections,quotes,games,now,weather_feed=None):
      wx=scenario(float(wind.group()) if wind else None,temp,heavy,'outdoor')
     except (TypeError,ValueError,KeyError,AttributeError):pass
   weather_projection=adjusted_projection(str(market),projection,wx) if wx else None
+  digest=p.get("count_source_sha256")
   previous=records.get(key)
   # Never regress a captured projection, even when the feed is stale.
   if previous:
@@ -71,6 +77,7 @@ def capture(existing,projections,quotes,games,now,weather_feed=None):
    if prev_time and prev_time>=generated:
     projection=previous.get("projection")
     generated=prev_time
+    digest=previous.get("count_source_sha256")
    if prev_dk_time and (not next_dk_time or prev_dk_time>=next_dk_time):
     line=previous.get("dk_line")
     next_dk_time=prev_dk_time
@@ -90,6 +97,13 @@ def capture(existing,projections,quotes,games,now,weather_feed=None):
     "weather_projection":weather_projection,
     "weather_version":"weather-template-v1" if weather_projection is not None else None,
     "kickoff":kickoff.isoformat(),"saved_at_utc":now.isoformat()}
+  if digest:
+   row=records[key]
+   row['count_source_sha256']=digest
+   evidence=verified_count_card(row, by_player[key]+([previous['count_ml_card_evidence']]
+                             if previous and previous.get('count_ml_card_evidence') else []))
+   if evidence:
+    row['count_ml_card_evidence']=evidence
  return sorted(records.values(),key=lambda r:(str(r["game_id"]),str(r["player_id"]),str(r["market"])))
 STATS = {"player_rec_yds":"receiving_yards","player_rush_yds":"rushing_yards","player_pass_yds":"passing_yards",
          "player_pass_attempts":"attempts","player_pass_completions":"completions","player_rush_attempts":"carries",
@@ -110,12 +124,13 @@ def collect(data, now, game_ids=None):
    mk=canonical_market(p.get("market_key"))
    if mk not in STATS or not p.get("player_id"):continue
    key=(p.get("game_id"),p["player_id"],mk)
-   sources[key]={**p,"market_key":mk,"stat_key":STATS[mk],"market":LABELS[STATS[mk]],"generated_at_utc":feed.get("generated_at_utc")}
+   lineage={"count_source_sha256":count_row_hash(p)} if filename=="count-projections.json" and mk in COUNT_MARKETS else {}
+   sources[key]={**p,**lineage,"market_key":mk,"stat_key":STATS[mk],"market":LABELS[STATS[mk]],"generated_at_utc":feed.get("generated_at_utc")}
  odds=read("dk-odds.json")
  quotes=odds.get("rows",[]) if odds.get("bookmaker")=="draftkings" else []
  snapshots=read("pregame-snapshots.json")
  old=snapshots.get("records",[])
- rows=capture(old,sources.values(),quotes,schedule,now,read("weather.json"))
+ rows=capture(old,sources.values(),quotes,schedule,now,read("weather.json"), committed_cards(player_cards=True))
  if len(rows)<len(old):raise ValueError("Refusing to discard frozen records")
  if rows!=old:
   (data/"pregame-snapshots.json").write_text(json.dumps({**snapshots,"schema_version":2,"records":rows},indent=2)+"\n")

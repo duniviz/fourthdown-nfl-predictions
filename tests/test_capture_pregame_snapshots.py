@@ -40,3 +40,26 @@ class CaptureTests(unittest.TestCase):
   self.assertEqual(row["dk_captured_at"],date(17).isoformat())
   self.assertEqual(row["dk_provider_updated_at_utc"],date(12).isoformat())
 if __name__=="__main__":unittest.main()
+
+class CountEvidenceTests(unittest.TestCase):
+ def test_capture_keeps_a_committed_pick_for_unchanged_republish(self):
+  from tools.count_prop_lineage import count_row_hash
+  source={"game_id":"g","player_id":"p","player":"Player","market_key":"player_receptions","projection":4}
+  digest=count_row_hash(source)
+  quote={**source,"line":3.5,"captured_at":"2026-12-03T23:45:00Z"}
+  now=m.dt("2026-12-04T00:45:00Z")
+  kickoff=m.dt("2026-12-04T01:15:00Z")
+  p={**source,"generated_at_utc":"2026-12-03T23:25:00Z","count_source_sha256":digest}
+  batch={"game_id":"g","player_id":"p","market":"player_receptions","kickoff_utc":kickoff.isoformat(),
+         "source_forecast_at_utc":"2026-12-03T23:00:00Z","generated_at_utc":"2026-12-03T23:20:00Z",
+         "published_at_utc":"2026-12-03T23:21:00Z","source_commit":"a"*40,
+         "count_source_sha256":digest,"selected":{"model":"ridge","samples":11},
+         "predictions":{"ridge":3.2}}
+  frozen=m.capture([], [p], [quote], {"g":kickoff}, now, count_batches=[batch])
+  self.assertEqual(frozen[0]["count_ml_card_evidence"],batch)
+  self.assertEqual(frozen[0]["dk_line"],3.5)
+  self.assertEqual(m.capture(frozen,[p],[quote],{"g":kickoff},kickoff,count_batches=[batch]),frozen)
+  bad={**batch,"published_at_utc":"2026-12-04T00:46:00Z"}
+  self.assertNotIn("count_ml_card_evidence",m.capture([], [p], [quote], {"g":kickoff}, now,count_batches=[bad])[0])
+  changed={**p,"projection":4.1,"count_source_sha256":count_row_hash({**source,"projection":4.1})}
+  self.assertNotIn("count_ml_card_evidence",m.capture([], [changed], [quote], {"g":kickoff}, now,count_batches=[batch])[0])

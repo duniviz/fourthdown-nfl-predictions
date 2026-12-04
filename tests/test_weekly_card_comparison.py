@@ -113,6 +113,42 @@ class WeeklyCardComparisonTests(unittest.TestCase):
         actual['projection']=42;batch['predictions']['current']=30
         self.assertEqual(build([],[],[actual],[snap],[hist],[batch])['weeks'],[])
 
+class CountLineageTests(unittest.TestCase):
+    def setUp(self):
+        self.row={'game_id':'2026_13_KC_LA','player_id':'p','player':'Player',
+                  'market':'player_receptions','projection':4,'count_source_sha256':'1'*64,
+                  'captured_at':'2026-12-03T23:25:00Z','saved_at_utc':'2026-12-04T00:45:00Z',
+                  'kickoff':'2026-12-04T01:15:00Z','dk_line':3.5,'dk_captured_at':'2026-12-04T00:33:00Z'}
+        self.batch={'game_id':self.row['game_id'],'player_id':'p','market':'player_receptions',
+                    'kickoff_utc':self.row['kickoff'],'count_source_sha256':'1'*64,'source_commit':'a'*40,
+                    'source_forecast_at_utc':'2026-12-03T23:00:00Z','generated_at_utc':'2026-12-03T23:20:00Z',
+                    'published_at_utc':'2026-12-03T23:21:00Z','predictions':{'ridge':3.2},
+                    'selected':{'model':'ridge','samples':11}}
+        self.final={'game_id':self.row['game_id'],'player_id':'p','stat_key':'receptions','projection':4,'actual':5}
+
+    def report(self,row,batch=None,recoveries=()):
+        return build([],[],[self.final],[row],[],[batch] if batch else [],count_recoveries=recoveries)
+
+    def test_unchanged_republish_is_graded_from_embedded_pregame_proof(self):
+        good={**self.row,'count_ml_card_evidence':self.batch}
+        d=self.report(good)['weeks'][0]['markets'][0]['details'][0]
+        self.assertEqual((d['regular_pick_result'],d['ml_pick_result'],d['evidence_source']),('hit','miss','official_lock'))
+        for change in ({'count_source_sha256':'2'*64},{'kickoff_utc':'2026-12-04T02:00:00Z'},
+                       {'published_at_utc':'2026-12-04T00:46:00Z'},{'published_at_utc':None},
+                       {'source_commit':None},{'generated_at_utc':'2026-12-03T22:59:59Z'}):
+            with self.subTest(change=change):
+                self.assertEqual(self.report({**good,'count_ml_card_evidence':{**self.batch,**change}})['weeks'],[])
+
+    def test_recovery_is_bound_to_the_exact_old_lock(self):
+        row={k:v for k,v in self.row.items() if k!='count_source_sha256'}
+        cert={'lock':row,'count_source_sha256':'1'*64,'batch':self.batch}
+        self.assertEqual(self.report(row,self.batch)['weeks'],[])
+        results=self.report(row,self.batch,[cert])['weeks'][0]['markets'][0]['details']
+        self.assertEqual(results[0]['evidence_source'],'recovered_count_source')
+        shifted={**row,'saved_at_utc':'2026-12-04T00:45:01Z'}
+        self.assertEqual(self.report(shifted,self.batch,[cert])['weeks'],[])
+        self.assertEqual(self.report({**row,'saved_at_utc':row['kickoff']},self.batch,[cert])['weeks'],[])
+
 if __name__=='__main__': unittest.main()
 
 
