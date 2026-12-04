@@ -1638,6 +1638,118 @@
       },
       "lock_cutoff_utc": "2026-12-01T00:45:00+00:00",
       "lock_status": "official"
+    },
+    {
+      "game_id": "2026_13_KC_LA",
+      "season": 2026,
+      "week": 13,
+      "home": "LA",
+      "away": "KC",
+      "kickoff_utc": "2026-12-04T01:15:00+00:00",
+      "forecast_at_utc": "2026-12-03T23:22:34.995725+00:00",
+      "dk_at_utc": "2026-12-04T00:33:13.030095+00:00",
+      "captured_at_utc": "2026-12-04T00:45:01.078844+00:00",
+      "predicted_winner": "LA",
+      "projected_margin_home": 1.7,
+      "projected_total": 41.65,
+      "dk_home_spread": 1.5,
+      "dk_total": 43.5,
+      "dk_home_spread_updated_at_utc": "2026-12-04T00:33:03+00:00",
+      "dk_total_updated_at_utc": "2026-12-04T00:33:03+00:00",
+      "dk_home_spread_observed_at_utc": "2026-12-04T00:33:13.030095+00:00",
+      "dk_total_observed_at_utc": "2026-12-04T00:33:13.030095+00:00",
+      "source": "DraftKings",
+      "projected_home_score": 21.7,
+      "projected_away_score": 20.0,
+      "game_ml_shadow": {
+        "family": "game-score-ridge-v1",
+        "markets": {
+          "game_margin_home": {
+            "baseline": 1.7,
+            "candidate": 4.7,
+            "active": false,
+            "trained_season": 2026,
+            "trained_week": 11
+          },
+          "game_total": {
+            "baseline": 41.65,
+            "candidate": 45.65,
+            "active": false,
+            "trained_season": 2026,
+            "trained_week": 11
+          }
+        }
+      },
+      "game_ml_card_evidence": {
+        "game_margin_home": {
+          "game_id": "2026_13_KC_LA",
+          "player_id": "GAME",
+          "market": "game_margin_home",
+          "predictions": {
+            "ridge": 4.857,
+            "random_forest": 1.738,
+            "gradient_boosting": 2.729,
+            "xgboost": 2.011,
+            "current": 4.7
+          },
+          "generated_at_utc": "2026-12-03T23:23:38.982165+00:00",
+          "kickoff_utc": "2026-12-04T01:15:00+00:00",
+          "source_forecast_at_utc": "2026-12-03T23:22:34.995725+00:00",
+          "model_version": "same-refresh-v1",
+          "training_archive_sha256": null,
+          "selected": {
+            "model": "current",
+            "season": 2026,
+            "week": 12,
+            "samples": 15,
+            "mae": 9.207,
+            "errors": {
+              "ridge": 9.501,
+              "random_forest": 9.349,
+              "gradient_boosting": 9.604,
+              "xgboost": 9.469,
+              "current": 9.207
+            }
+          },
+          "source_commit": "9c6513441def69f08ec3d1d25420347d2b174284",
+          "published_at_utc": "2026-12-03T23:24:54Z"
+        },
+        "game_total": {
+          "game_id": "2026_13_KC_LA",
+          "player_id": "GAME",
+          "market": "game_total",
+          "predictions": {
+            "ridge": 46.661,
+            "random_forest": 47.695,
+            "gradient_boosting": 45.275,
+            "xgboost": 47.12,
+            "current": 45.65
+          },
+          "generated_at_utc": "2026-12-03T23:23:38.982165+00:00",
+          "kickoff_utc": "2026-12-04T01:15:00+00:00",
+          "source_forecast_at_utc": "2026-12-03T23:22:34.995725+00:00",
+          "model_version": "same-refresh-v1",
+          "training_archive_sha256": null,
+          "selected": {
+            "model": "gradient_boosting",
+            "season": 2026,
+            "week": 12,
+            "samples": 15,
+            "mae": 11.159,
+            "errors": {
+              "ridge": 11.475,
+              "random_forest": 11.233,
+              "gradient_boosting": 11.159,
+              "xgboost": 11.31,
+              "current": 11.673
+            }
+          },
+          "source_commit": "9c6513441def69f08ec3d1d25420347d2b174284",
+          "published_at_utc": "2026-12-03T23:24:54Z"
+        }
+      },
+      "lock_cutoff_utc": "2026-12-04T00:45:00+00:00",
+      "lock_status": "official"
     }
   ]
 }
