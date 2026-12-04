@@ -28,7 +28,7 @@ def number(value):
     except (ValueError, TypeError):
         return None
 
-def committed_game_cards():
+def committed_cards(player_cards=False):
     """Read the published checkout, never an in-progress training output."""
     path = 'data/ml-card-batches.json'
     try:
@@ -37,9 +37,13 @@ def committed_game_cards():
         ).strip().split()
         content = subprocess.check_output(['git', 'show', f'{commit}:{path}'], text=True)
         return [{**b, 'source_commit': commit, 'published_at_utc': published}
-                for b in json.loads(content).get('rows', []) if b.get('player_id') == 'GAME']
+                for b in json.loads(content).get('rows', []) if (b.get('player_id') != 'GAME') == player_cards]
     except (OSError, subprocess.CalledProcessError, ValueError):
         return []
+
+
+def committed_game_cards():
+    return committed_cards()
 
 
 def card_identity(row):

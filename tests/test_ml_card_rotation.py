@@ -54,17 +54,22 @@ class WeeklySelectionTests(unittest.TestCase):
             kick='2026-11-20T18:00:00+00:00';gid='2026_11_A_B'
             put('live-v2.json',{'season':2026,'week':11,'generated_at_utc':'2026-11-18T10:00:00+00:00','games':[{'game_id':gid,'kickoff_utc':kick,'game_ml_shadow':{'markets':{'game_total':{'candidate':40},'game_margin_home':{'candidate':4}}}}]})
             put('player-research.json',{'season':2026,'week':11,'generated_at_utc':'2026-11-18T10:00:00+00:00','players':[{'game_id':gid,'player_id':'new','stat_key':'passing_yards','projection':200,'player_ml_shadow':{'candidate':205}}]})
-            put('count-projections.json',{'season':2026,'week':11,'generated_at_utc':'2026-11-18T10:00:00+00:00','players':[]})
+            count_feed_time='2026-11-18T10:10:00+00:00'
+            count={"game_id":gid,"player_id":"counter","market_key":"player_receptions","projection":4.2}
+            put('count-projections.json',{'season':2026,'week':11,'generated_at_utc':count_feed_time,'players':[count]})
             models={n:Model(200+i) for i,n in enumerate(rot.NAMES)}
             game_models={m:{'ml_'+n:Model(30+i) for i,n in enumerate(rot.NAMES)} for m in rot.GAME}
             nfl=types.SimpleNamespace(load_schedules=lambda years:types.SimpleNamespace(to_dicts=lambda:[]))
-            with patch.object(rot,'DATA',root),patch.object(rot,'train_games',return_value=({},game_models)),patch.object(rot,'train_yards',return_value={'passing_yards':models}),patch.object(rot,'count_models',return_value={}),patch.object(rot,'game_features',return_value=[1,2,3,4,11]),patch.dict(sys.modules,{'nflreadpy':nfl}):
+            with patch.object(rot,'DATA',root),patch.object(rot,'train_games',return_value=({},game_models)),patch.object(rot,'train_yards',return_value={'passing_yards':models}),patch.object(rot,'count_models',return_value={'player_receptions':models}),patch.object(rot,'game_features',return_value=[1,2,3,4,11]),patch.dict(sys.modules,{'nflreadpy':nfl}):
                 rot.run(datetime(2026,11,18,11,tzinfo=timezone.utc))
                 report=json.loads((root/'ml-card-rotation.json').read_text())
                 self.assertEqual(report['decisions']['passing_yards']['model'],'random_forest')
                 row=next(r for r in report['candidates'] if r['player_id']=='new')
                 self.assertEqual(row['predictions']['random_forest'],201)
                 self.assertEqual(row['predictions']['current'],205)
+                count_row=next(r for r in report['candidates'] if r['player_id']=='counter')
+                self.assertEqual(count_row['count_source_sha256'],rot.count_row_hash(count))
+                self.assertEqual(count_row['source_forecast_at_utc'],count_feed_time)
                 first=json.loads((root/'ml-card-batches.json').read_text())
                 frozen=next(r for r in first['rows'] if r['player_id']=='new')
                 rot.run(datetime(2026,11,20,17,50,tzinfo=timezone.utc))
