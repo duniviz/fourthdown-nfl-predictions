@@ -3,14 +3,14 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/weekly-card-comparison.yml', 'tools/weekly_card_comparison.py', 'data/ml-card-batch-recovered-week12.json', 'data/count-prop-lineage-recovered.json', 'tools/count_prop_lineage.py']
+    paths: ['.github/workflows/weekly-card-comparison.yml', 'tools/weekly_card_comparison.py', 'data/ml-card-batch-recovered-week12.json', 'data/count-prop-lineage-recovered.json', 'tools/count_prop_lineage.py', 'tools/pipeline_reconciliation.py']
   workflow_run:
     workflows: [Publish weekly v2 forecasts, Grade completed NFL game predictions at 11 PM Central, Publish count prop projections]
     types: [completed]
   schedule:
     - cron: '15 5,6,13 * * *'
   pull_request:
-    paths: ['.github/workflows/weekly-card-comparison.yml', 'tools/weekly_card_comparison.py', 'tests/test_weekly_card_comparison.py', 'assets/fd-weekly-h2h.js', 'tests/test_weekly_card_comparison_ui.js', 'tests/test_weekly_h2h_trends.js', 'model-lab.html', 'live/game_pregame_observations.py', 'live/game_official_pregame_locks.py', 'live/pregame_cycle.py', 'tests/test_game_pregame_observations.py', 'tests/test_game_official_pregame_locks.py', 'scripts/capture_pregame_snapshots.py', 'tests/test_capture_pregame_snapshots.py', 'data/ml-card-batch-recovered-week12.json', 'data/count-prop-lineage-recovered.json', 'tools/count_prop_lineage.py']
+    paths: ['tests/test_pipeline_reconciliation.py', '.github/workflows/weekly-card-comparison.yml', 'tools/weekly_card_comparison.py', 'tests/test_weekly_card_comparison.py', 'assets/fd-weekly-h2h.js', 'tests/test_weekly_card_comparison_ui.js', 'tests/test_weekly_h2h_trends.js', 'model-lab.html', 'live/game_pregame_observations.py', 'live/game_official_pregame_locks.py', 'live/pregame_cycle.py', 'tests/test_game_pregame_observations.py', 'tests/test_game_official_pregame_locks.py', 'scripts/capture_pregame_snapshots.py', 'tests/test_capture_pregame_snapshots.py', 'data/ml-card-batch-recovered-week12.json', 'data/count-prop-lineage-recovered.json', 'tools/count_prop_lineage.py', 'tools/pipeline_reconciliation.py']
 permissions:
   contents: write
 concurrency:
@@ -33,6 +33,7 @@ jobs:
           python -m unittest discover -s tests -p test_game_pregame_observations.py -v
           python -m unittest discover -s tests -p test_game_official_pregame_locks.py -v
           python -m unittest discover -s tests -p test_capture_pregame_snapshots.py -v
+          python -m unittest discover -s tests -p test_pipeline_reconciliation.py -v
       - name: Test weekly scoreboard rendering
         run: |
           node tests/test_weekly_card_comparison_ui.js
@@ -44,3 +45,6 @@ jobs:
         if: github.event_name != 'pull_request'
         run: |
           bash scripts/publish_data.sh 'data: publish weekly regular vs ML card results' data/weekly-card-comparison.json
+      - name: Verify eligible grades made it into the published report
+        if: github.event_name != 'pull_request'
+        run: python -m tools.pipeline_reconciliation grades

@@ -75,8 +75,11 @@ jobs:
           PARLAY_API_KEY: ${{ secrets.PARLAY_API_KEY }}
           SPORTSGAMEODDS_API_KEY: ${{ secrets.SPORTSGAMEODDS_API_KEY }}
         run: python -m live.pregame_cycle
+      - name: Check the saved team and count-prop ML evidence
+        if: ${{ !cancelled() }}
+        run: python -m tools.pipeline_reconciliation capture --at-lock
       - name: Arm the next capture window
-        if: success()
+        if: ${{ !cancelled() }}
         env:
           GH_TOKEN: ${{ github.token }}
           EVENT_NAME: schedule
