@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '12,42 * * * *'
+    - cron: '45 13 * * *' # Independent check after the normal comparison fallbacks.
 permissions:
   contents: read
 jobs:
@@ -13,5 +14,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Verify recently started games
-        run: python -m live.pregame_integrity
+      - name: Verify saved forecasts, lines, and ML evidence around kickoff
+        if: github.event.schedule != '45 13 * * *'
+        run: python -m tools.pipeline_reconciliation capture
+      - name: Verify published grades after the morning fallback
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '45 13 * * *'
+        run: python -m tools.pipeline_reconciliation grades
