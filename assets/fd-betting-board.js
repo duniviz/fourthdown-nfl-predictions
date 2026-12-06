@@ -187,7 +187,7 @@
       const slip=row.edge!==null&&row.dk!=='Moneyline'
         ? '<button type="button" class="fd-desk-add" data-fd-add-slip="'+esc(row.slipKey||row.pick)+'" aria-label="Add '+esc(row.pick)+' to My slip">+ Add to slip</button>' : '';
       const teamTint=typeof window!=='undefined'&&window.FDTeamColors&&team ? window.FDTeamColors.color(team) : '#ff5a1f';
-      return '<tr class="fd-desk-edge-row" style="--fd-row-team:'+esc(teamTint)+'"><td><span class="fd-bb-kind">'+rowLogo+esc(row.kind || row.market)+'</span><div class="fd-bb-pick">' + esc(row.pick) + '</div><span class="fd-official">Our pick</span>'+slip+'</td>' +
+      return '<tr class="fd-desk-edge-row" style="--fd-row-team:'+esc(teamTint)+'"><td><span class="fd-bb-kind">'+rowLogo+esc(row.kind || row.market)+'</span><div class="fd-bb-pick">' + esc(row.pick) + '</div><span class="fd-official">Official pick · current model</span>'+slip+'</td>' +
         '<td class="fd-bb-num"><span class="fd-bb-cell">Our projection</span>' + esc(row.model) + '</td>' +
         '<td class="fd-bb-num fd-bb-ml"><span class="fd-bb-cell">Alternate projection</span>' + (row.ml === null ? '—' : esc(row.ml)) + '<small>Separate model · experimental</small></td>' +
         '<td class="fd-bb-num"><span class="fd-bb-cell">Sportsbook line</span>' + esc(row.dk) + (row.odds ? '<small class="fd-bb-odds">DraftKings ' + esc(row.odds) + '</small>' : '') + '</td>' +
