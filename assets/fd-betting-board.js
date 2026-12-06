@@ -189,7 +189,7 @@
       const teamTint=typeof window!=='undefined'&&window.FDTeamColors&&team ? window.FDTeamColors.color(team) : '#ff5a1f';
       return '<tr class="fd-desk-edge-row" style="--fd-row-team:'+esc(teamTint)+'"><td><span class="fd-bb-kind">'+rowLogo+esc(row.kind || row.market)+'</span><div class="fd-bb-pick">' + esc(row.pick) + '</div><span class="fd-official">Official pick · current model</span>'+slip+'</td>' +
         '<td class="fd-bb-num"><span class="fd-bb-cell">Our projection</span>' + esc(row.model) + '</td>' +
-        '<td class="fd-bb-num fd-bb-ml"><span class="fd-bb-cell">Alternate projection</span>' + (row.ml === null ? '—' : esc(row.ml)) + '<small>Separate model · experimental</small></td>' +
+        '<td class="fd-bb-num fd-bb-ml"><span class="fd-bb-cell">Alternate projection</span>' + (row.ml === null ? '—' : esc(row.ml)) + '<small>ML projection, research · experimental</small></td>' +
         '<td class="fd-bb-num"><span class="fd-bb-cell">Sportsbook line</span>' + esc(row.dk) + (row.odds ? '<small class="fd-bb-odds">DraftKings ' + esc(row.odds) + '</small>' : '') + '</td>' +
         '<td><span class="fd-bb-cell">Difference</span><div class="fd-bb-edge ' + row.tone + '">' + (row.edge === null ? '—' : row.edge.toFixed(1) + ' ' + row.unit) + '</div>' + (row.edge === null ? '' : meter(row.edge, max, Number.isFinite(mlEdge) ? mlEdge : null)) + (edgeHint?'<small class="fd-desk-edge-hint">'+esc(edgeHint)+'</small>':'') + '</td>' +
         '<td class="fd-bb-conf"><span class="fd-bb-cell">Simulated chance</span>' + (row.pct === null ? 'Simulation unavailable' : Number(row.pct).toFixed(1) + '% sim · research estimate') + '</td></tr>';
