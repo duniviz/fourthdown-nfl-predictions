@@ -1,0 +1,21 @@
+# FourthDown College Football
+
+The FBS model/page does not import NFL code or change NFL schedules, locks, or feeds. Only FBS vs. FBS games with a firm kickoff are included.
+
+- **Regular:** recent scoring/offense and defense, Elo strength, and home field (removed on neutral ground).
+- **ML:** independent ridge and histogram-gradient-boosting ensemble for scoring margin and total. Winner comes from projected margin. Neither model uses odds as an input.
+- **Grades:** DraftKings is matched by both teams and kickoff. Ambiguous, stale or incomplete markets are omitted. Freeze versions and lines 10–55 minutes before kickoff; never grade a reconstructed pick. Winner is line-independent. Spread and total require the corresponding saved line. A push, missing line, or no-pick is not a loss.
+- **Validation:** walk-forward features only admit prior results, with an eight-hour publication guard. Hold out a full season for test scores. The historical summary tests winners and average score error, not ATS or over/under hit rate. Real hit rate for those markets starts with verified pregame locks.
+- **Sources:** [SportsDataverse schedule archive](https://github.com/sportsdataverse/cfbfastR-data/tree/main/schedules/csv) for fixtures and scores; [ParlayAPI NCAAF](https://api.parlay-api.com/docs) for quotes. The archive can lag live results or late bowl announcements; the board never fills those gaps with guesses.
+
+## Test and enable
+
+```sh
+python -m unittest discover -s tests -p test_college_football.py -v
+python -m pip install -r college/requirements.txt
+python -m college.project --no-odds --no-lock --output /tmp/college-football.json
+```
+
+1. On main, run **College football projections** manually with **Publish** unchecked. This tests the repository's existing Parlay key against the college route without writing data. Verify authorized coverage, quote timestamps and allowance while games are offered. A successful call is not proof that a specific DraftKings market was available.
+2. Only once validated, set repository variable `CFB_AUTOMATION_ENABLED` to `true` to enable the isolated checks. While disabled, the site shows the seeded published forecast; there is no automatic college quote consumption.
+3. Manual publishing is available when explicitly selected. The workflow can only write `data/college-football.json`. It won't dispatch the NFL pipeline.
