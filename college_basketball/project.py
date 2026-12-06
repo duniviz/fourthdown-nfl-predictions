@@ -30,7 +30,11 @@ def get(url, headers=None):
 
 def dt(value):
     try:
-        x=datetime.fromisoformat(str(value).replace("Z","+00:00"))
+        text=str(value).strip()
+        try:
+            x=datetime.fromisoformat(text.replace("Z","+00:00"))
+        except ValueError:
+            x=datetime.strptime(text,"%m/%d/%Y").replace(tzinfo=timezone.utc)
         return x.replace(tzinfo=timezone.utc) if x.tzinfo is None else x.astimezone(timezone.utc)
     except (TypeError,ValueError): return None
 
@@ -46,7 +50,7 @@ class Game:
 
 def historical(regular, tournament, teams, seasons):
     names={r["TeamID"]:r["TeamName"] for r in csv.DictReader(io.StringIO(teams))}
-    zero={int(r["Season"]):dt(r["DayZero"]+"T00:00:00Z") for r in csv.DictReader(io.StringIO(seasons))}
+    zero={int(r["Season"]):dt(r["DayZero"]) for r in csv.DictReader(io.StringIO(seasons))}
     games={}
     for raw in (regular,tournament):
         for r in csv.DictReader(io.StringIO(raw)):
@@ -56,6 +60,10 @@ def historical(regular, tournament, teams, seasons):
             loc=r.get("WLoc","N"); winner=r["WTeamID"]; loser=r["LTeamID"]
             if winner not in names or loser not in names: continue
             if loc=="A": home,away=loser,winner; hs,ascore=int(r["LScore"]),int(r["WScore"])
+            elif loc=="N":
+                # Neutral-court orientation must not reveal which team won.
+                home,away=sorted((winner,loser),key=lambda team:(not team.isdecimal(),int(team) if team.isdecimal() else team))
+                hs,ascore=(int(r["WScore"]),int(r["LScore"])) if home==winner else (int(r["LScore"]),int(r["WScore"]))
             else: home,away=winner,loser; hs,ascore=int(r["WScore"]),int(r["LScore"])
             neutral=loc=="N"
             g=Game(str(season)+"-"+str(day)+"-"+winner+"-"+loser,season,start+timedelta(days=day),names[home],names[away],neutral,(hs,ascore),home,away)
@@ -76,7 +84,13 @@ def current_schedule(raw, season):
         ident=str(r.get("id") or r.get("game_id") or (kickoff.isoformat()+canon(home)+canon(away)))
         hid=str(r.get("home_team_id") or r.get("home_id") or "")
         aid=str(r.get("away_team_id") or r.get("away_id") or "")
-        out.append(Game(ident,season,kickoff,home,away,str(r.get("neutral_site","")).lower()=="true",scores,hid or None,aid or None))
+        neutral=str(r.get("neutral_site","")).lower()=="true"
+        if neutral and hid and aid:
+            order=lambda team:(not team.isdecimal(),int(team) if team.isdecimal() else canon(team))
+            if order(aid)<order(hid):
+                home,away=away,home; hid,aid=aid,hid
+                if scores is not None:scores=(scores[1],scores[0])
+        out.append(Game(ident,season,kickoff,home,away,neutral,scores,hid or None,aid or None))
     return out
 
 def historical_advanced(regular, tournament):
@@ -234,7 +248,9 @@ def match_lines(g,events,now):
     for e in events:
         t=dt(e.get("commence_time"))
         if not t or t<=now or abs(t-g.date)>timedelta(minutes=5):continue
-        if not same(e.get("home_team"),g.home) or not same(e.get("away_team"),g.away):continue
+        normal=same(e.get("home_team"),g.home) and same(e.get("away_team"),g.away)
+        reversed_neutral=g.neutral and same(e.get("home_team"),g.away) and same(e.get("away_team"),g.home)
+        if not normal and not reversed_neutral:continue
         for b in e.get("bookmakers",[]):
             if b.get("key")!="draftkings":continue
             line={}

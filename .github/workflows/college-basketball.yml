@@ -3,12 +3,24 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '0 */6 * * *'
+  pull_request:
+    paths: ['college_basketball/**','assets/college-basketball.js','college-basketball.html','.github/workflows/college-basketball.yml','tests/test_college_basketball.py']
 permissions:
   contents: read
 concurrency:
   group: fourthdown-college-basketball-${{ github.ref }}
   cancel-in-progress: false
 jobs:
+  tests:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_college_basketball.py -v
+      - run: node --check assets/college-basketball.js
   build:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
