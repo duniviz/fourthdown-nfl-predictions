@@ -177,7 +177,7 @@
     return Number(row.edge)/Math.max(8,Number.isFinite(market)?Math.abs(market):8);
   }
   function table(rows, max) {
-    if (!rows.length) return '<p class="fd-bb-empty">No picks match the available lines right now. <a href="index.html#scoreboard">See games &amp; scores</a></p>';
+    if (!rows.length) return '<p class="fd-bb-empty">No picks match the available lines right now. <a href="index.html#fd-slate-pulse">See games &amp; scores</a></p>';
     const body = rows.map(row => {
       const mlEdge = row.ml === null || row.dk === 'Moneyline' ? null : Math.abs(Number(row.ml) - Number(row.dk));
       const team=row.team || row.home || row.away;
