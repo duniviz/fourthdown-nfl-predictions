@@ -177,30 +177,30 @@
     return Number(row.edge)/Math.max(8,Number.isFinite(market)?Math.abs(market):8);
   }
   function table(rows, max) {
-    if (!rows.length) return '<p class="fd-bb-empty">No matched current-model edges for this tab yet.</p>';
+    if (!rows.length) return '<p class="fd-bb-empty">No picks match the available lines right now.</p>';
     const body = rows.map(row => {
       const mlEdge = row.ml === null || row.dk === 'Moneyline' ? null : Math.abs(Number(row.ml) - Number(row.dk));
       const team=row.team || row.home || row.away;
       const rowLogo=team ? '<img class="fd-desk-row-logo" loading="lazy" alt="" src="'+esc(logo(team))+'">' : '';
-      const edgeHint=row.pct!==null&&Number.isFinite(Number(row.pct)) ? Number(row.pct).toFixed(0)+'% sim' :
+      const edgeHint=row.pct!==null&&Number.isFinite(Number(row.pct)) ? Number(row.pct).toFixed(0)+'% simulation' :
         row.lastFive!==null&&Number.isFinite(Number(row.lastFive))?'Last 5 '+Number(row.lastFive).toFixed(1):'';
       const slip=row.edge!==null&&row.dk!=='Moneyline'
         ? '<button type="button" class="fd-desk-add" data-fd-add-slip="'+esc(row.slipKey||row.pick)+'" aria-label="Add '+esc(row.pick)+' to My slip">+ Add to slip</button>' : '';
       const teamTint=typeof window!=='undefined'&&window.FDTeamColors&&team ? window.FDTeamColors.color(team) : '#ff5a1f';
-      return '<tr class="fd-desk-edge-row" style="--fd-row-team:'+esc(teamTint)+'"><td><span class="fd-bb-kind">'+rowLogo+esc(row.kind || row.market)+'</span><div class="fd-bb-pick">' + esc(row.pick) + '</div><span class="fd-official">Official pick · current model</span>'+slip+'</td>' +
-        '<td class="fd-bb-num"><span class="fd-bb-cell">Model</span>' + esc(row.model) + '</td>' +
-        '<td class="fd-bb-num fd-bb-ml"><span class="fd-bb-cell">ML</span>' + (row.ml === null ? '—' : esc(row.ml)) + '<small>ML projection, research</small></td>' +
-        '<td class="fd-bb-num"><span class="fd-bb-cell">DK</span>' + esc(row.dk) + (row.odds ? '<small class="fd-bb-odds">DraftKings ' + esc(row.odds) + '</small>' : '') + '</td>' +
-        '<td><span class="fd-bb-cell">Edge</span><div class="fd-bb-edge ' + row.tone + '">' + (row.edge === null ? '—' : row.edge.toFixed(1) + ' ' + row.unit) + '</div>' + (row.edge === null ? '' : meter(row.edge, max, Number.isFinite(mlEdge) ? mlEdge : null)) + (edgeHint?'<small class="fd-desk-edge-hint">'+esc(edgeHint)+'</small>':'') + '</td>' +
-        '<td class="fd-bb-conf"><span class="fd-bb-cell">Confidence</span>' + (row.pct === null ? 'Simulation unavailable' : Number(row.pct).toFixed(1) + '% sim · exploratory') + '</td></tr>';
+      return '<tr class="fd-desk-edge-row" style="--fd-row-team:'+esc(teamTint)+'"><td><span class="fd-bb-kind">'+rowLogo+esc(row.kind || row.market)+'</span><div class="fd-bb-pick">' + esc(row.pick) + '</div><span class="fd-official">Our pick</span>'+slip+'</td>' +
+        '<td class="fd-bb-num"><span class="fd-bb-cell">Our projection</span>' + esc(row.model) + '</td>' +
+        '<td class="fd-bb-num fd-bb-ml"><span class="fd-bb-cell">Alternate projection</span>' + (row.ml === null ? '—' : esc(row.ml)) + '<small>Separate model · experimental</small></td>' +
+        '<td class="fd-bb-num"><span class="fd-bb-cell">Sportsbook line</span>' + esc(row.dk) + (row.odds ? '<small class="fd-bb-odds">DraftKings ' + esc(row.odds) + '</small>' : '') + '</td>' +
+        '<td><span class="fd-bb-cell">Difference</span><div class="fd-bb-edge ' + row.tone + '">' + (row.edge === null ? '—' : row.edge.toFixed(1) + ' ' + row.unit) + '</div>' + (row.edge === null ? '' : meter(row.edge, max, Number.isFinite(mlEdge) ? mlEdge : null)) + (edgeHint?'<small class="fd-desk-edge-hint">'+esc(edgeHint)+'</small>':'') + '</td>' +
+        '<td class="fd-bb-conf"><span class="fd-bb-cell">Simulated chance</span>' + (row.pct === null ? 'Simulation unavailable' : Number(row.pct).toFixed(1) + '% sim · research estimate') + '</td></tr>';
     }).join('');
-    return '<table class="fd-bb-table"><thead><tr><th>Pick</th><th>Model</th><th>ML</th><th>DK</th><th>Edge</th><th>Confidence</th></tr></thead><tbody>' + body + '</tbody></table>';
+    return '<table class="fd-bb-table"><thead><tr><th>Pick</th><th>Our projection</th><th>Alternate projection</th><th>Sportsbook line</th><th>Difference</th><th>Simulated chance</th></tr></thead><tbody>' + body + '</tbody></table>';
   }
   function resultMarkup(block) {
     const cell = (label, item) => '<article><small>' + esc(label) + '</small><strong>' + (item.pct === null ? '—' : item.pct.toFixed(1) + '%') + '</strong><span>' + item.hits + '/' + item.n + '</span></article>';
     return '<section class="fd-bb-strip" aria-label="Latest graded week"><p class="fd-bb-kicker">Week ' + esc(block.week) + ' results</p><div class="fd-bb-strip-row">' +
-      cell('Winners', block.winner) + cell('ATS', block.ats) + cell('O/U', block.ou) + cell('Props', block.props) +
-      '<article class="fd-bb-even"><small>Break-even at -110</small><strong>52.4%</strong><span>Juice line</span></article></div></section>';
+      cell('Winners', block.winner) + cell('Spread', block.ats) + cell('Over/under', block.ou) + cell('Props', block.props) +
+      '<article class="fd-bb-even"><small>Win rate to break even</small><strong>52.4%</strong><span>With -110 odds</span></article></div></section>';
   }
   function mount(doc) {
     if (!doc || !doc.body || doc.body.classList.contains('fd-bb-plain')) return;
@@ -296,7 +296,7 @@
           const edges = gameEdgeRows(game, quotes.find(row => row.home === game.home && row.away === game.away) || {}, simGames.find(row => row.game_id === game.game_id) || {});
           const lead = edges.find(row => row.edge !== null);
           const ml = ((game.game_ml_shadow || {}).markets || {});
-          return '<details class="fd-bb-row" data-home-team="' + esc(game.home) + '" data-away-team="' + esc(game.away) + '"><summary><span class="fd-bb-teams"><img alt="" src="' + esc(logo(game.away)) + '">' + esc(game.away) + ' @ <img alt="" src="' + esc(logo(game.home)) + '">' + esc(game.home) + '</span><span>Upcoming</span><b class="fd-bb-edge pos">' + (lead ? '+' + lead.edge.toFixed(1) : '—') + '</b></summary><div class="fd-bb-detail"><div><small>Official model</small><b>' + num(game.projected_away_score).toFixed(1) + ' – ' + num(game.projected_home_score).toFixed(1) + '</b></div><div><small>ML projection, research</small><b>' + (mlCandidate(ml.game_total) === null ? '—' : mlCandidate(ml.game_total).toFixed(1) + ' total') + '</b></div><div><small>Top official edge</small><b>' + esc(lead ? lead.pick : '—') + '</b></div></div></details>';
+          return '<details class="fd-bb-row" data-home-team="' + esc(game.home) + '" data-away-team="' + esc(game.away) + '"><summary><span class="fd-bb-teams"><img alt="" src="' + esc(logo(game.away)) + '">' + esc(game.away) + ' @ <img alt="" src="' + esc(logo(game.home)) + '">' + esc(game.home) + '</span><span>Upcoming</span><b class="fd-bb-edge pos">' + (lead ? '+' + lead.edge.toFixed(1) : '—') + '</b></summary><div class="fd-bb-detail"><div><small>Official model</small><b>' + num(game.projected_away_score).toFixed(1) + ' – ' + num(game.projected_home_score).toFixed(1) + '</b></div><div><small>Separate model · experimental</small><b>' + (mlCandidate(ml.game_total) === null ? '—' : mlCandidate(ml.game_total).toFixed(1) + ' total') + '</b></div><div><small>Top official edge</small><b>' + esc(lead ? lead.pick : '—') + '</b></div></div></details>';
         }).join('');
         const chip = (label, result) => '<span class="fd-bb-result-chip fd-bb-' + esc(result || 'none') + '" aria-label="' + esc(label + ': ' + (result === 'hit' ? 'Hit' : result === 'miss' ? 'Miss' : result === 'push' ? 'Push' : 'Not graded')) + '"><small>' + esc(label) + '</small><b>' + (result === 'hit' ? '✓ Hit' : result === 'miss' ? '✕ Miss' : result === 'push' ? '↔ Push' : '—') + '</b></span>';
         const finalHtml = finals.map(row => '<details class="fd-bb-row fd-bb-final"><summary><span class="fd-bb-teams"><img alt="" src="' + esc(logo(row.away)) + '">' + esc(row.away) + ' @ <img alt="" src="' + esc(logo(row.home)) + '">' + esc(row.home) + '</span><span class="fd-bb-final-score">Final ' + row.away_score + '–' + row.home_score + '</span><span class="fd-bb-result-group">' + chip('Winner', row.winner_result) + chip('Spread', row.ats_result) + chip('Total', row.ou_result) + '</span></summary><div class="fd-bb-final-help">Graded against the saved pregame predictions and lines. Tap to collapse.</div></details>').join('');
