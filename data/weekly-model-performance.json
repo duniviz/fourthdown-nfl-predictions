@@ -1,6 +1,6 @@
 {
   "status": "timestamped_pregame_accuracy_only",
-  "generated_at_utc": "2026-12-05T21:25:07.436995+00:00",
+  "generated_at_utc": "2026-12-06T22:01:45.861844+00:00",
   "graded_weeks": 6,
   "weekly_reports": [
     {
@@ -152,19 +152,19 @@
       "week": 13,
       "locked_at_utc": "2026-12-02T11:56:28.762925+00:00",
       "status": "graded_observed_only",
-      "completed_games": 1,
+      "completed_games": 8,
       "game_metrics": {
         "home_margin": {
-          "samples": 1,
-          "mae": 8.03,
-          "rmse": 8.03,
-          "bias": 8.03
+          "samples": 8,
+          "mae": 10.47,
+          "rmse": 11.84,
+          "bias": -1.37
         },
         "total": {
-          "samples": 1,
-          "mae": 16.53,
-          "rmse": 16.53,
-          "bias": 16.53
+          "samples": 8,
+          "mae": 10.12,
+          "rmse": 11.27,
+          "bias": 6.09
         }
       },
       "player_metrics": {
@@ -188,9 +188,10 @@
         }
       },
       "market_diagnostics": {
-        "spread_lines_present_not_graded": 1,
-        "total_lines_present": 1,
-        "total_side_incorrect": 1
+        "spread_lines_present_not_graded": 8,
+        "total_lines_present": 8,
+        "total_side_incorrect": 4,
+        "total_side_correct": 4
       },
       "note": "Only timestamped pre-kickoff snapshots are graded. Missing players/lines are not counted as misses. ATS omitted until sportsbook line sign and timestamp are verified."
     },
@@ -311,14 +312,14 @@
     },
     "game_metrics": {
       "home_margin": {
-        "samples": 73,
-        "mae": 10.67,
-        "rmse": 13.06
+        "samples": 80,
+        "mae": 10.69,
+        "rmse": 12.99
       },
       "total": {
-        "samples": 73,
-        "mae": 11.17,
-        "rmse": 14.57
+        "samples": 80,
+        "mae": 11.0,
+        "rmse": 14.24
       }
     }
   },
