@@ -1,9 +1,16 @@
 {
   "league": "FBS",
-  "model_version": "fbs-v1",
+  "model_version": "fbs-v2-full-history",
   "season": 2026,
-  "generated_at": "2026-12-06T21:05:46.747837+00:00",
-  "training_games": 8067,
+  "generated_at": "2026-12-06T21:07:48.552950+00:00",
+  "training_games": 18245,
+  "training": {
+    "first_season": 2001,
+    "latest_season": 2026,
+    "latest_completed_kickoff": "2026-12-06T01:00:00+00:00",
+    "current_season_games": 774,
+    "half_life_seasons": 7
+  },
   "odds_state": "not_requested",
   "upcoming": [
     {
@@ -16,16 +23,16 @@
       "kickoff": "2026-12-12T20:00:00+00:00",
       "lines": {},
       "regular": {
-        "home_margin": 0.79,
+        "home_margin": 0.52,
         "total": 55.82,
-        "home_points": 28.3,
-        "away_points": 27.5
+        "home_points": 28.2,
+        "away_points": 27.6
       },
       "ml": {
-        "home_margin": 1.9,
-        "total": 54.19,
+        "home_margin": 1.38,
+        "total": 54.53,
         "home_points": 28.0,
-        "away_points": 26.1
+        "away_points": 26.6
       },
       "picks": {
         "regular": {
@@ -46,19 +53,19 @@
   "backtest": {
     "season": 2025,
     "games": 808,
-    "training_games": 6485,
+    "training_games": 16663,
     "markets": "winner and score error only; no historical lines used",
     "regular": {
-      "winner_hits": 576,
-      "winner_decisions": 808,
-      "margin_mae": 14.14,
+      "winner_hits": 577,
+      "winner_decisions": 807,
+      "margin_mae": 13.95,
       "total_mae": 12.91
     },
     "ml": {
-      "winner_hits": 570,
+      "winner_hits": 572,
       "winner_decisions": 808,
-      "margin_mae": 13.11,
-      "total_mae": 12.84
+      "margin_mae": 12.86,
+      "total_mae": 12.85
     }
   }
 }

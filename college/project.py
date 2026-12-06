@@ -7,6 +7,8 @@ import math
 import os
 import re
 import tempfile
+import unicodedata
+from concurrent.futures import ThreadPoolExecutor
 from collections import defaultdict, deque
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
@@ -18,7 +20,9 @@ SCHEDULE = ("https://raw.githubusercontent.com/sportsdataverse/cfbfastR-data/"
             "main/schedules/csv/cfb_schedules_{season}.csv")
 ODDS = "https://parlay-api.com/v1/sports/americanfootball_ncaaf/odds"
 OUT = Path("data/college-football.json")
-HISTORY = range(2016, 2100)
+FIRST_SEASON = 2001
+MODEL_VERSION = "fbs-v2-full-history"
+HISTORY_HALF_LIFE = 7
 DEFAULT_POINTS = 27.0
 LOCK_START = timedelta(minutes=55)
 LOCK_END = timedelta(minutes=10)
@@ -164,7 +168,7 @@ def grade(p, lines, scores):
             for market, outcome in zip(MARKETS, actual)}
 
 
-def train(rows):
+def train(rows, half_life=HISTORY_HALF_LIFE):
     if len(rows) < 200:
         raise ValueError("Not enough prior completed FBS matchups to fit the ML model")
     from sklearn.ensemble import HistGradientBoostingRegressor
@@ -174,15 +178,17 @@ def train(rows):
     from threadpoolctl import threadpool_limits
 
     xs = [x for _, x, _ in rows]
+    newest = max(g.season for g,_,_ in rows)
+    weights = [2 ** ((g.season-newest)/half_life) for g,_,_ in rows] if half_life else None
     margins = [g.scores[0]-g.scores[1] for g, _, _ in rows]
     totals = [sum(g.scores) for g, _, _ in rows]
     with threadpool_limits(limits=2):
         models = []
         for target in (margins, totals):
-            ridge = make_pipeline(StandardScaler(), Ridge(alpha=35)).fit(xs, target)
+            ridge = make_pipeline(StandardScaler(), Ridge(alpha=35)).fit(xs, target, ridge__sample_weight=weights)
             boosted = HistGradientBoostingRegressor(max_iter=130, max_leaf_nodes=12,
                        min_samples_leaf=32, l2_regularization=10, learning_rate=.055,
-                       random_state=26).fit(xs, target)
+                       random_state=26).fit(xs, target, sample_weight=weights)
             models.append((ridge, boosted))
     return models
 
@@ -196,15 +202,15 @@ def predict(models, rows):
         return list(zip(*[(0.55*a.predict(xs)+0.45*b.predict(xs)).tolist() for a, b in models]))
 
 
-def replay(rows, season):
+def replay(rows, season, min_train_season=FIRST_SEASON, half_life=HISTORY_HALF_LIFE):
     """One forward-season holdout. No past DraftKings lines are fabricated."""
-    start = [r for r in rows if r[0].season < season and r[0].scores is not None]
+    start = [r for r in rows if min_train_season <= r[0].season < season and r[0].scores is not None]
     test = [r for r in rows if r[0].season == season and r[0].scores is not None]
     if len(start) < 200 or not test:
         return None
     report = {"season": season, "games": len(test), "training_games": len(start),
               "markets": "winner and score error only; no historical lines used"}
-    for label, values in (("regular", [r[2] for r in test]), ("ml", predict(train(start), test))):
+    for label, values in (("regular", [r[2] for r in test]), ("ml", predict(train(start, half_life), test))):
         g = [r[0] for r in test]
         ps = list(map(prediction, values))
         report[label] = {"winner_hits": sum(sign(p["home_margin"]) == sign(a.scores[0]-a.scores[1])
@@ -218,8 +224,12 @@ def replay(rows, season):
     return report
 
 
+def ascii_text(s):
+    return unicodedata.normalize("NFKD", str(s)).encode("ascii", "ignore").decode().lower()
+
+
 def norm(s):
-    return re.sub(r"[^a-z0-9]", "", str(s).lower().replace("&", "and"))
+    return re.sub(r"[^a-z0-9]", "", ascii_text(s).replace("&", "and"))
 
 
 ALIASES = {
@@ -247,7 +257,7 @@ def resolver(games):
     def resolve(label):
         if not isinstance(label, str):
             return None
-        tokens = re.findall(r"[a-z0-9]+|&", label.lower())
+        tokens = re.findall(r"[a-z0-9]+|&", ascii_text(label))
         # School name is a complete word prefix, never an arbitrary substring.
         for i in range(len(tokens),0,-1):
             matches = by_school.get(norm(" ".join(tokens[:i])))
@@ -353,10 +363,15 @@ def publish(games, now, season, old, markets, odds_state, allow_lock=True):
     results.sort(key=lambda r:r["kickoff"],reverse=True)
     heldout = season - 1
     backtest = prior.get("backtest")
-    if not backtest or backtest.get("season")!=heldout or prior.get("model_version")!="fbs-v1":
+    if not backtest or backtest.get("season")!=heldout or prior.get("model_version")!=MODEL_VERSION:
         backtest = replay([(g,x,r) for g,x,r in rows if g.time+FINAL_GUARD<=now],heldout)
-    return {"league":"FBS","model_version":"fbs-v1","season":season,"generated_at":now.isoformat(),
-            "training_games":len(finalized),"odds_state":odds_state,"upcoming":upcoming,
+    training = {"first_season":min(g.season for g,_,_ in finalized),
+                "latest_season":max(g.season for g,_,_ in finalized),
+                "latest_completed_kickoff":max(g.time for g,_,_ in finalized).isoformat(),
+                "current_season_games":sum(g.season==season for g,_,_ in finalized),
+                "half_life_seasons":HISTORY_HALF_LIFE} if finalized else None
+    return {"league":"FBS","model_version":MODEL_VERSION,"season":season,"generated_at":now.isoformat(),
+            "training_games":len(finalized),"training":training,"odds_state":odds_state,"upcoming":upcoming,
             "locks":locks,"results":results,"backtest":backtest}
 
 
@@ -383,7 +398,7 @@ def main():
     current=season_games(season)
     prior=old if old.get("season")==season else {}
     old_locks=prior.get("locks", {})
-    soon=any(g.scores is None and g.id not in old_locks and
+    soon=any(g.scores is None and (g.id not in old_locks or stamp(old_locks[g.id].get("kickoff"))!=g.time) and
              LOCK_END <= g.time-started <= LOCK_START for g in current)
     graded={x["id"] for x in prior.get("results", [])}
     new_final=any(g.id in old_locks and g.id not in graded and g.scores is not None for g in current)
@@ -394,8 +409,9 @@ def main():
         return
 
     games=list(current)
-    for year in range(max(HISTORY.start, season-10), season):
-        games.extend(season_games(year))
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        for block in pool.map(season_games, range(FIRST_SEASON, season)):
+            games.extend(block)
     if len({g.id for g in games})!=len(games):
         raise ValueError("Duplicate game IDs across source seasons")
     key=os.environ.get("PARLAY_API_KEY")

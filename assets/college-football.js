@@ -54,7 +54,9 @@
   function draw(d) {
     const now=Date.now(), upcoming=d.upcoming.filter(g=>g.locked_at || now < Date.parse(g.kickoff));
     get("cf-status").textContent="Forecasts updated "+date.format(new Date(d.generated_at))+
-      " · "+d.training_games.toLocaleString()+" FBS training games."+
+      " · "+d.training_games.toLocaleString()+" FBS training games"+
+      (d.training ? " ("+d.training.first_season+"–"+d.training.latest_season+"), latest training result: "+
+        date.format(new Date(d.training.latest_completed_kickoff))+" kickoff." : ".")+
       (upcoming.some(g=>Object.keys(g.lines).length)?"":" No verified DraftKings lines in this update.");
     get("cf-up").replaceChildren(...(upcoming.length ? upcoming.map(match) : [mk("p","No upcoming games in the published schedule window.")]));
     const summary=markets.map(([key,label])=>{const result=record(d.results,key);return result?label+": "+result:null}).filter(Boolean);
@@ -70,6 +72,12 @@
         " points. Not a live record; historical spreads and totals were not graded.";
     }
   }
-  fetch("data/college-football.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()})
+  const relative = "data/college-football.json";
+  // Main-branch commits from Actions do not necessarily trigger a Pages rebuild.
+  const primary = location.hostname==="duniviz.github.io"
+    ? "https://raw.githubusercontent.com/duniviz/fourthdown-nfl-predictions/main/"+relative
+    : relative;
+  const read = url => fetch(url,{cache:"no-store"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json();});
+  read(primary).catch(e=>{if(primary===relative)throw e;return read(relative);})
     .then(draw).catch(()=>{get("cf-status").textContent="College forecasts are temporarily unavailable.";});
 })();
