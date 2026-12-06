@@ -11,7 +11,7 @@
     ['history.html', 'Results']
   ];
   const tools = [
-    ['index.html#reading-guide', 'How picks work'],
+    ['index.html#reading-guide', 'How to read picks'],
     ['model-lab.html', 'Model Lab'],
     ['pipeline-health.html', 'Pipeline Health']
   ];
