@@ -17,29 +17,15 @@
     g.lines.home_spread !== undefined ? g.home+" "+signed(g.lines.home_spread) : "—",
     fmt(g.lines.total)
   ];
-  function projectedScore(label, away, awayPoints, home, homePoints, model) {
-    const tile=mk("div"); tile.className="cf-projection cf-projection-"+model;
-    const title=mk("span",label); title.className="cf-projection-label";
-    const teams=mk("div"); teams.className="cf-projection-teams";
-    for(const [team,points] of [[away,awayPoints],[home,homePoints]]){
-      const row=mk("div"); row.className="cf-projection-team";
-      row.append(mk("span",team),mk("strong",fmt(points)));
-      teams.append(row);
-    }
-    tile.append(title,teams);
-    return tile;
-  }
   function match(g) {
     const el=mk("article"); el.className="card";
     el.append(mk("h3",g.away+" at "+g.home),
       mk("p",date.format(new Date(g.kickoff))+(g.neutral?" · Neutral site":"")+
-        (g.final ? " · Final "+g.final.away+"–"+g.final.home : g.locked_at ? " · Locked pregame" : "")));
-    const scores=mk("div"); scores.className="cf-score-projections";
-    scores.append(projectedScore("Our projection",g.away,g.regular.away_points,g.home,g.regular.home_points,"regular"),
-      projectedScore("ML projection",g.away,g.ml.away_points,g.home,g.ml.home_points,"ml"));
-    el.append(scores);
+        (g.final ? " · Final "+g.final.away+"–"+g.final.home : g.locked_at ? " · Locked pregame" : "")),
+      mk("p","Projected ("+g.away+"–"+g.home+"): Regular "+fmt(g.regular.away_points)+"–"+fmt(g.regular.home_points)+
+        " · ML "+fmt(g.ml.away_points)+"–"+fmt(g.ml.home_points)));
     const tbl=mk("table"), head=mk("thead"), tr=mk("tr");
-    for(const label of ["Market","Sportsbook line","Our pick","ML pick"]){const th=mk("th",label);th.scope="col";tr.append(th);}
+    for(const label of ["Market","DK line","Regular","ML"]){const th=mk("th",label);th.scope="col";tr.append(th);}
     head.append(tr);tbl.append(head);
     const body=mk("tbody"), dk=lines(g);
     for(const [[key,label],i] of markets.map((m,i)=>[m,i])){

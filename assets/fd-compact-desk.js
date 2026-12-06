@@ -26,7 +26,7 @@
     // Keep the most useful picks visible, with the full slate one tap away.
     const edges=details('fd-desk-edges','Best picks & edges','Top 5 picks · DraftKings comparisons');
     edges.classList.add('fd-desk-edges-fold');
-    edges.open=false;
+    edges.open=true;
     home.before(edges);
     edges.append(home);
     const layout=document.createElement('div');
@@ -35,7 +35,7 @@
     edges.before(layout);
     const games=details('fd-desk-games','Games & live scores','This week’s slate · live scoreboard · final results');
     games.classList.add('fd-desk-games-primary');
-    games.open=true;
+    games.open=false;
     const live=document.getElementById('fd-slate-pulse');
     const slate=document.getElementById('fd-bb-slate');
     const scoreboard=document.getElementById('scoreboard');
@@ -43,8 +43,8 @@
     if(live)games.append(live);
     // Keep the legacy matchup rows inside Best edges for direct links and archived comparison.
     if(scoreboard)games.append(scoreboard);
-    layout.append(games);
     layout.append(edges);
+    layout.append(games);
     const more=details('fd-desk-more','Picks & trends','Top picks · featured matchups · player differences');
     for(const selector of ['#fd-top-picks','#fd-opportunities','.hybrid-spot','#fd-watch','#confidence-pool','.fd-command']){
       const node=document.querySelector(selector);
