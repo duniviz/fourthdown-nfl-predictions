@@ -1,0 +1,66 @@
+import unittest
+from datetime import datetime, timezone
+
+from college_basketball import project as basketball
+
+
+class CollegeBasketballHistoryTests(unittest.TestCase):
+    def test_kaggle_day_zero_date_format_is_accepted(self):
+        self.assertEqual(
+            basketball.dt("10/29/1984"),
+            datetime(1984, 10, 29, tzinfo=timezone.utc),
+        )
+
+    def test_neutral_history_orientation_does_not_follow_the_winner(self):
+        teams = "TeamID,TeamName\n1101,Alpha\n1102,Beta\n"
+        seasons = "Season,DayZero\n2025,10/28/2024\n"
+        regular = (
+            "Season,DayNum,WTeamID,WScore,LTeamID,LScore,WLoc,NumOT\n"
+            "2025,10,1102,70,1101,60,N,0\n"
+            "2025,11,1101,72,1102,65,N,0\n"
+        )
+        games = basketball.historical(regular, "", teams, seasons)
+        self.assertEqual(len(games), 2)
+        self.assertEqual([(g.home_id, g.away_id) for g in games], [("1101", "1102")] * 2)
+        self.assertEqual([g.scores for g in games], [(60, 70), (72, 65)])
+        self.assertTrue(all(g.neutral for g in games))
+
+    def test_neutral_schedule_uses_same_team_id_orientation(self):
+        raw = (
+            "id,start_date,home_location,away_location,neutral_site,status_type_completed,"
+            "status_type_state,home_score,away_score,home_team_id,away_team_id\n"
+            "game-1,2026-11-20T00:00:00Z,Beta,Alpha,true,true,post,70,60,1102,1101\n"
+        )
+        (game,) = basketball.current_schedule(raw, 2026)
+        self.assertEqual((game.home, game.away), ("Alpha", "Beta"))
+        self.assertEqual((game.home_id, game.away_id), ("1101", "1102"))
+        self.assertEqual(game.scores, (60, 70))
+
+    def test_neutral_odds_match_after_schedule_orientation_normalizes(self):
+        now = datetime(2026, 11, 19, 20, tzinfo=timezone.utc)
+        game = basketball.Game(
+            "g", 2026, datetime(2026, 11, 20, 0, tzinfo=timezone.utc),
+            "Alpha", "Beta", True, None, "1101", "1102",
+        )
+        events = [{
+            "commence_time": "2026-11-20T00:00:00Z",
+            "home_team": "Beta", "away_team": "Alpha",
+            "bookmakers": [{
+                "key": "draftkings", "markets": [
+                    {"key": "spreads", "last_update": "2026-11-19T20:00:00Z", "outcomes": [
+                        {"name": "Beta", "point": -2.5}, {"name": "Alpha", "point": 2.5},
+                    ]},
+                    {"key": "h2h", "last_update": "2026-11-19T20:00:00Z", "outcomes": [
+                        {"name": "Beta", "price": -135}, {"name": "Alpha", "price": 115},
+                    ]},
+                ],
+            }],
+        }]
+        lines = basketball.match_lines(game, events, now)
+        self.assertEqual(lines["home_spread"], 2.5)
+        self.assertEqual(lines["home_moneyline"], 115)
+        self.assertEqual(lines["away_moneyline"], -135)
+
+
+if __name__ == "__main__":
+    unittest.main()
