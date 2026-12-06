@@ -12,7 +12,8 @@
   ];
   const tools = [
     ['index.html#reading-guide', 'How picks work'],
-    ['model-lab.html', 'Model Lab']
+    ['model-lab.html', 'Model Lab'],
+    ['pipeline-health.html', 'Pipeline Health']
   ];
   function current(href) {
     const name = file();
