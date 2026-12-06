@@ -1,0 +1,448 @@
+"""Independent FBS projections. Run: python -m college.project --help."""
+import argparse
+import csv
+import io
+import json
+import math
+import os
+import re
+import tempfile
+import unicodedata
+from concurrent.futures import ThreadPoolExecutor
+from collections import defaultdict, deque
+from dataclasses import dataclass
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
+
+SCHEDULE = ("https://raw.githubusercontent.com/sportsdataverse/cfbfastR-data/"
+            "main/schedules/csv/cfb_schedules_{season}.csv")
+ODDS = "https://parlay-api.com/v1/sports/americanfootball_ncaaf/odds"
+OUT = Path("data/college-football.json")
+FIRST_SEASON = 2001
+MODEL_VERSION = "fbs-v2-full-history"
+HISTORY_HALF_LIFE = 7
+DEFAULT_POINTS = 27.0
+LOCK_START = timedelta(minutes=55)
+LOCK_END = timedelta(minutes=10)
+MAX_QUOTE_AGE = timedelta(hours=2)
+FINAL_GUARD = timedelta(hours=8)
+MARKETS = ("winner", "spread", "total")
+
+
+def stamp(s):
+    try:
+        d = datetime.fromisoformat(s.replace("Z", "+00:00"))
+    except (AttributeError, TypeError, ValueError):
+        return None
+    return d.astimezone(timezone.utc) if d.tzinfo else None
+
+
+def number(s):
+    if isinstance(s, bool):
+        return None
+    try:
+        v = float(s)
+        return v if math.isfinite(v) else None
+    except (TypeError, ValueError):
+        return None
+
+
+@dataclass(frozen=True)
+class Game:
+    id: str
+    season: int
+    week: str
+    stage: str
+    time: datetime
+    home_id: str
+    away_id: str
+    home: str
+    away: str
+    neutral: bool
+    scores: tuple | None
+
+
+def load_games(raw, season):
+    games = {}
+    for row in csv.DictReader(io.StringIO(raw)):
+        if (row.get("home_division", "").lower(), row.get("away_division", "").lower()) != ("fbs", "fbs"):
+            continue
+        t = stamp(row.get("start_date"))
+        if not t or row.get("start_time_tbd", "").lower() == "true":
+            continue
+        ids = [row["game_id"], row["home_id"], row["away_id"]]
+        if not all(x.isdecimal() for x in ids) or ids[1] == ids[2]:
+            continue
+        points = tuple(number(row[x+"_points"]) for x in ("home", "away"))
+        scores = points if row["completed"].lower() == "true" and all(
+            v is not None and 0 <= v <= 200 and v.is_integer() for v in points) else None
+        g = Game(ids[0], season, row["week"], row["season_type"], t, ids[1], ids[2],
+                 row["home_team"], row["away_team"], row["neutral_site"].lower() == "true", scores)
+        if g.id in games and games[g.id] != g:
+            raise ValueError(f"Conflicting schedule records for {g.id}")
+        games[g.id] = g
+    return list(games.values())
+
+
+def get(url, headers=None):
+    with urlopen(Request(url, headers=headers or {}), timeout=30) as res:
+        return res.read().decode("utf-8-sig")
+
+
+def features(games, now):
+    """Only train on prior FBS games. Delay score availability conservatively by eight hours."""
+    recent = defaultdict(lambda: deque(maxlen=10))
+    elo = defaultdict(lambda: 1500.0)
+    last = {}
+    finished = sorted((g for g in games if g.scores is not None and g.time + FINAL_GUARD <= now),
+                      key=lambda g: (g.time, g.id))
+    j = 0
+    for g in sorted(games, key=lambda g: (g.time, g.id)):
+        cutoff = min(now, g.time)
+        while j < len(finished) and finished[j].time + FINAL_GUARD <= cutoff:
+            prev = finished[j]
+            h, a = prev.home_id, prev.away_id
+            hp, ap = prev.scores
+            advantage = 0 if prev.neutral else 55
+            expected = 1 / (1 + 10 ** ((elo[a] - elo[h] - advantage) / 400))
+            change = 23 * ((hp > ap) + 0.5 * (hp == ap) - expected)
+            elo[h] += change
+            elo[a] -= change
+            recent[h].append((hp, ap, prev.time))
+            recent[a].append((ap, hp, prev.time))
+            last[h] = last[a] = prev.time
+            j += 1
+
+        def form(team):
+            records = recent[team]
+            weights = [0.88 ** i * (0.60 if (cutoff - r[2]).days > 120 else 1)
+                       for i, r in enumerate(reversed(records))]
+            def mean(i):
+                return (3 * DEFAULT_POINTS + sum(w*r[i] for w, r in zip(weights, reversed(records)))) / (3+sum(weights))
+            rest = min(28, max(3, (g.time-last[team]).days)) if team in last else 14
+            return mean(0), mean(1), len(records), rest
+
+        ha, hd, hn, hr = form(g.home_id)
+        aa, ad, an, ar = form(g.away_id)
+        home_edge = 0 if g.neutral else 2.4
+        strength = elo[g.home_id] - elo[g.away_id]
+        regular_margin = 0.70 * ((ha+ad)-(aa+hd))/2 + 0.30*strength/20 + home_edge
+        regular_total = (ha+ad+aa+hd)/2
+        vector = [ha, hd, aa, ad, hn, an, hr, ar, strength, int(g.neutral),
+                  regular_margin, regular_total]
+        yield g, vector, (regular_margin, regular_total)
+
+
+def sign(n):
+    return 1 if n > 0 else -1 if n < 0 else 0
+
+
+def prediction(raw):
+    m, t = raw
+    t = round(max(0, float(t)), 2)
+    m = round(max(-t, min(t, float(m))), 2)
+    return {"home_margin": m, "total": t, "home_points": round((t+m)/2, 1),
+            "away_points": round((t-m)/2, 1)}
+
+
+def picks(p, lines):
+    margin, total = p["home_margin"], p["total"]
+    side = lambda n: "home" if n > 0 else "away" if n < 0 else None
+    line, ou = lines.get("home_spread"), lines.get("total")
+    return {"winner": side(margin), "spread": side(round(margin+line, 6)) if line is not None else None,
+            "total": ("over" if total > ou else "under" if total < ou else None) if ou is not None else None}
+
+
+def grade(p, lines, scores):
+    hp, ap = scores
+    margin, total = hp-ap, hp+ap
+    line, ou = lines.get("home_spread"), lines.get("total")
+    actual = [sign(margin), None if line is None else sign(margin+line),
+              None if ou is None else sign(total-ou)]
+    directions = picks(p, lines)
+    return {market: ("unavailable" if outcome is None else "push" if outcome == 0 else
+                     "no_pick" if directions[market] is None else
+                     "hit" if (directions[market] in ("home", "over")) == (outcome > 0) else "miss")
+            for market, outcome in zip(MARKETS, actual)}
+
+
+def train(rows, half_life=HISTORY_HALF_LIFE):
+    if len(rows) < 200:
+        raise ValueError("Not enough prior completed FBS matchups to fit the ML model")
+    from sklearn.ensemble import HistGradientBoostingRegressor
+    from sklearn.linear_model import Ridge
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import StandardScaler
+    from threadpoolctl import threadpool_limits
+
+    xs = [x for _, x, _ in rows]
+    newest = max(g.season for g,_,_ in rows)
+    weights = [2 ** ((g.season-newest)/half_life) for g,_,_ in rows] if half_life else None
+    margins = [g.scores[0]-g.scores[1] for g, _, _ in rows]
+    totals = [sum(g.scores) for g, _, _ in rows]
+    with threadpool_limits(limits=2):
+        models = []
+        for target in (margins, totals):
+            ridge = make_pipeline(StandardScaler(), Ridge(alpha=35)).fit(xs, target, ridge__sample_weight=weights)
+            boosted = HistGradientBoostingRegressor(max_iter=130, max_leaf_nodes=12,
+                       min_samples_leaf=32, l2_regularization=10, learning_rate=.055,
+                       random_state=26).fit(xs, target, sample_weight=weights)
+            models.append((ridge, boosted))
+    return models
+
+
+def predict(models, rows):
+    from threadpoolctl import threadpool_limits
+    if not rows:
+        return []
+    xs = [x for _, x, _ in rows]
+    with threadpool_limits(limits=2):
+        return list(zip(*[(0.55*a.predict(xs)+0.45*b.predict(xs)).tolist() for a, b in models]))
+
+
+def replay(rows, season, min_train_season=FIRST_SEASON, half_life=HISTORY_HALF_LIFE):
+    """One forward-season holdout. No past DraftKings lines are fabricated."""
+    start = [r for r in rows if min_train_season <= r[0].season < season and r[0].scores is not None]
+    test = [r for r in rows if r[0].season == season and r[0].scores is not None]
+    if len(start) < 200 or not test:
+        return None
+    report = {"season": season, "games": len(test), "training_games": len(start),
+              "markets": "winner and score error only; no historical lines used"}
+    for label, values in (("regular", [r[2] for r in test]), ("ml", predict(train(start, half_life), test))):
+        g = [r[0] for r in test]
+        ps = list(map(prediction, values))
+        report[label] = {"winner_hits": sum(sign(p["home_margin"]) == sign(a.scores[0]-a.scores[1])
+                                            and p["home_margin"] != 0 for p, a in zip(ps, g)),
+                         "winner_decisions": sum(p["home_margin"] != 0 and a.scores[0] != a.scores[1]
+                                                 for p, a in zip(ps, g)),
+                         "margin_mae": round(sum(abs(p["home_margin"]-(a.scores[0]-a.scores[1]))
+                                                 for p,a in zip(ps,g))/len(g), 2),
+                         "total_mae": round(sum(abs(p["total"]-sum(a.scores))
+                                                for p,a in zip(ps,g))/len(g), 2)}
+    return report
+
+
+def ascii_text(s):
+    return unicodedata.normalize("NFKD", str(s)).encode("ascii", "ignore").decode().lower()
+
+
+def norm(s):
+    return re.sub(r"[^a-z0-9]", "", ascii_text(s).replace("&", "and"))
+
+
+ALIASES = {
+    "miamioh": ["miami (ohio)", "miami ohio", "miami redhawks"],
+    "miami": ["miami (fl)", "miami florida", "miami hurricanes"],
+    "olemiss": ["mississippi rebels"], "lsu": ["louisiana state tigers"],
+    "ohio": ["ohio bobcats"], "connecticut": ["uconn huskies", "uconn"],
+    "utep": ["texas el paso miners"], "utsa": ["texas san antonio roadrunners"],
+    "army": ["army west point black knights"], "pittsburgh": ["pitt panthers"],
+    "massachusetts": ["umass minutemen", "umass"],
+    "louisiana": ["louisiana lafayette ragin cajuns", "ul lafayette ragin cajuns"],
+    "usc": ["southern california trojans"], "smu": ["southern methodist mustangs"],
+    "california": ["california golden bears", "cal bears"],
+    "hawaii": ["hawai'i rainbow warriors"],
+}
+
+
+def resolver(games):
+    by_school = defaultdict(set)
+    for g in games:
+        for name, ident in ((g.home,g.home_id),(g.away,g.away_id)):
+            for value in [name, *ALIASES.get(norm(name), [])]:
+                by_school[norm(value)].add(ident)
+
+    def resolve(label):
+        if not isinstance(label, str):
+            return None
+        tokens = re.findall(r"[a-z0-9]+|&", ascii_text(label))
+        # School name is a complete word prefix, never an arbitrary substring.
+        for i in range(len(tokens),0,-1):
+            matches = by_school.get(norm(" ".join(tokens[:i])))
+            if matches:
+                return next(iter(matches)) if len(matches)==1 else None
+        return None
+    return resolve
+
+
+def line_for(g, events, identify, now):
+    candidates = []
+    for event in events:
+        t = stamp(event.get("commence_time"))
+        if not t or t - now <= timedelta(0) or abs(t-g.time) > timedelta(minutes=5):
+            continue
+        ids = (identify(event.get("home_team")), identify(event.get("away_team")))
+        if not all(ids) or set(ids) != {g.home_id,g.away_id}:
+            continue
+        for book in event.get("bookmakers", []):
+            if book.get("key") == "draftkings":
+                candidates.append((event, book))
+    if len(candidates) != 1:
+        return {}
+    event, book = candidates[0]
+    if book.get("topped_up") or book.get("available") is False:
+        return {}
+    lines = {}
+    for mk, field in (("spreads","home_spread"), ("totals","total"), ("h2h","moneyline")):
+        markets = [m for m in book.get("markets", []) if m.get("key")==mk]
+        if len(markets)!=1:
+            continue
+        m = markets[0]
+        # The bookmaker heartbeat is not selection-level evidence.
+        ts = stamp(m.get("last_update") or m.get("line_changed_at"))
+        if not ts or not now-MAX_QUOTE_AGE <= ts <= now or m.get("available") is False or m.get("topped_up"):
+            continue
+        outcomes = m.get("outcomes", [])
+        if len(outcomes)!=2 or any(o.get("available") is False or o.get("suspended") for o in outcomes):
+            continue
+        if mk == "totals":
+            points = {o.get("name","").lower():number(o.get("point")) for o in outcomes}
+            if points.keys() != {"over","under"} or points["over"] is None or not 0 < points["over"] <= 200 or points["over"]!=points["under"]:
+                continue
+            lines[field] = points["over"]
+        else:
+            vals = {identify(o.get("name")): number(o.get("price" if mk=="h2h" else "point")) for o in outcomes}
+            if vals.keys() != {g.home_id,g.away_id} or any(v is None for v in vals.values()):
+                continue
+            h,a = vals[g.home_id],vals[g.away_id]
+            if mk == "spreads":
+                if h != -a or abs(h)>100:
+                    continue
+                lines[field]=h
+            else:
+                if abs(h)<100 or abs(a)<100:
+                    continue
+                lines.update(home_moneyline=h, away_moneyline=a)
+        lines[field+"_updated_at"] = ts.isoformat()
+    if lines:
+        lines.update(source="DraftKings via ParlayAPI", observed_at=now.isoformat(), event_id=event.get("id"))
+    return lines
+
+
+def get_odds(key):
+    if not key:
+        return []
+    query = urlencode(dict(regions="us", bookmakers="draftkings", markets="h2h,spreads,totals",
+                           oddsFormat="american", dateFormat="iso", include="normalized,verification"))
+    raw = json.loads(get(ODDS+"?"+query, {"X-API-Key": key}))
+    if not isinstance(raw, list):
+        raise ValueError("Unexpected ParlayAPI payload shape")
+    return raw
+
+
+def publish(games, now, season, old, markets, odds_state, allow_lock=True):
+    rows = list(features(games, now))
+    finalized = [r for r in rows if r[0].scores is not None and r[0].time+FINAL_GUARD<=now]
+    slate = [r for r in rows if r[0].season == season and r[0].scores is None
+             and now < r[0].time <= now+timedelta(days=10)]
+    past = {g.id:g for g,_,_ in rows if g.season==season}
+    model = train(finalized)
+    prior = old if old.get("season")==season else {}
+    locks = {i:lock for i,lock in prior.get("locks",{}).items()
+             if i in past and stamp(lock["kickoff"])==past[i].time and stamp(lock["locked_at"])<past[i].time}
+    lookup = resolver([g for g in games if g.season == season])
+    upcoming = []
+    for (g, _, reg), ml in zip(slate, predict(model, slate)):
+        lines = line_for(g, markets,lookup,now)
+        versions = dict(regular=prediction(reg), ml=prediction(ml))
+        row = {"id":g.id,"home":g.home,"away":g.away,"week":g.week,"stage":g.stage,
+               "neutral":g.neutral,"kickoff":g.time.isoformat(),"lines":lines,**versions}
+        row["picks"] = {name:picks(p,lines) for name,p in versions.items()}
+        if g.id not in locks and allow_lock and LOCK_END <= g.time-now <= LOCK_START:
+            locks[g.id] = dict(row, locked_at=now.isoformat())
+        upcoming.append(locks.get(g.id,row))
+    results = []
+    for k, lock in locks.items():
+        g=past[k]
+        if g.scores is None or g.time>=now:
+            continue
+        results.append(dict(lock, final={"home":g.scores[0],"away":g.scores[1]},
+                            grades={m:grade(lock[m],lock["lines"],g.scores) for m in ("regular","ml")}))
+    results.sort(key=lambda r:r["kickoff"],reverse=True)
+    heldout = season - 1
+    backtest = prior.get("backtest")
+    if not backtest or backtest.get("season")!=heldout or prior.get("model_version")!=MODEL_VERSION:
+        backtest = replay([(g,x,r) for g,x,r in rows if g.time+FINAL_GUARD<=now],heldout)
+    training = {"first_season":min(g.season for g,_,_ in finalized),
+                "latest_season":max(g.season for g,_,_ in finalized),
+                "latest_completed_kickoff":max(g.time for g,_,_ in finalized).isoformat(),
+                "current_season_games":sum(g.season==season for g,_,_ in finalized),
+                "half_life_seasons":HISTORY_HALF_LIFE} if finalized else None
+    return {"league":"FBS","model_version":MODEL_VERSION,"season":season,"generated_at":now.isoformat(),
+            "training_games":len(finalized),"training":training,"odds_state":odds_state,"upcoming":upcoming,
+            "locks":locks,"results":results,"backtest":backtest}
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--season",type=int,default=None)
+    parser.add_argument("--input-dir", type=Path, help="Optional offline season CSV directory.")
+    parser.add_argument("--output",type=Path,default=OUT)
+    parser.add_argument("--no-odds",action="store_true")
+    parser.add_argument("--no-lock",action="store_true")
+    parser.add_argument("--check-odds",action="store_true",help="Force one NCAAF odds request for an audit.")
+    parser.add_argument("--scheduled",action="store_true",help="Skip while no update is due.")
+    args=parser.parse_args()
+    started=datetime.now(timezone.utc)
+    season=args.season or started.year-int(started.month<3)
+    old=json.loads(args.output.read_text()) if args.output.exists() else {}
+    def season_games(year):
+        raw=(args.input_dir/f"{year}.csv").read_text() if args.input_dir else get(SCHEDULE.format(season=year))
+        block=load_games(raw,year)
+        if not block:
+            raise ValueError(f"Missing FBS games in schedule for {year}")
+        return block
+
+    current=season_games(season)
+    prior=old if old.get("season")==season else {}
+    old_locks=prior.get("locks", {})
+    soon=any(g.scores is None and (g.id not in old_locks or stamp(old_locks[g.id].get("kickoff"))!=g.time) and
+             LOCK_END <= g.time-started <= LOCK_START for g in current)
+    graded={x["id"] for x in prior.get("results", [])}
+    new_final=any(g.id in old_locks and g.id not in graded and g.scores is not None for g in current)
+    prev=stamp(prior.get("generated_at"))
+    daily=prev is None or started-prev >= timedelta(hours=22)
+    if args.scheduled and not (soon or new_final or daily):
+        print("No college capture, final, or daily refresh due")
+        return
+
+    games=list(current)
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        for block in pool.map(season_games, range(FIRST_SEASON, season)):
+            games.extend(block)
+    if len({g.id for g in games})!=len(games):
+        raise ValueError("Duplicate game IDs across source seasons")
+    key=os.environ.get("PARLAY_API_KEY")
+    state="not_requested"
+    odds=[]
+    if key and not args.no_odds:
+        # One game-lines call, only when a relevant kickoff is approaching.
+        if args.check_odds or soon or (daily and any(
+                g.scores is None and started<g.time<=started+timedelta(hours=36) for g in current)):
+            try:
+                odds=get_odds(key)
+                state="checked"
+                print(f"College odds response: {len(odds)} events (before matchup and DraftKings verification)")
+            except (OSError, ValueError) as e:
+                print(f"College DraftKings feed unavailable ({type(e).__name__}); no lines invented")
+                state="unavailable"
+    elif not args.no_odds:
+        state="missing_key"
+    observed=datetime.now(timezone.utc)
+    result=publish(games,observed,season,old,odds,state,not args.no_lock)
+    args.output.parent.mkdir(parents=True,exist_ok=True)
+    with tempfile.NamedTemporaryFile("w",dir=args.output.parent,delete=False) as f:
+        json.dump(result,f,indent=2,allow_nan=False)
+        f.write("\n")
+    os.replace(f.name,args.output)
+    coverage = {k:sum(k in g["lines"] for g in result["upcoming"])
+                for k in ("home_moneyline","home_spread","total")}
+    print(f"Generated {len(result['upcoming'])} FBS matchups, {len(result['locks'])} pregame locks, "
+          f"{len(result['results'])} finals, trained on {result['training_games']} games; odds: {state}; "
+          f"verified market coverage: {coverage}")
+
+
+if __name__=="__main__":
+    main()

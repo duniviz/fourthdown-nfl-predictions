@@ -1,0 +1,71 @@
+{
+  "league": "FBS",
+  "model_version": "fbs-v2-full-history",
+  "season": 2026,
+  "generated_at": "2026-12-06T21:07:48.552950+00:00",
+  "training_games": 18245,
+  "training": {
+    "first_season": 2001,
+    "latest_season": 2026,
+    "latest_completed_kickoff": "2026-12-06T01:00:00+00:00",
+    "current_season_games": 774,
+    "half_life_seasons": 7
+  },
+  "odds_state": "not_requested",
+  "upcoming": [
+    {
+      "id": "401862844",
+      "home": "Army",
+      "away": "Navy",
+      "week": "15",
+      "stage": "regular",
+      "neutral": true,
+      "kickoff": "2026-12-12T20:00:00+00:00",
+      "lines": {},
+      "regular": {
+        "home_margin": 0.52,
+        "total": 55.82,
+        "home_points": 28.2,
+        "away_points": 27.6
+      },
+      "ml": {
+        "home_margin": 1.38,
+        "total": 54.53,
+        "home_points": 28.0,
+        "away_points": 26.6
+      },
+      "picks": {
+        "regular": {
+          "winner": "home",
+          "spread": null,
+          "total": null
+        },
+        "ml": {
+          "winner": "home",
+          "spread": null,
+          "total": null
+        }
+      }
+    }
+  ],
+  "locks": {},
+  "results": [],
+  "backtest": {
+    "season": 2025,
+    "games": 808,
+    "training_games": 16663,
+    "markets": "winner and score error only; no historical lines used",
+    "regular": {
+      "winner_hits": 577,
+      "winner_decisions": 807,
+      "margin_mae": 13.95,
+      "total_mae": 12.91
+    },
+    "ml": {
+      "winner_hits": 572,
+      "winner_decisions": 808,
+      "margin_mae": 12.86,
+      "total_mae": 12.85
+    }
+  }
+}

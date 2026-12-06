@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#091321">
+<title>College Football | FourthDown</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:dark;--bg:#091321;--card:#111f30;--ink:#eaf3fa;--muted:#afc5d6;--line:#30465b;--lime:#c6ff39}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui,sans-serif}
+main,nav{max-width:980px;margin:auto;padding:16px clamp(12px,4vw,28px)}nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+nav a,a{color:var(--lime)}nav strong{font-weight:900}nav strong span,.kicker{color:var(--lime)}
+h1{font-size:clamp(2rem,7vw,3.8rem);letter-spacing:-.045em;line-height:1;margin:.25em 0}h2,h3,p{margin:.5em 0}
+.kicker{font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.muted{color:var(--muted)}section{margin:28px 0}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card,details{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px}
+.card>p{font-size:.86rem}.card h3{font-size:1.15rem}.card table{width:100%;border-collapse:collapse;text-align:left;table-layout:fixed;font-size:.88rem}
+.card th,.card td{padding:7px 3px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.card th:first-child{width:24%}.card th{color:#c7d8e4}.card table tbody tr:last-child>*{border-bottom:0}
+.status-hit{color:#baffd3}.status-miss{color:#ffb9bd}summary{cursor:pointer}time{white-space:normal}
+@media(max-width:700px){.cards{grid-template-columns:1fr}}
+</style>
+<script defer src="assets/college-football.js"></script>
+</head>
+<body>
+<nav aria-label="FourthDown"><strong>FOURTH<span>DOWN</span></strong><a href="index.html">NFL</a><span aria-current="page">College Football</span></nav>
+<main>
+<p class="kicker">FBS game projections</p>
+<h1>College Football</h1>
+<p class="muted">Our Regular projections and a separately trained ML model, side by side. Winner, spread and total only.</p>
+<p id="cf-status" class="muted" role="status">Loading college forecasts…</p>
+<section aria-labelledby="cf-up-title"><h2 id="cf-up-title">Upcoming games</h2><div class="cards" id="cf-up"></div></section>
+<section aria-labelledby="cf-grade-title"><h2 id="cf-grade-title">Locked results</h2><p class="muted" id="cf-record"></p><div class="cards" id="cf-finals"></div></section>
+<details id="cf-backtest" hidden><summary>Historical test</summary><p id="cf-test"></p></details>
+<p class="muted">Forecasts are estimates. Missing DraftKings lines are not estimated. Games without a saved pregame lock are not graded.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,83 @@
+"use strict";
+(() => {
+  const get = id => document.getElementById(id);
+  const mk = (name, value) => {
+    const el = document.createElement(name);
+    if (value !== undefined) el.textContent = value;
+    return el;
+  };
+  const markets = [["winner", "Winner"], ["spread", "Spread"], ["total", "Total"]];
+  const outcomes = {hit:"Hit", miss:"Miss", push:"Push", no_pick:"No pick", unavailable:"No line"};
+  const date = new Intl.DateTimeFormat("en-US", {month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZone:"America/Chicago",timeZoneName:"short"});
+  const fmt = v => typeof v === "number" ? String(v) : "—";
+  const signed = v => typeof v === "number" ? (v > 0 ? "+" : "")+v : "—";
+  const side = (g, p) => p==="home" ? g.home : p==="away" ? g.away : p==="over" ? "Over" : p==="under" ? "Under" : "—";
+  const lines = g => [
+    g.lines.home_moneyline !== undefined ? g.away+" "+signed(g.lines.away_moneyline)+" / "+g.home+" "+signed(g.lines.home_moneyline) : "—",
+    g.lines.home_spread !== undefined ? g.home+" "+signed(g.lines.home_spread) : "—",
+    fmt(g.lines.total)
+  ];
+  function match(g) {
+    const el=mk("article"); el.className="card";
+    el.append(mk("h3",g.away+" at "+g.home),
+      mk("p",date.format(new Date(g.kickoff))+(g.neutral?" · Neutral site":"")+
+        (g.final ? " · Final "+g.final.away+"–"+g.final.home : g.locked_at ? " · Locked pregame" : "")),
+      mk("p","Projected ("+g.away+"–"+g.home+"): Regular "+fmt(g.regular.away_points)+"–"+fmt(g.regular.home_points)+
+        " · ML "+fmt(g.ml.away_points)+"–"+fmt(g.ml.home_points)));
+    const tbl=mk("table"), head=mk("thead"), tr=mk("tr");
+    for(const label of ["Market","DK line","Regular","ML"]){const th=mk("th",label);th.scope="col";tr.append(th);}
+    head.append(tr);tbl.append(head);
+    const body=mk("tbody"), dk=lines(g);
+    for(const [[key,label],i] of markets.map((m,i)=>[m,i])){
+      const row=mk("tr"), th=mk("th",label); th.scope="row"; row.append(th,mk("td",dk[i]));
+      for(const model of ["regular","ml"]){
+        const text=side(g,g.picks[model][key]), outcome=g.grades?.[model]?.[key];
+        const cell=mk("td",text+(outcome?" · "+outcomes[outcome]:""));
+        if(outcome==="hit"||outcome==="miss") cell.className="status-"+outcome;
+        row.append(cell);
+      }
+      body.append(row);
+    }
+    tbl.append(body); el.append(tbl);
+    const t=g.lines.observed_at;
+    if(t)el.append(mk("p","DraftKings checked "+date.format(new Date(t))));
+    return el;
+  }
+  function record(results, key) {
+    const matched=results.filter(r=>["regular","ml"].every(m=>["hit","miss"].includes(r.grades?.[m]?.[key])));
+    const pushes=results.filter(r=>["regular","ml"].every(m=>r.grades?.[m]?.[key]==="push")).length;
+    if(!matched.length&&!pushes)return null;
+    return "Regular "+matched.filter(r=>r.grades.regular[key]==="hit").length+"/"+matched.length+
+      " vs. ML "+matched.filter(r=>r.grades.ml[key]==="hit").length+"/"+matched.length+
+      (pushes?" · "+pushes+" push"+(pushes===1?"":"es"):"");
+  }
+  function draw(d) {
+    const now=Date.now(), upcoming=d.upcoming.filter(g=>g.locked_at || now < Date.parse(g.kickoff));
+    get("cf-status").textContent="Forecasts updated "+date.format(new Date(d.generated_at))+
+      " · "+d.training_games.toLocaleString()+" FBS training games"+
+      (d.training ? " ("+d.training.first_season+"–"+d.training.latest_season+"), latest training result: "+
+        date.format(new Date(d.training.latest_completed_kickoff))+" kickoff." : ".")+
+      (upcoming.some(g=>Object.keys(g.lines).length)?"":" No verified DraftKings lines in this update.");
+    get("cf-up").replaceChildren(...(upcoming.length ? upcoming.map(match) : [mk("p","No upcoming games in the published schedule window.")]));
+    const summary=markets.map(([key,label])=>{const result=record(d.results,key);return result?label+": "+result:null}).filter(Boolean);
+    get("cf-record").textContent=summary.length?summary.join(" | "):"No matched, graded pregame picks yet.";
+    get("cf-finals").replaceChildren(...d.results.map(match));
+    if(d.backtest){
+      const b=d.backtest;
+      get("cf-backtest").hidden=false;
+      get("cf-test").textContent=b.season+" held-out season: Regular "+b.regular.winner_hits+"/"+b.regular.winner_decisions+
+        " winners vs. ML "+b.ml.winner_hits+"/"+b.ml.winner_decisions+
+        ". Average margin error: "+b.regular.margin_mae+" vs. "+b.ml.margin_mae+
+        " points. Average total error: "+b.regular.total_mae+" vs. "+b.ml.total_mae+
+        " points. Not a live record; historical spreads and totals were not graded.";
+    }
+  }
+  const relative = "data/college-football.json";
+  // Main-branch commits from Actions do not necessarily trigger a Pages rebuild.
+  const primary = location.hostname==="duniviz.github.io"
+    ? "https://raw.githubusercontent.com/duniviz/fourthdown-nfl-predictions/main/"+relative
+    : relative;
+  const read = url => fetch(url,{cache:"no-store"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json();});
+  read(primary).catch(e=>{if(primary===relative)throw e;return read(relative);})
+    .then(draw).catch(()=>{get("cf-status").textContent="College forecasts are temporarily unavailable.";});
+})();
