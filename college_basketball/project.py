@@ -9,6 +9,9 @@ from urllib.request import Request, urlopen
 
 RESULTS_URL = "https://media.githubusercontent.com/media/Nate-Cheney/March-Machine-Learning-Mania-2026/master/raw_data/MRegularSeasonCompactResults.csv"
 TOURNEY_URL = "https://media.githubusercontent.com/media/Nate-Cheney/March-Machine-Learning-Mania-2026/master/raw_data/MNCAATourneyCompactResults.csv"
+DETAILED_URL = "https://media.githubusercontent.com/media/Nate-Cheney/March-Machine-Learning-Mania-2026/master/raw_data/MRegularSeasonDetailedResults.csv"
+TOURNEY_DETAILED_URL = "https://media.githubusercontent.com/media/Nate-Cheney/March-Machine-Learning-Mania-2026/master/raw_data/MNCAATourneyDetailedResults.csv"
+TEAM_BOX_URL = "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_team_boxscores/team_box_{season}.csv"
 TEAMS_URL = "https://media.githubusercontent.com/media/Nate-Cheney/March-Machine-Learning-Mania-2026/master/raw_data/MTeams.csv"
 SEASONS_URL = "https://media.githubusercontent.com/media/Nate-Cheney/March-Machine-Learning-Mania-2026/master/raw_data/MSeasons.csv"
 SCHEDULE_URL = "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_{season}.csv"
@@ -16,7 +19,7 @@ ODDS_URL = "https://parlay-api.com/v1/sports/basketball_ncaab/odds"
 OUT = Path("data/college-basketball.json")
 FIRST_SEASON = 1985
 HALF_LIFE = 7
-MODEL_VERSION = "ncaam-v1-1985-forward"
+MODEL_VERSION = "ncaam-v2-four-factors-1985-forward"
 GUARD = timedelta(hours=8)
 LOCK_START = timedelta(minutes=55)
 LOCK_END = timedelta(minutes=10)
@@ -39,7 +42,7 @@ def canon(value):
 
 @dataclass(frozen=True)
 class Game:
-    id:str; season:int; date:datetime; home:str; away:str; neutral:bool; scores:tuple|None
+    id:str; season:int; date:datetime; home:str; away:str; neutral:bool; scores:tuple|None; home_id:str|None=None; away_id:str|None=None
 
 def historical(regular, tournament, teams, seasons):
     names={r["TeamID"]:r["TeamName"] for r in csv.DictReader(io.StringIO(teams))}
@@ -55,7 +58,7 @@ def historical(regular, tournament, teams, seasons):
             if loc=="A": home,away=loser,winner; hs,ascore=int(r["LScore"]),int(r["WScore"])
             else: home,away=winner,loser; hs,ascore=int(r["WScore"]),int(r["LScore"])
             neutral=loc=="N"
-            g=Game(str(season)+"-"+str(day)+"-"+winner+"-"+loser,season,start+timedelta(days=day),names[home],names[away],neutral,(hs,ascore))
+            g=Game(str(season)+"-"+str(day)+"-"+winner+"-"+loser,season,start+timedelta(days=day),names[home],names[away],neutral,(hs,ascore),home,away)
             games[g.id]=g
     return list(games.values())
 
@@ -71,11 +74,70 @@ def current_schedule(raw, season):
         try: scores=(int(float(r["home_score"])),int(float(r["away_score"]))) if done else None
         except (KeyError,ValueError,TypeError): scores=None
         ident=str(r.get("id") or r.get("game_id") or (kickoff.isoformat()+canon(home)+canon(away)))
-        out.append(Game(ident,season,kickoff,home,away,str(r.get("neutral_site","")).lower()=="true",scores))
+        hid=str(r.get("home_team_id") or r.get("home_id") or "")
+        aid=str(r.get("away_team_id") or r.get("away_id") or "")
+        out.append(Game(ident,season,kickoff,home,away,str(r.get("neutral_site","")).lower()=="true",scores,hid or None,aid or None))
     return out
 
-def feature_rows(games, now):
-    recent=defaultdict(lambda:deque(maxlen=10)); elo=defaultdict(lambda:1500.0); last={}
+def historical_advanced(regular, tournament):
+    """Derive four factors and possessions from the Kaggle detailed box scores (2003+)."""
+    out={}
+    for raw in (regular,tournament):
+        for r in csv.DictReader(io.StringIO(raw)):
+            season=int(r["Season"]); day=int(r["DayNum"]); winner=str(r["WTeamID"]); loser=str(r["LTeamID"])
+            game_id=f"{season}-{day}-{winner}-{loser}"
+            def side(prefix, points, opponent_prefix, opponent_points, team_id):
+                getn=lambda key:float(r.get(prefix+key) or 0)
+                opp=lambda key:float(r.get(opponent_prefix+key) or 0)
+                fga=getn("FGA"); fgm=getn("FGM"); threes=getn("FGM3"); fta=getn("FTA")
+                orb=getn("OR"); to=getn("TO"); opp_drb=opp("DR")
+                poss=max(1.0,fga+0.44*fta-orb+to)
+                opp_poss=max(1.0,opp("FGA")+0.44*opp("FTA")-opp("OR")+opp("TO"))
+                return (100*points/poss,100*opponent_points/opp_poss,
+                        (fgm+0.5*threes)/max(1,fga),
+                        to/max(1,fga+0.44*fta+to),
+                        orb/max(1,orb+opp_drb),fta/max(1,fga),(poss+opp_poss)/2)
+            try:
+                wp,lp=int(r["WScore"]),int(r["LScore"])
+                out[(game_id,winner)]=side("W",wp,"L",lp,winner)
+                out[(game_id,loser)]=side("L",lp,"W",wp,loser)
+            except (KeyError,ValueError,TypeError,ZeroDivisionError):
+                continue
+    return out
+
+
+def current_box_advanced(raw):
+    """Convert ESPN team boxes into the same four-factor game rows."""
+    games=defaultdict(dict)
+    for r in csv.DictReader(io.StringIO(raw)):
+        gid=str(r.get("game_id") or "")
+        tid=str(r.get("team_id") or "")
+        oid=str(r.get("opponent_team_id") or "")
+        if gid and tid:
+            games[gid][tid]=r
+    out={}
+    def val(r,key):
+        try:return float(r.get(key) or 0)
+        except (ValueError,TypeError):return 0.0
+    for gid,teams in games.items():
+        for tid,r in teams.items():
+            opp=teams.get(str(r.get("opponent_team_id") or ""))
+            if not opp: continue
+            fga=val(r,"field_goals_attempted"); fgm=val(r,"field_goals_made")
+            threes=val(r,"three_point_field_goals_made"); fta=val(r,"free_throws_attempted")
+            orb=val(r,"offensive_rebounds"); to=val(r,"total_turnovers") or val(r,"team_turnovers")
+            poss=max(1.0,fga+0.44*fta-orb+to)
+            op_fga=val(opp,"field_goals_attempted"); op_fta=val(opp,"free_throws_attempted")
+            op_orb=val(opp,"offensive_rebounds"); op_to=val(opp,"total_turnovers") or val(opp,"team_turnovers")
+            op_poss=max(1.0,op_fga+0.44*op_fta-op_orb+op_to)
+            out[(gid,tid)]=(100*val(r,"team_score")/poss,100*val(opp,"team_score")/op_poss,
+                (fgm+0.5*threes)/max(1,fga),to/max(1,fga+0.44*fta+to),
+                orb/max(1,orb+val(opp,"defensive_rebounds")),fta/max(1,fga),(poss+op_poss)/2)
+    return out
+
+
+def feature_rows(games, now, advanced=None):
+    recent=defaultdict(lambda:deque(maxlen=10)); metric_recent=defaultdict(lambda:deque(maxlen=10)); elo=defaultdict(lambda:1500.0); last={}
     finished=sorted((g for g in games if g.scores and g.date+GUARD<=now),key=lambda g:(g.date,g.id))
     j=0
     for g in sorted(games,key=lambda g:(g.date,g.id)):
@@ -87,6 +149,11 @@ def feature_rows(games, now):
             change=20*((hp>ap)+.5*(hp==ap)-expected)
             elo[h]+=change; elo[a]-=change
             recent[h].append((hp,ap,prev.date)); recent[a].append((ap,hp,prev.date))
+            if advanced:
+                mh=advanced.get((prev.id,prev.home_id)) if prev.home_id else None
+                ma=advanced.get((prev.id,prev.away_id)) if prev.away_id else None
+                if mh: metric_recent[h].append((mh,prev.date))
+                if ma: metric_recent[a].append((ma,prev.date))
             last[h]=last[a]=prev.date; j+=1
         def form(team):
             rows=list(recent[team])
@@ -98,7 +165,24 @@ def feature_rows(games, now):
         homecourt=0 if g.neutral else 3.3
         margin=0.35*(hf+aa-af-ha)+0.45*(elo[h]-elo[a])/25+homecourt
         total=max(90, min(180,(hf+ha+af+aa)/2))
-        yield g,[hf,ha,af,aa,hn,an,hr,ar,elo[h]-elo[a],int(g.neutral),margin,total],(margin,total)
+        def metric_form(team):
+            rows=list(metric_recent[team])
+            if not rows:return (102.0,102.0,0.49,0.19,0.29,0.32,68.0,0)
+            weights=[0.88**(len(rows)-1-i)*(0.55 if (cutoff-r[1]).days>150 else 1) for i,r in enumerate(rows)]
+            vals=[]
+            for col,prior in enumerate((102.0,102.0,0.49,0.19,0.29,0.32,68.0)):
+                vals.append((2*prior+sum(w*r[0][col] for w,r in zip(weights,rows)))/(2+sum(weights)))
+            return (*vals,len(rows))
+        hm=metric_form(h); am=metric_form(a)
+        effective=min(1.0,min(hm[7],am[7])/5)*0.35
+        pace=(hm[6]+am[6])/2
+        metric_home=(hm[0]+am[1])/2*pace/100
+        metric_away=(am[0]+hm[1])/2*pace/100
+        if effective:
+            margin=(1-effective)*margin+effective*(metric_home-metric_away+homecourt)
+            total=(1-effective)*total+effective*(metric_home+metric_away)
+        vector=[hf,ha,af,aa,hn,an,hr,ar,elo[h]-elo[a],int(g.neutral),margin,total,*hm,*am]
+        yield g,vector,(margin,total)
 
 def fit(rows):
     if len(rows)<200: raise ValueError("Not enough historical men's Division I games")
@@ -179,19 +263,35 @@ def match_lines(g,events,now):
 
 def publish(now):
     fetch=lambda u:get(u)
-    hist=historical(fetch(RESULTS_URL),fetch(TOURNEY_URL),fetch(TEAMS_URL),fetch(SEASONS_URL))
+    teams_raw=fetch(TEAMS_URL)
+    hist=historical(fetch(RESULTS_URL),fetch(TOURNEY_URL),teams_raw,fetch(SEASONS_URL))
     season=now.year+(1 if now.month>=9 else 0)
     live=current_schedule(fetch(SCHEDULE_URL.format(season=season)),season)
+    try:
+        advanced=historical_advanced(fetch(DETAILED_URL),fetch(TOURNEY_DETAILED_URL))
+    except (OSError,ValueError,KeyError) as exc:
+        print(f"Historical basketball box scores unavailable ({type(exc).__name__})")
+        advanced={}
+    try: advanced.update(current_box_advanced(fetch(TEAM_BOX_URL.format(season=season))))
+    except (OSError,ValueError) as exc: print(f"Current basketball box scores unavailable ({type(exc).__name__})")
     games=hist+live
-    rows=list(feature_rows(games,now)); finished=[r for r in rows if r[0].scores and r[0].date+GUARD<=now]
+    rows=list(feature_rows(games,now,advanced)); finished=[r for r in rows if r[0].scores and r[0].date+GUARD<=now]
     model=fit(finished); recent=[r for r in rows if r[0].season==season and not r[0].scores and now<r[0].date<=now+timedelta(days=10)]
     try: lines=odds(os.environ.get("PARLAY_API_KEY",""))
     except Exception: lines=[]
     upcoming=[]
     for row,ml in zip(recent,predict(model,recent)):
-        g,_,reg=row; market=match_lines(g,lines,now)
+        g,vector,reg=row; market=match_lines(g,lines,now)
         regular,mlscore=scores(reg),scores(ml)
-        upcoming.append({"id":g.id,"home":g.home,"away":g.away,"neutral":g.neutral,"kickoff":g.date.isoformat(),"lines":market,"regular":regular,"ml":mlscore,"picks":{"regular":pick(regular,market),"ml":pick(mlscore,market)}})
+        def display_stats(offset):
+            x=vector[offset:offset+7]; n=vector[offset+7]
+            return {"off_efficiency":round(x[0],1),"def_efficiency":round(x[1],1),
+                    "efg_pct":round(x[2]*100,1),"turnover_pct":round(x[3]*100,1),
+                    "off_rebound_pct":round(x[4]*100,1),"free_throw_rate":round(x[5]*100,1),
+                    "pace":round(x[6],1),"games":int(n)}
+        upcoming.append({"id":g.id,"home":g.home,"away":g.away,"neutral":g.neutral,"kickoff":g.date.isoformat(),"lines":market,"regular":regular,"ml":mlscore,
+                         "advanced":{"home":display_stats(12),"away":display_stats(20)},
+                         "picks":{"regular":pick(regular,market),"ml":pick(mlscore,market)}})
     oldest=min(g.season for g,_,_ in finished)
     latest=max(g.date for g,_,_ in finished)
     return {"league":"NCAAM","model_version":MODEL_VERSION,"season":season,"generated_at":now.isoformat(),"training_games":len(finished),"training":{"first_season":oldest,"latest_season":max(g.season for g,_,_ in finished),"latest_completed_kickoff":latest.isoformat(),"half_life_seasons":HALF_LIFE},"upcoming":upcoming}

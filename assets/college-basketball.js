@@ -33,7 +33,24 @@
    }
    body.append(tr);
   }
-  table.append(body);el.append(table);return el;
+  table.append(body);el.append(table);
+  const stats=g.advanced;
+  if(stats){
+   const details=document.createElement("details");details.className="advanced";
+   const summary=document.createElement("summary");summary.textContent="Team stats that shape the projection";details.append(summary);
+   const note=document.createElement("p");note.className="advanced-note";note.textContent="Pregame averages from prior box scores; per 100 possessions where noted.";details.append(note);
+   const t=document.createElement("table");t.className="advanced-table";
+   t.innerHTML="<thead><tr><th>Team</th><th>Pts / 100</th><th>Opp pts / 100</th><th>eFG%</th><th>Turnovers</th><th>O-reb%</th><th>Pace</th></tr></thead>";
+   const tb=document.createElement("tbody");
+   for(const [name,m] of [[g.away,stats.away],[g.home,stats.home]]){
+    const tr=document.createElement("tr");const team=document.createElement("th");team.scope="row";team.textContent=name;tr.append(team);
+    const values=m?.games? [fmt(m.off_efficiency),fmt(m.def_efficiency),fmt(m.efg_pct)+"%",fmt(m.turnover_pct)+"%",fmt(m.off_rebound_pct)+"%",fmt(m.pace)] : ["—","—","—","—","—","—"];
+    for(const v of values){const td=document.createElement("td");td.textContent=v;tr.append(td);}
+    tb.append(tr);
+   }
+   t.append(tb);details.append(t);el.append(details);
+  }
+  return el;
  }
  fetch("data/college-basketball.json?t="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{
   const status=$("ncaam-status");
