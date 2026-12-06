@@ -17,15 +17,29 @@
     g.lines.home_spread !== undefined ? g.home+" "+signed(g.lines.home_spread) : "—",
     fmt(g.lines.total)
   ];
+  function projectedScore(label, away, awayPoints, home, homePoints, model) {
+    const tile=mk("div"); tile.className="cf-projection cf-projection-"+model;
+    const title=mk("span",label); title.className="cf-projection-label";
+    const teams=mk("div"); teams.className="cf-projection-teams";
+    for(const [team,points] of [[away,awayPoints],[home,homePoints]]){
+      const row=mk("div"); row.className="cf-projection-team";
+      row.append(mk("span",team),mk("strong",fmt(points)));
+      teams.append(row);
+    }
+    tile.append(title,teams);
+    return tile;
+  }
   function match(g) {
     const el=mk("article"); el.className="card";
     el.append(mk("h3",g.away+" at "+g.home),
       mk("p",date.format(new Date(g.kickoff))+(g.neutral?" · Neutral site":"")+
-        (g.final ? " · Final "+g.final.away+"–"+g.final.home : g.locked_at ? " · Locked pregame" : "")),
-      mk("p","Projected ("+g.away+"–"+g.home+"): Regular "+fmt(g.regular.away_points)+"–"+fmt(g.regular.home_points)+
-        " · ML "+fmt(g.ml.away_points)+"–"+fmt(g.ml.home_points)));
+        (g.final ? " · Final "+g.final.away+"–"+g.final.home : g.locked_at ? " · Locked pregame" : "")));
+    const scores=mk("div"); scores.className="cf-score-projections";
+    scores.append(projectedScore("Our projection",g.away,g.regular.away_points,g.home,g.regular.home_points,"regular"),
+      projectedScore("ML projection",g.away,g.ml.away_points,g.home,g.ml.home_points,"ml"));
+    el.append(scores);
     const tbl=mk("table"), head=mk("thead"), tr=mk("tr");
-    for(const label of ["Market","DK line","Regular","ML"]){const th=mk("th",label);th.scope="col";tr.append(th);}
+    for(const label of ["Market","Sportsbook line","Our pick","ML pick"]){const th=mk("th",label);th.scope="col";tr.append(th);}
     head.append(tr);tbl.append(head);
     const body=mk("tbody"), dk=lines(g);
     for(const [[key,label],i] of markets.map((m,i)=>[m,i])){
@@ -39,6 +53,21 @@
       body.append(row);
     }
     tbl.append(body); el.append(tbl);
+    if(g.advanced){
+      const details=mk("details");details.className="advanced";
+      details.append(mk("summary","Team stats that shape the projection"));
+      details.append(mk("p","Pregame averages per play from earlier games. Higher offensive EPA is better; lower defensive EPA allowed is better."));
+      const stats=mk("table");stats.className="advanced-table";const head=mk("thead"),hrow=mk("tr");
+      for(const label of ["Team","Off EPA / play","Off success","Def EPA allowed","Def success"]){const th=mk("th",label);th.scope="col";hrow.append(th);}
+      head.append(hrow);stats.append(head);const sb=mk("tbody");
+      for(const [name,m] of [[g.away,g.advanced.away],[g.home,g.advanced.home]]){
+        const row=mk("tr"),team=mk("th",name);team.scope="row";row.append(team);
+        const show=(v,d)=>Number.isFinite(Number(v))?Number(v).toFixed(d):"—";
+        const values=m?.available?[show(m.off_epa,2),show(Number(m.off_success)*100,0)+"%",show(m.def_epa,2),show(Number(m.def_success)*100,0)+"%"]:["—","—","—","—"];
+        for(const v of values)row.append(mk("td",v));sb.append(row);
+      }
+      stats.append(sb);details.append(stats);el.append(details);
+    }
     const t=g.lines.observed_at;
     if(t)el.append(mk("p","DraftKings checked "+date.format(new Date(t))));
     return el;

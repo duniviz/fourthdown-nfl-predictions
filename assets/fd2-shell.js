@@ -4,14 +4,16 @@
   const file = () => location.pathname.split('/').pop() || 'index.html';
   const onHome = () => { const name = file(); return name === '' || name === 'index.html'; };
   const items = [
+    ['index.html', 'NFL Picks'],
     ['index.html#fd-slate-pulse', 'Games'],
-    ['bets.html', 'Props'],
+    ['college-football.html', 'College Football'],
+    ['bets.html', 'Player Props'],
     ['history.html', 'Results']
   ];
   const tools = [
+    ['index.html#reading-guide', 'How to read picks'],
     ['model-lab.html', 'Model Lab'],
-    ['pipeline-health.html', 'Pipeline Health'],
-    ['index.html#reading-guide', 'How to read']
+    ['pipeline-health.html', 'Pipeline Health']
   ];
   function current(href) {
     const name = file();
@@ -29,7 +31,7 @@
     if (document.querySelector('.fd2-header')) return;
     const header = document.createElement('header');
     header.className = 'fd2-header';
-    header.innerHTML = '<div class="fd2-shell"><a class="fd2-brand" href="index.html">FOURTH<b>DOWN</b><small>NFL PREDICTIONS</small></a><nav class="fd2-links" aria-label="Primary navigation">' + items.map(([href, label]) => link(href, label)).join('') + '</nav></div>';
+    header.innerHTML = '<div class="fd2-shell"><a class="fd2-brand" href="index.html">FOURTH<b>DOWN</b><small>NFL &amp; COLLEGE PICKS</small></a><nav class="fd2-links" aria-label="Primary navigation">' + items.map(([href, label]) => link(href, label)).join('') + '</nav></div>';
     if (!document.getElementById('fd2-tools-style')) {
       const style = document.createElement('style');
       style.id = 'fd2-tools-style';
@@ -56,6 +58,10 @@
     const hero = document.querySelector('.hero,.page-intro');
     if (hero) hero.classList.add('fd2-hero');
     if (onHome()) {
+      const boardTitle = document.querySelector('#fd-bb-title');
+      if (boardTitle) boardTitle.textContent = 'Best picks this week';
+      const boardLede = document.querySelector('.fd-bb-lede');
+      if (boardLede) boardLede.textContent = 'Our picks compared with the latest available DraftKings lines. Open a pick to see the matchup details.';
       const duplicate = document.querySelector('.hybrid-spot');
       const primary = document.querySelector('#fd-opportunities');
       if (duplicate && primary && !document.querySelector('#fd2-secondary-research')) {

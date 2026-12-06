@@ -86,7 +86,7 @@ function scoreboardStatus(state){
    }).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));
    showingForecastFallback=upcoming.length>0;
   }
-  const chosen=showAllGames?[...live,...upcoming,...finals]:(live.length?live.slice(0,5):upcoming.length?upcoming.slice(0,4):finals.slice(0,4));
+  const chosen=showAllGames?all.filter(Boolean):(live.length?live.slice(0,5):upcoming.length?upcoming.slice(0,4):finals.slice(0,4));
   const mode=feed==='loading'&&!all.length?'LIVE SCOREBOARD':live.length?'LIVE NOW':upcoming.length?'UP NEXT':finals.length?'FINAL SCORES':'LIVE SCOREBOARD';
   $('fd-live-board-kicker').textContent=mode+' · NFL WEEK '+(forecasts[0]?.week||'');
   $('fd-live-board-status').textContent=scoreboardStatus({live:live.length,upcoming:showingForecastFallback?0:upcoming.length,finals:finals.length,feed,forecastFallback:showingForecastFallback});
