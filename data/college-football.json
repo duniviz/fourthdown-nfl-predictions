@@ -2,7 +2,7 @@
   "league": "FBS",
   "model_version": "fbs-v2-full-history",
   "season": 2026,
-  "generated_at": "2026-12-06T21:07:48.552950+00:00",
+  "generated_at": "2026-12-06T21:42:06.816581+00:00",
   "training_games": 18245,
   "training": {
     "first_season": 2001,
@@ -11,7 +11,7 @@
     "current_season_games": 774,
     "half_life_seasons": 7
   },
-  "odds_state": "not_requested",
+  "odds_state": "checked",
   "upcoming": [
     {
       "id": "401862844",
@@ -21,7 +21,18 @@
       "stage": "regular",
       "neutral": true,
       "kickoff": "2026-12-12T20:00:00+00:00",
-      "lines": {},
+      "lines": {
+        "home_spread": -1.5,
+        "home_spread_updated_at": "2026-12-06T21:37:40+00:00",
+        "total": 38.5,
+        "total_updated_at": "2026-12-06T21:37:40+00:00",
+        "home_moneyline": -112.0,
+        "away_moneyline": -108.0,
+        "moneyline_updated_at": "2026-12-06T21:37:40+00:00",
+        "source": "DraftKings via ParlayAPI",
+        "observed_at": "2026-12-06T21:42:06.816581+00:00",
+        "event_id": "d46d57ba30369b01088511a3fceab10f"
+      },
       "regular": {
         "home_margin": 0.52,
         "total": 55.82,
@@ -37,13 +48,13 @@
       "picks": {
         "regular": {
           "winner": "home",
-          "spread": null,
-          "total": null
+          "spread": "away",
+          "total": "over"
         },
         "ml": {
           "winner": "home",
-          "spread": null,
-          "total": null
+          "spread": "away",
+          "total": "over"
         }
       }
     }
