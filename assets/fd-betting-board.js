@@ -199,7 +199,7 @@
   function resultMarkup(block) {
     const cell = (label, item) => '<article><small>' + esc(label) + '</small><strong>' + (item.pct === null ? '—' : item.pct.toFixed(1) + '%') + '</strong><span>' + item.hits + '/' + item.n + '</span></article>';
     return '<section class="fd-bb-strip" aria-label="Latest graded week"><p class="fd-bb-kicker">Week ' + esc(block.week) + ' results</p><div class="fd-bb-strip-row">' +
-      cell('Winners', block.winner) + cell('Spread', block.ats) + cell('Over/under', block.ou) + cell('Props', block.props) +
+      cell('Winners', block.winner) + cell('Spread', block.ats) + cell('O/U', block.ou) + cell('Props', block.props) +
       '<article class="fd-bb-even"><small>Win rate to break even</small><strong>52.4%</strong><span>With -110 odds</span></article></div></section>';
   }
   function mount(doc) {
