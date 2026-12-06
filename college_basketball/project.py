@@ -34,7 +34,7 @@ def dt(value):
 def canon(value):
     s=unicodedata.normalize("NFKD",str(value or "")).encode("ascii","ignore").decode().lower()
     s=re.sub(r"[^a-z0-9]","",s)
-    aliases={"uconn":"connecticut","miamioh":"miamiohio","miamifl":"miamiflorida","olemiss":"mississippi","stjohns":"stjohns"}
+    aliases={"uconn":"connecticut","miami":"miamiflorida","miamifl":"miamiflorida","miamioh":"miamiohio","miamifl":"miamiflorida","olemiss":"mississippi","stjohns":"stjohns"}
     return aliases.get(s,s)
 
 @dataclass(frozen=True)
@@ -185,7 +185,8 @@ def publish(now):
     games=hist+live
     rows=list(feature_rows(games,now)); finished=[r for r in rows if r[0].scores and r[0].date+GUARD<=now]
     model=fit(finished); recent=[r for r in rows if r[0].season==season and not r[0].scores and now<r[0].date<=now+timedelta(days=10)]
-    lines=odds(os.environ.get("PARLAY_API_KEY",""))
+    try: lines=odds(os.environ.get("PARLAY_API_KEY",""))
+    except Exception: lines=[]
     upcoming=[]
     for row,ml in zip(recent,predict(model,recent)):
         g,_,reg=row; market=match_lines(g,lines,now)
