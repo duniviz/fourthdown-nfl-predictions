@@ -5,6 +5,7 @@
   const onHome = () => { const name = file(); return name === '' || name === 'index.html'; };
   const items = [
     ['index.html', 'NFL Picks'],
+    ['index.html#fd-slate-pulse', 'Games'],
     ['college-football.html', 'College Football'],
     ['bets.html', 'Player Props'],
     ['history.html', 'Results']
