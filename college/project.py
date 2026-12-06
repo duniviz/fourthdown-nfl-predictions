@@ -21,7 +21,8 @@ SCHEDULE = ("https://raw.githubusercontent.com/sportsdataverse/cfbfastR-data/"
 ODDS = "https://parlay-api.com/v1/sports/americanfootball_ncaaf/odds"
 OUT = Path("data/college-football.json")
 FIRST_SEASON = 2001
-MODEL_VERSION = "fbs-v2-full-history"
+MODEL_VERSION = "fbs-v3-pregame-advanced"
+ADVANCED_URL = "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/cfb_matchup_features/cfb_matchup_features_{season}.csv"
 HISTORY_HALF_LIFE = 7
 DEFAULT_POINTS = 27.0
 LOCK_START = timedelta(minutes=55)
@@ -91,7 +92,34 @@ def get(url, headers=None):
         return res.read().decode("utf-8-sig")
 
 
-def features(games, now):
+def load_advanced(seasons):
+    """Public SportsDataverse as-of team-game EPA and success-rate features (2014+)."""
+    rows = {}
+    def fetch(year):
+        try:
+            return year, get(ADVANCED_URL.format(season=year))
+        except (OSError, ValueError) as exc:
+            print(f"CFB advanced metrics unavailable for {year} ({type(exc).__name__})")
+            return year, ""
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for year, raw in pool.map(fetch, seasons):
+            if not raw:
+                continue
+            for item in csv.DictReader(io.StringIO(raw)):
+                gid, tid = item.get("game_id"), item.get("team_id")
+                if not gid or not tid:
+                    continue
+                rows[(str(gid), str(tid))] = {
+                    key: number(item.get(column))
+                    for key, column in (("off_epa", "off_epa"), ("def_epa", "def_epa"),
+                                       ("off_success", "off_success_rate"),
+                                       ("def_success", "def_success_rate"),
+                                       ("pass_epa", "off_pass_epa"), ("rush_epa", "off_rush_epa"))
+                }
+    return rows
+
+
+def features(games, now, advanced=None):
     """Only train on prior FBS games. Delay score availability conservatively by eight hours."""
     recent = defaultdict(lambda: deque(maxlen=10))
     elo = defaultdict(lambda: 1500.0)
@@ -132,6 +160,14 @@ def features(games, now):
         regular_total = (ha+ad+aa+hd)/2
         vector = [ha, hd, aa, ad, hn, an, hr, ar, strength, int(g.neutral),
                   regular_margin, regular_total]
+        advanced = advanced or {}
+        hm = advanced.get((g.id, g.home_id), {})
+        am = advanced.get((g.id, g.away_id), {})
+        metric_keys = ("off_epa", "def_epa", "off_success", "def_success",
+                       "pass_epa", "rush_epa")
+        for item in (hm, am):
+            vector.extend(item.get(key) if item.get(key) is not None else 0.0 for key in metric_keys)
+            vector.append(int(item.get("off_epa") is not None))
         yield g, vector, (regular_margin, regular_total)
 
 
@@ -332,8 +368,8 @@ def get_odds(key):
     return raw
 
 
-def publish(games, now, season, old, markets, odds_state, allow_lock=True):
-    rows = list(features(games, now))
+def publish(games, now, season, old, markets, odds_state, allow_lock=True, advanced=None):
+    rows = list(features(games, now, advanced))
     finalized = [r for r in rows if r[0].scores is not None and r[0].time+FINAL_GUARD<=now]
     slate = [r for r in rows if r[0].season == season and r[0].scores is None
              and now < r[0].time <= now+timedelta(days=10)]
@@ -344,11 +380,16 @@ def publish(games, now, season, old, markets, odds_state, allow_lock=True):
              if i in past and stamp(lock["kickoff"])==past[i].time and stamp(lock["locked_at"])<past[i].time}
     lookup = resolver([g for g in games if g.season == season])
     upcoming = []
-    for (g, _, reg), ml in zip(slate, predict(model, slate)):
+    for (g, vector, reg), ml in zip(slate, predict(model, slate)):
         lines = line_for(g, markets,lookup,now)
         versions = dict(regular=prediction(reg), ml=prediction(ml))
         row = {"id":g.id,"home":g.home,"away":g.away,"week":g.week,"stage":g.stage,
                "neutral":g.neutral,"kickoff":g.time.isoformat(),"lines":lines,**versions}
+        row["advanced"] = {
+            "home": {"off_epa":vector[12],"def_epa":vector[13],"off_success":vector[14],"def_success":vector[15],
+                     "pass_epa":vector[16],"rush_epa":vector[17],"available":bool(vector[18])},
+            "away": {"off_epa":vector[19],"def_epa":vector[20],"off_success":vector[21],"def_success":vector[22],
+                     "pass_epa":vector[23],"rush_epa":vector[24],"available":bool(vector[25])}}
         row["picks"] = {name:picks(p,lines) for name,p in versions.items()}
         if g.id not in locks and allow_lock and LOCK_END <= g.time-now <= LOCK_START:
             locks[g.id] = dict(row, locked_at=now.isoformat())
@@ -431,7 +472,8 @@ def main():
     elif not args.no_odds:
         state="missing_key"
     observed=datetime.now(timezone.utc)
-    result=publish(games,observed,season,old,odds,state,not args.no_lock)
+    advanced=load_advanced(range(2014, season+1))
+    result=publish(games,observed,season,old,odds,state,not args.no_lock,advanced)
     args.output.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.NamedTemporaryFile("w",dir=args.output.parent,delete=False) as f:
         json.dump(result,f,indent=2,allow_nan=False)

@@ -53,6 +53,21 @@
       body.append(row);
     }
     tbl.append(body); el.append(tbl);
+    if(g.advanced){
+      const details=mk("details");details.className="advanced";
+      details.append(mk("summary","Team stats that shape the projection"));
+      details.append(mk("p","Pregame averages per play from earlier games. Higher offensive EPA is better; lower defensive EPA allowed is better."));
+      const stats=mk("table");stats.className="advanced-table";const head=mk("thead"),hrow=mk("tr");
+      for(const label of ["Team","Off EPA / play","Off success","Def EPA allowed","Def success"]){const th=mk("th",label);th.scope="col";hrow.append(th);}
+      head.append(hrow);stats.append(head);const sb=mk("tbody");
+      for(const [name,m] of [[g.away,g.advanced.away],[g.home,g.advanced.home]]){
+        const row=mk("tr"),team=mk("th",name);team.scope="row";row.append(team);
+        const show=(v,d)=>Number.isFinite(Number(v))?Number(v).toFixed(d):"—";
+        const values=m?.available?[show(m.off_epa,2),show(Number(m.off_success)*100,0)+"%",show(m.def_epa,2),show(Number(m.def_success)*100,0)+"%"]:["—","—","—","—"];
+        for(const v of values)row.append(mk("td",v));sb.append(row);
+      }
+      stats.append(sb);details.append(stats);el.append(details);
+    }
     const t=g.lines.observed_at;
     if(t)el.append(mk("p","DraftKings checked "+date.format(new Date(t))));
     return el;
