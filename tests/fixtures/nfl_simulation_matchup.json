@@ -1,0 +1,128 @@
+{
+  "projection": {
+    "game_id": "2026_13_DAL_SEA",
+    "home": "SEA",
+    "away": "DAL",
+    "kickoff_utc": "2026-12-08T01:15:00+00:00",
+    "projected_home_score": 25.3,
+    "projected_away_score": 23.2,
+    "game_ml_shadow": {
+      "family": "game-score-ridge-v1",
+      "markets": {
+        "game_margin_home": {
+          "baseline": 2.17,
+          "candidate": 0.29,
+          "active": false,
+          "trained_season": 2026,
+          "trained_week": 11
+        },
+        "game_total": {
+          "baseline": 48.48,
+          "candidate": 48.33,
+          "active": false,
+          "trained_season": 2026,
+          "trained_week": 11
+        }
+      }
+    }
+  },
+  "forecastAt": "2026-12-07T04:11:24.989853+00:00",
+  "simulationAt": "2026-12-07T04:11:41.980559+00:00",
+  "row": {
+    "game_id": "2026_13_DAL_SEA",
+    "home": "SEA",
+    "away": "DAL",
+    "simulations": 10000,
+    "home_win_pct": 54.0,
+    "away_win_pct": 43.3,
+    "tie_pct": 2.7,
+    "home_score_median": 25,
+    "away_score_median": 23,
+    "total_median": 48,
+    "total_p10": 29,
+    "total_p90": 68,
+    "margin_home_p10": -16,
+    "margin_home_p90": 20,
+    "dk_total": 51.5,
+    "over_cover_pct": 41.8,
+    "under_cover_pct": 58.2,
+    "total_push_pct": 0.0,
+    "dk_home_spread": -6.5,
+    "home_cover_pct": 37.7,
+    "away_cover_pct": 62.3,
+    "spread_push_pct": 0.0,
+    "dk_quote_updated_at_utc": "2026-12-07T04:10:08+00:00"
+  },
+  "rotation": {
+    "schema_version": 1,
+    "research_only": true,
+    "season": 2026,
+    "week": 13,
+    "forecast_generated_at_utc": "2026-12-07T04:11:24.989853+00:00",
+    "generated_at_utc": "2026-12-07T04:11:40.259237+00:00",
+    "candidates": [
+      {
+        "game_id": "2026_13_DAL_SEA",
+        "player_id": "GAME",
+        "market": "game_total",
+        "predictions": {
+          "ridge": 48.296,
+          "random_forest": 43.906,
+          "gradient_boosting": 37.738,
+          "xgboost": 43.343,
+          "current": 48.33
+        },
+        "generated_at_utc": "2026-12-07T04:11:40.259237+00:00",
+        "kickoff_utc": "2026-12-08T01:15:00+00:00",
+        "source_forecast_at_utc": "2026-12-07T04:11:24.989853+00:00",
+        "model_version": "same-refresh-v1",
+        "training_archive_sha256": null,
+        "selected": {
+          "model": "gradient_boosting",
+          "season": 2026,
+          "week": 12,
+          "samples": 15,
+          "mae": 11.159,
+          "errors": {
+            "ridge": 11.475,
+            "random_forest": 11.233,
+            "gradient_boosting": 11.159,
+            "xgboost": 11.31,
+            "current": 11.673
+          }
+        }
+      },
+      {
+        "game_id": "2026_13_DAL_SEA",
+        "player_id": "GAME",
+        "market": "game_margin_home",
+        "predictions": {
+          "ridge": 0.256,
+          "random_forest": 0.575,
+          "gradient_boosting": 2.756,
+          "xgboost": 1.228,
+          "current": 0.29
+        },
+        "generated_at_utc": "2026-12-07T04:11:40.259237+00:00",
+        "kickoff_utc": "2026-12-08T01:15:00+00:00",
+        "source_forecast_at_utc": "2026-12-07T04:11:24.989853+00:00",
+        "model_version": "same-refresh-v1",
+        "training_archive_sha256": null,
+        "selected": {
+          "model": "current",
+          "season": 2026,
+          "week": 12,
+          "samples": 15,
+          "mae": 9.207,
+          "errors": {
+            "ridge": 9.501,
+            "random_forest": 9.349,
+            "gradient_boosting": 9.604,
+            "xgboost": 9.469,
+            "current": 9.207
+          }
+        }
+      }
+    ]
+  }
+}

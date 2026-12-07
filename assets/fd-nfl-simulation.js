@@ -1,0 +1,90 @@
+/* NFL matchup-only panel. Does not write official forecasts, odds or grades. */
+(function(root){
+ "use strict";
+ const DRAWS=10000;
+ const value=x=>x===null||x===undefined||x===""||typeof x==="boolean"||!Number.isFinite(Number(x))?null:Number(x);
+ const eq=(a,b)=>value(a)!==null&&value(b)!==null&&Math.abs(Number(a)-Number(b))<.0001;
+ const stamp=x=>Date.parse(x||"");
+ const positive=x=>value(x)!==null&&Number(x)>=0;
+ const counts=(positive,negative,push,names)=>{
+   const vals=[positive,negative,push].map(value);
+   if(vals.some(x=>x===null||x<0||x>100)||Math.abs(vals.reduce((a,b)=>a+b)-100)>.151)return null;
+   return Object.fromEntries(names.map((k,i)=>[k,Math.round(vals[i]*DRAWS/100)]));
+ };
+ // These paths are the same forecast sources used by the matchup comparison.
+ function selected(projection,rotate){
+   const ml={...(projection?.game_ml_shadow?.markets||{})};
+   for(const key of ["game_margin_home","game_total"]){
+     const r=rotate?.(projection.game_id,"GAME",key);
+     if(r)ml[key]=r;
+   }
+   return ml;
+ }
+ function seed(id){
+   let h=2166136261;
+   for(const c of String(id))h=Math.imul(h^c.charCodeAt(0),16777619);
+   // Mulberry32. No network or browser entropy is required for a stable panel.
+   return ()=>{h=(h+0x6d2b79f5)|0;let t=Math.imul(h^h>>>15,1|h);t=(t+Math.imul(t^t>>>7,61|t))^t;return ((t^t>>>14)>>>0)/4294967296;};
+ }
+ function mlSimulation(key,margin,total,market){
+   const rng=seed(key);
+   const normal=()=>Math.sqrt(-2*Math.log(1-rng()))*Math.cos(2*Math.PI*rng());
+   const home=(total+margin)/2,away=(total-margin)/2,ts=[];
+   const r={winner:{home:0,away:0,push:0}};
+   if(market.home_spread!==undefined)r.spread={home:0,away:0,push:0};
+   if(market.total!==undefined)r.total={over:0,under:0,push:0};
+   for(let i=0;i<DRAWS;i++){
+     // Reuse the widths of the existing NFL simulation, not the college distribution.
+     const pace=3*normal();
+     const h=Math.max(0,Math.round(home+pace+10*normal()));
+     const a=Math.max(0,Math.round(away+pace+10*normal()));
+     const t=h+a, m=h-a;
+     ts.push(t);
+     r.winner[m>0?"home":m<0?"away":"push"]++;
+     if(r.spread){const d=m+market.home_spread;r.spread[d>0?"home":d<0?"away":"push"]++;}
+     if(r.total){const d=t-market.total;r.total[d>0?"over":d<0?"under":"push"]++;}
+   }
+   ts.sort((a,b)=>a-b);
+   r.total_range=[ts[Math.floor(.1*(DRAWS-1))],ts[Math.floor(.9*(DRAWS-1))]];
+   return r;
+ }
+ function build({projection,game,row,simulationAt,forecastAt,line,candidates,canonical=x=>x,now=Date.now()}){
+   if(!projection||!game||!row||row.game_id!==projection.game_id||row.simulations!==DRAWS)return null;
+   const k=stamp(projection.kickoff_utc),g=stamp(game.date),s=stamp(simulationAt),f=stamp(forecastAt);
+   if(![k,g,s,f].every(Number.isFinite)||k!==g||f>s||s>=k||s>now)return null;
+   if(canonical(row.home)!==canonical(game.home.abbr)||canonical(row.away)!==canonical(game.away.abbr))return null;
+   const market={}, regular={};
+   regular.winner=counts(row.home_win_pct,row.away_win_pct,row.tie_pct,["home","away","push"]);
+   if(!regular.winner)return null;
+   if(positive(row.total_p10)&&positive(row.total_p90)&&Number(row.total_p10)<=Number(row.total_p90)){
+     regular.total_range=[Number(row.total_p10),Number(row.total_p90)];
+   }
+   if(eq(row.dk_home_spread,line?.home_spread)){
+     const spread=counts(row.home_cover_pct,row.away_cover_pct,row.spread_push_pct,["home","away","push"]);
+     if(spread){regular.spread=spread;market.home_spread=Number(line.home_spread);}
+   }
+   if(eq(row.dk_total,line?.total)){
+     const total=counts(row.over_cover_pct,row.under_cover_pct,row.total_push_pct,["over","under","push"]);
+     if(total){regular.total=total;market.total=Number(line.total);}
+   }
+   const models={regular};
+   const m=value(candidates?.game_margin_home?.candidate),t=value(candidates?.game_total?.candidate);
+   const pregame=now<k&&!["in","post"].includes(game.state);
+   if(pregame&&m!==null&&t!==null&&t>0&&Math.abs(m)<=t){
+     models.ml=mlSimulation(projection.game_id+"|"+projection.kickoff_utc+"|ml-v1",m,t,market);
+   }
+   const name=x=>x.name||x.abbr;
+   return {home:name(game.home),away:name(game.away),simulation:{draws:DRAWS,line:market,models},
+           hasMl:!!models.ml,missingLine:market.home_spread===undefined||market.total===undefined};
+ }
+ function render(input){
+   const result=build(input);
+   if(!result||!root.collegeSim)return null;
+   const notes=["Regular uses the saved NFL simulation. ML uses the same scoring variability around its own forecast."];
+   if(!result.hasMl)notes.push("A complete ML score projection is not available for this panel.");
+   if(result.missingLine)notes.push("Spread and total chances appear only when the simulation matches the saved DraftKings line.");
+   return root.collegeSim(result,{allowPartial:true,winnerPushLabel:"Game tie",notes});
+ }
+ root.FDNFLGameSimulation={build,render,selected};
+ if(typeof module!=="undefined")module.exports=root.FDNFLGameSimulation;
+})(typeof window==="undefined"?globalThis:window);
