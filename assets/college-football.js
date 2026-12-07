@@ -12,11 +12,15 @@
   const fmt = v => typeof v === "number" ? String(v) : "—";
   const signed = v => typeof v === "number" ? (v > 0 ? "+" : "")+v : "—";
   const side = (g, p) => p==="home" ? g.home : p==="away" ? g.away : p==="over" ? "Over" : p==="under" ? "Under" : "—";
-  const lines = g => [
-    g.lines.home_moneyline !== undefined ? g.away+" "+signed(g.lines.away_moneyline)+" / "+g.home+" "+signed(g.lines.home_moneyline) : "—",
-    g.lines.home_spread !== undefined ? g.home+" "+signed(g.lines.home_spread) : "—",
-    fmt(g.lines.total)
-  ];
+  const visibleLines = g => g.display_lines?.display_only ? g.display_lines : (g.lines||{});
+  const lines = g => {
+    const l=visibleLines(g);
+    return [
+      l.home_moneyline !== undefined ? g.away+" "+signed(l.away_moneyline)+" / "+g.home+" "+signed(l.home_moneyline) : "—",
+      l.home_spread !== undefined ? g.home+" "+signed(l.home_spread) : "—",
+      fmt(l.total)
+    ];
+  };
   function projectedScore(label, away, awayPoints, home, homePoints, model) {
     const tile=mk("div"); tile.className="cf-projection cf-projection-"+model;
     const title=mk("span",label); title.className="cf-projection-label";
@@ -32,8 +36,8 @@
   function match(g) {
     const el=mk("article"); el.className="card";
     el.append(mk("h3",g.away+" at "+g.home),
-      mk("p",date.format(new Date(g.kickoff))+(g.neutral?" · Neutral site":"")+
-        (g.locked_at ? " · Locked pregame" : "")));
+      mk("p",date.format(new Date(g.kickoff))+(g.neutral?" · Neutral site":"")+(g.postseason_label?" · "+g.postseason_label:"")+
+        (g.locked_at && !visibleLines(g).display_only ? " · Locked pregame" : "")));
     const scores=mk("div"); scores.className="cf-score-projections";
     scores.append(projectedScore("Our projection",g.away,g.regular.away_points,g.home,g.regular.home_points,"regular"),
       projectedScore("ML projection",g.away,g.ml.away_points,g.home,g.ml.home_points,"ml"));
@@ -66,8 +70,8 @@
       stats.append(sb);details.append(stats);el.append(details);
     }
     if(g.ml_variant==="pace_v1")el.append(mk("p","ML includes drive and snap pace."));
-    const t=g.lines.observed_at;
-    if(t)el.append(mk("p","DraftKings checked "+date.format(new Date(t))));
+    const l=visibleLines(g), t=l.observed_at;
+    if(t)el.append(mk("p",(l.display_only?"DraftKings via ESPN, not used for grading · checked ":"DraftKings checked ")+date.format(new Date(t))));
     return el;
   }
   function record(results, key, tally) {
@@ -81,7 +85,7 @@
       (pushes?" · "+pushes+" push"+(pushes===1?"":"es"):"");
   }
   function hasDkLine(g){
-   const l=g.lines||{};
+   const l=visibleLines(g);
    return (typeof l.home_spread==="number"&&Number.isFinite(l.home_spread))
     ||(typeof l.total==="number"&&Number.isFinite(l.total)&&l.total>0)
     ||[l.home_moneyline,l.away_moneyline].every(x=>typeof x==="number"&&Number.isFinite(x)&&Math.abs(x)>=100);
@@ -123,9 +127,12 @@
       " · "+d.training_games.toLocaleString()+" FBS training games"+
       (d.training ? " ("+d.training.first_season+"–"+d.training.latest_season+"), latest training result: "+
         date.format(new Date(d.training.latest_completed_kickoff))+" kickoff." : ".")+
-      (upcoming.some(g=>Object.keys(g.lines).length)?"":" No verified DraftKings lines in this update.");
+      (upcoming.some(g=>hasDkLine(g))?"":" No verified DraftKings lines in this update.");
     setupFilters(upcoming);
-    get("cf-coverage").textContent=collegeRecord.coverage(d,upcoming.length);
+    const n=d.odds_coverage?.espn_display_only||0, p=d.odds_coverage?.postseason_projections||0;
+    get("cf-coverage").textContent=(n ? upcoming.length+" upcoming with DraftKings lines, including "+n+
+      " via ESPN (not graded)." : collegeRecord.coverage(d,upcoming.length))+
+      (p?" "+p+" postseason matchups projected; games without DraftKings lines stay hidden.":"");
     collegeRecord.summary(get("cf-trial"),d);
     const summary=markets.map(([key,label])=>{const result=record(results,key,d.record?.[key]);return result?label+": "+result:null}).filter(Boolean);
     get("cf-record").textContent=summary.length?summary.join(" | "):"No matched, graded pregame picks yet.";
