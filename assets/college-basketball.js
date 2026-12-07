@@ -3,6 +3,7 @@
  const $=id=>document.getElementById(id);
  const fmt=x=>Number.isFinite(Number(x))?Number(x).toFixed(1):"—";
  const date=new Intl.DateTimeFormat("en-US",{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZone:"America/Chicago",timeZoneName:"short"});
+ const filterDate=new Intl.DateTimeFormat("en-CA",{year:"numeric",month:"2-digit",day:"2-digit",timeZone:"America/Chicago"});
  function card(g){
   const el=document.createElement("article");el.className="game-card";
   const title=document.createElement("h2");title.textContent=g.away+" at "+g.home;el.append(title);
@@ -52,11 +53,26 @@
   }
   return el;
  }
+ function setupFilters(games){
+  const conference=$("ncaam-conference"),from=$("ncaam-date-from"),through=$("ncaam-date-through"),count=$("ncaam-filter-count"),grid=$("ncaam-games");
+  const names=[...new Set(games.flatMap(g=>[g.home_conference,g.away_conference]).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+  conference.replaceChildren(new Option("All conferences",""));
+  for(const name of names)conference.add(new Option(name,name));
+  function day(value){const parts=Object.fromEntries(filterDate.formatToParts(new Date(value)).map(p=>[p.type,p.value]));return `${parts.year}-${parts.month}-${parts.day}`;}
+  function apply(){
+   const selected=conference.value,start=from.value,end=through.value;
+   const visible=games.filter(g=>(!selected||g.home_conference===selected||g.away_conference===selected)&&(!start||day(g.kickoff)>=start)&&(!end||day(g.kickoff)<=end));
+   count.textContent=`Showing ${visible.length} of ${games.length} games`;
+   if(visible.length)grid.replaceChildren(...visible.map(card));
+   else{const empty=document.createElement("p");empty.className="empty";empty.textContent=games.length?"No games match those filters. Try another conference or date range.":"No scheduled games in the next 10 days.";grid.replaceChildren(empty);}
+  }
+  conference.addEventListener("change",apply);from.addEventListener("change",apply);through.addEventListener("change",apply);
+  $("ncaam-filter-clear").addEventListener("click",()=>{conference.value="";from.value="";through.value="";apply();});
+  apply();
+ }
  fetch("data/college-basketball.json?t="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{
   const status=$("ncaam-status");
   status.textContent=data.training_games.toLocaleString()+" historical games · "+data.training.first_season+"–"+data.training.latest_season+" seasons · updated "+date.format(new Date(data.generated_at));
-  const grid=$("ncaam-games");grid.replaceChildren();
-  if(!data.upcoming.length){grid.innerHTML='<p class="empty">No scheduled games in the next 10 days.</p>';return;}
-  data.upcoming.forEach(g=>grid.append(card(g)));
+  setupFilters(data.upcoming);
  }).catch(()=>{$("ncaam-status").textContent="Basketball projections are updating. Please check back soon.";});
 })();

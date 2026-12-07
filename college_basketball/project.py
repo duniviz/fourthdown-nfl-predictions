@@ -15,6 +15,7 @@ TEAM_BOX_URL = "https://github.com/sportsdataverse/sportsdataverse-data/releases
 TEAMS_URL = "https://media.githubusercontent.com/media/Nate-Cheney/March-Machine-Learning-Mania-2026/master/raw_data/MTeams.csv"
 SEASONS_URL = "https://media.githubusercontent.com/media/Nate-Cheney/March-Machine-Learning-Mania-2026/master/raw_data/MSeasons.csv"
 SCHEDULE_URL = "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_{season}.csv"
+GROUPS_URL = "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/groups?limit=100"
 ODDS_URL = "https://parlay-api.com/v1/sports/basketball_ncaab/odds"
 OUT = Path("data/college-basketball.json")
 FIRST_SEASON = 1985
@@ -46,7 +47,7 @@ def canon(value):
 
 @dataclass(frozen=True)
 class Game:
-    id:str; season:int; date:datetime; home:str; away:str; neutral:bool; scores:tuple|None; home_id:str|None=None; away_id:str|None=None
+    id:str; season:int; date:datetime; home:str; away:str; neutral:bool; scores:tuple|None; home_id:str|None=None; away_id:str|None=None; home_conference:str=""; away_conference:str=""
 
 def historical(regular, tournament, teams, seasons):
     names={r["TeamID"]:r["TeamName"] for r in csv.DictReader(io.StringIO(teams))}
@@ -70,7 +71,27 @@ def historical(regular, tournament, teams, seasons):
             games[g.id]=g
     return list(games.values())
 
-def current_schedule(raw, season):
+def load_team_conferences(raw):
+    """Build ESPN team ID to conference name mapping from the groups endpoint."""
+    try:
+        payload=json.loads(raw)
+    except (TypeError,ValueError):
+        return {}
+    out={}
+    def visit(group, inherited=""):
+        if not isinstance(group,dict): return
+        name=str(group.get("name") or inherited).strip()
+        for team in group.get("teams",[]) or []:
+            if isinstance(team,dict) and team.get("id") and name:
+                out[str(team["id"])]=name
+        for child in group.get("children",[]) or []:
+            visit(child,name)
+    for group in payload.get("groups",[]) or []:
+        visit(group)
+    return out
+
+def current_schedule(raw, season, conferences=None):
+    conferences=conferences or {}
     out=[]
     for r in csv.DictReader(io.StringIO(raw)):
         kickoff=dt(r.get("start_date") or r.get("date"))
@@ -90,7 +111,8 @@ def current_schedule(raw, season):
             if order(aid)<order(hid):
                 home,away=away,home; hid,aid=aid,hid
                 if scores is not None:scores=(scores[1],scores[0])
-        out.append(Game(ident,season,kickoff,home,away,neutral,scores,hid or None,aid or None))
+        out.append(Game(ident,season,kickoff,home,away,neutral,scores,hid or None,aid or None,
+                        conferences.get(hid,""),conferences.get(aid,"")))
     return out
 
 def historical_advanced(regular, tournament):
@@ -282,7 +304,11 @@ def publish(now):
     teams_raw=fetch(TEAMS_URL)
     hist=historical(fetch(RESULTS_URL),fetch(TOURNEY_URL),teams_raw,fetch(SEASONS_URL))
     season=now.year+(1 if now.month>=9 else 0)
-    live=current_schedule(fetch(SCHEDULE_URL.format(season=season)),season)
+    try: conferences=load_team_conferences(fetch(GROUPS_URL))
+    except (OSError,ValueError) as exc:
+        print(f"Basketball conference labels unavailable ({type(exc).__name__})")
+        conferences={}
+    live=current_schedule(fetch(SCHEDULE_URL.format(season=season)),season,conferences)
     try:
         advanced=historical_advanced(fetch(DETAILED_URL),fetch(TOURNEY_DETAILED_URL))
     except (OSError,ValueError,KeyError) as exc:
@@ -305,7 +331,7 @@ def publish(now):
                     "efg_pct":round(x[2]*100,1),"turnover_pct":round(x[3]*100,1),
                     "off_rebound_pct":round(x[4]*100,1),"free_throw_rate":round(x[5]*100,1),
                     "pace":round(x[6],1),"games":int(n)}
-        upcoming.append({"id":g.id,"home":g.home,"away":g.away,"neutral":g.neutral,"kickoff":g.date.isoformat(),"lines":market,"regular":regular,"ml":mlscore,
+        upcoming.append({"id":g.id,"home":g.home,"away":g.away,"home_conference":g.home_conference,"away_conference":g.away_conference,"neutral":g.neutral,"kickoff":g.date.isoformat(),"lines":market,"regular":regular,"ml":mlscore,
                          "advanced":{"home":display_stats(12),"away":display_stats(20)},
                          "picks":{"regular":pick(regular,market),"ml":pick(mlscore,market)}})
     oldest=min(g.season for g,_,_ in finished)

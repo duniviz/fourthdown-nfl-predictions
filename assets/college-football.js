@@ -9,6 +9,7 @@
   const markets = [["winner", "Winner"], ["spread", "Spread"], ["total", "Total"]];
   const outcomes = {hit:"Hit", miss:"Miss", push:"Push", no_pick:"No pick", unavailable:"No line"};
   const date = new Intl.DateTimeFormat("en-US", {month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZone:"America/Chicago",timeZoneName:"short"});
+  const filterDate = new Intl.DateTimeFormat("en-CA", {year:"numeric",month:"2-digit",day:"2-digit",timeZone:"America/Chicago"});
   const fmt = v => typeof v === "number" ? String(v) : "—";
   const signed = v => typeof v === "number" ? (v > 0 ? "+" : "")+v : "—";
   const side = (g, p) => p==="home" ? g.home : p==="away" ? g.away : p==="over" ? "Over" : p==="under" ? "Under" : "—";
@@ -80,6 +81,23 @@
       " vs. ML "+matched.filter(r=>r.grades.ml[key]==="hit").length+"/"+matched.length+
       (pushes?" · "+pushes+" push"+(pushes===1?"":"es"):"");
   }
+  function setupFilters(games) {
+    const conference=get("cf-conference"), from=get("cf-date-from"), through=get("cf-date-through"), count=get("cf-filter-count");
+    const names=[...new Set(games.flatMap(g=>[g.home_conference,g.away_conference]).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+    conference.replaceChildren(mk("option","All conferences"));conference.options[0].value="";
+    for(const name of names){const option=mk("option",name);option.value=name;conference.append(option);}
+    function day(value){const parts=Object.fromEntries(filterDate.formatToParts(new Date(value)).map(p=>[p.type,p.value]));return `${parts.year}-${parts.month}-${parts.day}`;}
+    function apply(){
+      const selected=conference.value, start=from.value, end=through.value;
+      const visible=games.filter(g=>(!selected||g.home_conference===selected||g.away_conference===selected)&&(!start||day(g.kickoff)>=start)&&(!end||day(g.kickoff)<=end));
+      count.textContent=`Showing ${visible.length} of ${games.length} games`;
+      const cards=visible.length?visible.map(match):[mk("p",games.length?"No games match those filters. Try another conference or date range.":"No upcoming games in the published schedule window.")];
+      get("cf-up").replaceChildren(...cards);
+    }
+    conference.addEventListener("change",apply);from.addEventListener("change",apply);through.addEventListener("change",apply);
+    get("cf-filter-clear").addEventListener("click",()=>{conference.value="";from.value="";through.value="";apply();});
+    apply();
+  }
   function draw(d) {
     const now=Date.now(), upcoming=d.upcoming.filter(g=>g.locked_at || now < Date.parse(g.kickoff));
     get("cf-status").textContent="Forecasts updated "+date.format(new Date(d.generated_at))+
@@ -87,7 +105,7 @@
       (d.training ? " ("+d.training.first_season+"–"+d.training.latest_season+"), latest training result: "+
         date.format(new Date(d.training.latest_completed_kickoff))+" kickoff." : ".")+
       (upcoming.some(g=>Object.keys(g.lines).length)?"":" No verified DraftKings lines in this update.");
-    get("cf-up").replaceChildren(...(upcoming.length ? upcoming.map(match) : [mk("p","No upcoming games in the published schedule window.")]));
+    setupFilters(upcoming);
     const summary=markets.map(([key,label])=>{const result=record(d.results,key);return result?label+": "+result:null}).filter(Boolean);
     get("cf-record").textContent=summary.length?summary.join(" | "):"No matched, graded pregame picks yet.";
     get("cf-finals").replaceChildren(...d.results.map(match));
