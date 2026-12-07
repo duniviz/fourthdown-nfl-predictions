@@ -16,6 +16,8 @@ from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
+from college import pace as fbs_pace
+
 SCHEDULE = ("https://raw.githubusercontent.com/sportsdataverse/cfbfastR-data/"
             "main/schedules/csv/cfb_schedules_{season}.csv")
 ODDS = "https://parlay-api.com/v1/sports/americanfootball_ncaaf/odds"
@@ -371,24 +373,53 @@ def get_odds(key):
     return raw
 
 
-def publish(games, now, season, old, markets, odds_state, allow_lock=True, advanced=None):
+def publish(games, now, season, old, markets, odds_state, allow_lock=True, advanced=None, drive_data=None):
     rows = list(features(games, now, advanced))
     finalized = [r for r in rows if r[0].scores is not None and r[0].time+FINAL_GUARD<=now]
     slate = [r for r in rows if r[0].season == season and r[0].scores is None
              and now < r[0].time <= now+timedelta(days=10)]
     past = {g.id:g for g,_,_ in rows if g.season==season}
     model = train(finalized)
+    ml_default = {row[0].id: value for row, value in zip(slate, predict(model, slate), strict=True)}
+    ml_pace = {}
+    fallback = {}
+    if drive_data is None:
+        fallback = {g.id: "pace_input_not_loaded" for g, _, _ in slate}
+    else:
+        drives, drive_seasons = drive_data
+        if season not in drive_seasons:
+            fallback = {g.id: "pace_current_feed_missing" for g, _, _ in slate}
+        elif not set(range(fbs_pace.PACE_START, season)).issubset(drive_seasons):
+            fallback = {g.id: "pace_training_feed_incomplete" for g, _, _ in slate}
+        else:
+            signals = fbs_pace.pace_by_game(games, drives, now, FINAL_GUARD)
+            slate_pace = []
+            for item in slate:
+                g = item[0]
+                reason = fbs_pace.ineligible_reason(g, games, drives, signals, now, FINAL_GUARD)
+                if reason:
+                    fallback[g.id] = reason
+                else:
+                    slate_pace.append(item)
+            if slate_pace:
+                augmented = fbs_pace.extend(slate_pace, signals)
+                values = predict(train(fbs_pace.extend(finalized, signals)), augmented)
+                ml_pace = {row[0].id: value for row, value in zip(augmented, values, strict=True)}
     prior = old if old.get("season")==season else {}
     locks = {i:lock for i,lock in prior.get("locks",{}).items()
              if i in past and stamp(lock["kickoff"])==past[i].time and stamp(lock["locked_at"])<past[i].time}
     lookup = resolver([g for g in games if g.season == season])
     upcoming = []
-    for (g, vector, reg), ml in zip(slate, predict(model, slate)):
+    for g, vector, reg in slate:
+        ml = ml_pace.get(g.id, ml_default[g.id])
         lines = line_for(g, markets,lookup,now)
         versions = dict(regular=prediction(reg), ml=prediction(ml))
         row = {"id":g.id,"home":g.home,"away":g.away,"week":g.week,"stage":g.stage,
                "home_conference":g.home_conference,"away_conference":g.away_conference,
                "neutral":g.neutral,"kickoff":g.time.isoformat(),"lines":lines,**versions}
+        row["ml_variant"] = "pace_v1" if g.id in ml_pace else "baseline"
+        if g.id in fallback:
+            row["ml_pace_fallback"] = fallback[g.id]
         row["advanced"] = {
             "home": {"off_epa":vector[12],"def_epa":vector[13],"off_success":vector[14],"def_success":vector[15],
                      "pass_epa":vector[16],"rush_epa":vector[17],"available":bool(vector[18])},
@@ -477,7 +508,10 @@ def main():
         state="missing_key"
     observed=datetime.now(timezone.utc)
     advanced=load_advanced(range(2014, season+1))
-    result=publish(games,observed,season,old,odds,state,not args.no_lock,advanced)
+    need_pace = any(g.season == season and g.scores is None
+                    and observed < g.time <= observed + timedelta(days=10) for g in current)
+    drive_data = fbs_pace.load_drives(games, observed, FINAL_GUARD, season) if need_pace and not args.input_dir else None
+    result=publish(games,observed,season,old,odds,state,not args.no_lock,advanced,drive_data)
     args.output.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.NamedTemporaryFile("w",dir=args.output.parent,delete=False) as f:
         json.dump(result,f,indent=2,allow_nan=False)

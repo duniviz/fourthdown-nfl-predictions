@@ -5,6 +5,8 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlencode
+from zoneinfo import ZoneInfo
+from zipfile import BadZipFile
 from urllib.request import Request, urlopen
 
 RESULTS_URL = "https://media.githubusercontent.com/media/Nate-Cheney/March-Machine-Learning-Mania-2026/master/raw_data/MRegularSeasonCompactResults.csv"
@@ -20,7 +22,10 @@ ODDS_URL = "https://parlay-api.com/v1/sports/basketball_ncaab/odds"
 OUT = Path("data/college-basketball.json")
 FIRST_SEASON = 1985
 HALF_LIFE = 7
-MODEL_VERSION = "ncaam-v2-four-factors-1985-forward"
+MODEL_VERSION = "ncaam-v3-regular-trank-35"
+REGULAR_BASELINE = "rolling-four-factors"
+REGULAR_TRANK = "opponent-adjusted-plus-trank-35"
+MAX_TRANK_LAG_DAYS = 2
 GUARD = timedelta(hours=8)
 LOCK_START = timedelta(minutes=55)
 LOCK_END = timedelta(minutes=10)
@@ -299,6 +304,51 @@ def match_lines(g,events,now):
             if line:rows.append((t,line))
     return rows[0][1] if len(rows)==1 else {}
 
+def trank_inputs(season, now):
+    """Read one bounded public archive. Prior dates only; stale data stays out."""
+    from tools.ncaam_external_ratings import ARCHIVE, MAX_ARCHIVE_BYTES, read_bundle
+    local_day=now.astimezone(ZoneInfo("America/Chicago")).date()
+    acceptable={(local_day-timedelta(days=i)).strftime("%Y%m%d")
+                for i in range(1,MAX_TRANK_LAG_DAYS+1)}
+    try:
+        req=Request(ARCHIVE.format(year=season),headers={"User-Agent":"FourthDown/1.0"})
+        with urlopen(req,timeout=15) as response:
+            raw=response.read(MAX_ARCHIVE_BYTES+1)
+        if len(raw)>MAX_ARCHIVE_BYTES:
+            raise ValueError("T-Rank archive exceeds limit")
+        ratings={key:value for key,value in read_bundle(raw).items() if key[0] in acceptable}
+        dates=sorted({key[0] for key in ratings},reverse=True)
+        return ratings,dates
+    except (OSError,ValueError,BadZipFile,UnicodeError) as exc:
+        print(f"T-Rank snapshot unavailable ({type(exc).__name__}); using baseline Regular")
+        return {},[]
+
+
+def regular_forecast(game, base, opponent, ratings, dates, now):
+    """Use exactly the backtested 35% blend when both pregame ratings are known."""
+    from tools.ncaa_opponent_study import combine
+    from tools.ncaam_external_ratings import name_key,rating_projection
+    cutoff=min(now,game.date).astimezone(ZoneInfo("America/Chicago")).date()
+    if game.date<=now or opponent is None:
+        return base,{"source":REGULAR_BASELINE}
+    h,a=name_key(game.home),name_key(game.away)
+    if not h or not a or h==a:
+        return base,{"source":REGULAR_BASELINE}
+    for day in dates:
+        try:
+            age=(cutoff-datetime.strptime(day,"%Y%m%d").date()).days
+        except ValueError:
+            continue
+        if not 1<=age<=MAX_TRANK_LAG_DAYS:
+            continue
+        home,away=ratings.get((day,h)),ratings.get((day,a))
+        if home and away:
+            adjusted,weight=opponent
+            value=combine(combine(base,adjusted,weight),rating_projection(home,away,game.neutral),.35)
+            return value,{"source":REGULAR_TRANK,"ratings_date":day,"trank_weight":.35}
+    return base,{"source":REGULAR_BASELINE}
+
+
 def publish(now):
     fetch=lambda u:get(u)
     teams_raw=fetch(TEAMS_URL)
@@ -319,24 +369,34 @@ def publish(now):
     games=hist+live
     rows=list(feature_rows(games,now,advanced)); finished=[r for r in rows if r[0].scores and r[0].date+GUARD<=now]
     model=fit(finished); recent=[r for r in rows if r[0].season==season and not r[0].scores and now<r[0].date<=now+timedelta(days=10)]
+    ratings,dates=trank_inputs(season,now) if recent else ({},[])
+    opponent={}
+    if ratings:
+        from tools.ncaa_opponent_study import opponent_rows
+        slate_ids={r[0].id for r in recent}
+        opponent={g.id:(estimate,weight) for g,_,estimate,weight in opponent_rows(games,now,"basketball",advanced)
+                  if g.id in slate_ids}
     try: lines=odds(os.environ.get("PARLAY_API_KEY",""))
     except Exception: lines=[]
     upcoming=[]
     for row,ml in zip(recent,predict(model,recent)):
         g,vector,reg=row; market=match_lines(g,lines,now)
-        regular,mlscore=scores(reg),scores(ml)
+        regular_score,regular_input=regular_forecast(g,reg,opponent.get(g.id),ratings,dates,now)
+        regular,mlscore=scores(regular_score),scores(ml)
         def display_stats(offset):
             x=vector[offset:offset+7]; n=vector[offset+7]
             return {"off_efficiency":round(x[0],1),"def_efficiency":round(x[1],1),
                     "efg_pct":round(x[2]*100,1),"turnover_pct":round(x[3]*100,1),
                     "off_rebound_pct":round(x[4]*100,1),"free_throw_rate":round(x[5]*100,1),
                     "pace":round(x[6],1),"games":int(n)}
-        upcoming.append({"id":g.id,"home":g.home,"away":g.away,"home_conference":g.home_conference,"away_conference":g.away_conference,"neutral":g.neutral,"kickoff":g.date.isoformat(),"lines":market,"regular":regular,"ml":mlscore,
+        upcoming.append({"id":g.id,"home":g.home,"away":g.away,"home_conference":g.home_conference,"away_conference":g.away_conference,"neutral":g.neutral,"kickoff":g.date.isoformat(),"lines":market,"regular":regular,"ml":mlscore,"regular_input":regular_input,
                          "advanced":{"home":display_stats(12),"away":display_stats(20)},
                          "picks":{"regular":pick(regular,market),"ml":pick(mlscore,market)}})
+    active=sum(r["regular_input"]["source"]==REGULAR_TRANK for r in upcoming)
+    print(f"T-Rank: {active}/{len(upcoming)} matchups use the tested Regular blend; others use the existing Regular")
     oldest=min(g.season for g,_,_ in finished)
     latest=max(g.date for g,_,_ in finished)
-    return {"league":"NCAAM","model_version":MODEL_VERSION,"season":season,"generated_at":now.isoformat(),"training_games":len(finished),"training":{"first_season":oldest,"latest_season":max(g.season for g,_,_ in finished),"latest_completed_kickoff":latest.isoformat(),"half_life_seasons":HALF_LIFE},"upcoming":upcoming}
+    return {"league":"NCAAM","model_version":MODEL_VERSION,"training_inputs":{"trank_regular_games":active},"season":season,"generated_at":now.isoformat(),"training_games":len(finished),"training":{"first_season":oldest,"latest_season":max(g.season for g,_,_ in finished),"latest_completed_kickoff":latest.isoformat(),"half_life_seasons":HALF_LIFE},"upcoming":upcoming}
 
 def main():
     parser=argparse.ArgumentParser()

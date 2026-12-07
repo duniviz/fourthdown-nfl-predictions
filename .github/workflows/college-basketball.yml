@@ -4,7 +4,7 @@ on:
   schedule:
     - cron: '0 */6 * * *'
   pull_request:
-    paths: ['college_basketball/**','assets/college-basketball.js','college-basketball.html','.github/workflows/college-basketball.yml','tests/test_college_basketball.py']
+    paths: ['college_basketball/**','assets/college-basketball.js','college-basketball.html','.github/workflows/college-basketball.yml','tests/test_college_basketball.py','tests/test_ncaam_live_trank.py','tools/ncaam_external_ratings.py','tools/ncaa_opponent_study.py']
 permissions:
   contents: read
 concurrency:
@@ -20,6 +20,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p test_college_basketball.py -v
+      - run: python -m unittest discover -s tests -p test_ncaam_live_trank.py -v
       - run: node --check assets/college-basketball.js
   build:
     if: github.event_name != 'pull_request'
