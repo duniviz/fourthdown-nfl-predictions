@@ -4,7 +4,7 @@ on:
   schedule:
     - cron: '8,38 * * * *'
   pull_request:
-    paths: ['college/market_trial.py','assets/college-record.js','tests/test_college_market_trial.py','tests/test_college_football_board.js','college_basketball/**','assets/college-basketball.js','college-basketball.html','.github/workflows/college-basketball.yml','tests/test_college_basketball.py','tests/test_ncaam_live_trank.py','tools/ncaam_external_ratings.py','tools/ncaa_opponent_study.py']
+    paths: ['college/market_trial.py','assets/college-record.js','tests/test_college_market_trial.py','tests/test_college_football_board.js','college_basketball/**','assets/college-basketball.js','college-basketball.html','.github/workflows/college-basketball.yml','tests/test_college_basketball.py','tests/test_ncaam_live_trank.py','tests/test_ncaam_postseason.py','tests/test_ncaam_postseason_board.js','tools/ncaam_external_ratings.py','tools/ncaa_opponent_study.py']
 permissions:
   contents: read
 concurrency:
@@ -21,8 +21,9 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p test_college_basketball.py -v
       - run: python -m unittest discover -s tests -p test_ncaam_live_trank.py -v
+      - run: python -m unittest discover -s tests -p test_ncaam_postseason.py -v
       - run: python -m unittest discover -s tests -p test_college_market_trial.py -v
-      - run: node --check assets/college-basketball.js && node tests/test_college_football_board.js
+      - run: node --check assets/college-basketball.js && node tests/test_college_football_board.js && node tests/test_ncaam_postseason_board.js
   build:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
