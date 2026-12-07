@@ -1,0 +1,10 @@
+.college-sim{margin-top:12px;border:1px solid var(--line,#405971);border-radius:12px;padding:9px 11px}
+.college-sim summary{cursor:pointer;font-weight:750;padding:4px 0}
+.college-sim .college-sim-note{font-size:.83rem;color:var(--muted,#b5c4d0);margin:8px 0}
+.college-sim-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.college-sim-grid section{min-width:0;padding:8px 9px;border:1px solid var(--line,#405971);border-radius:8px;margin:0}
+.college-sim-grid h4{margin:0 0 5px;font-size:.94rem}
+.college-sim-grid dl{display:grid;grid-template-columns:minmax(0,1fr) max-content;column-gap:7px;row-gap:4px;margin:0;font-size:.82rem}
+.college-sim-grid dt{min-width:0;overflow-wrap:anywhere}
+.college-sim-grid dd{margin:0;font-weight:750;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:540px){.college-sim-grid{grid-template-columns:1fr}}

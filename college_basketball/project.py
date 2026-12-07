@@ -10,6 +10,7 @@ from zipfile import BadZipFile
 from urllib.request import Request, urlopen
 
 from college import market_trial as trial
+from college import simulate as sim
 from college_basketball import postseason as post
 
 RESULTS_URL = "https://media.githubusercontent.com/media/Nate-Cheney/March-Machine-Learning-Mania-2026/master/raw_data/MRegularSeasonCompactResults.csv"
@@ -483,6 +484,6 @@ def main():
     data=publish(now,live,records,clock,display)
     if records or saved:
         trial.write(archive,{"season":season,"records":records})
-    trial.write(path,data)
+    trial.write(path,sim.attach(data))
     print(f"NCAAM season {data['season']}: {len(data['upcoming'])} games, {data['training_games']:,} historical games ({data['training']['first_season']}–{data['training']['latest_season']}) -> {path}")
 if __name__=="__main__":main()
