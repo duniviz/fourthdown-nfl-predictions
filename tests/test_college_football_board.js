@@ -13,11 +13,11 @@ const other={...game,id:"2",home:"Duke",away:"Kansas",home_conference:"ACC",away
 const final={...game,locked_at:"2099-12-12T01:30:00Z",final:{home:24,away:21},
   grades:{regular:{winner:"hit",spread:"unavailable",total:"unavailable"},ml:{winner:"hit",spread:"unavailable",total:"unavailable"}}};
 const noLine={...other,id:"3",home:"Unlined University",lines:{observed_at:"metadata only"}};
-const data={generated_at:kickoff,training_games:1000,training:{first_season:2001,latest_season:2099,latest_completed_kickoff:kickoff},upcoming:[game,other,noLine],results:[final]};
+const data={generated_at:kickoff,training_games:1000,training:{first_season:2001,latest_season:2099,latest_completed_kickoff:kickoff},upcoming:[game,other,noLine,{...game,id:"4",home:"Completed",kickoff:"2020-12-03T02:00:00Z",locked_at:"2020-12-03T01:30:00Z"}],results:[{...final,lines:{...final.lines,home_moneyline:-105,away_moneyline:-105}}]};
 async function test(sport, id, target){
   const elements={}; const document={createElement:node,getElementById:key=>elements[key]??=node()};
   const requested=[];
-  vm.runInNewContext(fs.readFileSync("assets/college-"+sport+".js","utf8"),{
+  vm.runInNewContext(fs.readFileSync("assets/college-record.js","utf8")+"\n"+fs.readFileSync("assets/college-"+sport+".js","utf8"),{
     document,location:{hostname:"duniviz.github.io"},Date,Intl,Option,
     fetch:async url=>{requested.push(url);return requested.length===1?{ok:false,status:502}:{ok:true,json:async()=>data};}
   });
@@ -28,6 +28,9 @@ async function test(sport, id, target){
   assert.equal(requested[1],"data/college-"+sport+".json");
   assert.ok(rendered().includes("Navy at Army"));assert.ok(rendered().includes("Kansas at Duke"));
   assert.ok(!rendered().includes("Unlined University"),"games without actual DK lines are hidden");
+  assert.ok(!rendered().includes("Completed"),"already started locks must not reappear");
+  assert.ok(elements[id+"-coverage"].textContent.includes("2 scheduled"));
+  assert.ok(elements[id+"-trial"].children[0].textContent.includes("No verified"));
   assert.ok(conference.options.some(o=>o.value==="American"));
   conference.value="Big 12";conference.handlers.change();
   assert.ok(rendered().includes("Kansas at Duke"),"away conference should match");
@@ -42,7 +45,7 @@ async function test(sport, id, target){
   if(sport==="football"){
     assert.ok(!elements["cf-status"].textContent.includes("No verified DraftKings lines"));
     assert.ok(elements["cf-record"].textContent.includes("1/1"));
-    assert.ok(JSON.stringify(elements["cf-finals"]).includes("No line"));
+    assert.equal(elements["cf-finals"],undefined,"past cards are not rendered");
   }
 }
 async function testBasketballOldFeed(){
@@ -54,7 +57,7 @@ async function testBasketballOldFeed(){
     "1":[game.kickoff,"Army","Navy","American","American"],
     "2":[other.kickoff,"Not Duke","Kansas","Invalid","Invalid"]
   }};
-  vm.runInNewContext(fs.readFileSync("assets/college-basketball.js","utf8"),{
+  vm.runInNewContext(fs.readFileSync("assets/college-record.js","utf8")+"\n"+fs.readFileSync("assets/college-basketball.js","utf8"),{
     document,location:{hostname:"localhost"},Date,Intl,Option,
     fetch:async url=>{requests.push(url);return {ok:true,json:async()=>url.endsWith("conferences.json")?asset:old};}
   });

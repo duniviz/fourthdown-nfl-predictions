@@ -17,6 +17,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 from college import pace as fbs_pace
+from college import market_trial as trial
 
 SCHEDULE = ("https://raw.githubusercontent.com/sportsdataverse/cfbfastR-data/"
             "main/schedules/csv/cfb_schedules_{season}.csv")
@@ -373,7 +374,7 @@ def get_odds(key):
     return raw
 
 
-def publish(games, now, season, old, markets, odds_state, allow_lock=True, advanced=None, drive_data=None):
+def publish(games, now, season, old, markets, odds_state, allow_lock=True, advanced=None, drive_data=None, records=None, clock=None):
     rows = list(features(games, now, advanced))
     finalized = [r for r in rows if r[0].scores is not None and r[0].time+FINAL_GUARD<=now]
     slate = [r for r in rows if r[0].season == season and r[0].scores is None
@@ -410,6 +411,7 @@ def publish(games, now, season, old, markets, odds_state, allow_lock=True, advan
              if i in past and stamp(lock["kickoff"])==past[i].time and stamp(lock["locked_at"])<past[i].time}
     lookup = resolver([g for g in games if g.season == season])
     upcoming = []
+    candidates = []
     for g, vector, reg in slate:
         ml = ml_pace.get(g.id, ml_default[g.id])
         lines = line_for(g, markets,lookup,now)
@@ -429,6 +431,8 @@ def publish(games, now, season, old, markets, odds_state, allow_lock=True, advan
         if g.id not in locks and allow_lock and LOCK_END <= g.time-now <= LOCK_START:
             locks[g.id] = dict(row, locked_at=now.isoformat())
         upcoming.append(locks.get(g.id,row))
+        candidates.append(row)
+    comparison = trial.capture(records if records is not None else {},candidates,list(past.values()),now,lambda g:g.time,clock) if allow_lock else {}
     results = []
     for k, lock in locks.items():
         g=past[k]
@@ -448,7 +452,8 @@ def publish(games, now, season, old, markets, odds_state, allow_lock=True, advan
                 "half_life_seasons":HISTORY_HALF_LIFE} if finalized else None
     return {"league":"FBS","model_version":MODEL_VERSION,"season":season,"generated_at":now.isoformat(),
             "training_games":len(finalized),"training":training,"odds_state":odds_state,"upcoming":upcoming,
-            "locks":locks,"results":results,"backtest":backtest}
+            "locks":locks,"results":results,"backtest":backtest,"market_trial":comparison,
+            "odds_coverage":trial.coverage(candidates,markets,odds_state)}
 
 
 def main():
@@ -464,6 +469,12 @@ def main():
     started=datetime.now(timezone.utc)
     season=args.season or started.year-int(started.month<3)
     old=json.loads(args.output.read_text()) if args.output.exists() else {}
+    archive=trial.archive(args.output,season,OUT)
+    saved=trial.read(archive)
+    records=saved.get("records",{})
+    if old.get("season")==season and saved.get("season")==season:
+        old.update(locks=saved.get("legacy_locks",old.get("locks",{})),
+                   results=saved.get("legacy_results",old.get("results",[])))
     def season_games(year):
         raw=(args.input_dir/f"{year}.csv").read_text() if args.input_dir else get(SCHEDULE.format(season=year))
         block=load_games(raw,year)
@@ -480,7 +491,9 @@ def main():
     new_final=any(g.id in old_locks and g.id not in graded and g.scores is not None for g in current)
     prev=stamp(prior.get("generated_at"))
     daily=prev is None or started-prev >= timedelta(hours=22)
-    if args.scheduled and not (soon or new_final or daily):
+    trial_due=trial.picks_due(current,records,started,lambda g:g.time)
+    trial_final=trial.finals_due(current,records,lambda g:g.time)
+    if args.scheduled and not (soon or new_final or daily or trial_due or trial_final):
         print("No college capture, final, or daily refresh due")
         return
 
@@ -495,7 +508,7 @@ def main():
     odds=[]
     if key and not args.no_odds:
         # One game-lines call, only when a relevant kickoff is approaching.
-        if args.check_odds or soon or (daily and any(
+        if args.check_odds or soon or trial_due or (daily and any(
                 g.scores is None and started<g.time<=started+timedelta(hours=36) for g in current)):
             try:
                 odds=get_odds(key)
@@ -511,16 +524,23 @@ def main():
     need_pace = any(g.season == season and g.scores is None
                     and observed < g.time <= observed + timedelta(days=10) for g in current)
     drive_data = fbs_pace.load_drives(games, observed, FINAL_GUARD, season) if need_pace and not args.input_dir else None
-    result=publish(games,observed,season,old,odds,state,not args.no_lock,advanced,drive_data)
-    args.output.parent.mkdir(parents=True,exist_ok=True)
-    with tempfile.NamedTemporaryFile("w",dir=args.output.parent,delete=False) as f:
-        json.dump(result,f,indent=2,allow_nan=False)
-        f.write("\n")
-    os.replace(f.name,args.output)
+    result=publish(games,observed,season,old,odds,state,not args.no_lock,advanced,drive_data,
+                   records,lambda:datetime.now(timezone.utc))
+    locks, results=result.pop("locks"),result.pop("results")
+    # A transient schedule omission must not erase previously graded results.
+    historical={r["id"]:r for r in saved.get("legacy_results",[])}
+    historical.update((r["id"],r) for r in results)
+    results=list(historical.values())
+    result["record"]=trial.legacy_summary(results)
+    if not args.no_lock and (records or locks or results or saved):
+        trial.write(archive,{"season":season,"records":records,
+                             "legacy_locks":saved.get("legacy_locks",{}) | locks,
+                             "legacy_results":results})
+    trial.write(args.output,result)
     coverage = {k:sum(k in g["lines"] for g in result["upcoming"])
                 for k in ("home_moneyline","home_spread","total")}
-    print(f"Generated {len(result['upcoming'])} FBS matchups, {len(result['locks'])} pregame locks, "
-          f"{len(result['results'])} finals, trained on {result['training_games']} games; odds: {state}; "
+    print(f"Generated {len(result['upcoming'])} FBS matchups, {len(locks)} pregame locks, "
+          f"{len(results)} finals, trained on {result['training_games']} games; odds: {state}; "
           f"verified market coverage: {coverage}")
 
 
