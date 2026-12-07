@@ -10,7 +10,7 @@ import tempfile
 import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from collections import defaultdict, deque
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlencode
@@ -21,6 +21,12 @@ from college import market_trial as trial
 
 SCHEDULE = ("https://raw.githubusercontent.com/sportsdataverse/cfbfastR-data/"
             "main/schedules/csv/cfb_schedules_{season}.csv")
+POSTSEASON_SCHEDULE = (
+    "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard"
+    "?groups=80&limit=300&dates={season}&seasontype=3"
+)
+REGULAR_HORIZON = timedelta(days=10)
+POSTSEASON_HORIZON = timedelta(days=60)
 ODDS = "https://parlay-api.com/v1/sports/americanfootball_ncaaf/odds"
 OUT = Path("data/college-football.json")
 FIRST_SEASON = 2001
@@ -68,6 +74,7 @@ class Game:
     scores: tuple | None
     home_conference: str = ""
     away_conference: str = ""
+    postseason_label: str = ""
 
 
 def load_games(raw, season):
@@ -92,6 +99,123 @@ def load_games(raw, season):
         games[g.id] = g
     return list(games.values())
 
+
+
+def postseason(g):
+    return g.stage in ("postseason", "post-season")
+
+
+def on_slate(g, now):
+    return g.scores is None and now < g.time <= now + (
+        POSTSEASON_HORIZON if postseason(g) else REGULAR_HORIZON)
+
+
+def espn_draftkings(competition, home, away, observed):
+    """Display-only: ESPN exposes current pregame prices but not quote timestamps."""
+    odds = [o for o in competition.get("odds", []) if str(o.get("provider", {}).get("id")) == "100"
+            and o.get("provider", {}).get("name") == "DraftKings"]
+    if len(odds) != 1:
+        return {}
+    quote = odds[0]
+    if [str(quote.get(side+"TeamOdds", {}).get("team", {}).get("id")) for side in ("home", "away")] != [home, away]:
+        return {}
+    def get_market(market, side, key):
+        return quote.get(market, {}).get(side, {}).get("close", {}).get(key)
+    def line(value, prefix=""):
+        if isinstance(value, str):
+            value = value.strip()
+            if prefix and value[:1].lower() == prefix:
+                value = value[1:]
+            if not prefix and value.upper() in ("PK","PICK","EVEN"):
+                return 0.0
+        return number(value)
+    display = {}
+    h,a = [line(get_market("pointSpread", side, "line")) for side in ("home","away")]
+    if h is not None and a is not None and h == -a and abs(h) <= 100:
+        display["home_spread"] = h
+    o,u = [line(get_market("total", side, "line"), side[0]) for side in ("over","under")]
+    if o is not None and u == o and 0 < o <= 200:
+        display["total"] = o
+    h,a = [line(get_market("moneyline", side, "odds")) for side in ("home","away")]
+    if h is not None and a is not None and min(abs(h),abs(a)) >= 100:
+        display.update(home_moneyline=h, away_moneyline=a)
+    if display:
+        display.update(source="DraftKings via ESPN", observed_at=observed.isoformat(), display_only=True)
+    return display
+
+
+def supplement_postseason(primary, payload, season, now):
+    """Add announced, timed FBS postseason games; do not project hypothetical pairings."""
+    if not isinstance(payload, dict) or not isinstance(payload.get("events"), list):
+        raise ValueError("Unexpected ESPN FBS postseason payload")
+    teams = {}
+    result = {g.id:g for g in primary}
+    for g in primary:
+        for tid, team, conf in ((g.home_id,g.home,g.home_conference),(g.away_id,g.away,g.away_conference)):
+            if tid not in teams or conf:
+                teams[tid] = (team, conf)
+    added, display = {}, {}
+    conflicting = set()
+    for event in payload["events"]:
+        meta = event.get("season", {})
+        comps = event.get("competitions", [])
+        if str(meta.get("year")) != str(season) or str(meta.get("type")) != "3" or len(comps) != 1:
+            continue
+        c = comps[0]
+        ident = str(event.get("id",""))
+        at = stamp(c.get("date"))
+        if not ident.isdecimal() or str(c.get("id")) != ident or not at or c.get("timeValid") is not True:
+            continue
+        if not datetime(season,12,1,tzinfo=timezone.utc) <= at < datetime(season+1,3,1,tzinfo=timezone.utc):
+            continue
+        if stamp(event.get("date")) != at or type(c.get("neutralSite")) is not bool:
+            continue
+        sides = c.get("competitors", [])
+        if len(sides) != 2 or {r.get("homeAway") for r in sides} != {"home","away"}:
+            continue
+        side = {r["homeAway"]:r for r in sides}
+        h,a = (str(side[k].get("team", {}).get("id","")) for k in ("home","away"))
+        if h == a or not {h,a} <= teams.keys() or any(
+                str(side[k].get("id")) != tid for k,tid in (("home",h),("away",a))):
+            continue
+        status = c.get("status", {}).get("type", {})
+        state = status.get("state")
+        scores = None
+        if state == "post" and status.get("completed") is True and status.get("name") in ("STATUS_FINAL","STATUS_FINAL_OVERTIME"):
+            points = [number(side[k].get("score")) for k in ("home","away")]
+            if any(v is None or not v.is_integer() or not 0 <= v <= 200 for v in points) or points[0] == points[1] or not at < now:
+                continue
+            scores = tuple(points)
+        elif state not in ("pre","in") or status.get("name") in ("STATUS_POSTPONED","STATUS_CANCELED","STATUS_CANCELLED","STATUS_TBD"):
+            continue
+        elif state == "in" and at > now:
+            continue
+        headline = next((n["headline"].strip()[:120] for n in c.get("notes", [])
+                         if isinstance(n.get("headline"),str) and n["headline"].strip()), "Postseason")
+        group = Game(ident,season,str(event.get("week",{}).get("number","")), "postseason", at,
+                     h,a,teams[h][0],teams[a][0],c["neutralSite"],scores,teams[h][1],teams[a][1],headline)
+        before = result.get(ident)
+        if before:
+            if not postseason(before) or (before.home_id,before.away_id,before.time) != (h,a,at):
+                continue
+            group = replace(before, scores=before.scores if before.scores is not None else scores,
+                            postseason_label=headline)
+        elif any({h,a} == {g.home_id,g.away_id} and abs(at-g.time) <= timedelta(hours=3) for g in primary):
+            continue
+        if ident in added and group != added[ident]:
+            conflicting.add(ident)
+            continue
+        if ident in added and ident in display:
+            # Duplicate event objects cannot establish an unambiguous line.
+            conflicting.add(ident)
+            continue
+        added[ident] = group
+        if state == "pre" and at > now:
+            line = espn_draftkings(c,h,a,now)
+            if line:
+                display[ident] = line
+    result.update({key:g for key,g in added.items() if key not in conflicting})
+    return list(result.values()), {k:v for k,v in display.items() if k not in conflicting}
 
 def get(url, headers=None):
     with urlopen(Request(url, headers=headers or {}), timeout=30) as res:
@@ -374,11 +498,10 @@ def get_odds(key):
     return raw
 
 
-def publish(games, now, season, old, markets, odds_state, allow_lock=True, advanced=None, drive_data=None, records=None, clock=None):
+def publish(games, now, season, old, markets, odds_state, allow_lock=True, advanced=None, drive_data=None, records=None, clock=None, display_lines=None):
     rows = list(features(games, now, advanced))
     finalized = [r for r in rows if r[0].scores is not None and r[0].time+FINAL_GUARD<=now]
-    slate = [r for r in rows if r[0].season == season and r[0].scores is None
-             and now < r[0].time <= now+timedelta(days=10)]
+    slate = [r for r in rows if r[0].season == season and on_slate(r[0],now)]
     past = {g.id:g for g,_,_ in rows if g.season==season}
     model = train(finalized)
     ml_default = {row[0].id: value for row, value in zip(slate, predict(model, slate), strict=True)}
@@ -432,6 +555,15 @@ def publish(games, now, season, old, markets, odds_state, allow_lock=True, advan
             locks[g.id] = dict(row, locked_at=now.isoformat())
         upcoming.append(locks.get(g.id,row))
         candidates.append(row)
+        active = dict(upcoming[-1])
+        if g.postseason_label:
+            active["postseason_label"] = g.postseason_label
+        shown = (display_lines or {}).get(g.id, {})
+        seen = stamp(shown.get("observed_at"))
+        if not active["lines"] and shown.get("display_only") is True and seen and now-MAX_QUOTE_AGE <= seen <= now:
+            active["display_lines"] = shown
+            active["picks"] = {name:picks(active[name],shown) for name in ("regular","ml")}
+        upcoming[-1] = active
     comparison = trial.capture(records if records is not None else {},candidates,list(past.values()),now,lambda g:g.time,clock) if allow_lock else {}
     results = []
     for k, lock in locks.items():
@@ -453,7 +585,9 @@ def publish(games, now, season, old, markets, odds_state, allow_lock=True, advan
     return {"league":"FBS","model_version":MODEL_VERSION,"season":season,"generated_at":now.isoformat(),
             "training_games":len(finalized),"training":training,"odds_state":odds_state,"upcoming":upcoming,
             "locks":locks,"results":results,"backtest":backtest,"market_trial":comparison,
-            "odds_coverage":trial.coverage(candidates,markets,odds_state)}
+            "odds_coverage":{**trial.coverage(candidates,markets,odds_state),
+                             "postseason_projections":sum(postseason(r[0]) for r in slate),
+                             "espn_display_only":sum("display_lines" in g for g in upcoming)}}
 
 
 def main():
@@ -483,6 +617,18 @@ def main():
         return block
 
     current=season_games(season)
+    display_lines={}
+    if not args.input_dir and started.month in (12,1,2):
+        try:
+            support=json.loads(get(POSTSEASON_SCHEDULE.format(season=season)))
+            old_length=len(current)
+            current,display_lines=supplement_postseason(current,support,season,datetime.now(timezone.utc))
+            print(f"ESPN FBS postseason: added {len(current)-old_length} named matchups; "
+                  f"{len(display_lines)} DraftKings display-only lines")
+        except (OSError,ValueError) as exc:
+            print(f"ESPN postseason schedule unavailable ({type(exc).__name__}); using primary schedule")
+        if args.no_odds:
+            display_lines={}
     prior=old if old.get("season")==season else {}
     old_locks=prior.get("locks", {})
     soon=any(g.scores is None and (g.id not in old_locks or stamp(old_locks[g.id].get("kickoff"))!=g.time) and
@@ -509,7 +655,8 @@ def main():
     if key and not args.no_odds:
         # One game-lines call, only when a relevant kickoff is approaching.
         if args.check_odds or soon or trial_due or (daily and any(
-                g.scores is None and started<g.time<=started+timedelta(hours=36) for g in current)):
+                (postseason(g) and on_slate(g,started)) or
+                (g.scores is None and started<g.time<=started+timedelta(hours=36)) for g in current)):
             try:
                 odds=get_odds(key)
                 state="checked"
@@ -521,11 +668,10 @@ def main():
         state="missing_key"
     observed=datetime.now(timezone.utc)
     advanced=load_advanced(range(2014, season+1))
-    need_pace = any(g.season == season and g.scores is None
-                    and observed < g.time <= observed + timedelta(days=10) for g in current)
+    need_pace = any(g.season == season and on_slate(g,observed) for g in current)
     drive_data = fbs_pace.load_drives(games, observed, FINAL_GUARD, season) if need_pace and not args.input_dir else None
     result=publish(games,observed,season,old,odds,state,not args.no_lock,advanced,drive_data,
-                   records,lambda:datetime.now(timezone.utc))
+                   records,lambda:datetime.now(timezone.utc),display_lines)
     locks, results=result.pop("locks"),result.pop("results")
     # A transient schedule omission must not erase previously graded results.
     historical={r["id"]:r for r in saved.get("legacy_results",[])}

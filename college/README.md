@@ -24,3 +24,18 @@ python -m college.project --no-odds --no-lock --output /tmp/college-football.jso
 ## ML drive pace
 
 The active FBS ML can use the tested SportsDataverse regulation drive and snap pace inputs. It considers at most eight earlier completed same-season FBS games for each team with the existing eight-hour availability guard. The existing ML is the fallback when a drive archive is missing or recent opponents cannot be verified, or when either team has too little usable history. Regular, the schedule, line sourcing, and existing pregame locks are not changed. The feed identifies each new ML variant and the card labels the pace-backed forecast. The older built-in score-validation panel still describes the baseline; the paired pace experiment lives in [the external data study](../docs/ncaa-external-data-study.md).
+
+### Bowl and playoff coverage
+
+In December through February the publisher supplements the current FBS schedule
+with ESPN's named, timed postseason matchups. Confirmed postseason games can
+appear up to 60 days out; the regular season remains on the 10-day horizon.
+Bracket placeholders and games without a DraftKings line do not appear on the
+board. The publisher prefers timestamped DraftKings lines from ParlayAPI. If
+a postseason game has none, any exact-team DraftKings quote in ESPN's pregame
+scoreboard is labeled display-only and cannot enter official grading or the
+live market comparison. When the primary schedule still lacks a postseason
+final, a valid ESPN final can grade a matching pregame lock.
+
+Merging a change to the football publisher queues one main-branch refresh.
+Scheduled refreshes still honor the `CFB_AUTOMATION_ENABLED` variable.

@@ -17,9 +17,13 @@ const data={generated_at:kickoff,training_games:1000,training:{first_season:2001
 async function test(sport, id, target){
   const elements={}; const document={createElement:node,getElementById:key=>elements[key]??=node()};
   const requested=[];
+  const seasonal=sport==="football" ? {...data, odds_coverage:{status:"missing_key",postseason_projections:1,espn_display_only:1},upcoming:[
+    ...data.upcoming, {...game,id:"5",home:"Tennessee",away:"Iowa",home_conference:"SEC",away_conference:"Big Ten",
+                      kickoff:"2099-12-19T21:00:00Z",lines:{},display_lines:{home_spread:-4,display_only:true,observed_at:"2099-12-06T20:00:00Z"},
+                      postseason_label:"College Football Playoff First Round Game"}]} : data;
   vm.runInNewContext(fs.readFileSync("assets/college-record.js","utf8")+"\n"+fs.readFileSync("assets/college-"+sport+".js","utf8"),{
     document,location:{hostname:"duniviz.github.io"},Date,Intl,Option,
-    fetch:async url=>{requested.push(url);return requested.length===1?{ok:false,status:502}:{ok:true,json:async()=>data};}
+    fetch:async url=>{requested.push(url);return requested.length===1?{ok:false,status:502}:{ok:true,json:async()=>seasonal};}
   });
   await new Promise(resolve=>setImmediate(resolve));
   const rendered=()=>JSON.stringify(elements[target]);
@@ -29,7 +33,7 @@ async function test(sport, id, target){
   assert.ok(rendered().includes("Navy at Army"));assert.ok(rendered().includes("Kansas at Duke"));
   assert.ok(!rendered().includes("Unlined University"),"games without actual DK lines are hidden");
   assert.ok(!rendered().includes("Completed"),"already started locks must not reappear");
-  assert.ok(elements[id+"-coverage"].textContent.includes("2 scheduled"));
+  assert.ok(elements[id+"-coverage"].textContent.includes(sport==="football"?"3 upcoming":"2 scheduled"));
   assert.ok(elements[id+"-trial"].children[0].textContent.includes("No verified"));
   assert.ok(conference.options.some(o=>o.value==="American"));
   conference.value="Big 12";conference.handlers.change();
@@ -43,6 +47,9 @@ async function test(sport, id, target){
   elements[id+"-filter-clear"].handlers.click();
   assert.ok(rendered().includes("Navy at Army")&&rendered().includes("Kansas at Duke"));
   if(sport==="football"){
+    assert.ok(rendered().includes("Iowa at Tennessee"));
+    assert.ok(rendered().includes("College Football Playoff First Round Game"));
+    assert.ok(rendered().includes("DraftKings via ESPN, not used for grading"));
     assert.ok(!elements["cf-status"].textContent.includes("No verified DraftKings lines"));
     assert.ok(elements["cf-record"].textContent.includes("1/1"));
     assert.equal(elements["cf-finals"],undefined,"past cards are not rendered");

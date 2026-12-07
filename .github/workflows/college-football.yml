@@ -8,8 +8,11 @@ on:
         default: false
   schedule:
     - cron: '13,43 * * * *'
+  push:
+    branches: [main]
+    paths: ['college/project.py','.github/workflows/college-football.yml']
   pull_request:
-    paths: ['assets/college-record.js','tests/test_college_market_trial.py','college/**','assets/college-football.js','college-football.html','.github/workflows/college-football.yml','tests/test_college_football.py','tests/test_college_football_board.js','tests/test_college_football_pace.py']
+    paths: ['assets/college-record.js','tests/test_college_market_trial.py','college/**','assets/college-football.js','college-football.html','.github/workflows/college-football.yml','tests/test_college_football.py','tests/test_college_football_board.js','tests/test_college_football_pace.py','tests/test_college_postseason.py']
 permissions:
   contents: read
 concurrency:
@@ -27,6 +30,7 @@ jobs:
       - run: python -m unittest discover -s tests -p test_college_football.py -v
       - run: python -m unittest discover -s tests -p test_college_football_pace.py -v
       - run: python -m unittest discover -s tests -p test_college_market_trial.py -v
+      - run: python -m unittest discover -s tests -p test_college_postseason.py -v
       - run: node --check assets/college-football.js && node tests/test_college_football_board.js
   publish:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
@@ -50,14 +54,14 @@ jobs:
         run: |
           if [ "$MODE" = "schedule" ]; then
             python -m college.project --scheduled | tee -a "$GITHUB_STEP_SUMMARY"
-          elif [ "$PUBLISH" = "true" ]; then
+          elif [ "$MODE" = "push" ] || [ "$PUBLISH" = "true" ]; then
             python -m college.project --check-odds | tee -a "$GITHUB_STEP_SUMMARY"
           else
             python -m college.project --check-odds --no-lock --output "$RUNNER_TEMP/college-football.json" | tee -a "$GITHUB_STEP_SUMMARY"
           fi
         shell: bash
       - name: Publish college artifact only
-        if: github.event_name == 'schedule' || inputs.publish
+        if: github.event_name == 'push' || github.event_name == 'schedule' || inputs.publish
         run: |
           git add data/college-football.json
           if [ -d research/ncaa/live/college-football ]; then git add research/ncaa/live/college-football; fi
