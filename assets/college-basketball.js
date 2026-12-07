@@ -53,20 +53,26 @@
   }
   return el;
  }
- function setupFilters(games){
+ function hasDkLine(g){
+   const l=g.lines||{};
+   return (typeof l.home_spread==="number"&&Number.isFinite(l.home_spread))
+    ||(typeof l.total==="number"&&Number.isFinite(l.total)&&l.total>0)
+    ||[l.home_moneyline,l.away_moneyline].every(x=>typeof x==="number"&&Number.isFinite(x)&&Math.abs(x)>=100);
+  }
+  function setupFilters(games){
   const conference=$("ncaam-conference"),from=$("ncaam-date-from"),through=$("ncaam-date-through"),count=$("ncaam-filter-count"),grid=$("ncaam-games");
   const names=[...new Set(games.flatMap(g=>[g.home_conference,g.away_conference]).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
   conference.replaceChildren(new Option("All conferences",""));
-    conference.disabled=!names.length;
-    conference.title=names.length?"":"Conference labels aren’t in this feed yet";
+  conference.disabled=!names.length;
   for(const name of names)conference.add(new Option(name,name));
   function day(value){const parts=Object.fromEntries(filterDate.formatToParts(new Date(value)).map(p=>[p.type,p.value]));return `${parts.year}-${parts.month}-${parts.day}`;}
   function apply(){
    const selected=conference.value,start=from.value,end=through.value;
    const visible=games.filter(g=>(!selected||g.home_conference===selected||g.away_conference===selected)&&(!start||day(g.kickoff)>=start)&&(!end||day(g.kickoff)<=end));
-   count.textContent=`Showing ${visible.length} of ${games.length} games`;
+   count.textContent=`Showing ${visible.length} of ${games.length} games` +
+    (games.length&&!names.length?" · Conference labels are unavailable. You can still filter by date.":"");
    if(visible.length)grid.replaceChildren(...visible.map(card));
-   else{const empty=document.createElement("p");empty.className="empty";empty.textContent=games.length?"No games match those filters. Try another conference or date range.":"No scheduled games in the next 10 days.";grid.replaceChildren(empty);}
+   else{const empty=document.createElement("p");empty.className="empty";empty.textContent=games.length?"No games match those filters. Try another conference or date range.":"No upcoming games with DraftKings lines yet.";grid.replaceChildren(empty);}
   }
   conference.addEventListener("change",apply);from.addEventListener("change",apply);through.addEventListener("change",apply);
   $("ncaam-filter-clear").addEventListener("click",()=>{conference.value="";from.value="";through.value="";apply();});
@@ -76,9 +82,19 @@
  const primary=location.hostname==="duniviz.github.io"
   ?"https://raw.githubusercontent.com/duniviz/fourthdown-nfl-predictions/main/"+relative:relative;
  const read=url=>fetch(url,{cache:"no-store"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json();});
- read(primary).catch(err=>{if(primary===relative)throw err;return read(relative);}).then(data=>{
+ read(primary).catch(err=>{if(primary===relative)throw err;return read(relative);}).then(async data=>{
   const status=$("ncaam-status");
   status.textContent=data.training_games.toLocaleString()+" historical games · "+data.training.first_season+"–"+data.training.latest_season+" seasons · updated "+date.format(new Date(data.generated_at));
-  setupFilters(data.upcoming.filter(g=>Date.parse(g.kickoff)>Date.now()));
+  let games=data.upcoming.filter(g=>Date.parse(g.kickoff)>Date.now()&&hasDkLine(g));
+  if(games.length&&!games.some(g=>g.home_conference||g.away_conference)){
+   $("ncaam-filter-count").textContent="Loading conferences…";
+   const fallback=await read("data/college-basketball-conferences.json").catch(()=>null);
+   if(fallback?.season===data.season) games=games.map(g=>{
+    const entry=fallback.games?.[g.id];
+    if(!Array.isArray(entry)||Date.parse(entry[0])!==Date.parse(g.kickoff)||entry[1]!==g.home||entry[2]!==g.away)return g;
+    return {...g,home_conference:entry[3],away_conference:entry[4]};
+   });
+  }
+  setupFilters(games);
  }).catch(()=>{$("ncaam-status").textContent="Basketball projections are updating. Please check back soon.";});
 })();
