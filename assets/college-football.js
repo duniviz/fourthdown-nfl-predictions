@@ -81,6 +81,12 @@
       " vs. ML "+matched.filter(r=>r.grades.ml[key]==="hit").length+"/"+matched.length+
       (pushes?" · "+pushes+" push"+(pushes===1?"":"es"):"");
   }
+  function hasDkLine(g){
+   const l=g.lines||{};
+   return (typeof l.home_spread==="number"&&Number.isFinite(l.home_spread))
+    ||(typeof l.total==="number"&&Number.isFinite(l.total)&&l.total>0)
+    ||[l.home_moneyline,l.away_moneyline].every(x=>typeof x==="number"&&Number.isFinite(x)&&Math.abs(x)>=100);
+  }
   function setupFilters(games) {
     const conference=get("cf-conference"), from=get("cf-date-from"), through=get("cf-date-through"), count=get("cf-filter-count");
     const names=[...new Set(games.flatMap(g=>[g.home_conference,g.away_conference]).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
@@ -92,25 +98,37 @@
     function apply(){
       const selected=conference.value, start=from.value, end=through.value;
       const visible=games.filter(g=>(!selected||g.home_conference===selected||g.away_conference===selected)&&(!start||day(g.kickoff)>=start)&&(!end||day(g.kickoff)<=end));
-      count.textContent=`Showing ${visible.length} of ${games.length} games`;
-      const cards=visible.length?visible.map(match):[mk("p",games.length?"No games match those filters. Try another conference or date range.":"No upcoming games in the published schedule window.")];
+      count.textContent=`Showing ${visible.length} of ${games.length} games` +
+        (games.length&&!names.length?" · Conference labels are unavailable. You can still filter by date.":"");
+      const cards=visible.length?visible.map(match):[mk("p",games.length?"No games match those filters. Try another conference or date range.":"No upcoming games with DraftKings lines yet.")];
       get("cf-up").replaceChildren(...cards);
     }
     conference.addEventListener("change",apply);from.addEventListener("change",apply);through.addEventListener("change",apply);
     get("cf-filter-clear").addEventListener("click",()=>{conference.value="";from.value="";through.value="";apply();});
     apply();
   }
-  function draw(d) {
-    const now=Date.now(), upcoming=d.upcoming.filter(g=>g.locked_at || now < Date.parse(g.kickoff));
+  async function draw(d) {
+    const now=Date.now();
+    let upcoming=d.upcoming.filter(g=>(g.locked_at||now<Date.parse(g.kickoff))&&hasDkLine(g));
+    const results=d.results.filter(hasDkLine);
+    if(upcoming.length&&!upcoming.some(g=>g.home_conference||g.away_conference)){
+      get("cf-filter-count").textContent="Loading conferences…";
+      const fallback=await read("data/college-football-conferences.json").catch(()=>null);
+      if(fallback?.season===d.season) upcoming=upcoming.map(g=>{
+        const entry=fallback.games?.[g.id];
+        if(!Array.isArray(entry)||Date.parse(entry[0])!==Date.parse(g.kickoff)||entry[1]!==g.home||entry[2]!==g.away)return g;
+        return {...g,home_conference:entry[3],away_conference:entry[4]};
+      });
+    }
     get("cf-status").textContent="Forecasts updated "+date.format(new Date(d.generated_at))+
       " · "+d.training_games.toLocaleString()+" FBS training games"+
       (d.training ? " ("+d.training.first_season+"–"+d.training.latest_season+"), latest training result: "+
         date.format(new Date(d.training.latest_completed_kickoff))+" kickoff." : ".")+
       (upcoming.some(g=>Object.keys(g.lines).length)?"":" No verified DraftKings lines in this update.");
     setupFilters(upcoming);
-    const summary=markets.map(([key,label])=>{const result=record(d.results,key);return result?label+": "+result:null}).filter(Boolean);
+    const summary=markets.map(([key,label])=>{const result=record(results,key);return result?label+": "+result:null}).filter(Boolean);
     get("cf-record").textContent=summary.length?summary.join(" | "):"No matched, graded pregame picks yet.";
-    get("cf-finals").replaceChildren(...d.results.map(match));
+    get("cf-finals").replaceChildren(...results.map(match));
     if(d.backtest){
       const b=d.backtest;
       get("cf-backtest").hidden=false;
