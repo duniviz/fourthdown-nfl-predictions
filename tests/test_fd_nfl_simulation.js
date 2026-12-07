@@ -1,0 +1,54 @@
+const assert=require("node:assert/strict"),fs=require("node:fs"),vm=require("node:vm"),path=require("node:path");
+const root=path.join(__dirname,".."),asset=x=>fs.readFileSync(path.join(root,x),"utf8");
+function el(tag){return {tag,children:[],className:"",textContent:"",append(...xs){this.children.push(...xs)}};}
+const ctx={document:{createElement:el}};
+vm.createContext(ctx);
+vm.runInContext(asset("assets/college-sim.js")+"\n"+asset("assets/fd-nfl-simulation.js"),ctx);
+const fixture=JSON.parse(asset("tests/fixtures/nfl_simulation_matchup.json"));
+const p=fixture.projection,row=fixture.row;
+const f={season:fixture.rotation.season,week:fixture.rotation.week,generated_at_utc:fixture.forecastAt};
+const sims={generated_at_utc:fixture.simulationAt};
+const g={date:p.kickoff_utc,state:"pre",home:{abbr:p.home,name:p.home},away:{abbr:p.away,name:p.away}};
+const race=Date.parse(p.kickoff_utc)-60000;
+const clock=Math.min(race,Math.max(Date.parse(sims.generated_at_utc),Date.parse(f.generated_at_utc))+1);
+const line={home_spread:row.dk_home_spread,total:row.dk_total};
+const api=ctx.FDNFLGameSimulation;
+const rotation=require("../assets/fd-ml-rotation.js").create(fixture.rotation,f,null,null,clock);
+const c=api.selected(p,rotation);
+const input={projection:p,game:g,row,candidates:c,line,simulationAt:sims.generated_at_utc,
+             forecastAt:f.generated_at_utc,now:clock};
+if(Object.values(c).filter(x=>typeof x?.candidate==="number").length<2){
+ input.candidates={game_margin_home:{candidate:1.5},game_total:{candidate:45}};
+}
+const built=api.build(input);
+assert.ok(built,"saved NFL simulation is eligible");
+assert.equal(built.simulation.models.regular.winner.home,Math.round(row.home_win_pct*100));
+assert.equal(built.simulation.models.regular.winner.push,Math.round(row.tie_pct*100));
+assert.equal(JSON.stringify(api.build(input)),JSON.stringify(built));
+const ml=built.simulation.models.ml;
+assert.equal(Object.values(ml.winner).reduce((a,b)=>a+b),10000);
+if(row.dk_home_spread!==undefined)assert.equal(Object.values(ml.spread).reduce((a,b)=>a+b),10000);
+if(row.dk_total!==undefined)assert.equal(Object.values(ml.total).reduce((a,b)=>a+b),10000);
+const out=api.render(input);
+assert.equal(out.tag,"details");assert.equal(out.children[0].textContent,"10,000 simulations");
+const shown=JSON.stringify(out);
+assert.ok(shown.includes("Our projection")&&shown.includes("ML projection"));
+if(row.tie_pct>0)assert.ok(shown.includes("Game tie"));
+if(row.dk_total!==undefined)assert.ok(shown.includes("Over "+row.dk_total)&&shown.includes("Under "+row.dk_total));
+const different=api.build({...input,line:{home_spread:99.5,total:99.5}});
+assert.ok(!different.simulation.models.regular.spread&&!different.simulation.models.ml.spread);
+assert.ok(!different.simulation.models.regular.total&&!different.simulation.models.ml.total);
+assert.equal(api.build({...input,row:{...row,game_id:"an older game"}}),null);
+assert.equal(api.build({...input,simulationAt:p.kickoff_utc,now:Date.parse(p.kickoff_utc)+2}),null);
+assert.equal(api.build({...input,forecastAt:new Date(Date.parse(sims.generated_at_utc)+1).toISOString()}),null);
+assert.equal(api.build({...input,game:{...g,date:new Date(Date.parse(p.kickoff_utc)+60000).toISOString()}}),null);
+const partial=api.build({...input,candidates:{game_total:{candidate:44}}});
+assert.equal(partial.hasMl,false);assert.equal(partial.simulation.models.ml,undefined);
+const after=api.build({...input,game:{...g,state:"in"},now:Date.parse(p.kickoff_utc)+1});
+assert.equal(after.hasMl,false);assert.ok(after.simulation.models.regular);
+const front=asset("index.html");
+assert.match(front,/fd-detail-simulation[^\n]*fdSimulationPanel\(p,g\)/);
+assert.ok(front.indexOf("assets/college-sim.js")<front.indexOf("assets/fd-nfl-simulation.js"));
+const excerpt=front.slice(front.indexOf("function fdSimulationPanel(p,g){"),front.indexOf("function fdAdvantagesPanel"));
+assert.doesNotThrow(()=>new vm.Script(excerpt));
+console.log("NFL matchup panel verified: published regular results, complete ML, unchanged picks, ties, missing/stale lines, kickoff checks");

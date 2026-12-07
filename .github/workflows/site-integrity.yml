@@ -65,6 +65,8 @@ jobs:
         run: node tests/test_dk_identity_browser.js
       - name: Test five premium visualization data safeguards
         run: node tests/test_fd_five_visuals.js
+      - name: Test NFL matchup simulation panel
+        run: node tests/test_fd_nfl_simulation.js
       - name: Test current and archived DraftKings game-line display
         run: node tests/test_game_line_display.js
       - name: Validate published JSON feeds
