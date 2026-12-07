@@ -7,6 +7,7 @@
     ['index.html', 'NFL Picks'],
     ['index.html#fd-slate-pulse', 'Games'],
     ['college-football.html', 'College Football'],
+    ['college-basketball.html', 'College Basketball'],
     ['bets.html', 'Player Props'],
     ['history.html', 'Results']
   ];
@@ -52,7 +53,8 @@
     const bottom = document.createElement('nav');
     bottom.className = 'fd2-bottom';
     bottom.setAttribute('aria-label', 'Mobile navigation');
-    bottom.innerHTML = items.map(([href, label]) => link(href, label)).join('');
+    // Keep the legacy fixed-width bottom bar at five slots.
+    bottom.innerHTML = items.filter(([href]) => href !== 'college-basketball.html').map(([href, label]) => link(href, label)).join('');
     document.body.append(bottom);
     header.insertAdjacentElement('afterend', toolsNav);
     const hero = document.querySelector('.hero,.page-intro');
