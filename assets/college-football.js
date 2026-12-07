@@ -85,6 +85,8 @@
     const conference=get("cf-conference"), from=get("cf-date-from"), through=get("cf-date-through"), count=get("cf-filter-count");
     const names=[...new Set(games.flatMap(g=>[g.home_conference,g.away_conference]).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
     conference.replaceChildren(mk("option","All conferences"));conference.options[0].value="";
+    conference.disabled=!names.length;
+    conference.title=names.length?"":"Conference labels aren’t in this feed yet";
     for(const name of names){const option=mk("option",name);option.value=name;conference.append(option);}
     function day(value){const parts=Object.fromEntries(filterDate.formatToParts(new Date(value)).map(p=>[p.type,p.value]));return `${parts.year}-${parts.month}-${parts.day}`;}
     function apply(){

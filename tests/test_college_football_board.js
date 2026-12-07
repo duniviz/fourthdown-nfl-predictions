@@ -1,27 +1,49 @@
 "use strict";
 const assert=require("node:assert/strict"),fs=require("node:fs"),vm=require("node:vm");
-const node=()=>({children:[],append(...xs){this.children.push(...xs)},replaceChildren(...xs){this.children=xs;}});
-const elements={};
-const document={createElement:node,getElementById:id=>elements[id]??=node()};
-const kickoff="2099-12-12T20:00:00Z";
+function node(){return {children:[], handlers:{}, value:"", textContent:"",
+  append(...xs){this.children.push(...xs)},add(x){this.append(x);},
+  replaceChildren(...xs){this.children=xs;},get options(){return this.children;},
+  addEventListener(name,fn){this.handlers[name]=fn;}};}
+function Option(text,value){return {...node(),textContent:text,value};}
+const kickoff="2099-12-12T02:00:00Z"; // Dec 11 in Central Time.
 const f={home_margin:3.5,total:45,home_points:24.25,away_points:20.75};
-const game={id:"1",home:"Army",away:"Navy",kickoff,neutral:true,lines:{},
+const game={id:"1",home:"Army",away:"Navy",home_conference:"American",away_conference:"American",kickoff,neutral:true,lines:{},
   regular:f,ml:f,picks:{regular:{winner:"home"},ml:{winner:"home"}}};
-const final={...game,locked_at:"2099-12-12T19:30:00Z",final:{home:24,away:21},
-  grades:{regular:{winner:"hit",spread:"unavailable",total:"unavailable"},
-    ml:{winner:"hit",spread:"unavailable",total:"unavailable"}}};
-const data={generated_at:kickoff,training_games:1000,upcoming:[game],results:[final]};
-const requested=[];
-vm.runInNewContext(fs.readFileSync("assets/college-football.js","utf8"),{
-  document,location:{hostname:"duniviz.github.io"},Date,Intl,
-  fetch:async url=>{requested.push(url);return requested.length===1?{ok:false,status:502}:{ok:true,json:async()=>data};}
-});
-setImmediate(()=>{
+const other={...game,id:"2",home:"Duke",away:"Kansas",home_conference:"ACC",away_conference:"Big 12",kickoff:"2099-12-12T21:00:00Z"};
+const final={...game,locked_at:"2099-12-12T01:30:00Z",final:{home:24,away:21},
+  grades:{regular:{winner:"hit",spread:"unavailable",total:"unavailable"},ml:{winner:"hit",spread:"unavailable",total:"unavailable"}}};
+const data={generated_at:kickoff,training_games:1000,training:{first_season:2001,latest_season:2099,latest_completed_kickoff:kickoff},upcoming:[game,other],results:[final]};
+async function test(sport, id, target){
+  const elements={}; const document={createElement:node,getElementById:key=>elements[key]??=node()};
+  const requested=[];
+  vm.runInNewContext(fs.readFileSync("assets/college-"+sport+".js","utf8"),{
+    document,location:{hostname:"duniviz.github.io"},Date,Intl,Option,
+    fetch:async url=>{requested.push(url);return requested.length===1?{ok:false,status:502}:{ok:true,json:async()=>data};}
+  });
+  await new Promise(resolve=>setImmediate(resolve));
+  const rendered=()=>JSON.stringify(elements[target]);
+  const conference=elements[id+"-conference"], start=elements[id+"-date-from"],end=elements[id+"-date-through"];
   assert.match(requested[0],/^https:\/\/raw\.githubusercontent\.com\//);
-  assert.equal(requested[1],"data/college-football.json");
-  const rendered=JSON.stringify(elements);
-  for(const label of ["Navy at Army","Regular","ML","No verified DraftKings lines","1/1","No line"])
-    assert.ok(rendered.includes(label),label);
-  assert.ok(fs.readFileSync("index.html","utf8").includes('href="college-football.html">College Football</a>'));
-  console.log("College board render, grade labels, missing odds and feed fallback passed");
-});
+  assert.equal(requested[1],"data/college-"+sport+".json");
+  assert.ok(rendered().includes("Navy at Army"));assert.ok(rendered().includes("Kansas at Duke"));
+  assert.ok(conference.options.some(o=>o.value==="American"));
+  conference.value="Big 12";conference.handlers.change();
+  assert.ok(rendered().includes("Kansas at Duke"),"away conference should match");
+  assert.ok(!rendered().includes("Navy at Army"));
+  conference.value=""; start.value=end.value="2099-12-11";start.handlers.change();
+  assert.ok(rendered().includes("Navy at Army"),"UTC Dec 12 is Central Dec 11");
+  assert.ok(!rendered().includes("Kansas at Duke"));
+  conference.value="ACC";conference.handlers.change();
+  assert.ok(rendered().includes("No games match those filters"));
+  elements[id+"-filter-clear"].handlers.click();
+  assert.ok(rendered().includes("Navy at Army")&&rendered().includes("Kansas at Duke"));
+  if(sport==="football"){
+    assert.ok(elements["cf-status"].textContent.includes("No verified DraftKings lines"));
+    assert.ok(elements["cf-record"].textContent.includes("1/1"));
+    assert.ok(JSON.stringify(elements["cf-finals"]).includes("No line"));
+  }
+}
+(async()=>{await test("football","cf","cf-up");await test("basketball","ncaam","ncaam-games");
+assert.ok(fs.readFileSync("index.html","utf8").includes('href="college-football.html">College Football</a>'));
+console.log("Both NCAA boards pass conference, Central date, intersecting filters, clear and feed fallback checks");})()
+.catch(err=>{console.error(err);process.exitCode=1;});

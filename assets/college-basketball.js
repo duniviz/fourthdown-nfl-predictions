@@ -57,6 +57,8 @@
   const conference=$("ncaam-conference"),from=$("ncaam-date-from"),through=$("ncaam-date-through"),count=$("ncaam-filter-count"),grid=$("ncaam-games");
   const names=[...new Set(games.flatMap(g=>[g.home_conference,g.away_conference]).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
   conference.replaceChildren(new Option("All conferences",""));
+    conference.disabled=!names.length;
+    conference.title=names.length?"":"Conference labels aren’t in this feed yet";
   for(const name of names)conference.add(new Option(name,name));
   function day(value){const parts=Object.fromEntries(filterDate.formatToParts(new Date(value)).map(p=>[p.type,p.value]));return `${parts.year}-${parts.month}-${parts.day}`;}
   function apply(){
@@ -70,9 +72,13 @@
   $("ncaam-filter-clear").addEventListener("click",()=>{conference.value="";from.value="";through.value="";apply();});
   apply();
  }
- fetch("data/college-basketball.json?t="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{
+ const relative="data/college-basketball.json";
+ const primary=location.hostname==="duniviz.github.io"
+  ?"https://raw.githubusercontent.com/duniviz/fourthdown-nfl-predictions/main/"+relative:relative;
+ const read=url=>fetch(url,{cache:"no-store"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json();});
+ read(primary).catch(err=>{if(primary===relative)throw err;return read(relative);}).then(data=>{
   const status=$("ncaam-status");
   status.textContent=data.training_games.toLocaleString()+" historical games · "+data.training.first_season+"–"+data.training.latest_season+" seasons · updated "+date.format(new Date(data.generated_at));
-  setupFilters(data.upcoming);
+  setupFilters(data.upcoming.filter(g=>Date.parse(g.kickoff)>Date.now()));
  }).catch(()=>{$("ncaam-status").textContent="Basketball projections are updating. Please check back soon.";});
 })();
