@@ -86,7 +86,7 @@ def load_games(raw, season):
         t = stamp(row.get("start_date"))
         if not t or row.get("start_time_tbd", "").lower() == "true":
             continue
-        ids = [row["game_id"], row["home_id"], row["away_id"]]
+        ids = [row[key].strip() for key in ("game_id", "home_id", "away_id")]
         if not all(x.isdecimal() for x in ids) or ids[1] == ids[2]:
             continue
         points = tuple(number(row[x+"_points"]) for x in ("home", "away"))
