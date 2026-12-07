@@ -63,6 +63,8 @@ class Game:
     away: str
     neutral: bool
     scores: tuple | None
+    home_conference: str = ""
+    away_conference: str = ""
 
 
 def load_games(raw, season):
@@ -80,7 +82,8 @@ def load_games(raw, season):
         scores = points if row["completed"].lower() == "true" and all(
             v is not None and 0 <= v <= 200 and v.is_integer() for v in points) else None
         g = Game(ids[0], season, row["week"], row["season_type"], t, ids[1], ids[2],
-                 row["home_team"], row["away_team"], row["neutral_site"].lower() == "true", scores)
+                 row["home_team"], row["away_team"], row["neutral_site"].lower() == "true", scores,
+                 row.get("home_conference", "") or "", row.get("away_conference", "") or "")
         if g.id in games and games[g.id] != g:
             raise ValueError(f"Conflicting schedule records for {g.id}")
         games[g.id] = g
@@ -384,6 +387,7 @@ def publish(games, now, season, old, markets, odds_state, allow_lock=True, advan
         lines = line_for(g, markets,lookup,now)
         versions = dict(regular=prediction(reg), ml=prediction(ml))
         row = {"id":g.id,"home":g.home,"away":g.away,"week":g.week,"stage":g.stage,
+               "home_conference":g.home_conference,"away_conference":g.away_conference,
                "neutral":g.neutral,"kickoff":g.time.isoformat(),"lines":lines,**versions}
         row["advanced"] = {
             "home": {"off_epa":vector[12],"def_epa":vector[13],"off_success":vector[14],"def_success":vector[15],

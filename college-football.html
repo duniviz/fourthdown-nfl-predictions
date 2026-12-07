@@ -30,9 +30,11 @@ h1{font-size:clamp(2rem,7vw,3.8rem);letter-spacing:-.045em;line-height:1;margin:
 .cf-projection-regular .cf-projection-team strong{color:#d5ff9f}
 .status-hit{color:#baffd3}.status-miss{color:#ffb9bd}summary{cursor:pointer}time{white-space:normal}
 .advanced{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.advanced summary{font-weight:800;color:#d8e7f0}.advanced>p{font-size:.76rem;color:var(--muted)}.advanced-table{font-size:.8rem;min-width:500px}.advanced{overflow-x:auto}.advanced-table th,.advanced-table td{padding:6px 3px}
+.game-filters{display:grid;grid-template-columns:minmax(180px,1.3fr) repeat(2,minmax(145px,1fr)) auto;gap:10px;align-items:end;margin:14px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:#0d1a29}.game-filters label{display:grid;gap:5px;color:#c7d8e4;font-size:.82rem;font-weight:750}.game-filters select,.game-filters input,.game-filters button{width:100%;min-height:42px;border:1px solid #405971;border-radius:9px;padding:8px 10px;background:#132336;color:var(--ink);font:inherit}.game-filters button{width:auto;cursor:pointer;font-weight:800;color:var(--lime)}.filter-count{margin:0 0 10px;color:var(--muted);font-size:.86rem}
 @media(max-width:700px){.cards{grid-template-columns:1fr}.cf-score-projections{gap:7px}.cf-projection{padding:10px}.cf-projection-team span{font-size:.82rem}.cf-projection-team strong{font-size:1.75rem}}
+@media(max-width:560px){.game-filters{grid-template-columns:1fr 1fr}.game-filters label:first-child{grid-column:1/-1}.game-filters button{grid-column:1/-1}}
 </style>
-<script defer src="assets/college-football.js"></script>
+<script defer src="assets/college-football.js?v=filters"></script>
 </head>
 <body>
 <nav aria-label="FourthDown"><strong>FOURTH<span>DOWN</span></strong><a href="index.html">NFL</a><span aria-current="page">College Football</span><a href="college-basketball.html">College Basketball</a></nav>
@@ -41,7 +43,7 @@ h1{font-size:clamp(2rem,7vw,3.8rem);letter-spacing:-.045em;line-height:1;margin:
 <h1>College Football</h1>
 <p class="muted">Our Regular projections and a separately trained ML model, side by side. Winner, spread and total only.</p>
 <p id="cf-status" class="muted" role="status">Loading college forecasts…</p>
-<section aria-labelledby="cf-up-title"><h2 id="cf-up-title">Upcoming games</h2><div class="cards" id="cf-up"></div></section>
+<section aria-labelledby="cf-up-title"><h2 id="cf-up-title">Upcoming games</h2><div class="game-filters" aria-label="Filter upcoming games"><label>Conference<select id="cf-conference"><option value="">All conferences</option></select></label><label>From date<input id="cf-date-from" type="date"></label><label>Through date<input id="cf-date-through" type="date"></label><button id="cf-filter-clear" type="button">Clear filters</button></div><p class="filter-count" id="cf-filter-count" aria-live="polite"></p><div class="cards" id="cf-up"></div></section>
 <section aria-labelledby="cf-grade-title"><h2 id="cf-grade-title">Locked results</h2><p class="muted" id="cf-record"></p><div class="cards" id="cf-finals"></div></section>
 <details id="cf-backtest" hidden><summary>Historical test</summary><p id="cf-test"></p></details>
 <p class="muted">Forecasts are estimates. Missing DraftKings lines are not estimated. Games without a saved pregame lock are not graded.</p>
