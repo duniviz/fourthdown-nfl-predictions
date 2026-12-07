@@ -1,8 +1,8 @@
 {
   "league": "FBS",
-  "model_version": "fbs-v2-full-history",
+  "model_version": "fbs-v3-pregame-advanced",
   "season": 2026,
-  "generated_at": "2026-12-06T21:42:06.816581+00:00",
+  "generated_at": "2026-12-07T01:44:08.916696+00:00",
   "training_games": 18245,
   "training": {
     "first_season": 2001,
@@ -19,18 +19,20 @@
       "away": "Navy",
       "week": "15",
       "stage": "regular",
+      "home_conference": "American Athletic",
+      "away_conference": "American Athletic",
       "neutral": true,
       "kickoff": "2026-12-12T20:00:00+00:00",
       "lines": {
         "home_spread": -1.5,
-        "home_spread_updated_at": "2026-12-06T21:37:40+00:00",
+        "home_spread_updated_at": "2026-12-07T01:43:19+00:00",
         "total": 38.5,
-        "total_updated_at": "2026-12-06T21:37:40+00:00",
+        "total_updated_at": "2026-12-07T01:43:19+00:00",
         "home_moneyline": -112.0,
         "away_moneyline": -108.0,
-        "moneyline_updated_at": "2026-12-06T21:37:40+00:00",
+        "moneyline_updated_at": "2026-12-07T01:43:19+00:00",
         "source": "DraftKings via ParlayAPI",
-        "observed_at": "2026-12-06T21:42:06.816581+00:00",
+        "observed_at": "2026-12-07T01:44:08.916696+00:00",
         "event_id": "d46d57ba30369b01088511a3fceab10f"
       },
       "regular": {
@@ -40,10 +42,30 @@
         "away_points": 27.6
       },
       "ml": {
-        "home_margin": 1.38,
-        "total": 54.53,
-        "home_points": 28.0,
-        "away_points": 26.6
+        "home_margin": 1.16,
+        "total": 55.48,
+        "home_points": 28.3,
+        "away_points": 27.2
+      },
+      "advanced": {
+        "home": {
+          "off_epa": 0.25795149146630764,
+          "def_epa": 0.193259853484013,
+          "off_success": 0.476056338028169,
+          "def_success": 0.4626865671641791,
+          "pass_epa": -0.08161482289255985,
+          "rush_epa": 0.341154771072429,
+          "available": true
+        },
+        "away": {
+          "off_epa": 0.19618226835078967,
+          "def_epa": 0.20050718694143702,
+          "off_success": 0.4784366576819407,
+          "def_success": 0.4169139465875371,
+          "pass_epa": 0.18686643610677794,
+          "rush_epa": 0.3228365400233707,
+          "available": true
+        }
       },
       "picks": {
         "regular": {
@@ -73,9 +95,9 @@
       "total_mae": 12.91
     },
     "ml": {
-      "winner_hits": 572,
+      "winner_hits": 571,
       "winner_decisions": 808,
-      "margin_mae": 12.86,
+      "margin_mae": 12.76,
       "total_mae": 12.85
     }
   }
