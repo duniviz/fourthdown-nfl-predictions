@@ -9,7 +9,7 @@ on:
   schedule:
     - cron: '13,43 * * * *'
   pull_request:
-    paths: ['college/**','assets/college-football.js','college-football.html','.github/workflows/college-football.yml','tests/test_college_football.py','tests/test_college_football_board.js']
+    paths: ['college/**','assets/college-football.js','college-football.html','.github/workflows/college-football.yml','tests/test_college_football.py','tests/test_college_football_board.js','tests/test_college_football_pace.py']
 permissions:
   contents: read
 concurrency:
@@ -25,6 +25,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p test_college_football.py -v
+      - run: python -m unittest discover -s tests -p test_college_football_pace.py -v
       - run: node --check assets/college-football.js && node tests/test_college_football_board.js
   publish:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

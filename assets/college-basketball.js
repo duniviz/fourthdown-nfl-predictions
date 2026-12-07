@@ -23,6 +23,12 @@
    box.append(meta);scores.append(box);
   }
   el.append(scores);
+  if(g.regular_input?.source==="opponent-adjusted-plus-trank-35"){
+   const note=document.createElement("p");note.className="advanced-note";
+   const link=document.createElement("a");link.href="https://barttorvik.com/trank-time-machine.php";link.textContent="Bart Torvik T-Rank";
+   note.append("Regular includes ",link," · snapshot "+g.regular_input.ratings_date);
+   el.append(note);
+  }
   const table=document.createElement("table");table.innerHTML="<thead><tr><th>Market</th><th>DraftKings line</th><th>Our pick</th><th>ML pick</th></tr></thead>";
   const body=document.createElement("tbody");
   for(const [label,key] of [["Winner","winner"],["Spread","spread"],["Over / under","total"]]){

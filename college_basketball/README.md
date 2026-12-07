@@ -12,3 +12,7 @@ Sources:
 - Live odds: ParlayAPI, sport key `basketball_ncaab`
 
 The historical score file is score-only. Predictions do not include player availability, injuries, or lineup adjustments, and the published model output is a projection rather than a calibrated betting probability.
+
+## Regular T-Rank input
+
+Regular uses the tested **35% dated T-Rank blend with our opponent-adjusted Regular** when both teams match a dated snapshot from the last two Central calendar days before publication. Nothing from the current calendar day or later is used. Games without a clean match, and all games during an archive outage, keep the existing Regular projection. ML retains its existing model and inputs. The feed records the per-game Regular source and the number of matchups with the blend; it publishes no raw T-Rank ratings. See [the paired replay](../docs/ncaa-external-data-study.md).

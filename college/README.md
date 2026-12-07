@@ -20,3 +20,7 @@ python -m college.project --no-odds --no-lock --output /tmp/college-football.jso
 1. On main, run **College football projections** manually with **Publish** unchecked. This tests the repository's existing Parlay key against the college route without writing data. Verify authorized coverage, quote timestamps and allowance while games are offered. A successful call is not proof that a specific DraftKings market was available.
 2. Only once validated, set repository variable `CFB_AUTOMATION_ENABLED` to `true` to enable the isolated checks. While disabled, the site shows the seeded published forecast; there is no automatic college quote consumption.
 3. Manual publishing is available when explicitly selected. The workflow can only write `data/college-football.json`. It won't dispatch the NFL pipeline.
+
+## ML drive pace
+
+The active FBS ML can use the tested SportsDataverse regulation drive and snap pace inputs. It considers at most eight earlier completed same-season FBS games for each team with the existing eight-hour availability guard. The existing ML is the fallback when a drive archive is missing or recent opponents cannot be verified, or when either team has too little usable history. Regular, the schedule, line sourcing, and existing pregame locks are not changed. The feed identifies each new ML variant and the card labels the pace-backed forecast. The older built-in score-validation panel still describes the baseline; the paired pace experiment lives in [the external data study](../docs/ncaa-external-data-study.md).

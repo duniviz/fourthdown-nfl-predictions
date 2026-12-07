@@ -69,6 +69,7 @@
       }
       stats.append(sb);details.append(stats);el.append(details);
     }
+    if(g.ml_variant==="pace_v1")el.append(mk("p","ML includes drive and snap pace."));
     const t=g.lines.observed_at;
     if(t)el.append(mk("p","DraftKings checked "+date.format(new Date(t))));
     return el;
