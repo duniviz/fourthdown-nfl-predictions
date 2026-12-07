@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-07T08:12:23.756838+00:00",
+  "generated_at_utc": "2026-12-07T16:29:53.638167+00:00",
   "weeks": [
     {
       "season": 2026,
@@ -8,28 +8,28 @@
         {
           "market": "game_margin_home",
           "label": "Game margin",
-          "samples": 12,
-          "regular_mae": 10.67,
-          "ml_mae": 11.29,
+          "samples": 13,
+          "regular_mae": 10.05,
+          "ml_mae": 10.55,
           "winner": "regular",
           "regular_wins": 7,
-          "ml_wins": 5,
+          "ml_wins": 6,
           "ties": 0,
           "regular_hits": {
-            "hits": 5,
+            "hits": 6,
             "misses": 7,
             "pushes": 0,
             "no_picks": 0,
             "unavailable": 0,
-            "hit_pct": 41.7
+            "hit_pct": 46.2
           },
           "ml_hits": {
-            "hits": 5,
+            "hits": 6,
             "misses": 7,
             "pushes": 0,
             "no_picks": 0,
             "unavailable": 0,
-            "hit_pct": 41.7
+            "hit_pct": 46.2
           },
           "details": [
             {
@@ -235,34 +235,51 @@
               "position": null,
               "regular_pick_result": "miss",
               "ml_pick_result": "miss"
+            },
+            {
+              "game_id": "2026_13_HOU_PIT",
+              "market": "game_margin_home",
+              "label": "HOU @ PIT",
+              "actual": 3.0,
+              "regular": 0.38,
+              "ml": 1.29,
+              "regular_error": 2.62,
+              "ml_error": 1.71,
+              "winner": "ml",
+              "ml_model": "Existing ML estimate",
+              "dk_line": 2.5,
+              "evidence_source": "official_lock",
+              "position": null,
+              "regular_pick_result": "hit",
+              "ml_pick_result": "hit"
             }
           ]
         },
         {
           "market": "game_total",
           "label": "Game total",
-          "samples": 12,
-          "regular_mae": 11.58,
-          "ml_mae": 10.26,
+          "samples": 13,
+          "regular_mae": 12.17,
+          "ml_mae": 10.94,
           "winner": "ml",
           "regular_wins": 5,
-          "ml_wins": 7,
+          "ml_wins": 8,
           "ties": 0,
           "regular_hits": {
             "hits": 5,
+            "misses": 8,
+            "pushes": 0,
+            "no_picks": 0,
+            "unavailable": 0,
+            "hit_pct": 38.5
+          },
+          "ml_hits": {
+            "hits": 6,
             "misses": 7,
             "pushes": 0,
             "no_picks": 0,
             "unavailable": 0,
-            "hit_pct": 41.7
-          },
-          "ml_hits": {
-            "hits": 6,
-            "misses": 6,
-            "pushes": 0,
-            "no_picks": 0,
-            "unavailable": 0,
-            "hit_pct": 50.0
+            "hit_pct": 46.2
           },
           "details": [
             {
@@ -464,6 +481,23 @@
               "winner": "ml",
               "ml_model": "gradient boosting",
               "dk_line": 44.5,
+              "evidence_source": "official_lock",
+              "position": null,
+              "regular_pick_result": "miss",
+              "ml_pick_result": "miss"
+            },
+            {
+              "game_id": "2026_13_HOU_PIT",
+              "market": "game_total",
+              "label": "HOU @ PIT",
+              "actual": 23.0,
+              "regular": 42.17,
+              "ml": 42.12,
+              "regular_error": 19.17,
+              "ml_error": 19.12,
+              "winner": "ml",
+              "ml_model": "gradient boosting",
+              "dk_line": 36.5,
               "evidence_source": "official_lock",
               "position": null,
               "regular_pick_result": "miss",
@@ -22617,9 +22651,9 @@
       "markets": [
         {
           "market": "game_margin_home",
-          "samples": 12,
-          "regular_mae": 10.67,
-          "shadow_mae": 11.29,
+          "samples": 13,
+          "regular_mae": 10.05,
+          "shadow_mae": 10.55,
           "details": [
             {
               "game_id": "2026_13_KC_LA",
@@ -22752,14 +22786,25 @@
               "shadow_error": 13.33,
               "lock_status": "official",
               "captured_at_utc": "2026-12-06T20:54:19.315956+00:00"
+            },
+            {
+              "game_id": "2026_13_HOU_PIT",
+              "market": "game_margin_home",
+              "actual": 3.0,
+              "regular": 0.38,
+              "shadow": 1.29,
+              "regular_error": 2.62,
+              "shadow_error": 1.71,
+              "lock_status": "official",
+              "captured_at_utc": "2026-12-07T00:50:00.424745+00:00"
             }
           ]
         },
         {
           "market": "game_total",
-          "samples": 12,
-          "regular_mae": 11.58,
-          "shadow_mae": 11.29,
+          "samples": 13,
+          "regular_mae": 12.17,
+          "shadow_mae": 12.12,
           "details": [
             {
               "game_id": "2026_13_KC_LA",
@@ -22892,6 +22937,17 @@
               "shadow_error": 2.64,
               "lock_status": "official",
               "captured_at_utc": "2026-12-06T20:54:19.315956+00:00"
+            },
+            {
+              "game_id": "2026_13_HOU_PIT",
+              "market": "game_total",
+              "actual": 23.0,
+              "regular": 42.17,
+              "shadow": 45.07,
+              "regular_error": 19.17,
+              "shadow_error": 22.07,
+              "lock_status": "official",
+              "captured_at_utc": "2026-12-07T00:50:00.424745+00:00"
             }
           ]
         }
