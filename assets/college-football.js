@@ -72,6 +72,7 @@
     if(g.ml_variant==="pace_v1")el.append(mk("p","ML includes drive and snap pace."));
     const l=visibleLines(g), t=l.observed_at;
     if(t)el.append(mk("p",(l.display_only?"DraftKings via ESPN, not used for grading · checked ":"DraftKings checked ")+date.format(new Date(t))));
+    const simulation=globalThis.collegeSim?.(g);if(simulation)el.append(simulation);
     return el;
   }
   function record(results, key, tally) {

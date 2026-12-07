@@ -64,6 +64,7 @@
    }
    t.append(tb);details.append(t);el.append(details);
   }
+  const simulation=globalThis.collegeSim?.(g);if(simulation)el.append(simulation);
   return el;
  }
  function hasDkLine(g){

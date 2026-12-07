@@ -10,9 +10,9 @@ on:
     - cron: '13,43 * * * *'
   push:
     branches: [main]
-    paths: ['college/project.py','.github/workflows/college-football.yml']
+    paths: ['college/project.py','college/simulate.py','college/simulation-errors.json','.github/workflows/college-football.yml']
   pull_request:
-    paths: ['assets/college-record.js','tests/test_college_market_trial.py','college/**','assets/college-football.js','college-football.html','.github/workflows/college-football.yml','tests/test_college_football.py','tests/test_college_football_board.js','tests/test_college_football_pace.py','tests/test_college_postseason.py']
+    paths: ['assets/college-sim.js','assets/college-sim.css','tests/test_college_simulate.py','tests/test_college_simulate_board.js','assets/college-record.js','tests/test_college_market_trial.py','college/**','assets/college-football.js','college-football.html','.github/workflows/college-football.yml','tests/test_college_football.py','tests/test_college_football_board.js','tests/test_college_football_pace.py','tests/test_college_postseason.py']
 permissions:
   contents: read
 concurrency:
@@ -30,6 +30,8 @@ jobs:
       - run: python -m unittest discover -s tests -p test_college_football.py -v
       - run: python -m unittest discover -s tests -p test_college_football_pace.py -v
       - run: python -m unittest discover -s tests -p test_college_market_trial.py -v
+      - run: python -m unittest discover -s tests -p test_college_simulate.py -v
+      - run: node tests/test_college_simulate_board.js
       - run: python -m unittest discover -s tests -p test_college_postseason.py -v
       - run: node --check assets/college-football.js && node tests/test_college_football_board.js
   publish:
