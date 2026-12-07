@@ -1,76 +1,6 @@
 {
   "schema_version": 1,
   "games": {
-    "2026_13_HOU_PIT": {
-      "headline": "HOU at PIT: a forecast with almost no separation",
-      "stories": [
-        {
-          "title": "The narrowest of margins",
-          "body": "FOURTHDOWN has PIT ahead in this matchup, projecting HOU 20.9 and PIT 21.3, a 0.4-point difference. A single red-zone stop or short-field possession could matter more than the projected edge. The forecast reflects saved pregame model inputs rather than live game information.",
-          "evidence_keys": [
-            "teams",
-            "model_projection"
-          ]
-        },
-        {
-          "title": "What the efficiency and form numbers show",
-          "body": "PIT ranks 20 of 32 on offense and 6 on defense in the model; HOU ranks 10 offensively and 13 defensively. Across their latest 5 and 5 games, respectively, PIT won 3 and HOU won 3. These figures help frame the matchup, but do not verify injuries, lineup changes, or late news.",
-          "evidence_keys": [
-            "home_model_rankings",
-            "away_model_rankings"
-          ]
-        }
-      ],
-      "generated_at_utc": "2026-12-02T10:21:54.487518+00:00",
-      "kickoff_utc": "2026-12-07T01:20:00+00:00",
-      "free_evidence_signature": "{\"analysis\": {\"away\": {\"defense_epa_rating\": -0.0141, \"defense_rank\": 13, \"games_used\": 11, \"offense_epa_rating\": 0.0316, \"offense_rank\": 10, \"ranked_teams\": 32, \"recent_form\": {\"avg_margin\": 7.8, \"avg_points_against\": 20.4, \"avg_points_for\": 28.2, \"games\": 5, \"results\": [{\"points_against\": 27, \"points_for\": 21, \"result\": \"L\", \"week\": 7}, {\"points_against\": 22, \"points_for\": 44, \"result\": \"W\", \"week\": 9}, {\"points_against\": 27, \"points_for\": 24, \"result\": \"L\", \"week\": 10}, {\"points_against\": 3, \"points_for\": 26, \"result\": \"W\", \"week\": 11}, {\"points_against\": 23, \"points_for\": 26, \"result\": \"W\", \"week\": 12}], \"wins\": 3}, \"team\": \"HOU\"}, \"estimated_home_advantage_points\": 1.5, \"home\": {\"defense_epa_rating\": -0.0395, \"defense_rank\": 6, \"games_used\": 11, \"offense_epa_rating\": -0.0186, \"offense_rank\": 20, \"ranked_teams\": 32, \"recent_form\": {\"avg_margin\": 5.2, \"avg_points_against\": 15.6, \"avg_points_for\": 20.8, \"games\": 5, \"results\": [{\"points_against\": 10, \"points_for\": 16, \"result\": \"W\", \"week\": 7}, {\"points_against\": 6, \"points_for\": 27, \"result\": \"W\", \"week\": 8}, {\"points_against\": 38, \"points_for\": 18, \"result\": \"L\", \"week\": 10}, {\"points_against\": 19, \"points_for\": 16, \"result\": \"L\", \"week\": 11}, {\"points_against\": 5, \"points_for\": 27, \"result\": \"W\", \"week\": 12}], \"wins\": 3}, \"team\": \"PIT\"}, \"matchup_metrics\": [{\"away_defense\": {\"rank\": 14, \"value\": 22.27}, \"away_offense\": {\"rank\": 9, \"value\": 25.91}, \"category\": \"total\", \"home_defense\": {\"rank\": 6, \"value\": 18.73}, \"home_offense\": {\"rank\": 18, \"value\": 21.91}, \"label\": \"Points / game\", \"unit\": \"pts/g\"}, {\"away_defense\": {\"rank\": 14, \"value\": 5.3}, \"away_offense\": {\"rank\": 12, \"value\": 5.63}, \"category\": \"total\", \"home_defense\": {\"rank\": 7, \"value\": 5.04}, \"home_offense\": {\"rank\": 23, \"value\": 5.04}, \"label\": \"Yards / play\", \"unit\": \"yds/play\"}, {\"away_defense\": {\"rank\": 14, \"value\": -0.01}, \"away_offense\": {\"rank\": 10, \"value\": 0.05}, \"category\": \"epa\", \"home_defense\": {\"rank\": 6, \"value\": -0.06}, \"home_offense\": {\"rank\": 21, \"value\": -0.03}, \"label\": \"EPA / play\", \"unit\": \"EPA/play\"}, {\"away_defense\": {\"rank\": 16, \"value\": 0.0}, \"away_offense\": {\"rank\": 7, \"value\": 0.12}, \"category\": \"epa\", \"home_defense\": {\"rank\": 7, \"value\": -0.05}, \"home_offense\": {\"rank\": 23, \"value\": -0.07}, \"label\": \"EPA / pass\", \"unit\": \"EPA/pass\"}, {\"away_defense\": {\"rank\": 9, \"value\": -0.03}, \"away_offense\": {\"rank\": 25, \"value\": -0.06}, \"category\": \"epa\", \"home_defense\": {\"rank\": 4, \"value\": -0.06}, \"home_offense\": {\"rank\": 10, \"value\": 0.04}, \"label\": \"EPA / rush\", \"unit\": \"EPA/rush\"}, {\"away_defense\": {\"rank\": 3, \"value\": 3.18}, \"away_offense\": {\"rank\": 17, \"value\": 2.36}, \"category\": \"negative\", \"home_defense\": {\"rank\": 6, \"value\": 3.0}, \"home_offense\": {\"rank\": 24, \"value\": 2.91}, \"label\": \"Sacks / game\", \"unit\": \"sacks/g\"}, {\"away_defense\": {\"rank\": 26, \"value\": 0.91}, \"away_offense\": {\"rank\": 1, \"value\": 0.55}, \"category\": \"negative\", \"home_defense\": {\"rank\": 11, \"value\": 1.36}, \"home_offense\": {\"rank\": 7, \"value\": 0.82}, \"label\": \"Turnovers / game\", \"unit\": \"TO/g\"}, {\"away_defense\": {\"rank\": 9, \"value\": 36.4}, \"away_offense\": {\"rank\": 12, \"value\": 41.1}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 7, \"value\": 34.3}, \"home_offense\": {\"rank\": 17, \"value\": 38.6}, \"label\": \"3rd down conversion\", \"unit\": \"%\"}, {\"away_defense\": {\"rank\": 21, \"value\": 56.2}, \"away_offense\": {\"rank\": 32, \"value\": 27.3}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 22, \"value\": 60.0}, \"home_offense\": {\"rank\": 9, \"value\": 63.6}, \"label\": \"4th down conversion\", \"unit\": \"%\"}, {\"away_defense\": {\"rank\": 13, \"value\": 56.2}, \"away_offense\": {\"rank\": 14, \"value\": 59.0}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 4, \"value\": 45.8}, \"home_offense\": {\"rank\": 31, \"value\": 40.6}, \"label\": \"Red-zone TD rate\", \"unit\": \"%\"}], \"method\": \"Recency-weighted, opponent-adjusted EPA per play with shrinkage; recent form uses last five completed prior games.\", \"scoring_edge_components\": {\"away_offense_vs_home_defense\": -0.35, \"away_qb_adjustment_points\": 0.0, \"home_field_points\": 1.5, \"home_offense_vs_away_defense\": -1.47, \"home_qb_adjustment_points\": 0.0}}, \"away\": \"HOU\", \"home\": \"PIT\", \"kickoff\": \"2026-12-07T01:20:00+00:00\", \"scores\": [21.3, 20.9]}",
-      "source": "Free evidence-based model commentary (not generative AI)",
-      "news": [
-        {
-          "title": "Polymarket promo code CBSSPORTS: Land $25 bonus for Texans vs. Steelers, NFL Sunday Night Football picks - CBS Sports",
-          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPSm1vYmNCMTlkeHZzOUItY1lDY0Uxb3ROQ0F3Xy14SzhkVTZwWTJpVWhpWmJfUXp4TWdGcHJoNm43a2FfZklHOWFweWFWV1pac19ZVHNlUHkycUpYbDZxNnFoWk9URjlYbWdjTXFtVmlyckNHaXVDUFdlSmJtRGd0WVI4QlYyME13Tk1wOTUtTXNUQVZIcXNYQmZxTlRGZnFGd1hiUVdzamtLZHk5TFFPaUg4UGNoUnE2VWJqNFdrSThVRnI1dk9HMQ?oc=5",
-          "published_at_utc": "2026-12-06T22:22:42+00:00",
-          "publisher": "CBS Sports"
-        },
-        {
-          "title": "How to watch tonight's Pittsburgh Steelers vs. Houston Texans game in Week 13 of the NFL schedule - CBS News",
-          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPN0tZdG12SDR3Sm1HYzJ6ZnFRYS16Y1RzNE5wcVNoWFZCTVZLRUhjTTZpM0JUaUx3TTZmUi05ZGdiUlVvUTkyemNzODM1dWpnX2xrdnY1ZmNXc1JNMW1sVHRMZmUxZ3NFUUF4N2dMcE5KVV9oUEhDYktSaHlHRVpnSjJVY0JBeVRjYVluWVIxY19uLXpYNFdGR2xBR2N5Ti10dm1udjNuTF94ajV0NXdjcnJtSGI3M2taN1dwb0dkZw?oc=5",
-          "published_at_utc": "2026-12-06T12:00:20+00:00",
-          "publisher": "CBS News"
-        },
-        {
-          "title": "Report: Texans Make Change To Starting Lineup Ahead Of Steelers Game - Steelers Depot",
-          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNRGpFYXBrT0JLWXVpY3VYeFRXSXlwdWdkRGM5RjRZYzJJU2xnQ2N5Slp2YjR0bEk0SHRLQmQxc1VxUU5jOW9vU1hZNlQyazZiWi13ZGNMekhEOThza004dVlkZFVUSV93aTA2NUhRU2JNQi1JQllEOW5FZFVrOERNMDVyRThlUlZpaWdBOFRQTlJjbGsxbjJUa1JGSFhQeEtXQUVzcw?oc=5",
-          "published_at_utc": "2026-12-06T03:10:18+00:00",
-          "publisher": "Steelers Depot"
-        },
-        {
-          "title": "Texans vs Steelers Prediction, NFL Props, Odds & Best Bets for Sunday Night Football - FanDuel",
-          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQcGhra245anNvWEREQk5ST3FRSnhfNWZPaFdMQzQwX0xjNlNDYkxTV05DelF0ajhHZGxacVh1b2FOOXhfVmZtRndqeE1wOTc5ejJ1Wk1lekIwcEJRbVlBX0pIU2J2UEwwSGVsTGRvMkFpOXJyTkszbGIwYVV0UFBvWGFyWUhEU0h3RzBRWG5TemNRUGtJSnNjX1BFQTB1aGhfSmhxbnk0MW84a0dqTXViUDhXdnNsWXct?oc=5",
-          "published_at_utc": "2026-12-06T21:21:53+00:00",
-          "publisher": "FanDuel"
-        }
-      ],
-      "external_context": {
-        "event_id": "401873107",
-        "kickoff_utc": "2026-12-07T01:20:00+00:00",
-        "predictor": {
-          "source": "ESPN Matchup Predictor",
-          "home_pct": 53.0,
-          "away_pct": 46.6,
-          "retrieved_at_utc": "2026-12-06T23:27:43.374252+00:00",
-          "url": "https://www.espn.com/nfl/game/_/gameId/401873107"
-        },
-        "article": {
-          "source": "AP",
-          "headline": "Steelers are still adjusting to a new normal after Aaron Rodgers' exit as surging Houston visits",
-          "excerpt": "------ See AP’s full NFL coverage here",
-          "published_at_utc": "2026-12-03T20:44:33+00:00",
-          "updated_at_utc": "2026-12-03T20:44:34+00:00",
-          "url": "https://www.espn.com/nfl/preview?gameId=401873107"
-        }
-      }
-    },
     "2026_13_DAL_SEA": {
       "headline": "DAL at SEA: a forecast with almost no separation",
       "stories": [
@@ -97,28 +27,28 @@
       "source": "Free evidence-based model commentary (not generative AI)",
       "news": [
         {
-          "title": "Cowboys Lose Five Players to Injuries Ahead of Seahawks Showdown - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQQTZROW9vMWJxU29HcmUwTHBid1ZEMWJ6ZG56QXMwX1FXbUIycjJEbkpMNjVkenF5d3ZqNlF5WjhwZGF6eE9fRHQ4QWxfQzFyZFdGa0UzUDhvRHlYd2FPM0VOSWJ3b1dxTF9TcktyM1lNSnNBUWNPdTRtdlp6by1ESUh2RW5UeU5ZNFZZaUxiNWU?oc=5",
-          "published_at_utc": "2026-12-06T18:43:13+00:00",
+          "title": "Seahawks Announce Major Jalen Milroe News Amid Injury Before Cowboys Game - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNVGo3c1RBUUlobnVVdVM0NkFkc1NvbTlka20yc1BoWWFiWHNVeHlBRTZNcVh1ZFhGUS1ZUHpOS2swS2dhZS16QTVUZzE1eVpFUmd0NFJrVjVpT0tPU3ZSYjVFTUVjYlBrRlNXVlFlRmhKc21TaG9rZFQwTktORTItVlFiLVdCWFRzWGxTODlGcDJPckU?oc=5",
+          "published_at_utc": "2026-12-07T02:23:00+00:00",
           "publisher": "Yahoo Sports"
         },
         {
-          "title": "Cowboys vs. Seahawks prediction, odds, time: NFL 'Monday Night Football' matchup by proven model - CBS Sports",
-          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPMWhzZXZFczNxNXV5djFKSHFpd2RLcU1wN3AtVmtKYkNDUmlnVExrbXFMWk0zQ2VwbmZlQURVeGtfZjBFWXlzUGFQWFJPanRYeXVzY0dVVXd1bVQ3QmRPel9kektBR0Z2Wkk3TllwR2NmU3g1THRnbVNlaHNJazEyVUl4Q2hOZUtUdHM4Yi1HSjI0aGR0bGZjeFF2UDVabkhlWUdGT1JLTlBweDJwRGQ0ZlBHNUwwOHZJSlRKX3F0Yw?oc=5",
-          "published_at_utc": "2026-12-06T19:01:55+00:00",
-          "publisher": "CBS Sports"
+          "title": "Cinemark to bring Cowboys gameday experience to big screen for Seahawks matchup - NBC 5 Dallas-Fort Worth",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPa1BiY0RKRml0aGtZRkNLS2huakptNFNobXZESTNBcVpKMF8xS3VmUW5nMzNqdkkydUlhUEtTQ05mS3g2WlYtMDVSeldPWnNmQXZRY2lQOFREREItcUhLRE9RQklPVm93QUhUSU5LLU1mMnk1Y0RvaVJCbEZGWGh5RHgwWjJVcjdyRGdEaVpvTld1c3JJVkg5LUJuZHFzYmxjRVNFbGU1b2HSAbABQVVfeXFMTUZRemo4U0NCRDV2bTFuMWRRV1ZSXzlhR0JWTHlTSDkycTFLOUJqNmlzanpEUjdvYXBORU13dXNQZW44cnpVSmNZaVV2VjdEby0yX0psVjJsbFdoRUowZVRIUl9DS1hQSmlobkNMOWxTbklIVGZfcWJ3ekVrR0hFQnd2dW5VWVdVdDQ0Tk54aE9TLUNaWFNaOG5fanBzdDAtX2FCbUNzNm5TNU40eEtVcDE?oc=5",
+          "published_at_utc": "2026-12-07T02:53:37+00:00",
+          "publisher": "NBC 5 Dallas-Fort Worth"
         },
         {
-          "title": "Seahawks' Prime-Time Matchup Against Cowboys Features Two Of NFL's Top Receivers - Seattle Seahawks",
-          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOM0JNWXJiU3NZSEptRDNCaFJ0d1lpdmlZSjhkWUV2VVZDU1l4VHdMejBqSkp0VnpydG9rV3F2eTFETVVuZ0Vhek5zWDhMSE41b2dZTkRsQWZjTEZyZGp1WGphaXVsTHNtbGQ5c1VidnkyMmpIUmUtUWVKM3lnN3JZZzJrVmFnS2xGUVBFeDhBbzZzRlI1cG5SZ2FOdWtTR3Nsd2tVN09lTjdBYUhpeGc?oc=5",
-          "published_at_utc": "2026-12-05T00:40:55+00:00",
-          "publisher": "Seattle Seahawks"
+          "title": "Experts release final Cowboys vs. Seahawks predictions, picks, and best trades for Monday Night Football - Syracuse.com",
+          "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPR042U3VqU0NfM1BKcjdxaXNFcmdFcjU4N2x6Mi1TalUtQ3RQWEYzVDY4cl9PQXBpU3QtbjJ3cUpENjlfRkxMMjZ2eS1ncEIyS0FzdXZIYjRnd1hmYWxBcEx1ckdwdkdUNVAxa2M4bmJzQjFXajBGb0RsR0toQU5aLVJtUHh5NktZcFd5V2syVm5xNXZrWC1MWHV0M1F2QUhibXBsWFRtTHQzZDRrM1UxU3I3eG5UbDJaTGpJMjllRlhwR0wycWJsUmxBNzI5U3lOcWc5cmZ2NzR2OFQza0JHcQ?oc=5",
+          "published_at_utc": "2026-12-07T00:45:00+00:00",
+          "publisher": "Syracuse.com"
         },
         {
-          "title": "Injury Report: Seahawks rule out 4 players vs Cowboys - Seattle Sports",
-          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQNG0zdFlxNk5Yd0RhcFRxUzg3LVdHeEVtR21wRkxPZ01EV2M3RlE3QkhMdm9seDB1OVhEMTRmaXZHY3M4QXlMVjBDY1g0UnBPaUlrU21TaXp2cWh4X3VHc3U5OXFJOHA0c0NBUWFwMGo4YUFUVDJKYmZGM2hfOU5SaHVFcEh5bzVtVkxzWGZhd3JCSV9xbXlUc0hFV0ctOVRWUGM3XzRhTXozUUQtQWktd3Nn?oc=5",
-          "published_at_utc": "2026-12-05T22:10:12+00:00",
-          "publisher": "Seattle Sports"
+          "title": "KaVontae Turpin ruled out vs. Seahawks, Cowboys options - Dallas Cowboys | Official Site of the Dallas Cowboys",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPSkRJU29MSHZURVgwYzRtdGhFLVRFcFoxMjVqdVdDelNUQmVtbDJlajkzdTF6bU1DVWROZ1Y4dnZEZkV6ME9uTks2bk5pZ0xSNG5vS1ZXd0d3LVJIdkFPNWJiajR0dzhKN0hOazVyUlhUc29Mc0V0eXhMZU5vWmE4RjhQNlFzVnZRNUI2elp3U1I3Zw?oc=5",
+          "published_at_utc": "2026-12-04T19:58:46+00:00",
+          "publisher": "Dallas Cowboys | Official Site of the Dallas Cowboys"
         }
       ],
       "external_context": {
@@ -128,7 +58,7 @@
           "source": "ESPN Matchup Predictor",
           "home_pct": 58.2,
           "away_pct": 41.5,
-          "retrieved_at_utc": "2026-12-06T23:27:43.374252+00:00",
+          "retrieved_at_utc": "2026-12-07T03:48:49.756482+00:00",
           "url": "https://www.espn.com/nfl/game/_/gameId/401873108"
         },
         "article": {
