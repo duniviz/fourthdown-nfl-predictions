@@ -9,7 +9,7 @@ on:
   schedule:
     - cron: '13,43 * * * *'
   pull_request:
-    paths: ['college/**','assets/college-football.js','college-football.html','.github/workflows/college-football.yml','tests/test_college_football.py','tests/test_college_football_board.js','tests/test_college_football_pace.py']
+    paths: ['assets/college-record.js','tests/test_college_market_trial.py','college/**','assets/college-football.js','college-football.html','.github/workflows/college-football.yml','tests/test_college_football.py','tests/test_college_football_board.js','tests/test_college_football_pace.py']
 permissions:
   contents: read
 concurrency:
@@ -26,6 +26,7 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p test_college_football.py -v
       - run: python -m unittest discover -s tests -p test_college_football_pace.py -v
+      - run: python -m unittest discover -s tests -p test_college_market_trial.py -v
       - run: node --check assets/college-football.js && node tests/test_college_football_board.js
   publish:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
@@ -59,6 +60,7 @@ jobs:
         if: github.event_name == 'schedule' || inputs.publish
         run: |
           git add data/college-football.json
+          if [ -d research/ncaa/live/college-football ]; then git add research/ncaa/live/college-football; fi
           git diff --cached --quiet && exit 0
           git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Publish independent college football forecasts"
           for n in 1 2 3 4; do

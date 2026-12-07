@@ -2,9 +2,9 @@ name: College basketball projections
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 */6 * * *'
+    - cron: '8,38 * * * *'
   pull_request:
-    paths: ['college_basketball/**','assets/college-basketball.js','college-basketball.html','.github/workflows/college-basketball.yml','tests/test_college_basketball.py','tests/test_ncaam_live_trank.py','tools/ncaam_external_ratings.py','tools/ncaa_opponent_study.py']
+    paths: ['college/market_trial.py','assets/college-record.js','tests/test_college_market_trial.py','tests/test_college_football_board.js','college_basketball/**','assets/college-basketball.js','college-basketball.html','.github/workflows/college-basketball.yml','tests/test_college_basketball.py','tests/test_ncaam_live_trank.py','tools/ncaam_external_ratings.py','tools/ncaa_opponent_study.py']
 permissions:
   contents: read
 concurrency:
@@ -21,7 +21,8 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p test_college_basketball.py -v
       - run: python -m unittest discover -s tests -p test_ncaam_live_trank.py -v
-      - run: node --check assets/college-basketball.js
+      - run: python -m unittest discover -s tests -p test_college_market_trial.py -v
+      - run: node --check assets/college-basketball.js && node tests/test_college_football_board.js
   build:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
@@ -33,12 +34,27 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r college_basketball/requirements.txt
-      - run: python -m college_basketball.project
+      - run: |
+          if [ "$MODE" = "schedule" ]; then
+            python -m college_basketball.project --scheduled | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            python -m college_basketball.project | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+        shell: bash
         env:
+          MODE: ${{ github.event_name }}
           PARLAY_API_KEY: ${{ secrets.PARLAY_API_KEY }}
       - name: Publish projection feed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/college-basketball.json
-          git diff --cached --quiet || (git commit -m "Refresh men's college basketball projections" && git push)
+          if [ -d research/ncaa/live/college-basketball ]; then git add research/ncaa/live/college-basketball; fi
+          git diff --cached --quiet && exit 0
+          git commit -m "Refresh men's college basketball projections"
+          for n in 1 2 3 4; do
+            git fetch origin main && git rebase origin/main && git push origin HEAD:main && exit 0
+            sleep "$((n*3))"
+          done
+          exit 1
+        shell: bash

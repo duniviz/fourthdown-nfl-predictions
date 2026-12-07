@@ -9,6 +9,8 @@ from zoneinfo import ZoneInfo
 from zipfile import BadZipFile
 from urllib.request import Request, urlopen
 
+from college import market_trial as trial
+
 RESULTS_URL = "https://media.githubusercontent.com/media/Nate-Cheney/March-Machine-Learning-Mania-2026/master/raw_data/MRegularSeasonCompactResults.csv"
 TOURNEY_URL = "https://media.githubusercontent.com/media/Nate-Cheney/March-Machine-Learning-Mania-2026/master/raw_data/MNCAATourneyCompactResults.csv"
 DETAILED_URL = "https://media.githubusercontent.com/media/Nate-Cheney/March-Machine-Learning-Mania-2026/master/raw_data/MRegularSeasonDetailedResults.csv"
@@ -104,9 +106,14 @@ def current_schedule(raw, season, conferences=None):
         away=r.get("away_location") or r.get("away_display_name")
         if not kickoff or not home or not away: continue
         state=str(r.get("status_type_state") or "").lower()
-        done=str(r.get("status_type_completed") or "").lower()=="true" or state=="post"
+        completed=str(r.get("status_type_completed") or "").lower()=="true"
+        name=str(r.get("status_type_name") or "").upper()
+        done=(completed or (state=="post" and name=="STATUS_FINAL")) and name not in {
+            "STATUS_CANCELED","STATUS_CANCELLED","STATUS_POSTPONED","STATUS_FORFEIT","STATUS_ABANDONED",
+        }
         try: scores=(int(float(r["home_score"])),int(float(r["away_score"]))) if done else None
-        except (KeyError,ValueError,TypeError): scores=None
+        except (KeyError,ValueError,TypeError,OverflowError): scores=None
+        if scores is not None and not (all(0 <= x <= 250 for x in scores) and scores[0] != scores[1]): scores=None
         ident=str(r.get("id") or r.get("game_id") or (kickoff.isoformat()+canon(home)+canon(away)))
         hid=str(r.get("home_team_id") or r.get("home_id") or "")
         aid=str(r.get("away_team_id") or r.get("away_id") or "")
@@ -266,9 +273,10 @@ def same(a,b):
     return bool(x and y and (x==y or x.startswith(y) or y.startswith(x)))
 def odds(key):
     if not key:return []
-    q=urlencode(dict(regions="us",bookmakers="draftkings",markets="h2h,spreads,totals",oddsFormat="american",dateFormat="iso"))
+    q=urlencode(dict(regions="us",bookmakers="draftkings",markets="h2h,spreads,totals",oddsFormat="american",dateFormat="iso",include="normalized,verification"))
     data=json.loads(get(ODDS_URL+"?"+q,{"X-API-Key":key}))
-    return data if isinstance(data,list) else []
+    if not isinstance(data,list):raise ValueError("Unexpected ParlayAPI payload")
+    return data
 
 def match_lines(g,events,now):
     rows=[]
@@ -277,32 +285,43 @@ def match_lines(g,events,now):
         if not t or t<=now or abs(t-g.date)>timedelta(minutes=5):continue
         normal=same(e.get("home_team"),g.home) and same(e.get("away_team"),g.away)
         reversed_neutral=g.neutral and same(e.get("home_team"),g.away) and same(e.get("away_team"),g.home)
-        if not normal and not reversed_neutral:continue
+        if normal == reversed_neutral:continue
         for b in e.get("bookmakers",[]):
-            if b.get("key")!="draftkings":continue
+            if b.get("key")!="draftkings" or b.get("available") is False or b.get("topped_up"):continue
             line={}
             for market,field in (("spreads","home_spread"),("totals","total"),("h2h","moneyline")):
                 found=[m for m in b.get("markets",[]) if m.get("key")==market]
                 if len(found)!=1:continue
-                m=found[0]; stamp=dt(m.get("last_update"))
-                if not stamp or now-stamp>timedelta(hours=2):continue
-                outcomes=m.get("outcomes",[])
+                m=found[0]; stamp=trial.timestamp(m.get("last_update") or m.get("line_changed_at"))
+                if not stamp or not now-trial.MAX_QUOTE_AGE<=stamp<=now or m.get("topped_up") or m.get("available") is False:continue
+                selections=m.get("outcomes",[])
+                if len(selections)!=2 or any(o.get("available") is False or o.get("suspended") for o in selections):continue
+                def number(x):
+                    try: v=float(x)
+                    except (TypeError,ValueError): return None
+                    return v if not isinstance(x,bool) and math.isfinite(v) else None
                 if market=="totals":
-                    vals={str(o.get("name","")).lower():o.get("point") for o in outcomes}
-                    if vals.get("over")!=vals.get("under") or vals.get("over") is None:continue
-                    line[field]=float(vals["over"])
-                elif market=="h2h":
-                    vals={namekey(o.get("name")):o.get("price") for o in outcomes}
-                    home=next((v for k,v in vals.items() if same(k,g.home)),None)
-                    away=next((v for k,v in vals.items() if same(k,g.away)),None)
-                    if home is not None and away is not None:
-                        line.update(home_moneyline=float(home),away_moneyline=float(away))
+                    vals={str(o.get("name","")).lower():number(o.get("point")) for o in selections}
+                    if vals.keys()!={"over","under"} or vals["over"] is None or not 0<vals["over"]<=350 or vals["over"]!=vals["under"]:continue
+                    line[field]=vals["over"]
                 else:
-                    vals={namekey(o.get("name")):o.get("point") for o in outcomes}
-                    home=next((v for k,v in vals.items() if same(k,g.home)),None)
-                    if home is not None:line[field]=float(home)
-            if line:rows.append((t,line))
-    return rows[0][1] if len(rows)==1 else {}
+                    pairs={}
+                    for o in selections:
+                        home,away=same(o.get("name"),g.home),same(o.get("name"),g.away)
+                        if home!=away:pairs["home" if home else "away"]=number(o.get("price" if market=="h2h" else "point"))
+                    if pairs.keys()!={"home","away"} or None in pairs.values():continue
+                    h,a=pairs["home"],pairs["away"]
+                    if market=="h2h":
+                        if min(abs(h),abs(a))<100:continue
+                        line.update(home_moneyline=h,away_moneyline=a)
+                    else:
+                        if h!=-a or abs(h)>100:continue
+                        line[field]=h
+                line[field+"_updated_at"]=stamp.isoformat()
+            if line:
+                line.update(source="DraftKings via ParlayAPI",observed_at=now.isoformat(),event_id=e.get("id"))
+                rows.append(line)
+    return rows[0] if len(rows)==1 else {}
 
 def trank_inputs(season, now):
     """Read one bounded public archive. Prior dates only; stale data stays out."""
@@ -349,7 +368,7 @@ def regular_forecast(game, base, opponent, ratings, dates, now):
     return base,{"source":REGULAR_BASELINE}
 
 
-def publish(now):
+def publish(now, live=None, records=None, clock=None):
     fetch=lambda u:get(u)
     teams_raw=fetch(TEAMS_URL)
     hist=historical(fetch(RESULTS_URL),fetch(TOURNEY_URL),teams_raw,fetch(SEASONS_URL))
@@ -358,7 +377,11 @@ def publish(now):
     except (OSError,ValueError) as exc:
         print(f"Basketball conference labels unavailable ({type(exc).__name__})")
         conferences={}
-    live=current_schedule(fetch(SCHEDULE_URL.format(season=season)),season,conferences)
+    if live is None:
+        live=current_schedule(fetch(SCHEDULE_URL.format(season=season)),season)
+    from dataclasses import replace
+    live=[replace(g,home_conference=conferences.get(g.home_id,g.home_conference),
+                  away_conference=conferences.get(g.away_id,g.away_conference)) for g in live]
     try:
         advanced=historical_advanced(fetch(DETAILED_URL),fetch(TOURNEY_DETAILED_URL))
     except (OSError,ValueError,KeyError) as exc:
@@ -376,11 +399,16 @@ def publish(now):
         slate_ids={r[0].id for r in recent}
         opponent={g.id:(estimate,weight) for g,_,estimate,weight in opponent_rows(games,now,"basketball",advanced)
                   if g.id in slate_ids}
-    try: lines=odds(os.environ.get("PARLAY_API_KEY",""))
-    except Exception: lines=[]
+    key=os.environ.get("PARLAY_API_KEY","")
+    state="checked" if key else "missing_key"
+    try: lines=odds(key)
+    except (OSError,ValueError):
+        lines=[]
+        state="unavailable"
+    observed=clock() if clock else now
     upcoming=[]
     for row,ml in zip(recent,predict(model,recent)):
-        g,vector,reg=row; market=match_lines(g,lines,now)
+        g,vector,reg=row; market=match_lines(g,lines,observed)
         regular_score,regular_input=regular_forecast(g,reg,opponent.get(g.id),ratings,dates,now)
         regular,mlscore=scores(regular_score),scores(ml)
         def display_stats(offset):
@@ -392,18 +420,47 @@ def publish(now):
         upcoming.append({"id":g.id,"home":g.home,"away":g.away,"home_conference":g.home_conference,"away_conference":g.away_conference,"neutral":g.neutral,"kickoff":g.date.isoformat(),"lines":market,"regular":regular,"ml":mlscore,"regular_input":regular_input,
                          "advanced":{"home":display_stats(12),"away":display_stats(20)},
                          "picks":{"regular":pick(regular,market),"ml":pick(mlscore,market)}})
+    upcoming=[r for r in upcoming if dt(r["kickoff"])>observed]
+    # One sportsbook event cannot validate two schedule rows.
+    from collections import Counter
+    links=Counter(r["lines"].get("event_id") for r in upcoming)
+    for row in upcoming:
+        if row["lines"] and links[row["lines"].get("event_id")]>1:
+            row["lines"]={}
+            row["picks"]={m:pick(row[m],{}) for m in ("regular","ml")}
+    summary=trial.capture(records if records is not None else {},upcoming,live,observed,lambda g:g.date,clock)
+    verified_coverage=trial.coverage(upcoming,lines,state)
+    print("Basketball DraftKings refresh: "+json.dumps(verified_coverage))
     active=sum(r["regular_input"]["source"]==REGULAR_TRANK for r in upcoming)
     print(f"T-Rank: {active}/{len(upcoming)} matchups use the tested Regular blend; others use the existing Regular")
     oldest=min(g.season for g,_,_ in finished)
     latest=max(g.date for g,_,_ in finished)
-    return {"league":"NCAAM","model_version":MODEL_VERSION,"training_inputs":{"trank_regular_games":active},"season":season,"generated_at":now.isoformat(),"training_games":len(finished),"training":{"first_season":oldest,"latest_season":max(g.season for g,_,_ in finished),"latest_completed_kickoff":latest.isoformat(),"half_life_seasons":HALF_LIFE},"upcoming":upcoming}
+    return {"league":"NCAAM","model_version":MODEL_VERSION,"market_trial":summary,"odds_coverage":verified_coverage,"training_inputs":{"trank_regular_games":active},"season":season,"generated_at":now.isoformat(),"training_games":len(finished),"training":{"first_season":oldest,"latest_season":max(g.season for g,_,_ in finished),"latest_completed_kickoff":latest.isoformat(),"half_life_seasons":HALF_LIFE},"upcoming":upcoming}
 
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--output",default=str(OUT))
+    parser.add_argument("--scheduled",action="store_true")
     args=parser.parse_args()
-    now=datetime.now(timezone.utc); data=publish(now)
-    path=Path(args.output); path.parent.mkdir(parents=True,exist_ok=True)
-    path.write_text(json.dumps(data,indent=2)+"\n")
+    clock=lambda:datetime.now(timezone.utc)
+    now=clock()
+    season=now.year+(1 if now.month>=9 else 0)
+    path=Path(args.output)
+    archive=trial.archive(path,season,OUT)
+    saved=trial.read(archive)
+    records=saved.get("records",{})
+    if args.scheduled and now.month in (5,6,7,8,9,10):
+        print("NCAAM is outside its usual playing months")
+        return
+    live=current_schedule(get(SCHEDULE_URL.format(season=season)),season)
+    prior=trial.timestamp(trial.read(path).get("generated_at"))
+    if args.scheduled and prior and now-prior<timedelta(hours=5,minutes=45) and not (
+            trial.picks_due(live,records,now,lambda g:g.date) or trial.finals_due(live,records,lambda g:g.date)):
+        print("No NCAAM capture, final or regular refresh due")
+        return
+    data=publish(now,live,records,clock)
+    if records or saved:
+        trial.write(archive,{"season":season,"records":records})
+    trial.write(path,data)
     print(f"NCAAM season {data['season']}: {len(data['upcoming'])} games, {data['training_games']:,} historical games ({data['training']['first_season']}–{data['training']['latest_season']}) -> {path}")
 if __name__=="__main__":main()

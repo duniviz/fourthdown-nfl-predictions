@@ -34,7 +34,7 @@ h1{font-size:clamp(2rem,7vw,3.8rem);letter-spacing:-.045em;line-height:1;margin:
 @media(max-width:700px){.cards{grid-template-columns:1fr}.cf-score-projections{gap:7px}.cf-projection{padding:10px}.cf-projection-team span{font-size:.82rem}.cf-projection-team strong{font-size:1.75rem}}
 @media(max-width:560px){.game-filters{grid-template-columns:1fr 1fr}.game-filters label:first-child{grid-column:1/-1}.game-filters button{grid-column:1/-1}}
 </style>
-<script defer src="assets/college-football.js?v=ml-pace"></script>
+<script defer src="assets/college-record.js?v=1"></script><script defer src="assets/college-football.js?v=compact-record"></script>
 </head>
 <body>
 <nav aria-label="FourthDown"><strong>FOURTH<span>DOWN</span></strong><a href="index.html">NFL</a><span aria-current="page">College Football</span><a href="college-basketball.html">College Basketball</a></nav>
@@ -43,8 +43,8 @@ h1{font-size:clamp(2rem,7vw,3.8rem);letter-spacing:-.045em;line-height:1;margin:
 <h1>College Football</h1>
 <p class="muted">Our Regular projections and a separately trained ML model, side by side. Winner, spread and total only.</p>
 <p id="cf-status" class="muted" role="status">Loading college forecasts…</p>
-<section aria-labelledby="cf-up-title"><h2 id="cf-up-title">Upcoming games with DraftKings lines</h2><div class="game-filters" aria-label="Filter upcoming games"><label>Conference<select id="cf-conference" aria-describedby="cf-filter-count" disabled><option value="">All conferences</option></select></label><label>From date<input id="cf-date-from" type="date"></label><label>Through date<input id="cf-date-through" type="date"></label><button id="cf-filter-clear" type="button">Clear filters</button></div><p class="filter-count" id="cf-filter-count" aria-live="polite"></p><div class="cards" id="cf-up"></div></section>
-<section aria-labelledby="cf-grade-title"><h2 id="cf-grade-title">Locked results</h2><p class="muted" id="cf-record"></p><div class="cards" id="cf-finals"></div></section>
+<section aria-labelledby="cf-up-title"><h2 id="cf-up-title">Upcoming games with DraftKings lines</h2><div class="game-filters" aria-label="Filter upcoming games"><label>Conference<select id="cf-conference" aria-describedby="cf-filter-count" disabled><option value="">All conferences</option></select></label><label>From date<input id="cf-date-from" type="date"></label><label>Through date<input id="cf-date-through" type="date"></label><button id="cf-filter-clear" type="button">Clear filters</button></div><p class="filter-count" id="cf-filter-count" aria-live="polite"></p><p class="muted" id="cf-coverage"></p><div class="cards" id="cf-up"></div></section>
+<section aria-labelledby="cf-grade-title"><h2 id="cf-grade-title">Season results</h2><p class="muted" id="cf-record"></p></section><section><h2>Pregame DraftKings comparison</h2><p>Same-game hit counts for our picks, ML and the trial that blends ML with an earlier line. Picks are tested only on verified pregame lines.</p><div id="cf-trial" aria-live="polite"></div></section>
 <details id="cf-backtest" hidden><summary>Historical test</summary><p id="cf-test"></p></details>
 <p class="muted">Forecasts are estimates. Missing DraftKings lines are not estimated. Games without a saved pregame lock are not graded.</p>
 </main>

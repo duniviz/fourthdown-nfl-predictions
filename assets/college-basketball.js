@@ -91,7 +91,7 @@
  read(primary).catch(err=>{if(primary===relative)throw err;return read(relative);}).then(async data=>{
   const status=$("ncaam-status");
   status.textContent=data.training_games.toLocaleString()+" historical games · "+data.training.first_season+"–"+data.training.latest_season+" seasons · updated "+date.format(new Date(data.generated_at));
-  let games=data.upcoming.filter(g=>Date.parse(g.kickoff)>Date.now()&&hasDkLine(g));
+  let games=data.upcoming.filter(g=>!g.final&&Date.parse(g.kickoff)>Date.now()&&hasDkLine(g));
   if(games.length&&!games.some(g=>g.home_conference||g.away_conference)){
    $("ncaam-filter-count").textContent="Loading conferences…";
    const fallback=await read("data/college-basketball-conferences.json").catch(()=>null);
@@ -102,5 +102,7 @@
    });
   }
   setupFilters(games);
+  $("ncaam-coverage").textContent=collegeRecord.coverage(data,games.length);
+  collegeRecord.summary($("ncaam-trial"),data);
  }).catch(()=>{$("ncaam-status").textContent="Basketball projections are updating. Please check back soon.";});
 })();

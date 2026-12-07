@@ -7,7 +7,6 @@
     return el;
   };
   const markets = [["winner", "Winner"], ["spread", "Spread"], ["total", "Total"]];
-  const outcomes = {hit:"Hit", miss:"Miss", push:"Push", no_pick:"No pick", unavailable:"No line"};
   const date = new Intl.DateTimeFormat("en-US", {month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZone:"America/Chicago",timeZoneName:"short"});
   const filterDate = new Intl.DateTimeFormat("en-CA", {year:"numeric",month:"2-digit",day:"2-digit",timeZone:"America/Chicago"});
   const fmt = v => typeof v === "number" ? String(v) : "—";
@@ -34,7 +33,7 @@
     const el=mk("article"); el.className="card";
     el.append(mk("h3",g.away+" at "+g.home),
       mk("p",date.format(new Date(g.kickoff))+(g.neutral?" · Neutral site":"")+
-        (g.final ? " · Final "+g.final.away+"–"+g.final.home : g.locked_at ? " · Locked pregame" : "")));
+        (g.locked_at ? " · Locked pregame" : "")));
     const scores=mk("div"); scores.className="cf-score-projections";
     scores.append(projectedScore("Our projection",g.away,g.regular.away_points,g.home,g.regular.home_points,"regular"),
       projectedScore("ML projection",g.away,g.ml.away_points,g.home,g.ml.home_points,"ml"));
@@ -46,10 +45,7 @@
     for(const [[key,label],i] of markets.map((m,i)=>[m,i])){
       const row=mk("tr"), th=mk("th",label); th.scope="row"; row.append(th,mk("td",dk[i]));
       for(const model of ["regular","ml"]){
-        const text=side(g,g.picks[model][key]), outcome=g.grades?.[model]?.[key];
-        const cell=mk("td",text+(outcome?" · "+outcomes[outcome]:""));
-        if(outcome==="hit"||outcome==="miss") cell.className="status-"+outcome;
-        row.append(cell);
+        row.append(mk("td",side(g,g.picks[model][key])));
       }
       body.append(row);
     }
@@ -74,7 +70,9 @@
     if(t)el.append(mk("p","DraftKings checked "+date.format(new Date(t))));
     return el;
   }
-  function record(results, key) {
+  function record(results, key, tally) {
+    if(tally) return tally.games||tally.pushes ? "Regular "+tally.regular_hits+"/"+tally.games+
+      " vs. ML "+tally.ml_hits+"/"+tally.games+(tally.pushes?" · "+tally.pushes+" pushes":"") : null;
     const matched=results.filter(r=>["regular","ml"].every(m=>["hit","miss"].includes(r.grades?.[m]?.[key])));
     const pushes=results.filter(r=>["regular","ml"].every(m=>r.grades?.[m]?.[key]==="push")).length;
     if(!matched.length&&!pushes)return null;
@@ -110,8 +108,8 @@
   }
   async function draw(d) {
     const now=Date.now();
-    let upcoming=d.upcoming.filter(g=>(g.locked_at||now<Date.parse(g.kickoff))&&hasDkLine(g));
-    const results=d.results.filter(hasDkLine);
+    let upcoming=d.upcoming.filter(g=>!g.final&&now<Date.parse(g.kickoff)&&hasDkLine(g));
+    const results=(d.results||[]).filter(hasDkLine);
     if(upcoming.length&&!upcoming.some(g=>g.home_conference||g.away_conference)){
       get("cf-filter-count").textContent="Loading conferences…";
       const fallback=await read("data/college-football-conferences.json").catch(()=>null);
@@ -127,9 +125,10 @@
         date.format(new Date(d.training.latest_completed_kickoff))+" kickoff." : ".")+
       (upcoming.some(g=>Object.keys(g.lines).length)?"":" No verified DraftKings lines in this update.");
     setupFilters(upcoming);
-    const summary=markets.map(([key,label])=>{const result=record(results,key);return result?label+": "+result:null}).filter(Boolean);
+    get("cf-coverage").textContent=collegeRecord.coverage(d,upcoming.length);
+    collegeRecord.summary(get("cf-trial"),d);
+    const summary=markets.map(([key,label])=>{const result=record(results,key,d.record?.[key]);return result?label+": "+result:null}).filter(Boolean);
     get("cf-record").textContent=summary.length?summary.join(" | "):"No matched, graded pregame picks yet.";
-    get("cf-finals").replaceChildren(...results.map(match));
     if(d.backtest){
       const b=d.backtest;
       get("cf-backtest").hidden=false;
