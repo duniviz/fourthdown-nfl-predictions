@@ -4,10 +4,11 @@
  const fmt=x=>Number.isFinite(Number(x))?Number(x).toFixed(1):"—";
  const date=new Intl.DateTimeFormat("en-US",{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZone:"America/Chicago",timeZoneName:"short"});
  const filterDate=new Intl.DateTimeFormat("en-CA",{year:"numeric",month:"2-digit",day:"2-digit",timeZone:"America/Chicago"});
+ function book(g){return g.display_lines?.display_only ? g.display_lines : (g.lines||{});}
  function card(g){
   const el=document.createElement("article");el.className="game-card";
   const title=document.createElement("h2");title.textContent=g.away+" at "+g.home;el.append(title);
-  const kickoff=document.createElement("p");kickoff.className="kickoff";kickoff.textContent=date.format(new Date(g.kickoff))+(g.neutral?" · Neutral site":"");el.append(kickoff);
+  const kickoff=document.createElement("p");kickoff.className="kickoff";kickoff.textContent=date.format(new Date(g.kickoff))+(g.neutral?" · Neutral site":"")+(g.postseason_label?" · "+g.postseason_label:"");el.append(kickoff);
   const scores=document.createElement("div");scores.className="score-grid";
   for(const [label,model,cls] of [["Our projection",g.regular,"score-our"],["ML projection",g.ml,"score-ml"]]){
    const box=document.createElement("section");box.className="score-tile "+cls;
@@ -30,17 +31,23 @@
    el.append(note);
   }
   const table=document.createElement("table");table.innerHTML="<thead><tr><th>Market</th><th>DraftKings line</th><th>Our pick</th><th>ML pick</th></tr></thead>";
+  const l=book(g);
   const body=document.createElement("tbody");
   for(const [label,key] of [["Winner","winner"],["Spread","spread"],["Over / under","total"]]){
    const tr=document.createElement("tr"),th=document.createElement("th");th.scope="row";th.textContent=label;tr.append(th);
    const signed=x=>(Number(x)>0?"+":"")+String(x);
-   const line=key==="winner"&&g.lines.home_moneyline!==undefined?g.home+" "+signed(g.lines.home_moneyline)+" / "+g.away+" "+signed(g.lines.away_moneyline):key==="spread"&&g.lines.home_spread!==undefined?g.home+" "+signed(g.lines.home_spread):key==="total"&&g.lines.total!==undefined?String(g.lines.total):"—";
+   const line=key==="winner"&&l.home_moneyline!==undefined?g.home+" "+signed(l.home_moneyline)+" / "+g.away+" "+signed(l.away_moneyline):key==="spread"&&l.home_spread!==undefined?g.home+" "+signed(l.home_spread):key==="total"&&l.total!==undefined?String(l.total):"—";
    for(const value of [line,(g.picks.regular[key]||"No pick"),(g.picks.ml[key]||"No pick")]){
     const td=document.createElement("td");td.textContent=value==="home"?g.home:value==="away"?g.away:value==="over"?"Over":value==="under"?"Under":value;tr.append(td);
    }
    body.append(tr);
   }
   table.append(body);el.append(table);
+  if(l.display_only){
+   const source=document.createElement("p");source.className="muted";
+   source.textContent="DraftKings via ESPN, not used for grading · checked "+date.format(new Date(l.observed_at));
+   el.append(source);
+  }
   const stats=g.advanced;
   if(stats){
    const details=document.createElement("details");details.className="advanced";
@@ -60,7 +67,7 @@
   return el;
  }
  function hasDkLine(g){
-   const l=g.lines||{};
+   const l=book(g);
    return (typeof l.home_spread==="number"&&Number.isFinite(l.home_spread))
     ||(typeof l.total==="number"&&Number.isFinite(l.total)&&l.total>0)
     ||[l.home_moneyline,l.away_moneyline].every(x=>typeof x==="number"&&Number.isFinite(x)&&Math.abs(x)>=100);
@@ -102,7 +109,10 @@
    });
   }
   setupFilters(games);
-  $("ncaam-coverage").textContent=collegeRecord.coverage(data,games.length);
+  const n=data.odds_coverage?.espn_display_only||0, p=data.odds_coverage?.postseason_projections||0;
+  $("ncaam-coverage").textContent=(n ? games.length+" upcoming with DraftKings lines, including "+n+
+    " via ESPN (not graded)." : collegeRecord.coverage(data,games.length))+
+    (p?" "+p+" postseason matchups projected; games without DraftKings lines stay hidden.":"");
   collegeRecord.summary($("ncaam-trial"),data);
  }).catch(()=>{$("ncaam-status").textContent="Basketball projections are updating. Please check back soon.";});
 })();

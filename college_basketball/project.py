@@ -10,6 +10,7 @@ from zipfile import BadZipFile
 from urllib.request import Request, urlopen
 
 from college import market_trial as trial
+from college_basketball import postseason as post
 
 RESULTS_URL = "https://media.githubusercontent.com/media/Nate-Cheney/March-Machine-Learning-Mania-2026/master/raw_data/MRegularSeasonCompactResults.csv"
 TOURNEY_URL = "https://media.githubusercontent.com/media/Nate-Cheney/March-Machine-Learning-Mania-2026/master/raw_data/MNCAATourneyCompactResults.csv"
@@ -32,8 +33,8 @@ GUARD = timedelta(hours=8)
 LOCK_START = timedelta(minutes=55)
 LOCK_END = timedelta(minutes=10)
 
-def get(url, headers=None):
-    with urlopen(Request(url, headers=headers or {"User-Agent":"FourthDown/1.0"}), timeout=90) as r:
+def get(url, headers=None, timeout=90):
+    with urlopen(Request(url, headers=headers or {"User-Agent":"FourthDown/1.0"}), timeout=timeout) as r:
         return r.read().decode("utf-8-sig")
 
 def dt(value):
@@ -54,7 +55,7 @@ def canon(value):
 
 @dataclass(frozen=True)
 class Game:
-    id:str; season:int; date:datetime; home:str; away:str; neutral:bool; scores:tuple|None; home_id:str|None=None; away_id:str|None=None; home_conference:str=""; away_conference:str=""
+    id:str; season:int; date:datetime; home:str; away:str; neutral:bool; scores:tuple|None; home_id:str|None=None; away_id:str|None=None; home_conference:str=""; away_conference:str=""; postseason_label:str=""
 
 def historical(regular, tournament, teams, seasons):
     names={r["TeamID"]:r["TeamName"] for r in csv.DictReader(io.StringIO(teams))}
@@ -105,6 +106,7 @@ def current_schedule(raw, season, conferences=None):
         home=r.get("home_location") or r.get("home_display_name")
         away=r.get("away_location") or r.get("away_display_name")
         if not kickoff or not home or not away: continue
+        label=post.label_for(kickoff,r.get("season_type"),r.get("notes_headline"),r.get("type_id"))
         state=str(r.get("status_type_state") or "").lower()
         completed=str(r.get("status_type_completed") or "").lower()=="true"
         name=str(r.get("status_type_name") or "").upper()
@@ -117,6 +119,10 @@ def current_schedule(raw, season, conferences=None):
         ident=str(r.get("id") or r.get("game_id") or (kickoff.isoformat()+canon(home)+canon(away)))
         hid=str(r.get("home_team_id") or r.get("home_id") or "")
         aid=str(r.get("away_team_id") or r.get("away_id") or "")
+        if label and (not hid.isdecimal() or not aid.isdecimal() or hid==aid or
+                      str(r.get("time_valid") or "").lower()!="true" or
+                      name in ("STATUS_CANCELED","STATUS_CANCELLED","STATUS_POSTPONED","STATUS_TBD")):
+            continue
         neutral=str(r.get("neutral_site","")).lower()=="true"
         if neutral and hid and aid:
             order=lambda team:(not team.isdecimal(),int(team) if team.isdecimal() else canon(team))
@@ -124,7 +130,7 @@ def current_schedule(raw, season, conferences=None):
                 home,away=away,home; hid,aid=aid,hid
                 if scores is not None:scores=(scores[1],scores[0])
         out.append(Game(ident,season,kickoff,home,away,neutral,scores,hid or None,aid or None,
-                        conferences.get(hid,""),conferences.get(aid,"")))
+                        conferences.get(hid,""),conferences.get(aid,""),label))
     return out
 
 def historical_advanced(regular, tournament):
@@ -368,7 +374,7 @@ def regular_forecast(game, base, opponent, ratings, dates, now):
     return base,{"source":REGULAR_BASELINE}
 
 
-def publish(now, live=None, records=None, clock=None):
+def publish(now, live=None, records=None, clock=None, display=None):
     fetch=lambda u:get(u)
     teams_raw=fetch(TEAMS_URL)
     hist=historical(fetch(RESULTS_URL),fetch(TOURNEY_URL),teams_raw,fetch(SEASONS_URL))
@@ -391,7 +397,7 @@ def publish(now, live=None, records=None, clock=None):
     except (OSError,ValueError) as exc: print(f"Current basketball box scores unavailable ({type(exc).__name__})")
     games=hist+live
     rows=list(feature_rows(games,now,advanced)); finished=[r for r in rows if r[0].scores and r[0].date+GUARD<=now]
-    model=fit(finished); recent=[r for r in rows if r[0].season==season and not r[0].scores and now<r[0].date<=now+timedelta(days=10)]
+    model=fit(finished); recent=[r for r in rows if r[0].season==season and post.on_slate(r[0],now)]
     ratings,dates=trank_inputs(season,now) if recent else ({},[])
     opponent={}
     if ratings:
@@ -417,7 +423,7 @@ def publish(now, live=None, records=None, clock=None):
                     "efg_pct":round(x[2]*100,1),"turnover_pct":round(x[3]*100,1),
                     "off_rebound_pct":round(x[4]*100,1),"free_throw_rate":round(x[5]*100,1),
                     "pace":round(x[6],1),"games":int(n)}
-        upcoming.append({"id":g.id,"home":g.home,"away":g.away,"home_conference":g.home_conference,"away_conference":g.away_conference,"neutral":g.neutral,"kickoff":g.date.isoformat(),"lines":market,"regular":regular,"ml":mlscore,"regular_input":regular_input,
+        upcoming.append({"id":g.id,"home":g.home,"away":g.away,"home_conference":g.home_conference,"away_conference":g.away_conference,"neutral":g.neutral,"postseason_label":g.postseason_label,"kickoff":g.date.isoformat(),"lines":market,"regular":regular,"ml":mlscore,"regular_input":regular_input,
                          "advanced":{"home":display_stats(12),"away":display_stats(20)},
                          "picks":{"regular":pick(regular,market),"ml":pick(mlscore,market)}})
     upcoming=[r for r in upcoming if dt(r["kickoff"])>observed]
@@ -429,7 +435,15 @@ def publish(now, live=None, records=None, clock=None):
             row["lines"]={}
             row["picks"]={m:pick(row[m],{}) for m in ("regular","ml")}
     summary=trial.capture(records if records is not None else {},upcoming,live,observed,lambda g:g.date,clock)
-    verified_coverage=trial.coverage(upcoming,lines,state)
+    for row in upcoming:
+        fallback=(display or {}).get(row["id"],{})
+        stamp=trial.timestamp(fallback.get("observed_at"))
+        if row["postseason_label"] and not row["lines"] and fallback.get("display_only") is True and stamp and observed-trial.MAX_QUOTE_AGE<=stamp<=observed:
+            row["display_lines"]=fallback
+            row["picks"]={m:pick(row[m],fallback) for m in ("regular","ml")}
+    verified_coverage={**trial.coverage(upcoming,lines,state),
+                       "postseason_projections":sum(bool(r["postseason_label"]) for r in upcoming),
+                       "espn_display_only":sum("display_lines" in r for r in upcoming)}
     print("Basketball DraftKings refresh: "+json.dumps(verified_coverage))
     active=sum(r["regular_input"]["source"]==REGULAR_TRANK for r in upcoming)
     print(f"T-Rank: {active}/{len(upcoming)} matchups use the tested Regular blend; others use the existing Regular")
@@ -454,11 +468,19 @@ def main():
         return
     live=current_schedule(get(SCHEDULE_URL.format(season=season)),season)
     prior=trial.timestamp(trial.read(path).get("generated_at"))
+    snapshots=[]
+    if post.tournament_window(now):
+        snapshots=post.load_snapshots(season,now,lambda url:get(url,timeout=12),clock,False)
+        live,_=post.supplement(live,snapshots,season,now,Game,dt)
     if args.scheduled and prior and now-prior<timedelta(hours=5,minutes=45) and not (
             trial.picks_due(live,records,now,lambda g:g.date) or trial.finals_due(live,records,lambda g:g.date)):
         print("No NCAAM capture, final or regular refresh due")
         return
-    data=publish(now,live,records,clock)
+    display={}
+    if post.tournament_window(now):
+        snapshots.extend(post.load_snapshots(season,now,lambda url:get(url,timeout=12),clock,True))
+        live,display=post.supplement(live,snapshots,season,now,Game,dt)
+    data=publish(now,live,records,clock,display)
     if records or saved:
         trial.write(archive,{"season":season,"records":records})
     trial.write(path,data)
