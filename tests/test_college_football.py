@@ -23,6 +23,18 @@ def event(at, swapped=False):
 
 
 class CollegeForecast(unittest.TestCase):
+    def test_schedule_strips_padded_ids_without_accepting_malformed_ids(self):
+        raw = ("game_id,home_id,away_id,home_division,away_division,start_date,"
+               "start_time_tbd,completed,home_points,away_points,week,season_type,"
+               "home_team,away_team,neutral_site\n"
+               " 401856766 ,2628,  153,fbs,fbs,2026-08-29T16:00:00Z,"
+               "FALSE,TRUE,10,15,1,regular,TCU,UNC,FALSE\n"
+               "401856767,2628,1 53,fbs,fbs,2026-08-29T16:00:00Z,"
+               "FALSE,TRUE,10,15,1,regular,TCU,UNC,FALSE\n")
+        games = p.load_games(raw, 2026)
+        self.assertEqual([(g.id, g.home_id, g.away_id, g.scores) for g in games],
+                         [("401856766", "2628", "153", (10, 15))])
+
     def test_features_do_not_see_future_or_recent_unconfirmed_results(self):
         stable=game("0",T-timedelta(days=7),(20,7))
         near=game("2",T-timedelta(hours=4),(0,80))
