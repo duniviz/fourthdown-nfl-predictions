@@ -749,6 +749,15 @@ document.addEventListener('change',event=>{
  if(!event.target.matches('.fd-relevance-select'))return;
  event.target.closest('.fd-merged-player-props')?.classList.toggle('fd-show-all-props',event.target.value==='all');
 });
+const fdStarterPropMarket=position=>({QB:'passing_yards',RB:'rushing_yards'})[String(position||'').toUpperCase()]||'receiving_yards';
+function fdStarterPropMatch(row,starter){
+ const name=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+ const who=name(row.player);
+ // Older archived props may omit position. The player's team, name and
+ // exact market already identify the displayed prop and its saved DK line.
+ return !!who&&who===name(starter.player)&&canon(row.team)===canon(starter.team)&&
+   row.stat_key===fdStarterPropMarket(starter.position);
+}
 async function fdOpenMatchup(g){
  const [verifiedStarterFeed,recentGameFeed]=await Promise.all([fetch('data/verified-starters.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('data/player-recent-games.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({}))]);
  const p=g.state==='post'?null:getProjection(g),away=canon(g.away.abbr),home=canon(g.home.abbr);
@@ -779,15 +788,16 @@ async function fdOpenMatchup(g){
  const playerKey=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]/g,'');
  const starterMarked=basePlayers.map(x=>{
    const position=String(x.position||'').toUpperCase(),team=canon(x.team);
-   const match=gameStarters.find(s=>canon(s.team)===team&&String(s.position||'').toUpperCase()===position&&playerKey(s.player)===playerKey(x.player));
-   if(match)return {...x,starter_status:match.status==='confirmed'?'confirmed_starter':'projected_starter',starter_source_url:match.source_url,starter_source:match.source};
+   const match=gameStarters.find(s=>fdStarterPropMatch(x,s)||
+     (canon(s.team)===team&&String(s.position||'').toUpperCase()===position&&playerKey(s.player)===playerKey(x.player)));
+   if(match)return {...x,position:x.position||match.position,starter_status:match.status==='confirmed'?'confirmed_starter':'projected_starter',starter_source_url:match.source_url,starter_source:match.source};
    if(position==='QB'&&gameStarters.some(s=>canon(s.team)===team&&String(s.position||'').toUpperCase()==='QB'))return {...x,starter_status:'not_starting'};
    return x;
  });
- const starterOnlyRows=gameStarters.filter(s=>!starterMarked.some(x=>canon(x.team)===canon(s.team)&&String(x.position||'').toUpperCase()===String(s.position||'').toUpperCase()&&playerKey(x.player)===playerKey(s.player))).map(s=>({
+ const starterOnlyRows=gameStarters.filter(s=>!starterMarked.some(x=>fdStarterPropMatch(x,s))).map(s=>({
    game_id:String(s.game_id),team:s.team,opponent:canon(s.team)===away?home:away,player:s.player,position:s.position,
    market:String(s.position).toUpperCase()==='QB'?'Passing yards':String(s.position).toUpperCase()==='RB'?'Rushing yards':'Receiving yards',
-   stat_key:String(s.position).toUpperCase()==='QB'?'passing_yards':String(s.position).toUpperCase()==='RB'?'rushing_yards':'receiving_yards',
+   stat_key:fdStarterPropMarket(s.position),
    projection:s.late_projection!==null&&s.late_projection!==undefined?Number(s.late_projection):null,dk_line:null,
    starter_status:s.status==='confirmed'?'confirmed_starter':'projected_starter',starter_source_url:s.source_url,starter_source:s.source,verified_starter_only:true,
    late_projection_note:s.late_projection_note||''
