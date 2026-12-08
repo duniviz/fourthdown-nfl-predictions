@@ -23,3 +23,23 @@ assert.match(html,/document\.addEventListener\('click',fdHandleMatchupClick\)/);
 assert.match(html,/document\.addEventListener\('toggle',e=>/);
 assert.match(fs.readFileSync('assets/fd-betting-board.css','utf8'),/fd-bb-odds/);
 console.log('Odds and inline matchup checks passed');
+
+// Older official histories contain the player and market, but no position.
+// The verified-starter fallback must not create a second copy without odds.
+const vm=require('node:vm');
+const helpers=html.slice(html.indexOf('const fdStarterPropMarket='),html.indexOf('async function fdOpenMatchup(g){'));
+const setup=html.slice(html.indexOf(' const playerKey=x=>',html.indexOf('async function fdOpenMatchup(g){')),html.indexOf(' const confirmedQbTeams='));
+const starter={game_id:'2026_13_DAL_SEA',player:'Dak Prescott',team:'DAL',position:'QB',status:'confirmed'};
+const archive={player_id:'00-0033077',player:'Dak Prescott',team:'DAL',stat_key:'passing_yards',projection:278.1,dk_line:255.5};
+const execute=(basePlayers,gameStarters=[starter])=>vm.runInNewContext(helpers+setup+'\nrawPlayers;',
+  {basePlayers,gameStarters,canon:x=>String(x||'').toUpperCase(),away:'DAL',home:'SEA'});
+const deduped=execute([archive,{...archive,stat_key:'rushing_yards',dk_line:9.5}]);
+assert.equal(deduped.length,2);
+assert.equal(deduped.filter(row=>row.stat_key==='passing_yards').length,1);
+assert.equal(deduped[0].dk_line,255.5);
+assert.equal(deduped[0].projection,278.1);
+assert.equal(deduped[0].starter_status,'confirmed_starter');
+assert.equal(execute([{...archive,stat_key:'rushing_yards'}])[1].verified_starter_only,true);
+assert.equal(execute([{...archive,team:'SEA'}])[1].verified_starter_only,true);
+assert.equal(execute([])[0].dk_line,null);
+console.log('Saved player market is not repeated by the starter-only fallback.');
