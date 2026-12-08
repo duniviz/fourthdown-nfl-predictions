@@ -1,67 +1,67 @@
 {
   "family": "game-score-ridge-v1",
-  "generated_at_utc": "2026-12-02T10:20:40.463677+00:00",
+  "generated_at_utc": "2026-12-08T23:16:10.625570+00:00",
   "models": {
     "game_total": {
       "coefficients": [
-        0.4224423495377466,
-        0.07716688694670612,
-        0.2578531381855476,
-        0.14749385606016652,
-        -0.09856604029272834
+        0.4212250221823189,
+        0.08427715536203259,
+        0.2571390340011526,
+        0.15001323039705527,
+        -0.09854023017641361
       ],
-      "intercept": 26.07838274407234,
+      "intercept": 25.899590621472694,
       "trained_season": 2026,
-      "trained_week": 11
+      "trained_week": 12
     },
     "game_margin_home": {
       "coefficients": [
-        0.48335250009166186,
-        -0.4794130334183785,
-        -0.4905326452606841,
-        0.2965257340966018,
-        0.1027333322259569
+        0.4814183210252879,
+        -0.4832705650413922,
+        -0.48758440051087976,
+        0.28921812446644307,
+        0.1006859650958835
       ],
-      "intercept": 5.165226491865573,
+      "intercept": 5.391895174670257,
       "trained_season": 2026,
-      "trained_week": 11
+      "trained_week": 12
     }
   },
   "decisions": {
     "game_margin_home": {
       "active": false,
       "reason": "awaiting_paired_evidence",
-      "paired": 42,
-      "weeks": 3,
-      "baseline_mae": 9.635,
-      "candidate_mae": 10.169,
-      "recent_paired": 28,
+      "paired": 56,
+      "weeks": 4,
+      "baseline_mae": 9.985,
+      "candidate_mae": 10.535,
+      "recent_paired": 29,
       "pick_checks": {
         "winner": {
-          "games": 42,
-          "baseline_hits": 28,
-          "candidate_hits": 27
+          "games": 56,
+          "baseline_hits": 35,
+          "candidate_hits": 33
         },
         "ats": {
-          "games": 41,
-          "baseline_hits": 18,
-          "candidate_hits": 15
+          "games": 55,
+          "baseline_hits": 24,
+          "candidate_hits": 21
         }
       }
     },
     "game_total": {
       "active": false,
       "reason": "awaiting_paired_evidence",
-      "paired": 42,
-      "weeks": 3,
-      "baseline_mae": 10.787,
-      "candidate_mae": 10.632,
-      "recent_paired": 28,
+      "paired": 56,
+      "weeks": 4,
+      "baseline_mae": 10.959,
+      "candidate_mae": 10.83,
+      "recent_paired": 29,
       "pick_checks": {
         "ou": {
-          "games": 42,
-          "baseline_hits": 19,
-          "candidate_hits": 19
+          "games": 56,
+          "baseline_hits": 25,
+          "candidate_hits": 26
         }
       }
     }
