@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-08T08:11:49.239849+00:00",
+  "generated_at_utc": "2026-12-08T16:04:27.685020+00:00",
   "weeks": [
     {
       "season": 2026,
@@ -8,28 +8,28 @@
         {
           "market": "game_margin_home",
           "label": "Game margin",
-          "samples": 13,
-          "regular_mae": 10.05,
-          "ml_mae": 10.55,
+          "samples": 14,
+          "regular_mae": 11.04,
+          "ml_mae": 11.63,
           "winner": "regular",
-          "regular_wins": 7,
+          "regular_wins": 8,
           "ml_wins": 6,
           "ties": 0,
           "regular_hits": {
             "hits": 6,
-            "misses": 7,
+            "misses": 8,
             "pushes": 0,
             "no_picks": 0,
             "unavailable": 0,
-            "hit_pct": 46.2
+            "hit_pct": 42.9
           },
           "ml_hits": {
             "hits": 6,
-            "misses": 7,
+            "misses": 8,
             "pushes": 0,
             "no_picks": 0,
             "unavailable": 0,
-            "hit_pct": 46.2
+            "hit_pct": 42.9
           },
           "details": [
             {
@@ -252,34 +252,51 @@
               "position": null,
               "regular_pick_result": "hit",
               "ml_pick_result": "hit"
+            },
+            {
+              "game_id": "2026_13_DAL_SEA",
+              "market": "game_margin_home",
+              "label": "DAL @ SEA",
+              "actual": 26.0,
+              "regular": 2.17,
+              "ml": 0.29,
+              "regular_error": 23.83,
+              "ml_error": 25.71,
+              "winner": "regular",
+              "ml_model": "Existing ML estimate",
+              "dk_line": -6.0,
+              "evidence_source": "official_lock",
+              "position": null,
+              "regular_pick_result": "miss",
+              "ml_pick_result": "miss"
             }
           ]
         },
         {
           "market": "game_total",
           "label": "Game total",
-          "samples": 13,
-          "regular_mae": 12.17,
-          "ml_mae": 10.94,
+          "samples": 14,
+          "regular_mae": 11.47,
+          "ml_mae": 10.75,
           "winner": "ml",
-          "regular_wins": 5,
+          "regular_wins": 6,
           "ml_wins": 8,
           "ties": 0,
           "regular_hits": {
-            "hits": 5,
+            "hits": 6,
             "misses": 8,
             "pushes": 0,
             "no_picks": 0,
             "unavailable": 0,
-            "hit_pct": 38.5
+            "hit_pct": 42.9
           },
           "ml_hits": {
-            "hits": 6,
+            "hits": 7,
             "misses": 7,
             "pushes": 0,
             "no_picks": 0,
             "unavailable": 0,
-            "hit_pct": 46.2
+            "hit_pct": 50.0
           },
           "details": [
             {
@@ -502,6 +519,23 @@
               "position": null,
               "regular_pick_result": "miss",
               "ml_pick_result": "miss"
+            },
+            {
+              "game_id": "2026_13_DAL_SEA",
+              "market": "game_total",
+              "label": "DAL @ SEA",
+              "actual": 46.0,
+              "regular": 48.48,
+              "ml": 37.74,
+              "regular_error": 2.48,
+              "ml_error": 8.26,
+              "winner": "regular",
+              "ml_model": "gradient boosting",
+              "dk_line": 51.5,
+              "evidence_source": "official_lock",
+              "position": null,
+              "regular_pick_result": "hit",
+              "ml_pick_result": "hit"
             }
           ]
         },
@@ -23093,9 +23127,9 @@
       "markets": [
         {
           "market": "game_margin_home",
-          "samples": 13,
-          "regular_mae": 10.05,
-          "shadow_mae": 10.55,
+          "samples": 14,
+          "regular_mae": 11.04,
+          "shadow_mae": 11.63,
           "details": [
             {
               "game_id": "2026_13_KC_LA",
@@ -23239,14 +23273,25 @@
               "shadow_error": 1.71,
               "lock_status": "official",
               "captured_at_utc": "2026-12-07T00:50:00.424745+00:00"
+            },
+            {
+              "game_id": "2026_13_DAL_SEA",
+              "market": "game_margin_home",
+              "actual": 26.0,
+              "regular": 2.17,
+              "shadow": 0.29,
+              "regular_error": 23.83,
+              "shadow_error": 25.71,
+              "lock_status": "official",
+              "captured_at_utc": "2026-12-08T00:45:00.381271+00:00"
             }
           ]
         },
         {
           "market": "game_total",
-          "samples": 13,
-          "regular_mae": 12.17,
-          "shadow_mae": 12.12,
+          "samples": 14,
+          "regular_mae": 11.47,
+          "shadow_mae": 11.42,
           "details": [
             {
               "game_id": "2026_13_KC_LA",
@@ -23390,6 +23435,17 @@
               "shadow_error": 22.07,
               "lock_status": "official",
               "captured_at_utc": "2026-12-07T00:50:00.424745+00:00"
+            },
+            {
+              "game_id": "2026_13_DAL_SEA",
+              "market": "game_total",
+              "actual": 46.0,
+              "regular": 48.48,
+              "shadow": 48.33,
+              "regular_error": 2.48,
+              "shadow_error": 2.33,
+              "lock_status": "official",
+              "captured_at_utc": "2026-12-08T00:45:00.381271+00:00"
             }
           ]
         }
