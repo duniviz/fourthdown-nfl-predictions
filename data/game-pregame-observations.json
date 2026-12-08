@@ -25962,6 +25962,116 @@
           "published_at_utc": "2026-12-07T00:13:07Z"
         }
       }
+    },
+    {
+      "game_id": "2026_13_DAL_SEA",
+      "season": 2026,
+      "week": 13,
+      "home": "SEA",
+      "away": "DAL",
+      "kickoff_utc": "2026-12-08T01:15:00+00:00",
+      "forecast_at_utc": "2026-12-07T23:20:39.958353+00:00",
+      "dk_at_utc": "2026-12-08T00:33:16.259193+00:00",
+      "captured_at_utc": "2026-12-08T00:45:00.381271+00:00",
+      "predicted_winner": "SEA",
+      "projected_margin_home": 2.17,
+      "projected_total": 48.48,
+      "dk_home_spread": -6.0,
+      "dk_total": 51.5,
+      "dk_home_spread_updated_at_utc": "2026-12-08T00:32:47+00:00",
+      "dk_total_updated_at_utc": "2026-12-08T00:32:47+00:00",
+      "dk_home_spread_observed_at_utc": "2026-12-08T00:33:16.259193+00:00",
+      "dk_total_observed_at_utc": "2026-12-08T00:33:16.259193+00:00",
+      "source": "DraftKings",
+      "projected_home_score": 25.3,
+      "projected_away_score": 23.2,
+      "game_ml_shadow": {
+        "family": "game-score-ridge-v1",
+        "markets": {
+          "game_margin_home": {
+            "baseline": 2.17,
+            "candidate": 0.29,
+            "active": false,
+            "trained_season": 2026,
+            "trained_week": 11
+          },
+          "game_total": {
+            "baseline": 48.48,
+            "candidate": 48.33,
+            "active": false,
+            "trained_season": 2026,
+            "trained_week": 11
+          }
+        }
+      },
+      "game_ml_card_evidence": {
+        "game_margin_home": {
+          "game_id": "2026_13_DAL_SEA",
+          "player_id": "GAME",
+          "market": "game_margin_home",
+          "predictions": {
+            "ridge": 0.256,
+            "random_forest": 0.575,
+            "gradient_boosting": 2.756,
+            "xgboost": 1.228,
+            "current": 0.29
+          },
+          "generated_at_utc": "2026-12-07T23:20:58.146633+00:00",
+          "kickoff_utc": "2026-12-08T01:15:00+00:00",
+          "source_forecast_at_utc": "2026-12-07T23:20:39.958353+00:00",
+          "model_version": "same-refresh-v1",
+          "training_archive_sha256": null,
+          "selected": {
+            "model": "current",
+            "season": 2026,
+            "week": 12,
+            "samples": 15,
+            "mae": 9.207,
+            "errors": {
+              "ridge": 9.501,
+              "random_forest": 9.349,
+              "gradient_boosting": 9.604,
+              "xgboost": 9.469,
+              "current": 9.207
+            }
+          },
+          "source_commit": "4b23755c6ebbd7d7eb5cc6a1d46c672b13f60b71",
+          "published_at_utc": "2026-12-07T23:50:57Z"
+        },
+        "game_total": {
+          "game_id": "2026_13_DAL_SEA",
+          "player_id": "GAME",
+          "market": "game_total",
+          "predictions": {
+            "ridge": 48.296,
+            "random_forest": 43.906,
+            "gradient_boosting": 37.738,
+            "xgboost": 43.343,
+            "current": 48.33
+          },
+          "generated_at_utc": "2026-12-07T23:20:58.146633+00:00",
+          "kickoff_utc": "2026-12-08T01:15:00+00:00",
+          "source_forecast_at_utc": "2026-12-07T23:20:39.958353+00:00",
+          "model_version": "same-refresh-v1",
+          "training_archive_sha256": null,
+          "selected": {
+            "model": "gradient_boosting",
+            "season": 2026,
+            "week": 12,
+            "samples": 15,
+            "mae": 11.159,
+            "errors": {
+              "ridge": 11.475,
+              "random_forest": 11.233,
+              "gradient_boosting": 11.159,
+              "xgboost": 11.31,
+              "current": 11.673
+            }
+          },
+          "source_commit": "4b23755c6ebbd7d7eb5cc6a1d46c672b13f60b71",
+          "published_at_utc": "2026-12-07T23:50:57Z"
+        }
+      }
     }
   ]
 }
