@@ -1,6 +1,6 @@
 {
   "status": "timestamped_pregame_accuracy_only",
-  "generated_at_utc": "2026-12-06T22:01:45.861844+00:00",
+  "generated_at_utc": "2026-12-09T00:14:56.233820+00:00",
   "graded_weeks": 6,
   "weekly_reports": [
     {
@@ -152,47 +152,77 @@
       "week": 13,
       "locked_at_utc": "2026-12-02T11:56:28.762925+00:00",
       "status": "graded_observed_only",
-      "completed_games": 8,
+      "completed_games": 14,
       "game_metrics": {
         "home_margin": {
-          "samples": 8,
-          "mae": 10.47,
-          "rmse": 11.84,
-          "bias": -1.37
+          "samples": 14,
+          "mae": 10.57,
+          "rmse": 13.18,
+          "bias": -5.37
         },
         "total": {
-          "samples": 8,
-          "mae": 10.12,
-          "rmse": 11.27,
-          "bias": 6.09
+          "samples": 14,
+          "mae": 10.72,
+          "rmse": 13.56,
+          "bias": 2.1
         }
       },
       "player_metrics": {
         "passing_yards": {
-          "samples": 2,
-          "mae": 66.15,
-          "rmse": 68.02,
-          "bias": 15.85
+          "samples": 25,
+          "mae": 74.05,
+          "rmse": 99.76,
+          "bias": 3.68
         },
         "rushing_yards": {
-          "samples": 3,
-          "mae": 33.5,
-          "rmse": 34.83,
-          "bias": 20.17
+          "samples": 48,
+          "mae": 30.55,
+          "rmse": 38.11,
+          "bias": 1.99
         },
         "receiving_yards": {
-          "samples": 2,
-          "mae": 23.3,
-          "rmse": 32.11,
-          "bias": 22.1
+          "samples": 54,
+          "mae": 31.88,
+          "rmse": 42.9,
+          "bias": 3.29
         }
       },
       "market_diagnostics": {
-        "spread_lines_present_not_graded": 8,
-        "total_lines_present": 8,
-        "total_side_incorrect": 4,
-        "total_side_correct": 4
+        "spread_lines_present_not_graded": 14,
+        "total_lines_present": 14,
+        "total_side_incorrect": 5,
+        "total_side_correct": 9
       },
+      "note": "Only timestamped pre-kickoff snapshots are graded. Missing players/lines are not counted as misses. ATS omitted until sportsbook line sign and timestamp are verified."
+    },
+    {
+      "season": 2026,
+      "week": 14,
+      "locked_at_utc": "2026-12-09T00:14:56.233820+00:00",
+      "status": "awaiting_completed_games",
+      "completed_games": 0,
+      "game_metrics": {},
+      "player_metrics": {
+        "passing_yards": {
+          "samples": 0,
+          "mae": null,
+          "rmse": null,
+          "bias": null
+        },
+        "rushing_yards": {
+          "samples": 0,
+          "mae": null,
+          "rmse": null,
+          "bias": null
+        },
+        "receiving_yards": {
+          "samples": 0,
+          "mae": null,
+          "rmse": null,
+          "bias": null
+        }
+      },
+      "market_diagnostics": {},
       "note": "Only timestamped pre-kickoff snapshots are graded. Missing players/lines are not counted as misses. ATS omitted until sportsbook line sign and timestamp are verified."
     },
     {
@@ -295,31 +325,31 @@
   "season_to_date": {
     "player_metrics": {
       "passing_yards": {
-        "samples": 132,
-        "mae": 68.63,
-        "rmse": 84.39
+        "samples": 155,
+        "mae": 69.53,
+        "rmse": 87.23
       },
       "rushing_yards": {
-        "samples": 251,
-        "mae": 25.87,
-        "rmse": 34.02
+        "samples": 296,
+        "mae": 26.55,
+        "rmse": 34.7
       },
       "receiving_yards": {
-        "samples": 308,
-        "mae": 28.56,
-        "rmse": 37.96
+        "samples": 360,
+        "mae": 29.09,
+        "rmse": 38.77
       }
     },
     "game_metrics": {
       "home_margin": {
-        "samples": 80,
+        "samples": 86,
         "mae": 10.69,
-        "rmse": 12.99
+        "rmse": 13.13
       },
       "total": {
-        "samples": 80,
-        "mae": 11.0,
-        "rmse": 14.24
+        "samples": 86,
+        "mae": 11.04,
+        "rmse": 14.38
       }
     }
   },
