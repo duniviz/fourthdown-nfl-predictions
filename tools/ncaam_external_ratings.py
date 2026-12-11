@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import gzip
 import hashlib
 import io
 import json
@@ -16,6 +17,8 @@ from college_basketball import project as mbb
 from tools.ncaa_opponent_study import Inputs, combine, game_time, load_mbb, opponent_rows
 
 ARCHIVE = "https://barttorvik.com/timemachine/bundles/{year}_team_results_daily.zip"
+DAILY_MIRROR = "https://basketball-data.billmill.org/ncaam/raw/torvik/{year}/daily/{date}.csv.gz"
+MAX_DAILY_BYTES = 512_000
 T_RANK_ALIASES = {
     "connecticut": "connecticut", "uconn": "connecticut",
     "olemiss": "mississippi", "brighamyoung": "byu",
@@ -34,33 +37,49 @@ def name_key(name):
     return T_RANK_ALIASES.get(key,key)
 
 
-def read_bundle(raw):
+def read_rating_rows(rows, dates=None):
+    """Read only dated, unambiguous identities and the four model inputs."""
+    ratings, ambiguous = {}, set()
+    for row in rows:
+        date = row.get("date") or ""
+        if dates is not None and date not in dates:
+            continue
+        team = name_key(row.get("team") or "")
+        try:
+            v = tuple(float(row[k]) for k in FIELDS)
+        except (TypeError, ValueError, KeyError):
+            continue
+        off, defense, tempo, rating = v
+        if (len(date) != 8 or not date.isdecimal() or not team or
+            not (60 < off < 150 and 60 < defense < 150 and 45 < tempo < 105 and 0 <= rating <= 1)):
+            continue
+        key = (date, team)
+        if key in ratings and ratings[key] != v:
+            ambiguous.add(key)
+        elif key not in ambiguous:
+            ratings[key] = v
+    for key in ambiguous:
+        ratings.pop(key, None)
+    return ratings
+
+
+def read_bundle(raw, dates=None):
     """Only date, identity and four pregame fields; no ranks derived from finals."""
     with ZipFile(io.BytesIO(raw)) as z:
-        files=[x for x in z.infolist() if x.filename.endswith("_team_results_daily.csv")]
-        if len(files)!=1 or files[0].file_size>MAX_ARCHIVE_BYTES:
+        files = [x for x in z.infolist() if x.filename.endswith("_team_results_daily.csv")]
+        if len(files) != 1 or files[0].file_size > MAX_ARCHIVE_BYTES:
             raise ValueError("Unexpected T-Rank archive shape/size")
         with z.open(files[0]) as f:
-            ratings={}
-            ambiguous=set()
-            for row in csv.DictReader(io.TextIOWrapper(f, encoding="utf-8-sig")):
-                date=row.get("date","")
-                team=name_key(row.get("team",""))
-                try:
-                    v=tuple(float(row[k]) for k in FIELDS)
-                except (TypeError,ValueError,KeyError):
-                    continue
-                off,defense,tempo,rating=v
-                if (len(date)!=8 or not date.isdecimal() or not team or
-                    not (60<off<150 and 60<defense<150 and 45<tempo<105 and 0<=rating<=1)):
-                    continue
-                key=(date,team)
-                if key in ratings and ratings[key]!=v:
-                    ambiguous.add(key)
-                elif key not in ambiguous:
-                    ratings[key]=v
-            for key in ambiguous:ratings.pop(key,None)
-            return ratings
+            return read_rating_rows(csv.DictReader(io.TextIOWrapper(f, encoding="utf-8-sig")), dates)
+
+
+def read_daily_mirror(raw, day):
+    """Read the upstream CSV archived by Bill Mill, for exactly the requested date."""
+    with gzip.GzipFile(fileobj=io.BytesIO(raw)) as f:
+        decoded = f.read(MAX_DAILY_BYTES + 1)
+    if len(decoded) > MAX_DAILY_BYTES:
+        raise ValueError("T-Rank daily snapshot exceeds limit")
+    return read_rating_rows(csv.DictReader(io.StringIO(decoded.decode("utf-8-sig"))), {day})
 
 
 def snapshot_for(game, ratings):
