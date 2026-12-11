@@ -1,9 +1,10 @@
 """Men's college basketball score forecasts using historical game results."""
-import argparse, csv, io, json, math, os, re, unicodedata
+import argparse, csv, io, json, math, os, re, unicodedata, zlib
 from collections import defaultdict, deque
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.parse import urlencode
 from zoneinfo import ZoneInfo
 from zipfile import BadZipFile
@@ -330,24 +331,46 @@ def match_lines(g,events,now):
                 rows.append(line)
     return rows[0] if len(rows)==1 else {}
 
+def trank_download(url, limit, timeout):
+    req = Request(url, headers={"User-Agent": "FourthDown/1.0"})
+    with urlopen(req, timeout=timeout) as response:
+        raw = response.read(limit + 1)
+    if len(raw) > limit:
+        raise ValueError("T-Rank download exceeds limit")
+    return raw
+
+
 def trank_inputs(season, now):
-    """Read one bounded public archive. Prior dates only; stale data stays out."""
-    from tools.ncaam_external_ratings import ARCHIVE, MAX_ARCHIVE_BYTES, read_bundle
-    local_day=now.astimezone(ZoneInfo("America/Chicago")).date()
-    acceptable={(local_day-timedelta(days=i)).strftime("%Y%m%d")
-                for i in range(1,MAX_TRANK_LAG_DAYS+1)}
-    try:
-        req=Request(ARCHIVE.format(year=season),headers={"User-Agent":"FourthDown/1.0"})
-        with urlopen(req,timeout=15) as response:
-            raw=response.read(MAX_ARCHIVE_BYTES+1)
-        if len(raw)>MAX_ARCHIVE_BYTES:
-            raise ValueError("T-Rank archive exceeds limit")
-        ratings={key:value for key,value in read_bundle(raw).items() if key[0] in acceptable}
-        dates=sorted({key[0] for key in ratings},reverse=True)
-        return ratings,dates
-    except (OSError,ValueError,BadZipFile,UnicodeError) as exc:
-        print(f"T-Rank snapshot unavailable ({type(exc).__name__}); using baseline Regular")
-        return {},[]
+    """Prefer Torvik's archive; fall back to dated upstream CSV copies, never same-day."""
+    from tools.ncaam_external_ratings import (ARCHIVE, DAILY_MIRROR, MAX_ARCHIVE_BYTES,
+                                               MAX_DAILY_BYTES, read_bundle, read_daily_mirror)
+    local_day = now.astimezone(ZoneInfo("America/Chicago")).date()
+    prior = [local_day - timedelta(days=i) for i in range(1, MAX_TRANK_LAG_DAYS + 1)]
+    acceptable = {day.strftime("%Y%m%d") for day in prior}
+    errors = (OSError, ValueError, BadZipFile, EOFError, zlib.error)
+
+    def load(label, parse):
+        try:
+            ratings = parse()
+        except errors as exc:
+            reason = f"HTTP {exc.code}" if isinstance(exc, HTTPError) else type(exc).__name__
+            print(f"T-Rank {label}: unavailable ({reason})")
+            return {}
+        date_counts = {day: sum(key[0] == day for key in ratings) for day in sorted(acceptable)}
+        print(f"T-Rank {label}: eligible teams by date {date_counts}")
+        return ratings
+
+    ratings = load("official bundle", lambda: read_bundle(
+        trank_download(ARCHIVE.format(year=season), MAX_ARCHIVE_BYTES, 15), acceptable))
+    if not ratings:
+        # Public copies of the original Torvik rows, not a different model or end-of-season rankings.
+        for day in prior:
+            ratings.update(load(f"Bill Mill mirror {day}", lambda: read_daily_mirror(trank_download(
+                DAILY_MIRROR.format(year=season, date=day.isoformat()), MAX_DAILY_BYTES, 8),
+                day.strftime("%Y%m%d"))))
+    if not ratings:
+        print("T-Rank: no eligible prior snapshot; using baseline Regular")
+    return ratings, sorted({key[0] for key in ratings}, reverse=True)
 
 
 def regular_forecast(game, base, opponent, ratings, dates, now):
