@@ -1,124 +1,124 @@
 {
-  "generated_at_utc": "2026-12-08T23:20:08.593621+00:00",
+  "generated_at_utc": "2026-12-11T07:43:44.133228+00:00",
   "research_only": true,
   "production_changed": false,
   "player": {
     "passing_yards": {
-      "research_winner": "situational",
-      "heldout_mae": 63.844,
-      "baseline_mae": 66.071,
-      "relative_improvement_pct": 3.37,
-      "samples": 296,
+      "research_winner": "opponent_efficiency",
+      "heldout_mae": 63.579,
+      "baseline_mae": 65.396,
+      "relative_improvement_pct": 2.78,
+      "samples": 272,
       "weeks": 12,
       "source_coverage": {
-        "ngs": 1433,
-        "snap": 1434,
+        "ngs": 1435,
+        "snap": 1436,
         "pfr": 0,
-        "pfr_new": 1434,
-        "ftn": 1434,
-        "ftn_defense": 1434,
+        "pfr_new": 1436,
+        "ftn": 1436,
+        "ftn_defense": 1436,
         "workload": 0,
-        "matchup": 1434,
-        "situational": 1434
+        "matchup": 1436,
+        "situational": 1436
       },
       "card_model_changed": false,
       "matched_new_feature_comparison": {
         "reference": "baseline_features",
         "selection": {
-          "samples": 205,
+          "samples": 203,
           "weeks": 8,
-          "candidate_mae": 62.49268016602012,
-          "reference_mae": 62.56382808564154,
-          "candidate_rmse": 78.68714126327778,
-          "reference_rmse": 79.01181752204401
+          "candidate_mae": 64.3700463835936,
+          "reference_mae": 64.52942806325164,
+          "candidate_rmse": 80.79433312171032,
+          "reference_rmse": 80.94351671841102
         },
         "confirmation": {
-          "samples": 91,
+          "samples": 69,
           "weeks": 4,
-          "candidate_mae": 66.88945692831258,
-          "reference_mae": 67.5613892839182,
-          "candidate_rmse": 83.8433933492494,
-          "reference_rmse": 84.17207839916193
+          "candidate_mae": 61.252386337656496,
+          "reference_mae": 61.56285431173446,
+          "candidate_rmse": 79.27485910979223,
+          "reference_rmse": 79.30218634364064
         }
       },
       "notes": "Retrospective weekly walk-forward result, not matched frozen live evidence"
     },
     "rushing_yards": {
-      "research_winner": "advanced_workload",
-      "heldout_mae": 24.041,
-      "baseline_mae": 24.43,
-      "relative_improvement_pct": 1.59,
-      "samples": 629,
+      "research_winner": "situational_plus",
+      "heldout_mae": 24.009,
+      "baseline_mae": 24.494,
+      "relative_improvement_pct": 1.98,
+      "samples": 567,
       "weeks": 12,
       "source_coverage": {
-        "ngs": 2341,
-        "snap": 3103,
+        "ngs": 2345,
+        "snap": 3107,
         "pfr": 0,
-        "pfr_new": 3103,
-        "ftn": 3103,
-        "ftn_defense": 3103,
-        "workload": 3103,
-        "matchup": 3103,
-        "situational": 3103
+        "pfr_new": 3107,
+        "ftn": 3107,
+        "ftn_defense": 3107,
+        "workload": 3107,
+        "matchup": 3107,
+        "situational": 3107
       },
       "card_model_changed": false,
       "matched_new_feature_comparison": {
-        "reference": "combined",
+        "reference": "advanced_workload",
         "selection": {
-          "samples": 423,
+          "samples": 406,
           "weeks": 8,
-          "candidate_mae": 23.437754954702566,
-          "reference_mae": 23.467910499341645,
-          "candidate_rmse": 31.267246731546432,
-          "reference_rmse": 31.330144459587768
+          "candidate_mae": 23.387461641412578,
+          "reference_mae": 23.420738034935074,
+          "candidate_rmse": 30.485986477415135,
+          "reference_rmse": 30.506168536044218
         },
         "confirmation": {
-          "samples": 206,
+          "samples": 161,
           "weeks": 4,
-          "candidate_mae": 25.27972587865024,
-          "reference_mae": 25.382019582034044,
-          "candidate_rmse": 33.496877459576524,
-          "reference_rmse": 33.588093275231635
+          "candidate_mae": 25.57658193554877,
+          "reference_mae": 25.61801180703034,
+          "candidate_rmse": 34.20686405721298,
+          "reference_rmse": 34.213366054639906
         }
       },
       "notes": "Retrospective weekly walk-forward result, not matched frozen live evidence"
     },
     "receiving_yards": {
       "research_winner": "advanced_all",
-      "heldout_mae": 23.463,
-      "baseline_mae": 23.928,
-      "relative_improvement_pct": 1.94,
-      "samples": 1459,
+      "heldout_mae": 23.518,
+      "baseline_mae": 24.063,
+      "relative_improvement_pct": 2.26,
+      "samples": 1326,
       "weeks": 12,
       "source_coverage": {
-        "ngs": 5550,
-        "snap": 6888,
+        "ngs": 5558,
+        "snap": 6901,
         "pfr": 0,
-        "pfr_new": 6888,
-        "ftn": 6892,
-        "ftn_defense": 6892,
-        "workload": 6892,
-        "matchup": 6892,
-        "situational": 6892
+        "pfr_new": 6901,
+        "ftn": 6901,
+        "ftn_defense": 6901,
+        "workload": 6901,
+        "matchup": 6901,
+        "situational": 6901
       },
       "card_model_changed": false,
       "matched_new_feature_comparison": {
         "reference": "combined",
         "selection": {
-          "samples": 972,
+          "samples": 950,
           "weeks": 8,
-          "candidate_mae": 23.350001430022104,
-          "reference_mae": 23.410807841961248,
-          "candidate_rmse": 30.646664446227213,
-          "reference_rmse": 30.62663908727291
+          "candidate_mae": 23.930397841479746,
+          "reference_mae": 23.99212878248688,
+          "candidate_rmse": 31.596138074520205,
+          "reference_rmse": 31.59832989069782
         },
         "confirmation": {
-          "samples": 484,
+          "samples": 376,
           "weeks": 4,
-          "candidate_mae": 23.75196705901358,
-          "reference_mae": 23.819912950196226,
-          "candidate_rmse": 32.4309898200499,
-          "reference_rmse": 32.462410055446064
+          "candidate_mae": 22.477532548275416,
+          "reference_mae": 22.563863926647798,
+          "candidate_rmse": 30.85339320037377,
+          "reference_rmse": 30.901348591001835
         }
       },
       "notes": "Retrospective weekly walk-forward result, not matched frozen live evidence"
