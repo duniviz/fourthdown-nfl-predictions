@@ -1,8 +1,8 @@
 /* Display-only NFL matchup comparison. No forecasts or lines are rewritten. */
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory();
-  else root.FDMatchupPicks = factory();
-})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./fd-nfl-plausible-score'));
+  else root.FDMatchupPicks = factory(root.FDNFLPlausibleScore);
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (score) {
   'use strict';
   const escape = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const number = v => typeof v === 'number' || (typeof v === 'string' && v.trim() !== '')
@@ -35,10 +35,8 @@
     return [winner, ats, ou];
   }
 
-  function displayScores(forecast, margin, total) {
-    if (margin === null || total === null || Math.abs(margin) > total) return null;
-    const home = (total + margin) / 2, away = (total - margin) / 2;
-    return forecast.away + ' ' + away.toFixed(0) + ' · ' + forecast.home + ' ' + home.toFixed(0);
+  function displayScores(forecast, example) {
+    return example ? forecast.away + ' ' + example.away + ' · ' + forecast.home + ' ' + example.home : null;
   }
 
   function build(forecast, lines, ml) {
@@ -47,11 +45,14 @@
     const total = validTotal(forecast.projected_total) ?? (hs !== null && as !== null ? validTotal(hs + as) : null);
     const mlMargin = number(ml.game_margin_home?.candidate), mlTotal = validTotal(ml.game_total?.candidate);
     const spread = number(lines?.home_spread), line = validTotal(lines?.total);
+    const regularExample=score.choose({margin,total,spread,line});
+    const mlExample=score.choose({margin:mlMargin,total:mlTotal,spread,line});
     return {
+      regularExample, mlExample,
       regular:marketPicks(forecast,margin,total,spread,line,'Regular'),
       ml:marketPicks(forecast,mlMargin,mlTotal,spread,line,'ML'),
-      regularScore:displayScores(forecast,margin,total),
-      mlScore:displayScores(forecast,mlMargin,mlTotal),
+      regularScore:displayScores(forecast,regularExample),
+      mlScore:displayScores(forecast,mlExample),
       spread:spread === null ? 'Line unavailable' : 'DK: '+forecast.home+' '+signed(spread),
       line:line === null ? 'Line unavailable' : 'DK: '+postedTotal(line),
       active:Boolean(ml.game_margin_home?.active && ml.game_total?.active &&
@@ -71,13 +72,13 @@
     const quoteAt = Date.parse(lines?.captured_at_utc || ''), kick = Date.parse(forecast.kickoff_utc || '');
     const at = Number.isFinite(quoteAt) ? new Date(quoteAt).toLocaleString('en-US',{timeZone:'America/Chicago'}) + ' CT' : null;
     const older = at && Number.isFinite(kick) && kick - quoteAt > 2*3600000;
-    const notesText = data.active ? 'ML active for both markets.' : 'ML is a separate research comparison.';
+    const notesText = (data.active ? 'ML active for both markets.' : 'ML is a separate research comparison.') + ' Example scores are historical score combinations that fit the picks; they are not exact-score predictions.';
     return '<section class="fd-game-market fd-ml-game-card fd-matchup-picks" aria-label="NFL model picks">' +
       '<div class="fd-matchup-picks-heading"><small>FOURTHDOWN · MODEL COMPARISON</small><h3>Game picks</h3></div>' +
       '<table class="fd-matchup-picks-table"><thead><tr><th scope="col">Market</th>' +
       '<th scope="col" class="fd-matchup-picks-regular">Our model<small>Regular</small></th>' +
       '<th scope="col" class="fd-matchup-picks-ml">ML model<small>'+(data.active?'Active':'Research')+'</small></th></tr></thead>' +
-      '<tbody><tr class="fd-matchup-picks-scores"><th scope="row">Score</th><td><strong>' +
+      '<tbody><tr class="fd-matchup-picks-scores"><th scope="row">Example score</th><td><strong>' +
       escape(data.regularScore || 'Unavailable') + '</strong></td><td><strong>' + escape(data.mlScore || 'Unavailable') +
       '</strong></td></tr>' + rows + '</tbody></table><p class="fd-ml-note">'+notesText+
       (at?' · DK snapshot: '+escape(at):'')+(older?' · Older quote, not a closing line.':'')+'</p></section>';
