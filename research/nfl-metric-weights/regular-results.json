@@ -1,0 +1,385 @@
+{
+  "production_changed": false,
+  "v2_parity_games": 2304,
+  "configurations_per_market": 225,
+  "development_seasons": [
+    2019,
+    2020,
+    2021,
+    2022
+  ],
+  "untouched_holdout_seasons": [
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "notes": "Base EPA only. Does not reconstruct live QB/injury adjustments or selected game-card ML. Offense and defense scaling change the points per EPA independently. Seasons are evaluated in order with identical earlier-week inputs.",
+  "results": {
+    "margin": {
+      "selected": [
+        [
+          8.0,
+          4.0,
+          0.5
+        ],
+        [
+          1.4,
+          0.8
+        ]
+      ],
+      "development_current": {
+        "n": 863,
+        "mae": 10.546438,
+        "official_DraftKings_n_hit_push": [
+          0,
+          0,
+          0
+        ],
+        "winner_hits": 517,
+        "tied_finals": 2
+      },
+      "development_selected": {
+        "n": 863,
+        "mae": 10.41907,
+        "official_DraftKings_n_hit_push": [
+          0,
+          0,
+          0
+        ],
+        "winner_hits": 538,
+        "tied_finals": 2
+      },
+      "holdout": {
+        "current": {
+          "n": 818,
+          "mae": 10.218093,
+          "official_DraftKings_n_hit_push": [
+            30,
+            11,
+            0
+          ],
+          "winner_hits": 520,
+          "tied_finals": 2
+        },
+        "challenger": {
+          "n": 818,
+          "mae": 10.164172,
+          "official_DraftKings_n_hit_push": [
+            30,
+            15,
+            0
+          ],
+          "winner_hits": 526,
+          "tied_finals": 2
+        }
+      },
+      "paired_week_bootstrap": {
+        "MAE_delta_95_pct": [
+          -0.203462,
+          0.104145
+        ],
+        "winner_hit_rate_delta_95_pct": [
+          -0.018704,
+          0.033008
+        ],
+        "DK_hit_rate_delta_95_pct": [
+          0.083333,
+          0.166667
+        ],
+        "weekly_blocks": 56,
+        "DK_weekly_blocks": 4
+      },
+      "official_regular_overlay": {
+        "label": "counterfactual replay, not a previously published forecast",
+        "current": {
+          "n": 30,
+          "mae": 10.178667,
+          "official_DraftKings_n_hit_push": [
+            30,
+            11,
+            0
+          ],
+          "winner_hits": 20,
+          "tied_finals": 0
+        },
+        "challenger": {
+          "n": 30,
+          "mae": 9.466973,
+          "official_DraftKings_n_hit_push": [
+            30,
+            15,
+            0
+          ],
+          "winner_hits": 19,
+          "tied_finals": 0
+        }
+      },
+      "holdout_by_season": {
+        "2023": {
+          "current": {
+            "n": 224,
+            "mae": 10.602675,
+            "official_DraftKings_n_hit_push": [
+              0,
+              0,
+              0
+            ],
+            "winner_hits": 133,
+            "tied_finals": 0
+          },
+          "challenger": {
+            "n": 224,
+            "mae": 10.560727,
+            "official_DraftKings_n_hit_push": [
+              0,
+              0,
+              0
+            ],
+            "winner_hits": 134,
+            "tied_finals": 0
+          }
+        },
+        "2024": {
+          "current": {
+            "n": 224,
+            "mae": 10.052659,
+            "official_DraftKings_n_hit_push": [
+              0,
+              0,
+              0
+            ],
+            "winner_hits": 147,
+            "tied_finals": 0
+          },
+          "challenger": {
+            "n": 224,
+            "mae": 9.90052,
+            "official_DraftKings_n_hit_push": [
+              0,
+              0,
+              0
+            ],
+            "winner_hits": 157,
+            "tied_finals": 0
+          }
+        },
+        "2025": {
+          "current": {
+            "n": 224,
+            "mae": 10.336514,
+            "official_DraftKings_n_hit_push": [
+              0,
+              0,
+              0
+            ],
+            "winner_hits": 146,
+            "tied_finals": 1
+          },
+          "challenger": {
+            "n": 224,
+            "mae": 10.450355,
+            "official_DraftKings_n_hit_push": [
+              0,
+              0,
+              0
+            ],
+            "winner_hits": 140,
+            "tied_finals": 1
+          }
+        },
+        "2026": {
+          "current": {
+            "n": 146,
+            "mae": 9.700179,
+            "official_DraftKings_n_hit_push": [
+              30,
+              11,
+              0
+            ],
+            "winner_hits": 94,
+            "tied_finals": 1
+          },
+          "challenger": {
+            "n": 146,
+            "mae": 9.521188,
+            "official_DraftKings_n_hit_push": [
+              30,
+              15,
+              0
+            ],
+            "winner_hits": 95,
+            "tied_finals": 1
+          }
+        }
+      }
+    },
+    "total": {
+      "selected": [
+        [
+          4.0,
+          6.0,
+          0.5
+        ],
+        [
+          1.2,
+          0.6
+        ]
+      ],
+      "development_current": {
+        "n": 863,
+        "mae": 11.116201,
+        "official_DraftKings_n_hit_push": [
+          0,
+          0,
+          0
+        ]
+      },
+      "development_selected": {
+        "n": 863,
+        "mae": 10.993617,
+        "official_DraftKings_n_hit_push": [
+          0,
+          0,
+          0
+        ]
+      },
+      "holdout": {
+        "current": {
+          "n": 818,
+          "mae": 10.470289,
+          "official_DraftKings_n_hit_push": [
+            30,
+            10,
+            0
+          ]
+        },
+        "challenger": {
+          "n": 818,
+          "mae": 10.439654,
+          "official_DraftKings_n_hit_push": [
+            30,
+            12,
+            0
+          ]
+        }
+      },
+      "paired_week_bootstrap": {
+        "MAE_delta_95_pct": [
+          -0.116852,
+          0.054227
+        ],
+        "winner_hit_rate_delta_95_pct": null,
+        "DK_hit_rate_delta_95_pct": [
+          0.0,
+          0.088235
+        ],
+        "weekly_blocks": 56,
+        "DK_weekly_blocks": 4
+      },
+      "official_regular_overlay": {
+        "label": "counterfactual replay, not a previously published forecast",
+        "current": {
+          "n": 30,
+          "mae": 13.709,
+          "official_DraftKings_n_hit_push": [
+            30,
+            10,
+            0
+          ]
+        },
+        "challenger": {
+          "n": 30,
+          "mae": 13.797302,
+          "official_DraftKings_n_hit_push": [
+            30,
+            12,
+            0
+          ]
+        }
+      },
+      "holdout_by_season": {
+        "2023": {
+          "current": {
+            "n": 224,
+            "mae": 10.753086,
+            "official_DraftKings_n_hit_push": [
+              0,
+              0,
+              0
+            ]
+          },
+          "challenger": {
+            "n": 224,
+            "mae": 10.595375,
+            "official_DraftKings_n_hit_push": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "2024": {
+          "current": {
+            "n": 224,
+            "mae": 10.00405,
+            "official_DraftKings_n_hit_push": [
+              0,
+              0,
+              0
+            ]
+          },
+          "challenger": {
+            "n": 224,
+            "mae": 9.926064,
+            "official_DraftKings_n_hit_push": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "2025": {
+          "current": {
+            "n": 224,
+            "mae": 10.261841,
+            "official_DraftKings_n_hit_push": [
+              0,
+              0,
+              0
+            ]
+          },
+          "challenger": {
+            "n": 224,
+            "mae": 10.311641,
+            "official_DraftKings_n_hit_push": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "2026": {
+          "current": {
+            "n": 146,
+            "mae": 11.071547,
+            "official_DraftKings_n_hit_push": [
+              30,
+              10,
+              0
+            ]
+          },
+          "challenger": {
+            "n": 146,
+            "mae": 11.185114,
+            "official_DraftKings_n_hit_push": [
+              30,
+              12,
+              0
+            ]
+          }
+        }
+      }
+    }
+  }
+}
