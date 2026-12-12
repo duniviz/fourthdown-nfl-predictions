@@ -5,6 +5,9 @@
 .college-matchup>summary::after{content:"";width:8px;height:8px;flex-shrink:0;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 4px 4px 0}
 .college-matchup[open]>summary::after{transform:rotate(225deg);margin:4px 4px 0 0}
 .college-matchup>summary:focus-visible{outline:2px solid var(--lime);outline-offset:-3px;border-radius:12px}
+.college-matchup-label{display:flex;align-items:center;gap:8px;min-width:0}
+.college-matchup-logos{display:flex;gap:4px;flex:none}
+.college-team-logo{display:block;width:24px;height:24px;object-fit:contain}
 .college-matchup-heading{min-width:0}
 .college-matchup-heading strong,.college-matchup-heading small{display:block;overflow-wrap:anywhere}
 .college-matchup-heading small{color:var(--muted);font-size:.8rem}
