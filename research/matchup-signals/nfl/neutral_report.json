@@ -1,0 +1,548 @@
+{
+  "status": "research_only",
+  "production_changed": false,
+  "as_of": "2026-12-12",
+  "candidate": "Recent neutral early-down offense and defense EPA/play, and offensive pass rate (quarters 1\u20133, downs 1\u20132, within seven points at snap; three to five earlier completed team games and at least 50 eligible plays per side).",
+  "baseline": "Score-only features equivalent to deployed Ridge score feature fields (reordered), and independent existing all-situation EPA/success/pass-rate research baseline. Compare fixed Ridge on same matched games; no production state changed.",
+  "draftkings": "Only official exact DraftKings locks with matching teams, kickoff and per-market timestamps; hit/miss/push; not profit or frozen model comparison.",
+  "input_sha256": {
+    "nflverse_games": "b9cbf1e325cae2251893f5a616133d83feb50ebd01c708d1db6b3100dc81bdaf",
+    "matched_existing_features": "a3ad23338e04cadeb9dceb159f29dfb5209841c88ffaca30d2caa7d7c01f7ee7",
+    "official_dk_locks": "7c3a719eb632f3c5065611747b90464d5c4bd03d87f90a86c50a34a27c32e7b8"
+  },
+  "coverage": {
+    "2016": {
+      "finals": 256,
+      "qualified_neutral_plays": 12546,
+      "paired_games": 204
+    },
+    "2017": {
+      "finals": 256,
+      "qualified_neutral_plays": 13074,
+      "paired_games": 203
+    },
+    "2018": {
+      "finals": 256,
+      "qualified_neutral_plays": 12207,
+      "paired_games": 193
+    },
+    "2019": {
+      "finals": 256,
+      "qualified_neutral_plays": 12381,
+      "paired_games": 193
+    },
+    "2020": {
+      "finals": 256,
+      "qualified_neutral_plays": 12532,
+      "paired_games": 205
+    },
+    "2021": {
+      "finals": 272,
+      "qualified_neutral_plays": 13250,
+      "paired_games": 215
+    },
+    "2022": {
+      "finals": 271,
+      "qualified_neutral_plays": 13936,
+      "paired_games": 216
+    },
+    "2023": {
+      "finals": 272,
+      "qualified_neutral_plays": 13602,
+      "paired_games": 218
+    },
+    "2024": {
+      "finals": 272,
+      "qualified_neutral_plays": 13420,
+      "paired_games": 213
+    },
+    "2025": {
+      "finals": 272,
+      "qualified_neutral_plays": 13009,
+      "paired_games": 217
+    },
+    "2026": {
+      "finals": 194,
+      "qualified_neutral_plays": 9569,
+      "paired_games": 143
+    }
+  },
+  "results": {
+    "score": {
+      "margin": {
+        "pooled": {
+          "n": 1007,
+          "baseline_mae": 10.01538,
+          "candidate_mae": 9.97845,
+          "mae_delta": -0.03693,
+          "baseline_rmse": 12.89724,
+          "candidate_rmse": 12.87791,
+          "weekly_cluster_bootstrap_mae_delta_95": [
+            -0.10535,
+            0.03437
+          ],
+          "winners": [
+            [
+              633,
+              372,
+              2
+            ],
+            [
+              633,
+              372,
+              2
+            ]
+          ],
+          "official_DraftKings": {
+            "n": 30,
+            "baseline": [
+              11,
+              19,
+              0
+            ],
+            "candidate": [
+              11,
+              19,
+              0
+            ]
+          }
+        },
+        "by_season": {
+          "2022": {
+            "n": 216,
+            "baseline_mae": 9.08304,
+            "candidate_mae": 8.94975,
+            "mae_delta": -0.13329,
+            "baseline_rmse": 11.91886,
+            "candidate_rmse": 11.7518,
+            "winners": [
+              [
+                133,
+                82,
+                1
+              ],
+              [
+                133,
+                82,
+                1
+              ]
+            ]
+          },
+          "2023": {
+            "n": 218,
+            "baseline_mae": 10.41509,
+            "candidate_mae": 10.44891,
+            "mae_delta": 0.03382,
+            "baseline_rmse": 13.46333,
+            "candidate_rmse": 13.51704,
+            "winners": [
+              [
+                134,
+                84,
+                0
+              ],
+              [
+                133,
+                85,
+                0
+              ]
+            ]
+          },
+          "2024": {
+            "n": 213,
+            "baseline_mae": 10.18506,
+            "candidate_mae": 10.17391,
+            "mae_delta": -0.01115,
+            "baseline_rmse": 13.19652,
+            "candidate_rmse": 13.23744,
+            "winners": [
+              [
+                141,
+                72,
+                0
+              ],
+              [
+                141,
+                72,
+                0
+              ]
+            ]
+          },
+          "2025": {
+            "n": 217,
+            "baseline_mae": 10.41178,
+            "candidate_mae": 10.4601,
+            "mae_delta": 0.04832,
+            "baseline_rmse": 13.0783,
+            "candidate_rmse": 13.14772,
+            "winners": [
+              [
+                137,
+                80,
+                0
+              ],
+              [
+                133,
+                84,
+                0
+              ]
+            ]
+          },
+          "2026": {
+            "n": 143,
+            "baseline_mae": 9.96005,
+            "candidate_mae": 9.79305,
+            "mae_delta": -0.16699,
+            "baseline_rmse": 12.70803,
+            "candidate_rmse": 12.54496,
+            "winners": [
+              [
+                88,
+                54,
+                1
+              ],
+              [
+                93,
+                49,
+                1
+              ]
+            ],
+            "official_DraftKings": {
+              "n": 30,
+              "baseline": [
+                11,
+                19,
+                0
+              ],
+              "candidate": [
+                11,
+                19,
+                0
+              ]
+            }
+          }
+        }
+      },
+      "total": {
+        "pooled": {
+          "n": 1007,
+          "baseline_mae": 10.71653,
+          "candidate_mae": 10.68902,
+          "mae_delta": -0.02751,
+          "baseline_rmse": 13.56052,
+          "candidate_rmse": 13.56451,
+          "weekly_cluster_bootstrap_mae_delta_95": [
+            -0.08616,
+            0.03308
+          ],
+          "official_DraftKings": {
+            "n": 30,
+            "baseline": [
+              13,
+              17,
+              0
+            ],
+            "candidate": [
+              13,
+              17,
+              0
+            ]
+          }
+        },
+        "by_season": {
+          "2022": {
+            "n": 216,
+            "baseline_mae": 10.98153,
+            "candidate_mae": 10.88387,
+            "mae_delta": -0.09765,
+            "baseline_rmse": 13.74136,
+            "candidate_rmse": 13.6774
+          },
+          "2023": {
+            "n": 218,
+            "baseline_mae": 10.94699,
+            "candidate_mae": 10.89692,
+            "mae_delta": -0.05007,
+            "baseline_rmse": 13.62574,
+            "candidate_rmse": 13.55153
+          },
+          "2024": {
+            "n": 213,
+            "baseline_mae": 10.14186,
+            "candidate_mae": 10.17752,
+            "mae_delta": 0.03566,
+            "baseline_rmse": 13.30059,
+            "candidate_rmse": 13.41698
+          },
+          "2025": {
+            "n": 217,
+            "baseline_mae": 10.47091,
+            "candidate_mae": 10.44523,
+            "mae_delta": -0.02568,
+            "baseline_rmse": 13.29669,
+            "candidate_rmse": 13.33024
+          },
+          "2026": {
+            "n": 143,
+            "baseline_mae": 11.19363,
+            "candidate_mae": 11.20958,
+            "mae_delta": 0.01595,
+            "baseline_rmse": 13.95988,
+            "candidate_rmse": 13.97773,
+            "official_DraftKings": {
+              "n": 30,
+              "baseline": [
+                13,
+                17,
+                0
+              ],
+              "candidate": [
+                13,
+                17,
+                0
+              ]
+            }
+          }
+        }
+      }
+    },
+    "extended": {
+      "margin": {
+        "pooled": {
+          "n": 1007,
+          "baseline_mae": 9.92644,
+          "candidate_mae": 9.9339,
+          "mae_delta": 0.00747,
+          "baseline_rmse": 12.81066,
+          "candidate_rmse": 12.81212,
+          "weekly_cluster_bootstrap_mae_delta_95": [
+            -0.03008,
+            0.04707
+          ],
+          "winners": [
+            [
+              648,
+              357,
+              2
+            ],
+            [
+              641,
+              364,
+              2
+            ]
+          ],
+          "official_DraftKings": {
+            "n": 30,
+            "baseline": [
+              12,
+              18,
+              0
+            ],
+            "candidate": [
+              11,
+              19,
+              0
+            ]
+          }
+        },
+        "by_season": {
+          "2022": {
+            "n": 216,
+            "baseline_mae": 8.95393,
+            "candidate_mae": 8.97111,
+            "mae_delta": 0.01718,
+            "baseline_rmse": 11.67321,
+            "candidate_rmse": 11.63395,
+            "winners": [
+              [
+                147,
+                68,
+                1
+              ],
+              [
+                140,
+                75,
+                1
+              ]
+            ]
+          },
+          "2023": {
+            "n": 218,
+            "baseline_mae": 10.49806,
+            "candidate_mae": 10.49905,
+            "mae_delta": 0.00099,
+            "baseline_rmse": 13.54405,
+            "candidate_rmse": 13.57673,
+            "winners": [
+              [
+                128,
+                90,
+                0
+              ],
+              [
+                128,
+                90,
+                0
+              ]
+            ]
+          },
+          "2024": {
+            "n": 213,
+            "baseline_mae": 10.05846,
+            "candidate_mae": 10.06476,
+            "mae_delta": 0.00629,
+            "baseline_rmse": 13.17777,
+            "candidate_rmse": 13.18165,
+            "winners": [
+              [
+                144,
+                69,
+                0
+              ],
+              [
+                146,
+                67,
+                0
+              ]
+            ]
+          },
+          "2025": {
+            "n": 217,
+            "baseline_mae": 10.26981,
+            "candidate_mae": 10.27053,
+            "mae_delta": 0.00071,
+            "baseline_rmse": 12.95586,
+            "candidate_rmse": 12.95458,
+            "winners": [
+              [
+                139,
+                78,
+                0
+              ],
+              [
+                138,
+                79,
+                0
+              ]
+            ]
+          },
+          "2026": {
+            "n": 143,
+            "baseline_mae": 9.80624,
+            "candidate_mae": 9.82091,
+            "mae_delta": 0.01467,
+            "baseline_rmse": 12.52301,
+            "candidate_rmse": 12.53063,
+            "winners": [
+              [
+                90,
+                52,
+                1
+              ],
+              [
+                89,
+                53,
+                1
+              ]
+            ],
+            "official_DraftKings": {
+              "n": 30,
+              "baseline": [
+                12,
+                18,
+                0
+              ],
+              "candidate": [
+                11,
+                19,
+                0
+              ]
+            }
+          }
+        }
+      },
+      "total": {
+        "pooled": {
+          "n": 1007,
+          "baseline_mae": 10.71654,
+          "candidate_mae": 10.71578,
+          "mae_delta": -0.00076,
+          "baseline_rmse": 13.61363,
+          "candidate_rmse": 13.62564,
+          "weekly_cluster_bootstrap_mae_delta_95": [
+            -0.03175,
+            0.03152
+          ],
+          "official_DraftKings": {
+            "n": 30,
+            "baseline": [
+              12,
+              18,
+              0
+            ],
+            "candidate": [
+              12,
+              18,
+              0
+            ]
+          }
+        },
+        "by_season": {
+          "2022": {
+            "n": 216,
+            "baseline_mae": 11.01341,
+            "candidate_mae": 10.95214,
+            "mae_delta": -0.06127,
+            "baseline_rmse": 13.81446,
+            "candidate_rmse": 13.77562
+          },
+          "2023": {
+            "n": 218,
+            "baseline_mae": 10.75942,
+            "candidate_mae": 10.84569,
+            "mae_delta": 0.08627,
+            "baseline_rmse": 13.51422,
+            "candidate_rmse": 13.58712
+          },
+          "2024": {
+            "n": 213,
+            "baseline_mae": 10.31915,
+            "candidate_mae": 10.30205,
+            "mae_delta": -0.0171,
+            "baseline_rmse": 13.56175,
+            "candidate_rmse": 13.55364
+          },
+          "2025": {
+            "n": 217,
+            "baseline_mae": 10.4154,
+            "candidate_mae": 10.40339,
+            "mae_delta": -0.012,
+            "baseline_rmse": 13.28855,
+            "candidate_rmse": 13.30608
+          },
+          "2026": {
+            "n": 143,
+            "baseline_mae": 11.25166,
+            "candidate_mae": 11.251,
+            "mae_delta": -0.00066,
+            "baseline_rmse": 14.0176,
+            "candidate_rmse": 14.03653,
+            "official_DraftKings": {
+              "n": 30,
+              "baseline": [
+                12,
+                18,
+                0
+              ],
+              "candidate": [
+                12,
+                18,
+                0
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}
