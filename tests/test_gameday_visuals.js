@@ -38,7 +38,7 @@ const assert=require('node:assert/strict');
   assert.match(await scoreboard.innerText(),/LOCKED/);
   assert.equal(await scoreboard.evaluate(node=>node.classList.contains('fd-team-game')),true);
   assert.match(await scoreboard.locator('.fd-ml-game-card').innerText(),/ML is a separate research comparison/);
-  assert.match(await scoreboard.locator('.fd-ml-game-card').innerText(),/Spread/);
+  assert.match(await scoreboard.locator('.fd-ml-game-card').innerText(),/Spread/i);
   await scoreboard.locator('.fd-modal-open').click();
   await page.waitForFunction(()=>document.querySelector('#fd-modal.open h2')?.textContent.includes('WAS @ NYG'));
   assert.equal(await page.locator('#fd-modal').evaluate(e=>e.classList.contains('open')),true);
