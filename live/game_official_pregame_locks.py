@@ -130,6 +130,8 @@ def freeze(live, observations, old, now, card_batches=()):
         row.update(kickoff_utc=kickoff.isoformat(),forecast_at_utc=stamp.isoformat(),dk_total=None,dk_home_spread=None,dk_at_utc=None)
         if isinstance(g.get("game_ml_shadow"),dict):
             row["game_ml_shadow"]=g["game_ml_shadow"]
+        if isinstance(g.get("regular_margin_weighting"),dict):
+            row["regular_margin_weighting"]=g["regular_margin_weighting"]
         cards=published_game_cards(g,stamp,now,kickoff,card_batches)
         if cards:
             row["game_ml_card_evidence"]=cards

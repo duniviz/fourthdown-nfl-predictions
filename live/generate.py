@@ -124,6 +124,13 @@ VERIFIED_KICKOFF_OVERRIDES = {
     "2026_11_PIT_PHI": "2026-11-22T13:00:00",
 }
 
+def epa_rating(history, week, half_life):
+    weights=[2**(-(week-w-1)/half_life) for w,_,_ in history]
+    den=4.0+sum(weights)
+    return (sum(weight*off for weight,(_,off,_) in zip(weights,history))/den,
+            sum(weight*de for weight,(_,_,de) in zip(weights,history))/den,len(history))
+
+
 def forecast(schedules, team_games, now=None, injury_reports=None, player_weekly=None, team_metric_rows=None, qb_starters=None, kickoff_overrides=None):
     now=now or datetime.now(timezone.utc)
     if now.tzinfo is None: raise ValueError("now must be timezone-aware")
@@ -165,32 +172,23 @@ def forecast(schedules, team_games, now=None, injury_reports=None, player_weekly
     complete={(int(g["week"]),g["home_team"],g["away_team"]) for g in games
               if int(g["week"])<target_week and number(g.get("home_score")) is not None
               and number(g.get("away_score")) is not None}
-    histories=defaultdict(list)
-    for week in sorted(prior):
-        valid_teams={t for w,h,a in complete if w==week for t in (h,a)}
-        records=[r for r in prior[week] if r[0] in valid_teams]
-        if not records: continue
-        def rating(team):
-            hist=histories[team]
-            weights=[2**(-(week-w-1)/4.0) for w,_,_ in hist]
-            den=4.0+sum(weights)
-            return (sum(weight*off for weight,(_,off,_) in zip(weights,hist))/den,
-                    sum(weight*de for weight,(_,_,de) in zip(weights,hist))/den)
-        current={t:rating(t) for t,_,_ in records}
-        # opponent pairing only for the relevant week's completed matchups
-        records_by_team={t:(off,de) for t,off,de in records}
-        for w,home,away in complete:
-            if w!=week or home not in records_by_team or away not in records_by_team: continue
-            ho,hd=current[home];ao,ad=current[away]
-            he,hed=records_by_team[home];ae,aed=records_by_team[away]
-            histories[home].append((week,he-.5*ad,hed-.5*ao))
-            histories[away].append((week,ae-.5*hd,aed-.5*ho))
+    def build_histories(half_life):
+        histories=defaultdict(list)
+        for week in sorted(prior):
+            valid_teams={t for w,h,a in complete if w==week for t in (h,a)}
+            records={t:(off,de) for t,off,de in prior[week] if t in valid_teams}
+            current={t:epa_rating(histories[t],week,half_life) for t in records}
+            for w,home,away in complete:
+                if w!=week or home not in records or away not in records: continue
+                ho,hd,_=current[home];ao,ad,_=current[away]
+                he,hed=records[home];ae,aed=records[away]
+                histories[home].append((week,he-.5*ad,hed-.5*ao))
+                histories[away].append((week,ae-.5*hd,aed-.5*ho))
+        return histories
+    histories=build_histories(4.0)
+    margin_histories=build_histories(8.0)
     def rating(team):
-        hist=histories[team]
-        weights=[2**(-(target_week-w-1)/4.0) for w,_,_ in hist]
-        den=4.0+sum(weights)
-        return (sum(weight*off for weight,(_,off,_) in zip(weights,hist))/den,
-                sum(weight*de for weight,(_,_,de) in zip(weights,hist))/den,len(hist))
+        return epa_rating(histories[team],target_week,4.0)
     # Transparent, pregame-only team form; completed prior weeks only.
     form=defaultdict(list)
     for g in games:
@@ -243,6 +241,10 @@ def forecast(schedules, team_games, now=None, injury_reports=None, player_weekly
         if min(hn,an)<3: continue
         home_epa=ho+ad;away_epa=ao+hd
         margin=1.5+45*(home_epa-away_epa)
+        h8o,h8d,_=epa_rating(margin_histories[g["home_team"]],target_week,8.0)
+        a8o,a8d,_=epa_rating(margin_histories[g["away_team"]],target_week,8.0)
+        new_epa_margin=1.5+45*(1.4*(h8o-a8o)+.8*(a8d-h8d))
+        regular_epa_delta=new_epa_margin-margin
         total=max(1.0,44+45*(home_epa+away_epa))
         home_points=max(0,(total+margin)/2)
         away_points=max(0,(total-margin)/2)
@@ -269,6 +271,7 @@ def forecast(schedules, team_games, now=None, injury_reports=None, player_weekly
             "projected_away_score":round(away_points,1),
             "projected_margin_home":round(margin,2),"projected_total":round(total,2),
             "predicted_winner":g["home_team"] if margin>0 else g["away_team"],
+            "_regular_epa_margin_delta":round(regular_epa_delta,8),
             "injury_adjustments":adjustments,
             "qb_starter_adjustments":qb_adjustments,
             "analysis":{"home":{"team":g["home_team"],"games_used":hn,"offense_epa_rating":round(ho,4),"defense_epa_rating":round(hd,4),"offense_rank":offense_rank.get(g["home_team"]),"defense_rank":defense_rank.get(g["home_team"]),"ranked_teams":len(eligible),"recent_form":team_form(g["home_team"])},
