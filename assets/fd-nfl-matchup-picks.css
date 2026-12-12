@@ -1,9 +1,9 @@
 /* Larger, aligned picks on both phone and desktop. */
-.fd-matchup-picks { margin: 12px 0; padding: clamp(12px,3vw,22px); border-radius: 16px; }
+.fd-matchup-picks.fd-ml-game-card { margin: 12px 0; padding: clamp(12px,3vw,22px); border-radius: 16px; }
 .fd-matchup-picks-heading { margin: 2px 0 12px; }
 .fd-matchup-picks-heading small { color: #9cebd8; display: block; font-weight: 800; font-size: 10px; letter-spacing: .08em; }
 .fd-matchup-picks-heading h3 { color: #f1f8fb; margin: 4px 0 0; font-size: clamp(21px,5vw,28px); line-height: 1.15; }
-.fd-matchup-picks-table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.fd-matchup-picks-table { width: 100%; min-width: 0; max-width: 100%; table-layout: fixed; border-collapse: collapse; }
 .fd-matchup-picks-table th, .fd-matchup-picks-table td { text-align: left; vertical-align: middle; padding: 10px 7px; border-bottom: 1px solid #365164; line-height: 1.18; overflow-wrap: anywhere; }
 .fd-matchup-picks-table th:first-child { width: 25%; padding-left: 0; }
 .fd-matchup-picks-table th:last-child, .fd-matchup-picks-table td:last-child { padding-right: 0; }
