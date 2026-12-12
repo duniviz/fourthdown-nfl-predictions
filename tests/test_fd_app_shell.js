@@ -24,7 +24,8 @@ assert.match(css, /\.fd-mobile-prop-card:before/);
 for (const page of ["index.html", "bets.html", "lab/nfl-history.html", "lab/nfl-detail.html"]) {
   const html = fs.readFileSync(page, "utf8");
   assert.match(html, /fd-premium-app\.css/);
-  assert.match(html, /fd-app-shell\.js/);
+  if (page.startsWith("lab/")) assert.match(html, /fd-app-shell\.js/);
+  else assert.match(html, /<nav class="fd-public-sports"/);
 }
 console.log("Premium shell navigation and responsive hooks passed.");
 
