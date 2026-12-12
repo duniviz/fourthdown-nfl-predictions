@@ -7,9 +7,11 @@ const lock = {game_id:'2026_11_ARI_KC', away:'ARI', home:'KC', kickoff_utc:'2026
   projected_away_score:16, projected_home_score:28.8,
   game_ml_shadow:{markets:{game_total:{candidate:43.91},game_margin_home:{candidate:10.23}}}};
 const html = view.render(game, [lock]);
-assert.match(html, /ARI 16\.0 · KC 28\.8/);
-assert.match(html, /ARI 16\.8 · KC 27\.1/);
+assert.match(html, /ARI 16 · KC 29/);
+assert.match(html, /ARI 17 · KC 27/);
 assert.match(html, /SAVED RESEARCH ESTIMATE/);
+assert.match(html, /Projected total 44\.8/);
+assert.match(html, /Projected total 43\.9/);
 assert.match(html, /<small>KC<\/small>34/);
 assert.match(view.render(game, []), /No verified pregame forecast/);
 assert.match(view.render(game, [{...lock,captured_at_utc:'2026-11-22T18:00:00Z'}]), /No verified pregame forecast/);

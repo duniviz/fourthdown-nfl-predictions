@@ -69,7 +69,7 @@
    if(!paired)return '<div class="fd-v5-score-graphic fd-v5-muted">'+esc(missingSimulationMessage(game))+'</div>';
    const p=paired.projection,away=n(p.projected_away_score),home=n(p.projected_home_score);
    const projected=away!==null&&home!==null?
-      '<div class="fd-v5-forecast"><span>'+esc(canon(game.away.abbr))+'<b>'+away.toFixed(1)+'</b></span><i>PROJECTED</i><span>'+esc(canon(game.home.abbr))+'<b>'+home.toFixed(1)+'</b></span></div>':"";
+      '<div class="fd-v5-forecast"><span>'+esc(canon(game.away.abbr))+'<b>'+away.toFixed(0)+'</b></span><i>PROJECTED</i><span>'+esc(canon(game.home.abbr))+'<b>'+home.toFixed(0)+'</b></span></div>':"";
    const winner=paired.homePct>=paired.awayPct?canon(game.home.abbr):canon(game.away.abbr);
    const winPct=Math.max(paired.homePct,paired.awayPct);
    const bar='<div class="fd-v5-split" role="img" aria-label="'+esc(canon(game.away.abbr))+' '+paired.awayPct.toFixed(1)+' percent and '+esc(canon(game.home.abbr))+' '+paired.homePct.toFixed(1)+' percent simulated win rate"><i style="width:'+clamp(paired.awayPct)+'%"></i><i style="width:'+clamp(paired.homePct)+'%"></i></div>';

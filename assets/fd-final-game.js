@@ -7,6 +7,7 @@
   const canon = v => ({JAX:'JAC', LAR:'LA', WSH:'WAS'}[String(v || '').toUpperCase()] || String(v || '').toUpperCase());
   const escape = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const value = v => finite(v) ? Number(v).toFixed(1) : '—';
+  const scoreValue = v => finite(v) ? Number(v).toFixed(0) : '—';
   const signed = v => Number(v) > 0 ? '+' + value(v) : value(v);
 
   function validQuote(lock, field, observedField) {
@@ -68,7 +69,7 @@
     const outcome = selection => selection ? escape(selection.pick) + (selection.result ? ' · ' + selection.result : '') : 'Unavailable';
     const row = (name, tag, a, h, margin, total) => {
       const selection = ats(game, lock, margin);
-      return '<div class="fd-final-forecast-row"><div><strong>' + name + '</strong><small>' + tag + '</small></div><b>' + away + ' ' + value(a) + ' · ' + home + ' ' + value(h) + '</b><span>Projected total ' + value(total) + '</span><span class="fd-final-ats">ATS: <strong>' + outcome(selection) + '</strong></span><span class="fd-final-ats">O/U: <strong>' + outcome(totalPick(game, lock, total)) + '</strong></span></div>';
+      return '<div class="fd-final-forecast-row"><div><strong>' + name + '</strong><small>' + tag + '</small></div><b>' + away + ' ' + scoreValue(a) + ' · ' + home + ' ' + scoreValue(h) + '</b><span>Projected total ' + value(total) + '</span><span class="fd-final-ats">ATS: <strong>' + outcome(selection) + '</strong></span><span class="fd-final-ats">O/U: <strong>' + outcome(totalPick(game, lock, total)) + '</strong></span></div>';
     };
     let predictions = '<p class="fd-modal-muted">No verified pregame forecast was saved for this matchup.</p>';
     if (lock) {
