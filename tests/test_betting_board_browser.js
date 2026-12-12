@@ -53,7 +53,7 @@ const assert = require('node:assert/strict');
     });
     await page.waitForFunction(() => document.querySelector('#fd-desk-games') && document.querySelector('#fd-desk-edges'));
     const nav = page.locator('header .fd-public-sports');
-    assert.deepEqual(await nav.locator('a').allTextContents(),['NFL','NCAAF','NCAAM','Props']);
+    assert.deepEqual(await nav.locator('a').allTextContents(),['NFL','NCAAF','NCAAM','NFL Props']);
     assert.equal(await nav.isVisible(),true);
     assert.equal(await page.locator('header #fd-view-choice,header #fd-freshness-badge,.fd2-bottom').count(),0);
     assert.equal(await page.locator('main #fd-view-choice').isVisible(),true);
@@ -69,7 +69,7 @@ const assert = require('node:assert/strict');
     assert.equal(await page.locator('#scoreboard').isHidden(), true, 'The full game list stays collapsed until requested');
     await page.goto('http://127.0.0.1:8123/bets.html', {waitUntil: 'domcontentloaded'});
     await page.waitForSelector('#bet-cards');
-    assert.deepEqual(await page.locator('header .fd-public-sports a').allTextContents(),['NFL','NCAAF','NCAAM','Props']);
+    assert.deepEqual(await page.locator('header .fd-public-sports a').allTextContents(),['NFL','NCAAF','NCAAM','NFL Props']);
     if (await page.locator('#bet-cards .fd-bet-ml-projection').count()) {
       assert.match(await page.locator('#bet-cards .fd-bet-ml-projection').first().innerText(), /ML projection, research/);
     }

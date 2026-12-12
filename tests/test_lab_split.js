@@ -18,7 +18,7 @@ for(const file of publicPages){
   assert.doesNotMatch(html,/href=(?:"|')(?:(?:\.\/)?lab\/|model-lab\.html|pipeline-health\.html|history\.html|results\.html)/,file);
   const menu=html.match(/<nav class="fd-public-sports"[^>]*>(.*?)<\/nav>/s)?.[1]??"";
   const labels=[...menu.matchAll(/<a\b[^>]*>(.*?)<\/a>/g)].map(x=>x[1]);
-  assert.deepEqual(labels,["NFL","NCAAF","NCAAM","Props"],file+" sport menu");
+  assert.deepEqual(labels,["NFL","NCAAF","NCAAM","NFL Props"],file+" sport menu");
   assert.equal((menu.match(/aria-current=/g)??[]).length,1,file+" active destination");
   assert.doesNotMatch(html,/>How to read picks<\/a>/,file+" duplicate help shortcut");
 }
