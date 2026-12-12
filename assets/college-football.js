@@ -21,16 +21,48 @@
       fmt(l.total)
     ];
   };
-  function projectedScore(label, away, awayPoints, home, homePoints, model) {
+  let scorelineSelector=null;
+  function exampleScore(g, model) {
+    const projected=g[model], pick=g.picks?.[model], shown=visibleLines(g);
+    if(!scorelineSelector||!Number.isFinite(projected?.home_margin)||!Number.isFinite(projected?.total))return null;
+    const margin=projected.home_margin,total=projected.total;
+    const pickedWinner=margin>0?"home":margin<0?"away":null;
+    if(!pickedWinner||pick?.winner!==pickedWinner)return null;
+    // Only use the same, verified quote visible on the card. An ESPN-only
+    // display should not be mistaken for an example matched to verified lines.
+    const seen=Date.parse(shown.observed_at);
+    if(shown.display_only||shown.source!=="DraftKings via ParlayAPI"||
+       typeof shown.event_id!=="string"||!shown.event_id.trim()||!(seen<Date.parse(g.kickoff)))return null;
+    const fresh=field=>{
+      const age=seen-Date.parse(shown[field+"_updated_at"]);
+      return age>=0&&age<=2*60*60*1000;
+    };
+    const spread=Number.isFinite(shown.home_spread)?shown.home_spread:null;
+    const line=Number.isFinite(shown.total)&&shown.total>0?shown.total:null;
+    if((spread!==null&&!fresh("home_spread"))||(line!==null&&!fresh("total"))||
+       (spread===null&&line===null&&!fresh("moneyline")))return null;
+    if(spread!==null&&pick.spread!==(margin+spread>0?"home":margin+spread<0?"away":null))return null;
+    if(line!==null&&pick.total!==(total>line?"over":total<line?"under":null))return null;
+    return scorelineSelector.choose({margin,total,spread,line});
+  }
+  function projectedScore(label, g, model) {
+    const {away,home}=g,{away_points:awayPoints,home_points:homePoints}=g[model];
     const tile=mk("div"); tile.className="cf-projection cf-projection-"+model;
     const title=mk("span",label); title.className="cf-projection-label";
+    const example=exampleScore(g,model);
+    const subtitle=mk("span",example?"Example score":"Projected average");subtitle.className="cf-score-view";
     const teams=mk("div"); teams.className="cf-projection-teams";
-    for(const [team,points] of [[away,awayPoints],[home,homePoints]]){
+    for(const [team,points] of [[away,example?.away??awayPoints],[home,example?.home??homePoints]]){
       const row=mk("div"); row.className="cf-projection-team";
       row.append(mk("span",team),mk("strong",fmt(points)));
       teams.append(row);
     }
-    tile.append(title,teams);
+    tile.append(title,subtitle,teams);
+    if(example){
+      const {home_margin:margin,total}=g[model];
+      const note=mk("p","Model: "+(margin>0?home:away)+" by "+fmt(Math.abs(margin))+" · total "+fmt(total));
+      note.className="cf-score-example";tile.append(note);
+    }
     return tile;
   }
   function match(g) {
@@ -39,8 +71,7 @@
       mk("p",date.format(new Date(g.kickoff))+(g.neutral?" · Neutral site":"")+(g.postseason_label?" · "+g.postseason_label:"")+
         (g.locked_at && !visibleLines(g).display_only ? " · Locked pregame" : "")));
     const scores=mk("div"); scores.className="cf-score-projections";
-    scores.append(projectedScore("Our projection",g.away,g.regular.away_points,g.home,g.regular.home_points,"regular"),
-      projectedScore("ML projection",g.away,g.ml.away_points,g.home,g.ml.home_points,"ml"));
+    scores.append(projectedScore("Our projection",g,"regular"),projectedScore("ML projection",g,"ml"));
     el.append(scores);
     const tbl=mk("table"), head=mk("thead"), tr=mk("tr");
     for(const label of ["Market","Sportsbook line","Our pick","ML pick"]){const th=mk("th",label);th.scope="col";tr.append(th);}
@@ -110,6 +141,7 @@
     conference.addEventListener("change",apply);from.addEventListener("change",apply);through.addEventListener("change",apply);
     get("cf-filter-clear").addEventListener("click",()=>{conference.value="";from.value="";through.value="";apply();});
     apply();
+    return apply;
   }
   async function draw(d) {
     const now=Date.now();
@@ -129,7 +161,16 @@
       (d.training ? " ("+d.training.first_season+"–"+d.training.latest_season+"), latest training result: "+
         date.format(new Date(d.training.latest_completed_kickoff))+" kickoff." : ".")+
       (upcoming.some(g=>hasDkLine(g))?"":" No verified DraftKings lines in this update.");
-    setupFilters(upcoming);
+    const applyFilters=setupFilters(upcoming);
+    if(upcoming.length&&typeof globalThis.FDHistoricalScoreline?.makeSelector==="function"){
+      // Optional static enhancement. The board still renders if history is unavailable.
+      read("assets/fd-fbs-scoreline-counts.json").then(counts=>{
+        scorelineSelector=globalThis.FDHistoricalScoreline.makeSelector(counts,{
+          maxTotalGap:5,maxMarginGap:5,totalScale:3.5,marginScale:2.6
+        });
+        applyFilters();
+      }).catch(()=>{});
+    }
     const n=d.odds_coverage?.espn_display_only||0, p=d.odds_coverage?.postseason_projections||0;
     get("cf-coverage").textContent=(n ? upcoming.length+" upcoming with DraftKings lines, including "+n+
       " via ESPN (not graded)." : collegeRecord.coverage(d,upcoming.length))+

@@ -1,0 +1,29 @@
+name: Test college score examples
+on:
+  pull_request:
+    paths:
+      - 'assets/fd-historical-scoreline.js'
+      - 'assets/college-basketball.js'
+      - 'assets/college-football.js'
+      - 'assets/fd-fbs-scoreline-counts.json'
+      - 'college-basketball.html'
+      - 'college-football.html'
+      - 'data/college-*-scoreline-counts.json'
+      - 'tests/test_*scoreline*'
+      - 'tools/build_*scoreline_counts.py'
+      - '.github/workflows/test-college-scoreline-ui.yml'
+permissions:
+  contents: read
+jobs:
+  score-examples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node tests/test_college_football_board.js && node tests/test_fbs_scoreline_board.js && node tests/test_ncaam_historical_scoreline_board.js
+      - run: python -m unittest discover -s tests -p 'test_ncaam_scoreline_counts.py' -v
