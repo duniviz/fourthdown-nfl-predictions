@@ -67,7 +67,7 @@ const assert=require('node:assert/strict');
   assert.equal(await props.evaluate(x=>x.open),false);
   const overflowInfo=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+2).slice(0,12).map(e=>({tag:e.tagName,cls:e.className?.baseVal||e.className,id:e.id,right:Math.round(e.getBoundingClientRect().right)}))}));
   assert.equal(overflowInfo.scroll<=overflowInfo.width,true,`overflow ${width}: ${JSON.stringify(overflowInfo)}`);
-  await page.goto('http://127.0.0.1:8123/model-lab.html',{waitUntil:'domcontentloaded'});
+  await page.goto('http://127.0.0.1:8123/lab/nfl-detail.html',{waitUntil:'domcontentloaded'});
   await page.waitForSelector('#player-ml-live-status .fd-ml-compare');
   assert.match(await page.locator('#player-ml-live-status').innerText(),/60.00 yards/);
   assert.match(await page.locator('#player-ml-live-status').innerText(),/55.00 yards/);

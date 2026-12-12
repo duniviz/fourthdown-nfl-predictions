@@ -8,13 +8,10 @@
     ['index.html#fd-slate-pulse', 'Games'],
     ['college-football.html', 'College Football'],
     ['college-basketball.html', 'College Basketball'],
-    ['bets.html', 'Player Props'],
-    ['results.html?sport=nfl', 'Results']
+    ['bets.html', 'Player Props']
   ];
   const tools = [
-    ['index.html#reading-guide', 'How to read picks'],
-    ['model-lab.html', 'Model Lab'],
-    ['pipeline-health.html', 'Pipeline Health']
+    ['index.html#reading-guide', 'How to read picks']
   ];
   function current(href) {
     const name = file();
@@ -41,7 +38,7 @@
     }
     const toolsNav = document.createElement('nav');
     toolsNav.className = 'fd2-tools';
-    toolsNav.setAttribute('aria-label', 'Labs and tools');
+    toolsNav.setAttribute('aria-label', 'Help');
     toolsNav.innerHTML = tools.map(([href, label]) => link(href, label)).join('');
 
     document.body.insertBefore(header, document.body.firstChild);
@@ -53,8 +50,8 @@
     const bottom = document.createElement('nav');
     bottom.className = 'fd2-bottom';
     bottom.setAttribute('aria-label', 'Mobile navigation');
-    // Keep the legacy fixed-width bottom bar at five slots.
-    bottom.innerHTML = items.filter(([href]) => href !== 'college-basketball.html').map(([href, label]) => link(href, label)).join('');
+    // Keep both college boards reachable after removing the research links.
+    bottom.innerHTML = items.map(([href, label]) => link(href, label)).join('');
     document.body.append(bottom);
     header.insertAdjacentElement('afterend', toolsNav);
     const hero = document.querySelector('.hero,.page-intro');

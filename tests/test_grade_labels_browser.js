@@ -56,7 +56,7 @@ const assert = require("node:assert/strict");
   const shotDir = "/opt/cursor/artifacts";
   if (fs.existsSync(shotDir)) await card.screenshot({ path: path.join(shotDir, "grade-pills-mobile-after.png") });
 
-  await page.goto("http://127.0.0.1:8123/history.html", { waitUntil: "domcontentloaded" });
+  await page.goto("http://127.0.0.1:8123/lab/nfl-history.html", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => /Winner: Miss/.test(document.querySelector("#games")?.innerText || ""), null, { timeout: 20000 });
   const history = await page.locator("#games .card").filter({ hasText: "WAS" }).filter({ hasText: "NYG" }).first().innerText();
   assert.match(history, /Winner: Miss/);

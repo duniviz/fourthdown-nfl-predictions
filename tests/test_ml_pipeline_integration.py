@@ -61,7 +61,7 @@ class PipelineIntegrationTests(unittest.TestCase):
         publisher_script = (ROOT / "scripts/publish_model_lab.py").read_text()
         self.assertIn("research/paired-game-results/report.json", publisher_script)
         self.assertIn("data/model-lab-paired-games.json", publisher)
-        page = (ROOT / "model-lab.html").read_text()
+        page = (ROOT / "lab/nfl-detail.html").read_text()
         self.assertIn("data/model-lab-paired-games.json", page)
         self.assertIn("game-pick-grade-table", page)
 

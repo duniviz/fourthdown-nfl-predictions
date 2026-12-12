@@ -1,0 +1,29 @@
+:root{color-scheme:dark;--page:#0b1521;--panel:#111f30;--ink:#eaf3fa;--muted:#afc5d6;--line:#30465b;--lime:#c9f772;--gold:#f6d391}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:1rem/1.5 system-ui,sans-serif}
+.shell{width:min(100%,1080px);margin:auto;padding:14px clamp(12px,4vw,26px)}
+a{color:var(--lime)}:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+header.shell,.section-head,.sports{display:flex;align-items:center;gap:9px 20px;flex-wrap:wrap;justify-content:space-between}
+header nav{display:flex;gap:9px 15px;flex-wrap:wrap;font-size:.9rem}
+.wordmark{text-decoration:none;color:var(--ink);font-weight:900}.wordmark span{color:var(--lime)}.wordmark b{margin-left:6px;padding:2px 5px;border:1px solid var(--line);border-radius:5px;font-size:.7rem;color:var(--gold)}
+.hero{background:radial-gradient(ellipse at 75% 0,#203828 0,transparent 68%),var(--panel);border:1px solid var(--line);border-radius:15px;padding:clamp(13px,4vw,28px)}
+h1{font-size:clamp(2rem,8vw,3.4rem);line-height:1.05;letter-spacing:-.045em;margin:4px 0 10px}
+h2,h3,h4,p{margin:.5em 0}h2{font-size:clamp(1.35rem,5vw,1.8rem)}h3{font-size:1.04rem}h4{font-size:.96rem}
+.eyebrow{color:var(--lime);font-size:.8rem;font-weight:800;letter-spacing:.085em;text-transform:uppercase}
+.muted{font-size:.86rem;color:var(--muted)}.sports{justify-content:flex-start;gap:7px;margin-top:14px}.sports a{font-size:.9rem;border:1px solid var(--line);border-radius:7px;padding:5px 9px;text-decoration:none;font-weight:750}
+.sport{border:1px solid var(--line);border-radius:14px;padding:clamp(10px,3vw,19px);background:var(--panel);margin:16px 0;min-width:0}
+.section-head{border-bottom:1px solid var(--line);padding-bottom:5px}.section-head a{font-size:.88rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:8px;margin:8px 0}
+.tile{border:1px solid var(--line);border-radius:9px;padding:9px;min-width:0;overflow-wrap:anywhere}
+.data-table{width:100%;table-layout:fixed;border-collapse:collapse;margin:5px 0 10px;font-size:.88rem}
+.data-table th,.data-table td{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:6px 5px;overflow-wrap:anywhere}
+.data-table th:first-child{width:43%;}.data-table thead th{color:var(--muted);font-size:.8rem}.data-table tbody td{font-variant-numeric:tabular-nums}
+.data-table .points{font-weight:800}.table-note{display:block;font-weight:400;font-size:.75rem;color:var(--muted)}
+.tag{display:inline-block;margin-right:6px;padding:2px 6px;border-radius:6px;border:1px solid var(--line);font-size:.74rem;font-weight:750;color:var(--muted)}
+.tag[data-status="live"],.tag[data-status="promoted"]{color:var(--lime)}.tag[data-status="research"]{color:var(--gold)}
+details{margin:9px 0}summary{cursor:pointer;font-weight:800}
+@media(max-width:375px){.data-table{font-size:.81rem}.data-table th,.data-table td{padding-inline:3px}}
+.lab-promotion-policy{padding:10px 14px;margin:12px 0;border:1px solid #3b556c;border-radius:12px;background:#142538;color:#dcebf6}
+.lab-promotion-policy summary{cursor:pointer;font-weight:850;color:#d5f7a7}
+.lab-promotion-policy ul{padding-inline-start:21px;margin:10px 0 0}
+.lab-promotion-policy li{margin-block:7px}

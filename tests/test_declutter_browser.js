@@ -14,17 +14,15 @@ const assert = require('node:assert/strict');
   assert.equal(await page.getByText('PREGAME INTELLIGENCE').count(), 0);
   assert.equal(await page.locator('a[href="#parlays"], a[href="#tracking"], a[href="#picks"], a[href="#confidence-pool"]').count(), 0);
   assert.equal(await page.getByText('Pipeline Health / Refresh Status').count(), 0);
-  assert.match(await page.locator('footer').innerText(), /Pipeline Health/);
-  await page.waitForFunction(() => /52\.4%/.test(document.querySelector('#fd-bb-results')?.textContent || ''));
+  assert.doesNotMatch(await page.locator('footer').innerText(), /Pipeline Health/);
+  assert.equal(await page.locator('#fd-bb-results').count(),0);
   assert.equal(await page.locator('#fd-desk-games').evaluate(node => node.open), true, 'Games should lead the home page expanded');
   assert.equal(await page.locator('#fd-desk-edges').evaluate(node => node.open), false, 'Best edges should be collapsed by default');
   const gamesBox = await page.locator('#fd-slate-pulse').boundingBox();
   const edgesSummaryBox = await page.locator('#fd-desk-edges > summary').boundingBox();
   assert.ok(gamesBox && edgesSummaryBox && gamesBox.y < edgesSummaryBox.y, 'games appear before Best edges');
   await page.locator('#fd-desk-edges > summary').click();
-  const strip = await page.locator('#fd-bb-results').boundingBox();
-  assert.ok(strip, 'Best edges results are available when expanded');
-  assert.match(await page.locator('#fd-bb-results').innerText(), /52\.4%/);
+  assert.equal(await page.locator('#fd-betting-board').isVisible(),true);
   assert.equal(await page.locator('#fd-mini-coverage').count(), 0);
   await page.locator('#fd-desk-games').evaluate(node => { node.open = true; });
   await page.evaluate(() => {
@@ -84,17 +82,15 @@ const assert = require('node:assert/strict');
   assert.equal(await page.locator('.fd-about-data').evaluate(node => node.open), false);
   assert.match(await page.locator('#bet-order').innerText(), /Largest edge/);
 
-  await page.goto('http://127.0.0.1:8123/history.html', {waitUntil: 'domcontentloaded'});
+  await page.goto('http://127.0.0.1:8123/lab/nfl-history.html', {waitUntil: 'domcontentloaded'});
   assert.equal(await page.locator('#fd-coverage-note').evaluate(node => node.open), false);
   assert.equal(await page.locator('#fd-mini-coverage').count(), 1);
 
-  await page.goto('http://127.0.0.1:8123/model-lab.html', {waitUntil: 'domcontentloaded'});
+  await page.goto('http://127.0.0.1:8123/lab/nfl-detail.html', {waitUntil: 'domcontentloaded'});
   await page.waitForSelector('#fd-appeal-lab svg rect');
   assert.equal(await page.locator('#fd-appeal-lab polyline').count(), 0);
   assert.doesNotMatch(await page.locator('.fd2-links').innerText(), /Edges|More/);
   assert.equal(await page.locator('.fd2-links .fd-more').count(), 0);
-  assert.match(await page.locator('.fd2-tools').innerText(), /Model Lab/);
-  assert.match(await page.locator('.fd2-tools').innerText(), /Pipeline Health/);
   assert.match(await page.locator('.fd2-tools').innerText(), /How to read/);
   assert.equal(await page.locator('.clear-advanced').evaluate(node => node.open), false);
 

@@ -1,0 +1,135 @@
+{
+  "generated_at": "2026-12-12T20:13:00Z",
+  "sports": [
+    {
+      "id": "nfl",
+      "models": [
+        {
+          "name": "Regular NFL margin",
+          "status": "live",
+          "note": "EPA margin v2 applies to eligible unlocked games. It does not change the Regular model’s projected total, player props, or previous game locks.",
+          "weights": [
+            {"label": "Offensive EPA coefficient", "value": "1.4× prior"},
+            {"label": "Defensive EPA coefficient", "value": "0.8× prior"},
+            {"label": "Recency half-life", "value": "8 weeks (was 4)"}
+          ]
+        },
+        {
+          "name": "NFL ML comparison",
+          "status": "live",
+          "note": "Shown to fans alongside Regular. Showing a challenger is not the same as making it the model that drives production. Check each market’s published active status for that distinction."
+        },
+        {
+          "name": "DraftKings baseline and equal blend",
+          "status": "research",
+          "note": "Compare the saved spread/total alone with each independent model and a fixed equal mix. Neither model is replaced by the market.",
+          "weights": [{"label": "Research mix", "value": "50% model / 50% saved line"}]
+        }
+      ],
+      "experiments": [
+        {
+          "title": "EPA margin weighting",
+          "status": "promoted",
+          "date": "2026-12-12",
+          "finding": "The Regular margin variant picked 526 of 816 winners versus 520. A separate 30-line replay went from 11 to 15 spread hits but lost one winner. The total variant was not promoted.",
+          "sample": "816 winner decisions; 30 exact-line games in the separate replay",
+          "source": "https://github.com/duniviz/fourthdown-nfl-predictions/pull/695"
+        },
+        {
+          "title": "DraftKings as a score benchmark",
+          "status": "research",
+          "date": "2026-12-12",
+          "finding": "On the same 19 games, mean final-margin error was 8.00 points for the saved line, 9.95 for Regular, and 10.37 for ML. Fixed 50/50 blends missed by 8.65–8.86. Neither model produced positive realized returns for winners, spreads or totals on those saved prices. This small replay is a benchmark, not proof of an edge.",
+          "sample": "19 paired pregame locks with independently verified finals, Nov 22–Dec 10 CT"
+        },
+        {
+          "title": "More signals and longer history",
+          "status": "not promoted",
+          "date": "2026-12-12",
+          "finding": "More years and additional offensive-line, situational efficiency or travel inputs did not show a durable gain on the held-out games. A result confined to one season is not enough.",
+          "source": "https://github.com/duniviz/fourthdown-nfl-predictions/pull/693"
+        }
+      ]
+    },
+    {
+      "id": "ncaaf",
+      "models": [
+        {"name": "Regular college football", "status": "live", "note": "Independent point projection; DraftKings spread and total are comparison lines, not the point forecast."},
+        {
+          "name": "College football ML",
+          "status": "live",
+          "note": "Margin and total are modeled separately. Drive and snap pace can be added when the required pregame data is available; otherwise the baseline is used.",
+          "weights": [{"label": "Ridge", "value": "55%"}, {"label": "Boosted trees", "value": "45%"}]
+        },
+        {"name": "Earlier-line blend", "status": "research", "note": "Scored separately from Regular and ML when the archive has both eligible pregame quotes."}
+      ],
+      "experiments": [
+        {
+          "title": "Drive and snap pace",
+          "status": "promoted",
+          "date": "2026-12-07",
+          "finding": "The pace variant added five correct winners and reduced average total error by about 0.07 points. It affects eligible ML forecasts only.",
+          "sample": "1,926 historical winner decisions in the paired replay",
+          "source": "https://github.com/duniviz/fourthdown-nfl-predictions/pull/679"
+        },
+        {
+          "title": "Alternative Ridge/tree splits",
+          "status": "not promoted",
+          "date": "2026-12-12",
+          "finding": "The alternate ML margin mix gained five winners in the 2025 comparison but tied in 2026. No durable total improvement; the production blend stayed put.",
+          "source": "https://github.com/duniviz/fourthdown-nfl-predictions/blob/main/research/college-metric-weights/fbs/README.md"
+        },
+        {
+          "title": "More years vs the last five or ten",
+          "status": "research",
+          "date": "2026-12-12",
+          "finding": "With recent seasons weighted more, the full history picked 554 of 774 latest-season winners versus 549 with five seasons and 550 with ten. These are held-out winner results, not a profit test.",
+          "sample": "774 latest-season decisions",
+          "source": "https://github.com/duniviz/fourthdown-nfl-predictions/pull/692"
+        }
+      ]
+    },
+    {
+      "id": "ncaam",
+      "models": [
+        {
+          "name": "Regular men’s basketball",
+          "status": "live",
+          "note": "Uses opponent-adjusted form and blends dated Bart Torvik ratings when eligible. Games without an eligible snapshot fall back to the internal baseline.",
+          "weights": [{"label": "Internal model, when ratings qualify", "value": "65%"}, {"label": "Bart Torvik T-Rank", "value": "35%"}]
+        },
+        {
+          "name": "Men’s basketball ML",
+          "status": "live",
+          "note": "Separate margin and total forecasts. These are independently shown on the matchup card.",
+          "weights": [{"label": "Ridge", "value": "55%"}, {"label": "Boosted trees", "value": "45%"}]
+        },
+        {"name": "Earlier-line blend", "status": "research", "note": "Scored as a separate trial where eligible archived quotes exist."}
+      ],
+      "experiments": [
+        {
+          "title": "Dated Torvik ratings",
+          "status": "promoted",
+          "date": "2026-12-07",
+          "finding": "A 35% share improved Regular winner accuracy by 43 calls; the same input did not improve ML. The latest weight trial retained 35%.",
+          "sample": "7,008 paired winner decisions in the original replay",
+          "source": "https://github.com/duniviz/fourthdown-nfl-predictions/blob/main/research/ncaa/2026-12-12-torvik-weight-study.json"
+        },
+        {
+          "title": "Other Ridge/tree weights",
+          "status": "not promoted",
+          "date": "2026-12-12",
+          "finding": "The chronological comparison supported keeping the current 55% Ridge / 45% trees mix; no change was promoted.",
+          "source": "https://github.com/duniviz/fourthdown-nfl-predictions/blob/main/research/ncaa/2026-12-12-ml-blend-study.json"
+        },
+        {
+          "title": "Final-score closeness",
+          "status": "research",
+          "date": "2026-12-12",
+          "finding": "The Regular and ML margins averaged 10.24 and 7.72 points of error; totals averaged 12.48 and 12.73. Both totals were within 10 points four times. The sample cannot establish a performance edge.",
+          "sample": "9 paired completed games, Dec 8–10 CT"
+        }
+      ]
+    }
+  ]
+}

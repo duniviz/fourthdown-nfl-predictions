@@ -1,0 +1,205 @@
+"use strict";
+(() => {
+  const sports={
+    nfl:{path:"live-v2"},
+    ncaaf:{path:"college-football"},
+    ncaam:{path:"college-basketball"},
+  };
+  const models={current:"Existing ML",ridge:"Ridge",random_forest:"Random forest",gradient_boosting:"Gradient boosting",xgboost:"XGBoost"};
+  const labels={game_margin_home:"Game margin",game_total:"Game total",passing_yards:"Passing yards",receiving_yards:"Receiving yards",rushing_yards:"Rushing yards",player_receptions:"Receptions",player_rushing_attempts:"Carries",player_passing_attempts:"Pass attempts",player_completions:"Completions",winner:"Winner",spread:"Spread",total:"Over / under",margin:"Margin"};
+  const compact=new Intl.NumberFormat("en-US",{maximumFractionDigits:3}),date=new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"});
+  const number=Number.isFinite, fmt=x=>number(x)?compact.format(x):"—";
+  const stamp=x=>Number.isFinite(Date.parse(x))?date.format(new Date(x)):"date unavailable";
+  const pretty=key=>labels[key]??String(key).replaceAll("_"," ").replace(/^./,s=>s.toUpperCase());
+  function selectedNFL(feed, rotation, game) {
+    if(!rotation?.research_only||!Array.isArray(rotation.candidates))return null;
+    const found=[];
+    for(const market of ["game_margin_home","game_total"]){
+      const matches=rotation.candidates.filter(r=>r?.game_id===game.game_id&&r.player_id==="GAME"&&r.market===market&&
+        Date.parse(r.source_forecast_at_utc)===Date.parse(feed.generated_at_utc)&&
+        Date.parse(r.kickoff_utc)===Date.parse(game.kickoff_utc)&&
+        Date.parse(r.source_forecast_at_utc)<=Date.parse(r.generated_at_utc)&&
+        Date.parse(r.generated_at_utc)<Date.parse(game.kickoff_utc)&&
+        Object.hasOwn(models,r.selected?.model)&&number(r.predictions?.[r.selected.model]));
+      if(matches.length!==1)return null;
+      found.push(matches[0]);
+    }
+    const [[margin,total],algorithms]=[
+      found.map(r=>r.predictions[r.selected.model]),
+      found.map(r=>models[r.selected.model])
+    ];
+    if(total<=0||Math.abs(margin)>total)return null;
+    return {away:(total-margin)/2,home:(total+margin)/2,algorithms};
+  }
+  function pairedCollege(feed) {
+    const result={};
+    for(const key of ["winner","spread","total"]){
+      const s=feed?.market_trial?.[key],p=s?.paired,our=s?.models?.regular,ml=s?.models?.ml;
+      // Published 'paired' also involves the earlier-line blend. Do not present
+      // it as the universe of comparable picks; the Results archive is canonical.
+      if(!p||!our||!ml||![p.games,s.graded,s.captured].every(Number.isInteger))continue;
+      result[key]={captured:s.captured,graded:s.graded};
+    }
+    return result;
+  }
+  if(typeof module!=="undefined"&&module.exports){module.exports={selectedNFL,pairedCollege};return;}
+  const get=id=>document.getElementById(id);
+  function el(tag,text,cls){
+    const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;
+  }
+  function url(href){
+    try{const u=new URL(href,location.href);return u.protocol==="https:"?u.href:null;}catch{return null;}
+  }
+  async function read(path, primary=true){
+    const request=async p=>{const r=await fetch(p,{cache:"no-cache"});if(!r.ok)throw Error("snapshot unavailable");return r.json();};
+    try{
+      if(primary&&location.hostname==="duniviz.github.io") {
+        try{return await request("https://raw.githubusercontent.com/duniviz/fourthdown-nfl-predictions/main/"+path);}
+        catch{return await request("../"+path);}
+      }
+      return await request(primary?"../"+path:path);
+    }catch{return null;}
+  }
+  function table(title, headers, rows){
+    const wrap=el("div");
+    wrap.append(el("h3",title)); const t=el("table",undefined,"data-table"), head=el("thead"), tr=el("tr");
+    headers.forEach(h=>{const n=el("th",h);n.scope="col";tr.append(n);});head.append(tr);
+    const body=el("tbody");
+    for(const row of rows) {
+      const r=el("tr");
+      row.forEach((c,i)=>{const d=el(i?"td":"th");if(!i)d.scope="row";if(c instanceof Node)d.append(c);else d.textContent=c;r.append(d);});
+      body.append(r);
+    }
+    t.append(head,body);wrap.append(t);return wrap;
+  }
+  function detail(title, child){
+    const n=el("details");n.append(el("summary",title),child);return n;
+  }
+  function labeled(text,note,point=false){
+    const n=el("span",text,point?"points":undefined);
+    if(note)n.append(el("small",note,"table-note"));
+    return n;
+  }
+  function score(away,home){return [away,home].every(number)?fmt(away)+" – "+fmt(home):"—";}
+  function showProjections(root,id,feed,rotation){
+    if(!feed){root.append(el("p","Published forecast unavailable.","muted"));return;}
+    const nfl=id==="nfl", all=nfl?feed.games:feed.upcoming, time=g=>g.kickoff_utc??g.kickoff;
+    const valid=(Array.isArray(all)?all:[]).filter(g=>!g?.final&&g?.home&&g?.away&&g.home!=="TBD"&&g.away!=="TBD"&&Date.parse(time(g))>Date.now())
+      .sort((a,b)=>Date.parse(time(a))-Date.parse(time(b)));
+    root.append(el("p","Forecast snapshot: "+stamp(feed.generated_at_utc??feed.generated_at)+
+      (feed.model_version?" · "+feed.model_version:"")+(number(feed.training_games)?" · "+fmt(feed.training_games)+" training games":""),"muted"));
+    if(!valid.length){root.append(el("p","No upcoming games in the published forecast.","muted"));return;}
+    const rows=valid.slice(0,8).map(g=>{
+      const main=nfl?score(g.projected_away_score,g.projected_home_score):score(g.regular?.away_points,g.regular?.home_points);
+      const cmp=nfl?selectedNFL(feed,rotation,g):null;
+      const ml=nfl?score(cmp?.away,cmp?.home):score(g.ml?.away_points,g.ml?.home_points);
+      const note=nfl?(cmp?cmp.algorithms.join(" margin / ")+" total":"No same-refresh ML published"):(g.ml_variant==="pace_v1"?"Drive and snap pace":"");
+      return [labeled(g.away+" at "+g.home,stamp(time(g))),labeled(main,undefined,true),labeled(ml,note,true)];
+    });
+    root.append(table("Next matchups",["Away at home","Our model","ML comparison"],rows),el("p",nfl?
+      "NFL ML is the separate research view selected for each market. Rows require a match to the same published forecast, before kickoff. Scores are model averages.":
+      "College ML is published alongside the regular forecast. Scores are model averages; this list can include games without DraftKings lines.", "muted"));
+  }
+  function showCollege(root,feed){
+    if(!feed)return;
+    const paired=pairedCollege(feed);
+    if(Object.keys(paired).length) root.append(table("Verified college capture coverage",["Market","Captured","Finals with lock"],
+      Object.entries(paired).map(([key,x])=>[pretty(key),fmt(x.captured),fmt(x.graded)])));
+    const b=feed.backtest;
+    if(b?.regular&&b?.ml){
+      const hit=x=>fmt(x.winner_hits)+"/"+fmt(x.winner_decisions);
+      const test=table("Held-out "+b.season+" backtest",["Metric","Our model","ML"],[
+        ["Winner hits",hit(b.regular),hit(b.ml)],
+        ["Average margin error",fmt(b.regular.margin_mae),fmt(b.ml.margin_mae)],
+        ["Average total error",fmt(b.regular.total_mae),fmt(b.ml.total_mae)]
+      ]);
+      test.append(el("p",fmt(b.games)+" games; each model’s denominator is shown. No historical market-line grades.","muted"));
+      root.append(detail("Historical football test",test));
+    }
+    if(number(feed.training_inputs?.trank_regular_games))root.append(el("p","Bart Torvik ratings were used by the regular model for "+fmt(feed.training_inputs.trank_regular_games)+" matchups in this snapshot.","muted"));
+  }
+  function showNFL(root, learn, weights, rotate, runtime){
+    if(learn?.validation)root.append(table("NFL team learner · "+learn.season+" Week "+learn.week,["Target","Applied adjustment","Walk-forward error"],Object.entries(learn.validation).map(([key,m])=>[
+      pretty(key),labeled(m.enabled?fmt(m.adjustment):"Disabled",fmt(m.walkforward_games)+" games"),
+      fmt(m.baseline_mae)+" baseline / "+fmt(m.learner_mae)+" learner"
+    ])));
+    if(weights?.weights) {
+      const t=table("Player residual weights",["Market","Saved weight","Evaluation"],Object.entries(weights.weights).map(([key,m])=>[
+        pretty(key),labeled(fmt(m.weight),m.status==="baseline_retained"?"Baseline retained":String(m.status??"").replaceAll("_"," ")),
+        labeled(fmt(m.baseline_mae)+" → "+fmt(m.candidate_mae)+" yd error",fmt(m.samples)+" samples · "+fmt(m.weeks)+" weeks")
+      ]));
+      t.append(el("p","As of "+stamp(weights.updated_at_utc)+". These are residual correction weights, not individual feature coefficients.","muted"));
+      root.append(detail("Player correction weights",t));
+    }
+    if(rotate?.research_only&&rotate.decisions){
+      const t=table("Selected research models",["Market","Selected","Test sample"],Object.entries(rotate.decisions).map(([key,m])=>[
+        pretty(key),models[m.model]??pretty(m.model),labeled(fmt(m.samples)+" entries",fmt(m.mae)+" avg. absolute error · Wk "+fmt(m.week))
+      ]));
+      t.append(el("p","Selection snapshot: "+stamp(rotate.generated_at_utc)+". A selected research model is not a production promotion.","muted"));
+      root.append(detail("NFL research selections",t));
+    }
+    if(runtime?.models&&runtime?.decisions){
+      const t=table("Runtime challengers",["Target","Deployment","Matched evaluation"],Object.entries(runtime.models).map(([key,m])=>{
+        const d=runtime.decisions[key]??{};
+        return [pretty(key),labeled(d.active?"Active":"Not active",m.trained_season+" Wk "+m.trained_week),
+          labeled(fmt(d.paired)+" paired",fmt(d.baseline_mae)+" baseline / "+fmt(d.candidate_mae)+" candidate error")];
+      }));
+      t.append(el("p","Runtime snapshot: "+stamp(runtime.generated_at_utc)+". See the NFL technical lab or artifact for coefficient definitions.","muted"));
+      root.append(detail("NFL production challenger decisions",t));
+    }
+    if(!learn&&!weights&&!rotate&&!runtime)root.append(el("p","NFL learning and weight snapshots couldn’t be loaded.","muted"));
+  }
+  function catalogPanel(catalog){
+    const data=Array.isArray(catalog?.sports)?catalog.sports:[];
+    get("catalog-status").textContent=data.length?
+      "Model and experiment notes updated "+stamp(catalog.generated_at)+".":"The model and experiment notes are not available. Published snapshots below are separate.";
+    for(const {id,models:cards,experiments} of data){
+      if(!Object.hasOwn(sports,id))continue;
+      const root=get(id+"-catalog");
+      if(Array.isArray(cards)&&cards.length){
+        root.append(el("h3","Model inventory"));
+        const grid=el("div",undefined,"grid");
+        for(const card of cards){
+          const t=el("div",undefined,"tile"),status=card.status??"unavailable";
+          const tag=el("span",status,"tag");tag.dataset.status=status;
+          t.append(tag,el("h4",card.name),el("p",card.note,"muted"));
+          const w=Array.isArray(card.weights)?card.weights:[];
+          if(w.length) {
+            const list=el("ul");
+            for(const x of w)list.append(el("li",String(x.label)+": "+String(x.value)));
+            t.append(list);
+          }else t.append(el("p","No separate weight values listed.","muted"));
+          grid.append(t);
+        }
+        root.append(grid);
+      }
+      if(Array.isArray(experiments)&&experiments.length){
+        root.append(el("h3","What we learned"));
+        const grid=el("div",undefined,"grid");
+        for(const x of experiments){
+          const t=el("div",undefined,"tile"),status=x.status??"research";
+          const tag=el("span",status,"tag");tag.dataset.status=status;
+          t.append(tag,el("h4",x.title),el("p",x.finding));
+          const meta=[x.date,x.sample].filter(Boolean).join(" · ");
+          if(meta)t.append(el("p",meta,"muted"));
+          const href=x.source&&url(x.source);
+          if(href){const link=el("a","Evidence");link.href=href;t.append(link);}
+          grid.append(t);
+        }
+        root.append(grid);
+      }
+    }
+  }
+  for(const [id,info] of Object.entries(sports)){
+    const root=get(id+"-live");
+    const feed=read("data/"+info.path+".json");
+    const extra = id==="nfl"?Promise.all(["game-learning-status","player-weight-learning","ml-card-rotation","game-ml-runtime"].map(x=>read("data/"+x+".json"))):Promise.resolve([]);
+    Promise.all([feed,extra]).then(([f,[learn,weights,rotate,runtime]])=>{
+      root.replaceChildren();
+      showProjections(root,id,f,rotate);
+      if(id==="nfl")showNFL(root,learn,weights,rotate,runtime);
+      else showCollege(root,f);
+    }).catch(()=>{root.textContent="This sport’s snapshots couldn’t be rendered.";});
+  }
+  read("data/catalog.json",false).then(catalogPanel);
+})();

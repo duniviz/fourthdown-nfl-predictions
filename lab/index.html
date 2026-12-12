@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b1521">
+<title>FourthDown Dev Lab</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="lab.css?v=2">
+<script defer src="lab.js?v=1"></script>
+</head>
+<body>
+<header class="shell"><a class="wordmark" href="./">FOURTH<span>DOWN</span> <b>DEV LAB</b></a><nav aria-label="Lab navigation"><a href="results.html">Results</a><a href="nfl-detail.html">NFL technical lab</a><a href="../pipeline-health.html">Pipeline health</a></nav></header>
+<main class="shell">
+<div class="hero"><p class="eyebrow">Read-only research workspace</p><h1>FourthDown Dev Lab</h1><p>See what’s running, what was tested, and what the evidence actually says.</p><p class="muted">Separate from the production boards. Anyone with the link can view this page. Nothing here changes a live projection.</p></div>
+<nav class="sports" aria-label="Jump to sport"><a href="#nfl">NFL</a><a href="#ncaaf">College football</a><a href="#ncaam">Men’s basketball</a></nav>
+<details class="lab-promotion-policy">
+<summary>How a model moves from the Lab to production</summary>
+<ul>
+<li><strong>Keep public ML visible.</strong> A comparison can update from a new published forecast without taking over the main production model.</li>
+<li><strong>NFL:</strong> the separate team-model promotion gate requires at least 100 paired games across at least six weeks, at least 3% lower average point error, and no worse eligible pick results. A recent-results check can block or roll back a change.</li>
+<li><strong>College:</strong> both sports can refit on eligible past games. New weights and challenger models stay in the Lab for review until same-game, pregame evidence is large enough to judge.</li>
+<li><strong>No change is a result.</strong> Compare on unseen games and against the saved DraftKings line alone. Keep the current model when the evidence is mixed, stale, or sparse.</li>
+</ul>
+</details>
+<p id="catalog-status" class="muted" role="status"></p>
+<section id="nfl" class="sport" aria-labelledby="nfl-title"><div class="section-head"><h2 id="nfl-title">NFL</h2><a href="results.html?sport=nfl">Verified results</a></div><div id="nfl-live" aria-live="polite">Loading NFL snapshots…</div><div id="nfl-catalog"></div></section>
+<section id="ncaaf" class="sport" aria-labelledby="ncaaf-title"><div class="section-head"><h2 id="ncaaf-title">College football</h2><a href="results.html?sport=ncaaf">Verified results</a></div><div id="ncaaf-live" aria-live="polite">Loading football snapshots…</div><div id="ncaaf-catalog"></div></section>
+<section id="ncaam" class="sport" aria-labelledby="ncaam-title"><div class="section-head"><h2 id="ncaam-title">Men’s basketball</h2><a href="results.html?sport=ncaam">Verified results</a></div><div id="ncaam-live" aria-live="polite">Loading basketball snapshots…</div><div id="ncaam-catalog"></div></section>
+<p class="muted">Errors and hit rates describe past tests, not expected returns. Missing or unverified markets don’t count as misses.</p>
+<p><a href="../index.html">Back to the public game boards</a></p>
+</main>
+</body>
+</html>
