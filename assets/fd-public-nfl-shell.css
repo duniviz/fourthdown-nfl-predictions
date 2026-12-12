@@ -1,0 +1,30 @@
+.fd-public-nfl-top {
+  position: sticky; top: 0; z-index: 120;
+  border-bottom: 1px solid #365364; background: #091523f5;
+}
+.fd-public-nfl-local {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 7px 14px;
+  margin: 12px 0 8px; min-width: 0;
+}
+.fd-public-nfl-wordmark {
+  flex: none; color: #eff6fb; font-size: .88rem; font-weight: 900; letter-spacing:.04em;
+}
+.fd-public-nfl-wordmark b { color: #c6ff39; }
+.fd-public-nfl-local nav { display:flex; align-items:center; flex-wrap:wrap; gap: 3px 12px; }
+.fd-public-nfl-local nav a {
+  color:#c8d8e6; font-size:.8rem; font-weight:750; text-decoration:none;
+  display:inline-flex; align-items:center; min-height:38px;
+}
+.fd-public-nfl-local nav a:hover,.fd-public-nfl-local nav a:focus-visible { color:#e8ffc2; text-decoration:underline; }
+.fd-public-nfl-local .fd-view-picker {
+  display:flex!important; align-items:center; gap:6px;
+  margin:0 0 0 auto; padding:3px 6px; font-size:.75rem;
+}
+.fd-public-nfl-local .fd-view-picker select {
+  min-height:34px; max-width:110px; color:#eff6fb;
+  background:#17283a; border:1px solid #4c6478; border-radius:7px; padding:3px 7px;
+}
+@media(max-width:520px) {
+  .fd-public-nfl-local { gap:3px 12px; margin-block:8px 4px; }
+  .fd-public-nfl-local nav { order:3; flex-basis:100%; }
+}
