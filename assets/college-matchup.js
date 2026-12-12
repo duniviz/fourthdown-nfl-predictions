@@ -73,6 +73,51 @@
     if(key==="total"&&line!==null&&(pick==="over"||pick==="under"))return (pick==="over"?"Over ":"Under ")+line;
     return "No pick";
   }
+  function quoteNote(l,key,now=Date.now()){
+    const field=key==="winner"?"moneyline":key==="spread"?"home_spread":"total";
+    const checked=Date.parse(l.observed_at), updated=Date.parse(l[field+"_updated_at"]);
+    // A timestamp on a different market cannot establish when this quote changed.
+    const marketKnown=Number.isFinite(updated)&&(!Number.isFinite(checked)||updated<=checked);
+    const stamp=marketKnown?updated:checked;
+    if(!Number.isFinite(stamp)||stamp>now)return "Quote time unavailable";
+    const age=Math.floor((now-stamp)/60000);
+    const relative=age<1?"just now":age<60?age+"m ago":age<1440?Math.floor(age/60)+"h ago":Math.floor(age/1440)+"d ago";
+    return (marketKnown?"DK quote ":"DK checked ")+date.format(new Date(stamp))+" · "+relative;
+  }
+  function marketQuote(g,l,key){
+    const {spread,line}=limits(l);
+    const priced=(value,price)=>value+(validOdds(price)?" ("+signed(price)+")":"");
+    if(key==="winner"){
+      return ["away","home"].flatMap(side=>validOdds(l[side+"_moneyline"])?
+        [g[side]+" "+signed(l[side+"_moneyline"])]:[]);
+    }
+    if(key==="spread"&&spread!==null){
+      const withPrice=[l.away_spread_price,l.home_spread_price].some(validOdds);
+      return withPrice?[priced(g.away+" "+signed(-spread),l.away_spread_price),
+        priced(g.home+" "+signed(spread),l.home_spread_price)]:[g.home+" "+signed(spread)];
+    }
+    if(key==="total"&&line!==null){
+      const withPrice=[l.over_price,l.under_price].some(validOdds);
+      return withPrice?[priced("Over "+line,l.over_price),priced("Under "+line,l.under_price)]:[String(line)];
+    }
+    return [];
+  }
+  function simFor(g,model,key,lean){
+    const s=g.simulation, l=book(g);
+    if(!["home","away","over","under"].includes(lean)||s?.draws!==10000)return null;
+    if(key==="spread"&&(!Number.isFinite(l.home_spread)||s.line?.home_spread!==l.home_spread))return null;
+    if(key==="total"&&(!Number.isFinite(l.total)||s.line?.total!==l.total))return null;
+    if(key!=="winner"&&s.source&&l.source&&s.source!==l.source)return null;
+    const counts=s.models?.[model]?.[key];
+    const choices=key==="total"?["over","under"]:["home","away"];
+    if(!choices.includes(lean))return null;
+    const other=choices.find(side=>side!==lean);
+    const valid=n=>Number.isInteger(n)&&n>=0&&n<=s.draws;
+    if(!valid(counts?.[lean])||!valid(counts?.[other])||
+       !valid(counts.push??0)||counts[lean]+counts[other]+(counts.push??0)!==s.draws)return null;
+    const pct=side=>(100*counts[side]/s.draws).toFixed(1)+"%";
+    return {chance:pct(lean),other:counts[other]>counts[lean]?displayPick(g,key,other)+" "+pct(other):null};
+  }
   function logosFor(g){
     const index=globalThis.FDCollegeLogoIds;
     if(!index)return null;
@@ -93,8 +138,22 @@
     }
     return logos.children.length?logos:null;
   }
+  function setTeamAccent(card,g){
+    const ids=globalThis.FDCollegeLogoIds, colors=globalThis.FDCollegeTeamColors;
+    if(!ids||!colors)return;
+    const color=team=>{
+      const value=Object.hasOwn(ids,team)?colors[ids[team]]:null;
+      return typeof value==="string"&&/^#[0-9a-f]{6}$/i.test(value)?value:null;
+    };
+    const away=color(g.away),home=color(g.home);
+    if(away&&home){
+      card.setAttribute("style","--college-away-tint:"+away+";--college-home-tint:"+home);
+      card.className+=" college-matchup-tinted";
+    }
+  }
   function render(g,selector){
     const card=make("details",undefined,"college-matchup");
+    setTeamAccent(card,g);
     const header=make("summary");
     const title=make("span",undefined,"college-matchup-heading");
     title.append(make("strong",g.away+" at "+g.home),
@@ -111,29 +170,44 @@
     scoreGrids.set(card,scores);
     updateScores(card,g,selector);
     panel.append(scores);
-    panel.append(make("h3","Suggested picks"));
+    panel.append(make("h3","Model leans"));
+    panel.append(make("p","Leans come from the point forecast. The simulated chance for each lean is shown below it.","college-source-note"));
     const table=make("table",undefined,"college-matchup-picks");
     const head=make("thead"), headerRow=make("tr");
-    for(const label of ["Market","DraftKings","Our pick","ML pick"]){
+    for(const label of ["Market","DraftKings","Our Model","ML"]){
       const th=make("th",label);th.scope="col";headerRow.append(th);
     }
     head.append(headerRow);table.append(head);
-    const l=book(g),{spread,line}=limits(l);
-    const quotes=[
-      [l.away_moneyline,l.home_moneyline].every(validOdds)?
-        g.away+" "+signed(l.away_moneyline)+" / "+g.home+" "+signed(l.home_moneyline):"—",
-      spread===null?"—":g.home+" "+signed(spread),
-      line===null?"—":String(line)
-    ];
+    const l=book(g);
     const body=make("tbody");
-    markets.forEach(([key,label],i)=>{
+    markets.forEach(([key,label])=>{
       const row=make("tr"), th=make("th",label);th.scope="row";
-      row.append(th,make("td",quotes[i]));
-      for(const [model] of models)row.append(make("td",displayPick(g,key,g.picks?.[model]?.[key])));
+      const quote=make("td",undefined,"college-quote");
+      const lines=marketQuote(g,l,key);
+      if(!lines.length)quote.append(make("span","—","college-quote-line"));
+      else{
+        for(const line of lines)quote.append(make("span",line,"college-quote-line"));
+        quote.append(make("small",quoteNote(l,key),"college-quote-time"));
+      }
+      row.append(th,quote);
+      for(const [model] of models){
+        const lean=g.picks?.[model]?.[key];
+        const cell=make("td");
+        cell.append(make("span",displayPick(g,key,lean),"college-model-lean"));
+        const sim=simFor(g,model,key,lean);
+        if(sim){
+          cell.append(make("small",sim.chance+" simulated chance","college-lean-chance"));
+          if(sim.other)cell.append(make("small","Simulation leans "+sim.other,"college-lean-disagrees"));
+        }
+        row.append(cell);
+      }
       body.append(row);
     });
     table.append(body);panel.append(table);
     if(l.display_only)panel.append(make("p","DraftKings via ESPN, not used for grading.","college-source-note"));
+    const missingPrice=(Number.isFinite(l.home_spread)&&![l.home_spread_price,l.away_spread_price].some(validOdds))||
+      (Number.isFinite(l.total)&&l.total>0&&![l.over_price,l.under_price].some(validOdds));
+    if(missingPrice)panel.append(make("p","Some lines are provided without a price.","college-source-note"));
     const simulation=globalThis.collegeSim?.(g,{inline:true});
     if(simulation)panel.append(simulation);
     else{
@@ -143,5 +217,61 @@
     }
     card.append(panel);return card;
   }
-  globalThis.collegeMatchup={render,updateScores,hasDkLine};
+  const calendar=new Intl.DateTimeFormat("en-CA",{year:"numeric",month:"2-digit",day:"2-digit",timeZone:"America/Chicago"});
+  const dateKey=stamp=>{
+    const parts=Object.fromEntries(calendar.formatToParts(new Date(stamp)).map(p=>[p.type,p.value]));
+    return parts.year+"-"+parts.month+"-"+parts.day;
+  };
+  const searchKey=value=>String(value??"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"")
+    .toLocaleLowerCase("en-US").replace(/[^a-z0-9]/g,"");
+  function setupFilters(games,{prefix,target,defaultRange="all",now=Date.now()}){
+    let selector=null,range=defaultRange;
+    const cards=new Map();
+    const get=name=>document.getElementById(prefix+"-"+name);
+    const conference=get("conference"),from=get("date-from"),through=get("date-through"),count=get("filter-count"),team=get("team-search");
+    const presets=["next","today","week","all"].map(mode=>[mode,get("range-"+mode)]).filter(([,button])=>button);
+    const grid=document.getElementById(target);
+    const names=[...new Set(games.flatMap(g=>[g.home_conference,g.away_conference]).filter(Boolean))]
+      .sort((a,b)=>a.localeCompare(b));
+    const allConferences=make("option","All conferences");allConferences.value="";
+    conference.replaceChildren(allConferences);
+    conference.disabled=!names.length;
+    conference.title=names.length?"":"Conference labels aren’t in this feed yet";
+    for(const name of names){const option=make("option",name);option.value=name;conference.append(option);}
+    const today=dateKey(now);
+    // Add calendar days rather than 24 local hours (a DST change can shift midnight).
+    const lastWeekDay=new Date(Date.parse(today)+6*86400000).toISOString().slice(0,10);
+    function apply(){
+      const selected=conference.value,start=from.value,end=through.value,query=searchKey(team?.value);
+      const matched=games.filter(g=>(!selected||g.home_conference===selected||g.away_conference===selected)&&
+        (!query||[g.home,g.away,g.away+" "+g.home].some(name=>searchKey(name).includes(query))));
+      const next=range==="next"&&matched.length?matched.map(g=>dateKey(g.kickoff)).sort()[0]:null;
+      const visible=matched.filter(g=>{
+        const day=dateKey(g.kickoff);
+        if(range==="next")return day===next;
+        if(range==="today")return day===today;
+        if(range==="week")return day>=today&&day<=lastWeekDay;
+        return (!start||day>=start)&&(!end||day<=end);
+      });
+      for(const [mode,button] of presets)button.ariaPressed=String(range===mode);
+      count.textContent="Showing "+visible.length+" of "+games.length+" games"+
+        (games.length&&!names.length?" · Conference labels are unavailable.":"");
+      const shown=visible.map(game=>{
+        if(!cards.has(game))cards.set(game,render(game,selector));
+        return cards.get(game);
+      });
+      grid.replaceChildren(...(shown.length?shown:[make("p",games.length?
+        "No games match those filters. Try All dates or change your search.":"No upcoming games with DraftKings lines yet.","empty")]));
+    }
+    conference.addEventListener("change",apply);
+    team?.addEventListener("input",apply);
+    for(const control of [from,through])control.addEventListener("change",()=>{range=from.value||through.value?"custom":"all";apply();});
+    for(const [mode,button] of presets)button.addEventListener("click",()=>{range=mode;from.value="";through.value="";apply();});
+    get("filter-clear").addEventListener("click",()=>{
+      conference.value="";from.value="";through.value="";if(team)team.value="";range="all";apply();
+    });
+    apply();
+    return value=>{selector=value;for(const [game,card] of cards)updateScores(card,game,selector);};
+  }
+  globalThis.collegeMatchup={render,updateScores,hasDkLine,setupFilters};
 })();

@@ -22,7 +22,7 @@ async function test(sport, id, target){
                       kickoff:"2099-12-19T21:00:00Z",lines:{},display_lines:{home_spread:-4,display_only:true,observed_at:"2099-12-06T20:00:00Z"},
                       postseason_label:"College Football Playoff First Round Game"}]} : data;
   vm.runInNewContext(fs.readFileSync("assets/college-record.js","utf8")+"\n"+fs.readFileSync("assets/college-matchup.js","utf8")+"\n"+fs.readFileSync("assets/college-"+sport+".js","utf8"),{
-    document,location:{hostname:"duniviz.github.io"},Date,Intl,Option,
+    document,location:{hostname:"duniviz.github.io"},Date:class extends Date{static now(){return Date.parse("2099-12-11T18:00:00Z");}},Intl,Option,
     fetch:async url=>{requested.push(url);return requested.length===1?{ok:false,status:502}:{ok:true,json:async()=>seasonal};}
   });
   await new Promise(resolve=>setImmediate(resolve));
@@ -30,7 +30,25 @@ async function test(sport, id, target){
   const conference=elements[id+"-conference"], start=elements[id+"-date-from"],end=elements[id+"-date-through"];
   assert.match(requested[0],/^https:\/\/raw\.githubusercontent\.com\//);
   assert.equal(requested[1],"data/college-"+sport+".json");
-  assert.ok(rendered().includes("Navy at Army"));assert.ok(rendered().includes("Kansas at Duke"));
+  const preset = mode=>elements[id+"-range-"+mode];
+  assert.equal(preset("all").ariaPressed,"true");
+  assert.ok(rendered().includes("Navy at Army"));
+  if(sport==="football"){
+    assert.ok(rendered().includes("Iowa at Tennessee"),"postseason slate still shows all dates by default");
+    preset("next").handlers.click();
+    assert.ok(!rendered().includes("Kansas at Duke"),"Next up is optional");
+  }
+  preset("all").handlers.click();
+  assert.ok(rendered().includes("Kansas at Duke"));
+  preset("today").handlers.click();
+  assert.ok(rendered().includes("Navy at Army")&&!rendered().includes("Kansas at Duke"));
+  preset("week").handlers.click();
+  assert.ok(rendered().includes("Navy at Army")&&rendered().includes("Kansas at Duke"));
+  assert.ok(!rendered().includes("Iowa at Tennessee"),"after seven Central dates");
+  const search=elements[id+"-team-search"]; search.value="duke"; search.handlers.input();
+  assert.ok(rendered().includes("Kansas at Duke")&&!rendered().includes("Navy at Army"));
+  search.value=""; search.handlers.input();
+  preset("all").handlers.click();
   assert.ok(!rendered().includes("Unlined University"),"games without actual DK lines are hidden");
   assert.ok(!rendered().includes("Completed"),"already started locks must not reappear");
   assert.ok(elements[id+"-coverage"].textContent.includes(sport==="football"?"3 upcoming":"2 scheduled"));

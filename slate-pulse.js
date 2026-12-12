@@ -17,6 +17,21 @@ function scoreboardStatus(state){
   if (forecastFallback) return 'No games in progress · Showing the next published kickoff.';
   return 'No live or upcoming games.';
 }
+// The scoreboard shows rounded model averages, not gradeable picks or live scores.
+function scoreboardProjectedPair(projection, away, home) {
+  if (!projection) return null;
+  const normalized = code => {
+    const upper = String(code || '').toUpperCase();
+    return ({JAX:'JAC',LA:'LAR',WSH:'WAS'})[upper] || upper;
+  };
+  const values = [projection.projected_away_score, projection.projected_home_score];
+  if (!values.every(n => n !== null && n !== undefined && n !== '' && Number.isFinite(Number(n)))) return null;
+  const teams = [normalized(away), normalized(home)], row = [normalized(projection.away), normalized(projection.home)];
+  if (!teams.every(Boolean)) return null;
+  const pair = values.map(x => Math.max(0, Math.round(Number(x))));
+  if (teams[0] === row[0] && teams[1] === row[1]) return pair;
+  return teams[0] === row[1] && teams[1] === row[0] ? pair.reverse() : null;
+}
 (()=>{
  if(typeof document==='undefined') return;
  const root=document.getElementById('fd-slate-pulse');
@@ -54,15 +69,15 @@ function scoreboardStatus(state){
    return same&&Math.abs(Date.parse(p.kickoff_utc)-Date.parse(g.date))<12*3600000;
   });
  }
- function card(g,state,index){
+ function card(g,state){
   const live=state==='in',final=state==='post',projection=projectionFor(g),kick=Date.parse(g.date);
   const label=live?'LIVE':final?'FINAL':Number.isFinite(kick)?ct(g.date,{weekday:'short',hour:'numeric',minute:'2-digit',timeZoneName:'short'}):'UPCOMING';
-  const projected=projection&&n(projection.projected_away_score)&&n(projection.projected_home_score);
-  const aux=live?(g.status||'In progress'):final?'Final':projected?'MODEL · '+Number(projection.projected_away_score).toFixed(1)+' – '+Number(projection.projected_home_score).toFixed(1):label;
-  const score=live||final;
-  return '<button type="button" class="fd-live-board-card '+(live?'is-live':final?'is-final':'is-upcoming')+'" data-game-id="'+esc(g.id)+'" aria-label="'+esc((live?'Open live matchup: ':final?'Open final matchup: ':'Open matchup: ')+g.away.abbr+' at '+g.home.abbr+(live||final?', '+g.away.score+' to '+g.home.score:'') )+'">'+
-   '<span class="fd-live-card-kicker"><span class="fd-live-state">'+esc(label)+'</span><span class="fd-live-card-number">#'+(index+1)+'</span></span>'+
-   '<span class="fd-live-scoreline">'+teamMarkup(g.away,g.away.score,score)+'<span class="fd-live-at">@</span>'+teamMarkup(g.home,g.home.score,score)+'</span>'+
+  const actual=live||final, projected=actual?null:scoreboardProjectedPair(projection,g.away.abbr,g.home.abbr);
+  const aux=live?(g.status||'In progress'):final?'Final score':projected?'Rounded model score':'Score projection unavailable';
+  const score=actual||!!projected;
+  return '<button type="button" class="fd-live-board-card '+(live?'is-live':final?'is-final':'is-upcoming')+'" data-game-id="'+esc(g.id)+'" aria-label="'+esc((live?'Open live matchup: ':final?'Open final matchup: ':'Open matchup: ')+g.away.abbr+' at '+g.home.abbr+(actual?', '+g.away.score+' to '+g.home.score:'') )+'">'+
+   '<span class="fd-live-card-kicker"><span class="fd-live-state">'+esc(label)+'</span><span class="fd-live-card-number">'+(projected?'Projection':actual?'Actual':'')+'</span></span>'+
+   '<span class="fd-live-scoreline">'+teamMarkup(g.away,projected?.[0]??g.away.score,score)+'<span class="fd-live-at">@</span>'+teamMarkup(g.home,projected?.[1]??g.home.score,score)+'</span>'+
    '<span class="fd-live-card-detail">'+esc(aux)+'</span><span class="fd-live-card-link">View full matchup <b aria-hidden="true">↗</b></span></button>';
  }
  let fallbackById=new Map(),showingForecastFallback=false;
@@ -90,7 +105,7 @@ function scoreboardStatus(state){
   const mode=feed==='loading'&&!all.length?'LIVE SCOREBOARD':live.length?'LIVE NOW':upcoming.length?'UP NEXT':finals.length?'FINAL SCORES':'LIVE SCOREBOARD';
   $('fd-live-board-kicker').textContent=mode+' · NFL WEEK '+(forecasts[0]?.week||'');
   $('fd-live-board-status').textContent=scoreboardStatus({live:live.length,upcoming:showingForecastFallback?0:upcoming.length,finals:finals.length,feed,forecastFallback:showingForecastFallback});
-  $('fd-live-board-cards').innerHTML=chosen.length?chosen.map((g,i)=>card(g,g.state,i)).join(''):'<p class="fd-live-board-empty">Waiting for the live scoreboard and forecast feeds…</p>';
+  $('fd-live-board-cards').innerHTML=chosen.length?chosen.map(g=>card(g,g.state)).join(''):'<p class="fd-live-board-empty">Waiting for the live scoreboard and forecast feeds…</p>';
  }
  root.addEventListener('click',event=>{
   const button=event.target.closest('[data-game-id]');
@@ -122,4 +137,4 @@ function scoreboardStatus(state){
  window.addEventListener('fd-scoreboard-updated',render);
  setInterval(render,15000);
 })();
-if(typeof module==='object'&&module.exports) module.exports={scoreboardStatus};
+if(typeof module==='object'&&module.exports) module.exports={scoreboardStatus,scoreboardProjectedPair};

@@ -47,8 +47,8 @@ assert.equal(partial.hasMl,false);assert.equal(partial.simulation.models.ml,unde
 const after=api.build({...input,game:{...g,state:"in"},now:Date.parse(p.kickoff_utc)+1});
 assert.equal(after.hasMl,false);assert.ok(after.simulation.models.regular);
 const front=asset("index.html");
-assert.match(front,/fd-detail-simulation[^\n]*fdSimulationPanel\(p,g\)/);
+assert.match(front,/fd-detail-simulation[^\n]*simPanel/);
 assert.ok(front.indexOf("assets/college-sim.js")<front.indexOf("assets/fd-nfl-simulation.js"));
-const excerpt=front.slice(front.indexOf("function fdSimulationPanel(p,g){"),front.indexOf("function fdAdvantagesPanel"));
+const excerpt=front.slice(front.indexOf("function fdSimulationInput(p,g,line){"),front.indexOf("function fdAdvantagesPanel"));
 assert.doesNotThrow(()=>new vm.Script(excerpt));
 console.log("NFL matchup panel verified: published regular results, complete ML, unchanged picks, ties, missing/stale lines, kickoff checks");

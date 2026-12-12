@@ -77,8 +77,7 @@
    return {home:name(game.home),away:name(game.away),simulation:{draws:DRAWS,line:market,models},
            hasMl:!!models.ml,missingLine:market.home_spread===undefined||market.total===undefined};
  }
- function render(input){
-   const result=build(input);
+ function render(input,result=build(input)){
    if(!result||!root.collegeSim)return null;
    const notes=["Regular uses the saved NFL simulation. ML uses the same scoring variability around its own forecast."];
    if(!result.hasMl)notes.push("A complete ML score projection is not available for this panel.");

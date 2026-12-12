@@ -47,7 +47,7 @@ const assert = require('node:assert/strict');
   await page.locator('#fd-modal.open').waitFor({state:'visible',timeout:10000});
   assert.ok(await page.evaluate(() => window.__openedMatchup.id), 'A scoreboard card opens its complete matchup');
   await page.locator('#fd-modal.open [data-close-matchup]').click();
-  await page.locator('#fd-desk-more > summary').click();
+  assert.equal(await page.locator('#fd-desk-more').count(),0);
   await page.waitForFunction(() => {
     const list = document.querySelector('#fd-top-picks-list');
     const status = document.querySelector('#fd-top-picks-status')?.textContent || '';

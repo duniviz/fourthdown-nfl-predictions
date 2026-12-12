@@ -24,7 +24,7 @@
 
     if(results&&tabs)home.insertBefore(results,tabs);
     // Keep the most useful picks visible, with the full slate one tap away.
-    const edges=details('fd-desk-edges','Best picks & edges','Top 5 picks · DraftKings comparisons');
+    const edges=details('fd-desk-edges','Picks & trends','Model comparisons · simulation standouts · player trends');
     edges.classList.add('fd-desk-edges-fold');
     edges.open=false;
     home.before(edges);
@@ -45,13 +45,11 @@
     if(scoreboard)games.append(scoreboard);
     layout.append(games);
     layout.append(edges);
-    const more=details('fd-desk-more','Picks & trends','Top picks · featured matchups · player differences');
     for(const selector of ['#fd-top-picks','#fd-opportunities','.hybrid-spot','#fd-watch','#confidence-pool','.fd-command']){
       const node=document.querySelector(selector);
-      if(node&&!more.contains(node))more.append(node);
+      if(node&&!edges.contains(node))edges.append(node);
     }
     // A prior presentation pass may have already nested these inside Top Picks.
-    layout.append(more);
     const research=details('fd-desk-research','How it works','Past results · model testing · site details');
     for(const selector of ['#tracking','#reading-guide','#model-v2','#picks','#markets','#props','#parlays']){
       appendIf(research,document.querySelector(selector));
@@ -70,7 +68,7 @@
       const hash=decodeURIComponent(location.hash.slice(1));
       const node=hash&&document.getElementById(hash);
       if(!node)return;
-      for(const fold of [games,edges,more,research])if(fold.contains(node))fold.open=true;
+      for(const fold of [games,edges,research])if(fold.contains(node))fold.open=true;
     }
     function attachSlateCards(){
       const visible=Array.isArray(window.fdVisibleGames)?window.fdVisibleGames:[];

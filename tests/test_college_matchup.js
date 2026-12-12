@@ -19,7 +19,9 @@ const many={winner:{away:4700,home:5300},spread:{away:5580,home:4420},total:{ove
 const g={away:"Navy",home:"Army",kickoff:"2099-12-12T20:00:00Z",neutral:true,
   regular:{away_points:24.7,home_points:28.3,home_margin:3.6,total:53},
   ml:{away_points:28.9,home_points:24.3,home_margin:-4.6,total:53.2},
-  lines:{home_spread:-3.5,total:52.5},advanced:{},picks:{
+  lines:{home_spread:-3.5,total:52.5,home_moneyline:-150,away_moneyline:130,home_spread_price:-106,
+    over_price:-105,under_price:-115,home_spread_updated_at:"2026-10-03T18:00:00Z",observed_at:"2026-10-03T19:00:00Z"},
+  advanced:{},picks:{
     regular:{winner:"home",spread:"home",total:"over"},
     ml:{winner:"away",spread:"away",total:"over"}},
   simulation:{draws:10000,line:{home_spread:-3.5,total:52.5},models:{regular:many,ml:many}}};
@@ -48,6 +50,13 @@ assert.ok(content.includes("No matching whole-number score"),"rounding must not 
 assert.ok(content.includes("Rounded model average"));
 assert.ok(!content.includes("Team stats that shape the projection"));
 assert.ok(content.includes("Army -3.5")&&content.includes("Navy +3.5")&&content.includes("Over 52.5"));
+assert.ok(content.includes("Army -3.5 (-106)")&&content.includes("Over 52.5 (-105)")&&content.includes("Under 52.5 (-115)"));
+assert.ok(content.includes("Navy +130")&&content.includes("Army -150"));
+assert.ok(content.some(x=>x.startsWith("DK quote Sat, Oct 3, 1:00 PM CDT")));
+assert.ok(content.some(x=>x.startsWith("DK checked Sat, Oct 3, 2:00 PM CDT")));
+assert.ok(content.includes("44.2% simulated chance")&&content.includes("Simulation leans Navy +3.5 55.8%"));
+const changed=ctx.collegeMatchup.render({...g,lines:{...g.lines,home_spread:-4.5}},null);
+assert.ok(!texts(changed).some(x=>/simulated chance/.test(x)&&x.startsWith("44.2%")),"do not attach sim to a different DK line");
 assert.equal(content.filter(x=>x==="10,000 simulations").length,1);
 assert.equal(content.filter(x=>x==="55.8%").length,2);
 assert.equal(content.filter(x=>x==="31–65").length,2);
