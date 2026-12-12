@@ -11,6 +11,7 @@ name: Publish weekly v2 forecasts
     workflows: [Daily DraftKings player prop refresh, FOURTHDOWN unified weekly ML cycle, Publish ESPN scoreboard backup]
     types: [completed]
   push:
+    branches: [main]
     paths:
       - '.github/forecast-refresh.txt'
       - 'data/verified-starters.json'
@@ -170,9 +171,6 @@ jobs:
       - name: Recalculate forecasts with refreshed QB starters
         if: steps.schedule_guard.outputs.run == 'true'
         run: python -m live.generate
-      - name: Refresh free game previews from final forecasts
-        if: steps.schedule_guard.outputs.run == 'true'
-        run: python tools/generate_free_game_previews.py
       - name: Learn from completed games and validate before applying corrections
         if: steps.schedule_guard.outputs.run == 'true'
         run: python -m live.weekly_learning
@@ -203,6 +201,14 @@ jobs:
       - name: Audit player projections and flag suspicious workloads
         if: steps.schedule_guard.outputs.run == 'true'
         run: python -m live.projection_audit
+      - name: Publish the approved Regular NFL margin weights
+        if: steps.schedule_guard.outputs.run == 'true'
+        env:
+          FOURTHDOWN_REGULAR_MARGIN_WEIGHTING: ${{ vars.FOURTHDOWN_REGULAR_MARGIN_WEIGHTING }}
+        run: python -m live.publish_regular_margin
+      - name: Refresh free game previews from final forecasts
+        if: steps.schedule_guard.outputs.run == 'true'
+        run: python tools/generate_free_game_previews.py
       - name: Simulate game scores and player yardage 10000 times
         if: steps.schedule_guard.outputs.run == 'true'
         run: python -m live.simulate

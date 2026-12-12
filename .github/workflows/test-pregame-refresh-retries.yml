@@ -6,6 +6,9 @@ on:
       - 'live/pregame_refresh_state.py'
       - 'live/dk_game_refresh.py'
       - 'live/generate.py'
+      - 'live/publish_regular_margin.py'
+      - 'live/game_official_pregame_locks.py'
+      - 'tests/test_regular_margin_weighting.py'
       - 'live/verified_scoreboard_kickoffs.py'
       - 'live/schedule_flex_check.py'
       - 'tests/test_schedule_flex_check.py'
@@ -27,6 +30,9 @@ on:
       - 'live/pregame_refresh_state.py'
       - 'live/dk_game_refresh.py'
       - 'live/generate.py'
+      - 'live/publish_regular_margin.py'
+      - 'live/game_official_pregame_locks.py'
+      - 'tests/test_regular_margin_weighting.py'
       - 'live/verified_scoreboard_kickoffs.py'
       - 'live/schedule_flex_check.py'
       - 'tests/test_schedule_flex_check.py'
@@ -55,3 +61,4 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_pregame_refresh_state.py' -v
       - run: python -m unittest discover -s tests -p 'test_pregame_capture_guard.py' -v
       - run: python -m unittest discover -s tests -p 'test_dk_game_refresh.py' -v
+      - run: python -m unittest discover -s tests -p 'test_regular_margin_weighting.py' -v
