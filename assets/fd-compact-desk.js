@@ -14,15 +14,12 @@
     const home=document.getElementById('fd-betting-board');
     if(!home||document.getElementById('fd-desk-games'))return;
     document.body.classList.add('fd-compact-desk');
-    const results=document.getElementById('fd-bb-results');
-    const tabs=home.querySelector('.fd-bb-tabs');
     const savedCount=document.getElementById('fd-desk-slip-count');
     if(savedCount){try{
       const list=JSON.parse(localStorage.getItem('fd-my-slip-v1')||'[]');
       if(Array.isArray(list))savedCount.textContent=list.length+' saved';
     }catch(e){savedCount.textContent='Slip unavailable'}}
 
-    if(results&&tabs)home.insertBefore(results,tabs);
     // Keep the most useful picks visible, with the full slate one tap away.
     const edges=details('fd-desk-edges','Picks & trends','Model comparisons · simulation standouts · player trends');
     edges.classList.add('fd-desk-edges-fold');
@@ -50,13 +47,10 @@
       if(node&&!edges.contains(node))edges.append(node);
     }
     // A prior presentation pass may have already nested these inside Top Picks.
-    const research=details('fd-desk-research','How it works','Past results · model testing · site details');
-    for(const selector of ['#tracking','#reading-guide','#model-v2','#picks','#markets','#props','#parlays']){
+    const research=details('fd-desk-research','How it works','How to read picks · site details');
+    for(const selector of ['#reading-guide','#markets','#props','#parlays']){
       appendIf(research,document.querySelector(selector));
     }
-    const links=document.createElement('p');links.className='fd-desk-research-links';
-    links.innerHTML='<a href="history.html">History & grading</a><a href="model-lab.html">Model Lab & backtests</a><a href="pipeline-health.html">Pipeline Health</a>';
-    research.append(links);
     layout.append(research);
     const old=document.getElementById('fd-more');
     if(old){old.hidden=true;old.setAttribute('aria-hidden','true');old.tabIndex=-1}

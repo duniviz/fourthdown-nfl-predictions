@@ -1,0 +1,27 @@
+name: Test Dev Lab separation
+on:
+  pull_request:
+    paths:
+      - 'lab/**'
+      - 'index.html'
+      - 'bets.html'
+      - 'college-*.html'
+      - 'results.html'
+      - 'history.html'
+      - 'model-lab.html'
+      - 'assets/fd-lab-redirect.js'
+      - 'assets/fd2-shell.js'
+      - 'tests/test_lab_split.js'
+      - 'tests/test_fd_dev_lab.js'
+      - '.github/workflows/test-dev-lab.yml'
+permissions:
+  contents: read
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node tests/test_lab_split.js && node tests/test_fd_dev_lab.js && node tests/test_fd_fan_results.js

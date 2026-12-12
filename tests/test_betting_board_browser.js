@@ -22,7 +22,11 @@ const assert = require('node:assert/strict');
       assert.match(table, /Official pick · current model/);
       assert.match(table, /ML projection, research/);
     }
-    assert.match(await page.locator('#fd-bb-results').innerText(), /52\.4%/);
+    assert.equal(await page.locator('#fd-bb-results').count(),0);
+    assert.equal(await page.locator('#tracking').isVisible(),false);
+    assert.equal(await page.locator('#model-v2').isVisible(),false);
+    assert.equal(await page.locator('a[href*="model-lab.html"],a[href*="pipeline-health.html"],a[href*="history.html"],a[href*="results.html"]').count(),0);
+
     assert.equal(await page.locator('[data-fd-bb-tab="all"]').getAttribute('aria-selected'),'true');
     assert.equal(await page.locator('#fd-desk-more').count(),0);
     assert.equal(await page.locator('#fd-desk-research').evaluate(el=>el.open),false);
@@ -52,17 +56,13 @@ const assert = require('node:assert/strict');
     assert.doesNotMatch(await nav.innerText(), /Edges|More/);
     assert.match(await nav.innerText(), /Games/);
     assert.match(await nav.innerText(), /Props/);
-    assert.match(await nav.innerText(), /Results/);
+    assert.doesNotMatch(await nav.innerText(), /Results|Model Lab|Pipeline Health/);
     const toolsNav = page.locator('.fd2-tools');
-    assert.match(await toolsNav.innerText(), /Model Lab/);
-    assert.match(await toolsNav.innerText(), /Pipeline Health/);
+    assert.doesNotMatch(await toolsNav.innerText(), /Model Lab|Pipeline Health/);
     assert.match(await toolsNav.innerText(), /How to read/);
     if (width === 400) {
       assert.equal(await nav.evaluate(node => getComputedStyle(node).display), 'flex', 'mobile navigation should be in the header');
       assert.equal(await page.locator('.fd2-bottom').evaluate(node => getComputedStyle(node).display), 'none', 'fixed bottom navigation should be hidden');
-      const results = page.locator('#fd-bb-results .fd-bb-strip-row');
-      assert.equal(await results.evaluate(node => getComputedStyle(node).display), 'grid', 'mobile results should fit without horizontal scrolling');
-      assert.equal(await page.locator('#fd-bb-results article').filter({hasText: 'O/U'}).isVisible(), true, 'O/U result should be visible');
     }
     if (width === 1440) assert.equal(await page.locator('.fd2-bottom').evaluate(node => getComputedStyle(node).display), 'none');
     await page.locator('#fd-desk-games').evaluate(node => { node.open = false; });

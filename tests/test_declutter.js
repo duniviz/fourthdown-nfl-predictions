@@ -39,7 +39,7 @@ assert.doesNotMatch(home, /With v2 picks/);
 assert.doesNotMatch(home, /id="fd-mini-coverage"/);
 assert.match(home, /id="fd-freshness-badge"/);
 assert.match(home, /52\.4%/);
-assert.match(home, /pipeline-health\.html/);
+assert.doesNotMatch(home, /href="(?:pipeline-health|model-lab|history|results)\.html/);
 assert.match(home, /With model picks/);
 assert.match(home, /fd-card-detail/);
 assert.match(home, /FDMatchupPicks\.render/);
@@ -47,7 +47,7 @@ assert.match(fs.readFileSync('assets/fd-nfl-matchup-picks.js','utf8'), /ML is a 
 
 const shell = fs.readFileSync('assets/fd2-shell.js', 'utf8');
 assert.doesNotMatch(shell, /PREGAME INTELLIGENCE/);
-assert.match(shell, /Model Lab/);
+assert.doesNotMatch(shell, /Model Lab|Pipeline Health|results\.html/);
 assert.match(shell, /#fd-slate-pulse/);
 
 const bets = fs.readFileSync('bets.html', 'utf8');
@@ -59,12 +59,12 @@ assert.match(bets, /Upcoming games/);
 assert.match(bets, /Largest edge/);
 assert.match(bets, /fdGameVisible/);
 
-const history = fs.readFileSync('history.html', 'utf8');
+const history = fs.readFileSync('lab/nfl-history.html', 'utf8');
 assert.match(history, /id="fd-mini-coverage"/);
 assert.match(history, /Advanced · coverage notes/);
 assert.match(history, /index\.html#scoreboard/);
 
-const lab = fs.readFileSync('model-lab.html', 'utf8');
+const lab = fs.readFileSync('lab/nfl-detail.html', 'utf8');
 assert.match(lab, /Average miss/);
 assert.match(lab, /Leans high\/low/);
 assert.match(lab, /index\.html#scoreboard/);

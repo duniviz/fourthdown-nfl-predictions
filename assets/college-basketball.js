@@ -15,7 +15,6 @@
  read(primary).catch(err=>{if(primary===relative)throw err;return read(relative);}).then(async data=>{
   const status=$("ncaam-status");
   status.textContent="Projections updated "+date.format(new Date(data.generated_at));
-  $("ncaam-training-context").textContent=data.training_games.toLocaleString()+" historical games · "+data.training.first_season+"–"+data.training.latest_season+" seasons";
   let games=data.upcoming.filter(g=>!g.final&&Date.parse(g.kickoff)>Date.now()&&collegeMatchup.hasDkLine(g));
   if(games.length&&!games.some(g=>g.home_conference||g.away_conference)){
    $("ncaam-filter-count").textContent="Loading conferences…";
@@ -28,10 +27,5 @@
   }
   const setSelector=collegeMatchup.setupFilters(games,{prefix:"ncaam",target:"ncaam-games"});
   historical.then(value=>{if(value)setSelector(value);});
-  const n=data.odds_coverage?.espn_display_only||0, p=data.odds_coverage?.postseason_projections||0;
-  $("ncaam-coverage").textContent=(n ? games.length+" upcoming with DraftKings lines, including "+n+
-    " via ESPN (not graded)." : collegeRecord.coverage(data,games.length))+
-    (p?" "+p+" postseason matchups projected; games without DraftKings lines stay hidden.":"");
-  collegeRecord.summary($("ncaam-trial"),data);
  }).catch(()=>{$("ncaam-status").textContent="Basketball projections are updating. Please check back soon.";});
 })();

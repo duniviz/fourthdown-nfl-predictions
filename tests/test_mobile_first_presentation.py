@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class MobileFirstPresentationTests(unittest.TestCase):
     def test_all_main_pages_load_mobile_stylesheet(self):
         tag = 'assets/fd-mobile-first-2026.css'
-        for page in ('index.html', 'bets.html', 'history.html', 'model-lab.html'):
+        for page in ('index.html', 'bets.html', 'lab/nfl-history.html', 'lab/nfl-detail.html'):
             with self.subTest(page=page):
                 text = (ROOT / page).read_text(encoding='utf-8')
                 self.assertEqual(text.count(tag), 1)

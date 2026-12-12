@@ -36,7 +36,7 @@ assert.equal(nf.tallies.total.missing,1);
 assert.equal(nflResults(nfl,nflFinals,"13").finals,0);
 assert.throws(()=>nflResults(null,nflFinals));
 assert.throws(()=>collegeResults({records:{}}));
-for(const s of ["nfl","ncaaf","ncaam"])assert.match(fs.readFileSync("results.html","utf8"),new RegExp("sport="+s));
+for(const s of ["nfl","ncaaf","ncaam"])assert.match(fs.readFileSync("lab/results.html","utf8"),new RegExp("sport="+s));
 
 const fullNFL=nflResults(require("../data/weekly-card-comparison.json"),require("../data/game-official-results.json"));
 for(const row of Object.values(fullNFL.tallies))assert.equal(row.matched+row.pushes+row.missing+row.noPair,fullNFL.finals);

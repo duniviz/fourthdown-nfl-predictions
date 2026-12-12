@@ -7,7 +7,7 @@ const assert=require('node:assert/strict');
   page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/data/player-ml-runtime.json*',r=>r.fulfill({json:{generated_at_utc:'2026-11-10T03:00:00Z',decisions:{passing_yards:{active:true,paired:110,weeks:5,baseline_mae:60,candidate_mae:55},rushing_yards:{active:false,paired:0,weeks:0}}}}));
   await page.route('**/data/game-ml-runtime.json*',r=>r.fulfill({json:{decisions:{game_total:{active:false,paired:100,weeks:6,baseline_mae:12,candidate_mae:14}}}}));
-  await page.goto('http://127.0.0.1:8123/model-lab.html',{waitUntil:'networkidle'});
+  await page.goto('http://127.0.0.1:8123/lab/nfl-detail.html',{waitUntil:'networkidle'});
   assert.equal(await page.locator('#player-ml-live-status').isVisible(),true);
   assert.match(await page.locator('#player-ml-live-status').innerText(),/ML active/);
   assert.match(await page.locator('#player-ml-live-status').innerText(),/Not enough matched results/);

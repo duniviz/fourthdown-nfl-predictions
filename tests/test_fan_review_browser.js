@@ -30,7 +30,7 @@ function chromePath() {
     await page.route('**/data/research-free-nfl-features.json*', route => route.fulfill({json:{markets:{rushing_yards:{source_coverage:{pfr_new:120,ftn:100,ftn_defense:90},pfr_ftn_comparisons:{pfr_plus:comparison}}}}}));
     await page.route('**/data/market-ml-research-selection.json*', route => route.fulfill({json:{player:{rushing_yards:{research_winner:'pfr_plus'}}}}));
 
-    await page.goto('http://127.0.0.1:8123/model-lab.html', {waitUntil: 'domcontentloaded'});
+    await page.goto('http://127.0.0.1:8123/lab/nfl-detail.html', {waitUntil: 'domcontentloaded'});
     await page.locator('#fd-weekly-report-card').evaluate(node => { node.closest('details').open = true; });
     await page.waitForFunction(() => document.querySelector('#fd-weekly-report-card')?.hasAttribute('data-fd-report-source'));
     const lab = await page.locator('#fd-weekly-report-card').innerText();
@@ -46,17 +46,9 @@ function chromePath() {
     assert.match(await feature.innerText(), /later confirmation 24\.00 vs 25\.00 MAE/);
 
     await page.goto('http://127.0.0.1:8123/bets.html', {waitUntil: 'domcontentloaded'});
-    assert.equal(await page.locator('.fd-about-data').evaluate(node => node.open), false);
-    await page.locator('.fd-about-data > summary').click();
-    await page.waitForFunction(n => (document.querySelector('#bet-record')?.innerText || '').includes(n), String(expectedGap.propsGraded));
-    const props = await page.locator('#bet-record').innerText();
-    assert.ok(props.includes(String(expectedGap.propsGraded)), 'props shows the current graded total');
-    if (expectedGap.outside) {
-      await page.waitForFunction(() => /History only counts/.test(document.querySelector('#bet-pick-scope')?.innerText || ''));
-      const note=await page.locator('#bet-pick-scope').innerText();
-      assert.ok(note.includes(String(expectedGap.historyGraded)));
-      assert.match(note, /History only counts/);
-    }
+    assert.equal(await page.locator('.fd-about-data').isVisible(),false);
+    assert.equal(await page.locator('#research-dk-board').isVisible(),false);
+    assert.equal(await page.locator('a[href="#bet-record"]').count(),0);
     if (width === 400) {
       const market = await page.locator('#bet-market').boundingBox();
       const search = await page.locator('#bet-player-search').boundingBox();
@@ -67,7 +59,7 @@ function chromePath() {
       assert.match(selected, /All yard markets/);
     }
 
-    await page.goto('http://127.0.0.1:8123/history.html', {waitUntil: 'domcontentloaded'});
+    await page.goto('http://127.0.0.1:8123/lab/nfl-history.html', {waitUntil: 'domcontentloaded'});
     await page.waitForFunction(() => /Verified picks/.test(document.querySelector('#fd-player-dataset')?.innerText || ''));
     await page.waitForFunction(n => (document.querySelector('#fd-player-dataset')?.innerText || '').includes(n), String(expectedGap.historyGraded));
     if (expectedGap.outside) {
