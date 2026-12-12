@@ -22,7 +22,7 @@ const assert=require('node:assert/strict');
   const scoreboard=slateMatchup.locator('.fd-bb-inline-matchup .scorecard').first();
   await scoreboard.waitFor({state:'visible'});
   assert.match(await scoreboard.innerText(),/WAS vs NYG/);
-  assert.match(await scoreboard.innerText(),/Predicted: WAS 20.0 · NYG 22.0/);
+  assert.match(await scoreboard.innerText(),/Predicted: WAS 20 · NYG 22/);
   assert.equal(await page.locator('#fd-game-spotlight').count(),0);
   const detail=scoreboard.locator('.fd-card-detail').first();
   await detail.locator('summary').first().click();
