@@ -73,6 +73,26 @@
     if(key==="total"&&line!==null&&(pick==="over"||pick==="under"))return (pick==="over"?"Over ":"Under ")+line;
     return "No pick";
   }
+  function logosFor(g){
+    const index=globalThis.FDCollegeLogoIds;
+    if(!index)return null;
+    const logos=make("span",undefined,"college-matchup-logos");
+    logos.setAttribute("aria-hidden","true");
+    for(const team of [g.away,g.home]){
+      const id=Object.hasOwn(index,team)?index[team]:null;
+      if(!Number.isSafeInteger(id)||id<=0||id>9999999)continue;
+      const logo=make("img",undefined,"college-team-logo");
+      logo.alt="";logo.width=24;logo.height=24;logo.loading="lazy";logo.decoding="async";
+      logo.referrerPolicy="no-referrer";
+      logo.addEventListener("error",()=>{
+        logo.remove();
+        if(!logos.children.length)logos.remove();
+      },{once:true});
+      logo.src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500-dark/"+id+".png&w=48&h=48";
+      logos.append(logo);
+    }
+    return logos.children.length?logos:null;
+  }
   function render(g,selector){
     const card=make("details",undefined,"college-matchup");
     const header=make("summary");
@@ -81,7 +101,11 @@
       make("small",date.format(new Date(g.kickoff))+(g.neutral?" · Neutral site":"")+
         (g.postseason_label?" · "+g.postseason_label:"")+
         (g.locked_at&&!book(g).display_only?" · Locked pregame":"")));
-    header.append(title);card.append(header);
+    const label=make("span",undefined,"college-matchup-label");
+    const logos=logosFor(g);
+    if(logos)label.append(logos);
+    label.append(title);
+    header.append(label);card.append(header);
     const panel=make("div",undefined,"college-matchup-panel");
     const scores=make("div",undefined,"college-score-grid");
     scoreGrids.set(card,scores);

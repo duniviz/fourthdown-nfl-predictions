@@ -1,14 +1,19 @@
 "use strict";
 const assert=require("node:assert/strict"),fs=require("node:fs"),vm=require("node:vm");
-function node(tag){return {tag,children:[],open:false,textContent:"",append(...xs){this.children.push(...xs)},
-  replaceChildren(...xs){this.children=xs;}};}
+function node(tag){return {tag,children:[],handlers:{},open:false,textContent:"",
+  append(...xs){for(const x of xs){x.parent=this;this.children.push(x);}},
+  replaceChildren(...xs){this.children=[];this.append(...xs);},
+  setAttribute(key,value){this[key]=value;},
+  addEventListener(name,fn){this.handlers[name]=fn;},
+  remove(){this.parent.children=this.parent.children.filter(x=>x!==this);}};}
 const ctx={document:{createElement:node}};
 vm.createContext(ctx);
-for(const name of ["college-sim","college-matchup"])vm.runInContext(fs.readFileSync("assets/"+name+".js","utf8"),ctx);
+for(const name of ["college-sim","fd-college-logo-index","college-matchup"])vm.runInContext(fs.readFileSync("assets/"+name+".js","utf8"),ctx);
 for(const sport of ["football","basketball"]){
   const html=fs.readFileSync("college-"+sport+".html","utf8");
   assert.ok(html.indexOf("assets/college-matchup.js")>0&&html.indexOf("assets/college-matchup.js")<html.indexOf("assets/college-"+sport+".js"));
   assert.ok(html.includes("assets/college-matchup.css"));
+  assert.ok(html.indexOf("assets/fd-college-logo-index.js")>0&&html.indexOf("assets/fd-college-logo-index.js")<html.indexOf("assets/college-matchup.js"));
 }
 const many={winner:{away:4700,home:5300},spread:{away:5580,home:4420},total:{over:4800,under:5200},total_range:[31,65]};
 const g={away:"Navy",home:"Army",kickoff:"2099-12-12T20:00:00Z",neutral:true,
@@ -25,6 +30,19 @@ assert.equal(card.tag,"details");
 assert.equal(card.open,false);
 assert.equal(card.children[0].tag,"summary");
 assert.ok(texts(card.children[0]).includes("Navy at Army"));
+const images=trees(card.children[0]).filter(x=>x.tag==="img");
+assert.equal(images.length,2);
+assert.match(images[0].src,/500-dark\/2426\.png&/);
+assert.match(images[1].src,/500-dark\/349\.png&/);
+assert.equal(images[0].alt,"");
+assert.equal(images[0].parent["aria-hidden"],"true");
+images[0].handlers.error();
+images[1].handlers.error();
+assert.equal(trees(card.children[0]).some(x=>x.className==="college-matchup-logos"),false);
+assert.ok(texts(card.children[0]).includes("Navy at Army"));
+const unknown=ctx.collegeMatchup.render({...g,away:"TBD",home:"constructor"},null);
+assert.equal(trees(unknown.children[0]).filter(x=>x.tag==="img").length,0);
+assert.notEqual(ctx.FDCollegeLogoIds.Miami,ctx.FDCollegeLogoIds["Miami (OH)"]);
 const content=texts(card.children[1]);
 assert.ok(content.includes("No matching whole-number score"),"rounding must not switch spread pick");
 assert.ok(content.includes("Rounded model average"));
