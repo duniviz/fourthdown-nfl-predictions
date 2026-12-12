@@ -53,14 +53,14 @@ const assert = require('node:assert/strict');
     });
     await page.waitForFunction(() => document.querySelector('#fd-desk-games') && document.querySelector('#fd-desk-edges'));
     const nav = page.locator('header .fd-public-sports');
-    assert.deepEqual(await nav.locator('a').allTextContents(),['NFL','NCAAF','NCAAM']);
+    assert.deepEqual(await nav.locator('a').allTextContents(),['NFL','NCAAF','NCAAM','Props']);
     assert.equal(await nav.isVisible(),true);
     assert.equal(await page.locator('header #fd-view-choice,header #fd-freshness-badge,.fd2-bottom').count(),0);
     assert.equal(await page.locator('main #fd-view-choice').isVisible(),true);
     assert.equal(await page.locator('main #fd-freshness-badge').isVisible(),true);
     const quick = page.locator('main .fd-public-nfl-local nav');
-    assert.match(await quick.innerText(), /Player Props/);
-    assert.match(await quick.innerText(), /How to read/);
+    assert.doesNotMatch(await quick.innerText(), /Player Props|How to read/);
+    assert.equal(new Set(await nav.locator('a').evaluateAll(links=>links.map(a=>a.offsetTop))).size,1,'sports and Props stay on the same row');
     await page.locator('#fd-desk-games').evaluate(node => { node.open = false; });
     const gamesLink = quick.locator('a[href="index.html#fd-slate-pulse"]');
     await gamesLink.click();
@@ -69,7 +69,7 @@ const assert = require('node:assert/strict');
     assert.equal(await page.locator('#scoreboard').isHidden(), true, 'The full game list stays collapsed until requested');
     await page.goto('http://127.0.0.1:8123/bets.html', {waitUntil: 'domcontentloaded'});
     await page.waitForSelector('#bet-cards');
-    assert.deepEqual(await page.locator('header .fd-public-sports a').allTextContents(),['NFL','NCAAF','NCAAM']);
+    assert.deepEqual(await page.locator('header .fd-public-sports a').allTextContents(),['NFL','NCAAF','NCAAM','Props']);
     if (await page.locator('#bet-cards .fd-bet-ml-projection').count()) {
       assert.match(await page.locator('#bet-cards .fd-bet-ml-projection').first().innerText(), /ML projection, research/);
     }

@@ -18,8 +18,9 @@ for(const file of publicPages){
   assert.doesNotMatch(html,/href=(?:"|')(?:(?:\.\/)?lab\/|model-lab\.html|pipeline-health\.html|history\.html|results\.html)/,file);
   const menu=html.match(/<nav class="fd-public-sports"[^>]*>(.*?)<\/nav>/s)?.[1]??"";
   const labels=[...menu.matchAll(/<a\b[^>]*>(.*?)<\/a>/g)].map(x=>x[1]);
-  assert.deepEqual(labels,["NFL","NCAAF","NCAAM"],file+" sport menu");
-  assert.equal((menu.match(/aria-current=/g)??[]).length,1,file+" active sport");
+  assert.deepEqual(labels,["NFL","NCAAF","NCAAM","Props"],file+" sport menu");
+  assert.equal((menu.match(/aria-current=/g)??[]).length,1,file+" active destination");
+  assert.doesNotMatch(html,/>How to read picks<\/a>/,file+" duplicate help shortcut");
 }
 for(const file of ["lab/index.html","lab/results.html","lab/nfl-detail.html","lab/nfl-history.html"])assert.match(fs.readFileSync(file,"utf8"),/name="robots" content="noindex, nofollow"/,file);
 console.log("Public boards have no Dev Lab links and established research bookmarks retain their context.");
