@@ -3,6 +3,7 @@
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const finite=v=>v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v));
 const num=v=>finite(v)?Number(v).toFixed(1):'—';
+const score=v=>finite(v)?Number(v).toFixed(0):'—';
 const canon=v=>({JAC:'JAX',LAR:'LA',WAS:'WSH'}[String(v||'').toUpperCase()]||String(v||'').toUpperCase());
 const time=v=>{if(!v)return 'Unavailable';const d=new Date(v);return Number.isFinite(d.getTime())?d.toLocaleString('en-US',{timeZone:'America/Chicago',dateStyle:'medium',timeStyle:'short'})+' CT':'Unavailable'};
 const signed=v=>Number(v)>0?'+'+num(v):num(v);
@@ -13,9 +14,9 @@ function overview(p){
  const paragraphs=[];
  if(finite(ap)&&finite(hp)){
   const diff=Math.abs(Number(hp)-Number(ap));
-  if(diff<.05)paragraphs.push('FOURTHDOWN sees this one as a toss-up, with both teams projected for '+num(hp)+' points.');
+  if(diff<.05)paragraphs.push('FOURTHDOWN sees this one as a toss-up, with both teams projected for '+score(hp)+' points.');
   else {const winner=Number(hp)>Number(ap)?home:away,loser=Number(hp)>Number(ap)?away:home;
-   paragraphs.push('The '+winner+' get the nod in FOURTHDOWN’s forecast, '+num(Math.max(Number(hp),Number(ap)))+'–'+num(Math.min(Number(hp),Number(ap)))+' over the '+loser+'. '+(diff<=3?'It’s a close one on paper.':diff>=10?'The model sees a sizable gap between the teams.':'The model gives them a '+num(diff)+'-point edge.'));}
+   paragraphs.push('The '+winner+' get the nod in FOURTHDOWN’s forecast, '+score(Math.max(Number(hp),Number(ap)))+'–'+score(Math.min(Number(hp),Number(ap)))+' over the '+loser+'. '+(diff<=3?'It’s a close one on paper.':diff>=10?'The model sees a sizable gap between the teams.':'The model gives them a '+num(diff)+'-point edge.'));}
  }
  const points=(p.analysis?.matchup_metrics||[]).find(m=>m.label==='Points / game');
  const sides=[{off:home,def:away,offense:points?.home_offense,defense:points?.away_defense}, {off:away,def:home,offense:points?.away_offense,defense:points?.home_defense}].filter(x=>finite(x.offense?.value)&&finite(x.defense?.value));
@@ -44,9 +45,9 @@ function render(id,data,now=Date.now()){
  const safeEditor=editor&&Number.isFinite(edtime)&&edtime<kick&&Number.isFinite(edkick)&&Math.abs(edkick-kick)<3600000;
  let html='<div class="eyebrow">FOURTHDOWN · PREGAME PREVIEW</div><h1>'+away+' <span class="muted">at</span> '+home+'</h1><p class="muted">'+esc(time(p.kickoff_utc))+' · Forecast updated '+esc(time(data.live?.generated_at_utc))+'</p>';
  const summary=overview(p);if(summary.length)html+='<section class="card"><h2>The matchup</h2>'+summary.map(s=>'<p>'+esc(s)+'</p>').join('')+'</section>';
- html+='<section class="card"><h2>Model projection</h2><div class="scores"><div class="score">'+away+'<strong>'+num(p.projected_away_score)+'</strong></div><div class="score">'+home+'<strong>'+num(p.projected_home_score)+'</strong></div></div><p>Projected total: <b>'+num(p.projected_total)+'</b> · Projected margin: <b>'+home+' '+signed(p.projected_margin_home)+'</b></p><p class="muted">Research forecast; scores are estimates, not guaranteed outcomes.</p></section>';
+ html+='<section class="card"><h2>Model projection</h2><div class="scores"><div class="score">'+away+'<strong>'+score(p.projected_away_score)+'</strong></div><div class="score">'+home+'<strong>'+score(p.projected_home_score)+'</strong></div></div><p>Projected total: <b>'+num(p.projected_total)+'</b> · Projected margin: <b>'+home+' '+signed(p.projected_margin_home)+'</b></p><p class="muted">Research forecast; scores are estimates, not guaranteed outcomes.</p></section>';
  const ml=p.game_ml_shadow?.markets||{}, mm=ml.game_margin_home?.candidate, mt=ml.game_total?.candidate;
- if(finite(mm)&&finite(mt)&&Number(mt)>=Math.abs(Number(mm))){html+='<section class="card"><h2>ML research estimate</h2><div class="scores"><div class="score">'+away+'<strong>'+num((Number(mt)-Number(mm))/2)+'</strong></div><div class="score">'+home+'<strong>'+num((Number(mt)+Number(mm))/2)+'</strong></div></div><p>Projected total: <b>'+num(mt)+'</b></p><p class="muted">This research estimate may differ from the ML model selected for the game card.</p></section>';}
+ if(finite(mm)&&finite(mt)&&Number(mt)>=Math.abs(Number(mm))){html+='<section class="card"><h2>ML research estimate</h2><div class="scores"><div class="score">'+away+'<strong>'+score((Number(mt)-Number(mm))/2)+'</strong></div><div class="score">'+home+'<strong>'+score((Number(mt)+Number(mm))/2)+'</strong></div></div><p>Projected total: <b>'+num(mt)+'</b></p><p class="muted">This research estimate may differ from the ML model selected for the game card.</p></section>';}
  const external=editor?.external_context, extKick=Date.parse(external?.kickoff_utc||'');
  if(Number.isFinite(extKick)&&Math.abs(extKick-kick)<=900000){
   const ep=external.predictor,at=Date.parse(ep?.retrieved_at_utc||'');
