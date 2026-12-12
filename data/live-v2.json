@@ -1,6 +1,6 @@
 {
   "model": "FOURTHDOWN v2",
-  "generated_at_utc": "2026-12-11T07:44:40.067731+00:00",
+  "generated_at_utc": "2026-12-12T19:21:50.843168+00:00",
   "season": 2026,
   "week": 14,
   "status": "research_uncalibrated",
@@ -13,26 +13,31 @@
       "kickoff_utc": "2026-12-13T18:00:00+00:00",
       "home": "BAL",
       "away": "TB",
-      "projected_home_score": 21.6,
-      "projected_away_score": 21.7,
-      "projected_margin_home": -0.04,
+      "projected_home_score": 21.8,
+      "projected_away_score": 21.6,
+      "projected_margin_home": 0.22,
       "projected_total": 43.32,
-      "predicted_winner": "TB",
+      "predicted_winner": "BAL",
       "injury_adjustments": {
         "BAL": {
           "points": 0.0,
           "status": "starter_confirmation_required",
           "players": [],
-          "reported_out": 3,
+          "reported_out": 4,
           "unmodeled_injuries": [
-            {
-              "player": "Bilhal Kone",
-              "position": "CB",
-              "status": "Injured Reserve"
-            },
             {
               "player": "Tyler Loop",
               "position": "PK",
+              "status": "Injured Reserve"
+            },
+            {
+              "player": "Trey Hendrickson",
+              "position": "LB",
+              "status": "Out"
+            },
+            {
+              "player": "Bilhal Kone",
+              "position": "CB",
               "status": "Injured Reserve"
             }
           ]
@@ -41,8 +46,18 @@
           "points": 0.0,
           "status": "insufficient_verified_replacement_data",
           "players": [],
-          "reported_out": 1,
+          "reported_out": 3,
           "unmodeled_injuries": [
+            {
+              "player": "Justin Skule",
+              "position": "OT",
+              "status": "Out"
+            },
+            {
+              "player": "Antoine Winfield Jr.",
+              "position": "S",
+              "status": "Out"
+            },
             {
               "player": "Kenny Gainwell",
               "position": "RB",
@@ -407,6 +422,11 @@
             "trained_week": 12
           }
         }
+      },
+      "regular_margin_weighting": {
+        "version": "epa-margin-v2",
+        "prior_margin": -0.04,
+        "applied_delta": 0.26
       }
     },
     {
@@ -416,9 +436,9 @@
       "kickoff_utc": "2026-12-13T18:00:00+00:00",
       "home": "CAR",
       "away": "NO",
-      "projected_home_score": 24.7,
-      "projected_away_score": 20.8,
-      "projected_margin_home": 3.94,
+      "projected_home_score": 25.7,
+      "projected_away_score": 19.8,
+      "projected_margin_home": 5.94,
       "projected_total": 45.55,
       "predicted_winner": "CAR",
       "injury_adjustments": {
@@ -426,8 +446,13 @@
           "points": 0.0,
           "status": "insufficient_verified_replacement_data",
           "players": [],
-          "reported_out": 2,
+          "reported_out": 3,
           "unmodeled_injuries": [
+            {
+              "player": "Patrick Jones II",
+              "position": "LB",
+              "status": "Out"
+            },
             {
               "player": "Ikem Ekwonu",
               "position": "OT",
@@ -444,8 +469,18 @@
           "points": 0.0,
           "status": "starter_confirmation_required",
           "players": [],
-          "reported_out": 2,
+          "reported_out": 4,
           "unmodeled_injuries": [
+            {
+              "player": "Martin Emerson Jr.",
+              "position": "CB",
+              "status": "Out"
+            },
+            {
+              "player": "CJ Donaldson",
+              "position": "RB",
+              "status": "Injured Reserve"
+            },
             {
               "player": "Barion Brown",
               "position": "WR",
@@ -810,6 +845,11 @@
             "trained_week": 12
           }
         }
+      },
+      "regular_margin_weighting": {
+        "version": "epa-margin-v2",
+        "prior_margin": 3.94,
+        "applied_delta": 2.0
       }
     },
     {
@@ -819,9 +859,9 @@
       "kickoff_utc": "2026-12-13T18:00:00+00:00",
       "home": "CLE",
       "away": "ATL",
-      "projected_home_score": 23.2,
-      "projected_away_score": 16.8,
-      "projected_margin_home": 6.46,
+      "projected_home_score": 23.1,
+      "projected_away_score": 16.9,
+      "projected_margin_home": 6.11,
       "projected_total": 40.01,
       "predicted_winner": "CLE",
       "injury_adjustments": {
@@ -829,8 +869,13 @@
           "points": 0.0,
           "status": "insufficient_verified_replacement_data",
           "players": [],
-          "reported_out": 1,
+          "reported_out": 2,
           "unmodeled_injuries": [
+            {
+              "player": "Quinshon Judkins",
+              "position": "RB",
+              "status": "Out"
+            },
             {
               "player": "Carson Schwesinger",
               "position": "LB",
@@ -842,12 +887,27 @@
           "points": 0.0,
           "status": "starter_confirmation_required",
           "players": [],
-          "reported_out": 3,
+          "reported_out": 6,
           "unmodeled_injuries": [
             {
               "player": "Samson Ebukam",
               "position": "DE",
               "status": "Injured Reserve"
+            },
+            {
+              "player": "Billy Bowman Jr.",
+              "position": "CB",
+              "status": "Out"
+            },
+            {
+              "player": "LaCale London",
+              "position": "DE",
+              "status": "Out"
+            },
+            {
+              "player": "Beaux Collins",
+              "position": "WR",
+              "status": "Out"
             },
             {
               "player": "Brian Robinson Jr.",
@@ -1213,6 +1273,11 @@
             "trained_week": 12
           }
         }
+      },
+      "regular_margin_weighting": {
+        "version": "epa-margin-v2",
+        "prior_margin": 6.46,
+        "applied_delta": -0.35
       }
     },
     {
@@ -1222,9 +1287,9 @@
       "kickoff_utc": "2026-12-13T18:00:00+00:00",
       "home": "DET",
       "away": "TEN",
-      "projected_home_score": 29.2,
-      "projected_away_score": 20.8,
-      "projected_margin_home": 8.43,
+      "projected_home_score": 30.1,
+      "projected_away_score": 19.9,
+      "projected_margin_home": 10.2,
       "projected_total": 50.0,
       "predicted_winner": "DET",
       "injury_adjustments": {
@@ -1232,8 +1297,18 @@
           "points": 0.0,
           "status": "insufficient_verified_replacement_data",
           "players": [],
-          "reported_out": 4,
+          "reported_out": 5,
           "unmodeled_injuries": [
+            {
+              "player": "Tyler Lacy",
+              "position": "DT",
+              "status": "Out"
+            },
+            {
+              "player": "Joe Bachie",
+              "position": "LB",
+              "status": "Out"
+            },
             {
               "player": "Isiah Pacheco",
               "position": "RB",
@@ -1248,11 +1323,6 @@
               "player": "Malcolm Rodriguez",
               "position": "LB",
               "status": "Injured Reserve"
-            },
-            {
-              "player": "Jack Campbell",
-              "position": "LB",
-              "status": "Injured Reserve"
             }
           ]
         },
@@ -1260,8 +1330,18 @@
           "points": 0.0,
           "status": "insufficient_verified_replacement_data",
           "players": [],
-          "reported_out": 2,
+          "reported_out": 4,
           "unmodeled_injuries": [
+            {
+              "player": "Truman Jones",
+              "position": "DE",
+              "status": "Out"
+            },
+            {
+              "player": "Dan Moore Jr.",
+              "position": "OT",
+              "status": "Out"
+            },
             {
               "player": "Chimere Dike",
               "position": "WR",
@@ -1631,6 +1711,11 @@
             "trained_week": 12
           }
         }
+      },
+      "regular_margin_weighting": {
+        "version": "epa-margin-v2",
+        "prior_margin": 8.43,
+        "applied_delta": 1.77
       }
     },
     {
@@ -1640,9 +1725,9 @@
       "kickoff_utc": "2026-12-13T18:00:00+00:00",
       "home": "MIA",
       "away": "CHI",
-      "projected_home_score": 17.3,
-      "projected_away_score": 23.7,
-      "projected_margin_home": -6.34,
+      "projected_home_score": 16.6,
+      "projected_away_score": 24.4,
+      "projected_margin_home": -7.79,
       "projected_total": 41.01,
       "predicted_winner": "CHI",
       "injury_adjustments": {
@@ -1650,8 +1735,13 @@
           "points": 0.0,
           "status": "starter_confirmation_required",
           "players": [],
-          "reported_out": 6,
+          "reported_out": 7,
           "unmodeled_injuries": [
+            {
+              "player": "Jared Wayne",
+              "position": "WR",
+              "status": "Out"
+            },
             {
               "player": "Trey Moore",
               "position": "LB",
@@ -1688,7 +1778,7 @@
             {
               "player": "Josh Blackwell",
               "position": "CB",
-              "status": "Out"
+              "status": "Injured Reserve"
             },
             {
               "player": "Colston Loveland",
@@ -2059,6 +2149,11 @@
             "trained_week": 12
           }
         }
+      },
+      "regular_margin_weighting": {
+        "version": "epa-margin-v2",
+        "prior_margin": -6.34,
+        "applied_delta": -1.45
       }
     },
     {
@@ -2068,9 +2163,9 @@
       "kickoff_utc": "2026-12-13T18:00:00+00:00",
       "home": "NYJ",
       "away": "DEN",
-      "projected_home_score": 21.9,
-      "projected_away_score": 23.0,
-      "projected_margin_home": -1.13,
+      "projected_home_score": 22.2,
+      "projected_away_score": 22.7,
+      "projected_margin_home": -0.53,
       "projected_total": 44.96,
       "predicted_winner": "DEN",
       "injury_adjustments": {
@@ -2078,8 +2173,13 @@
           "points": 0.0,
           "status": "insufficient_verified_replacement_data",
           "players": [],
-          "reported_out": 1,
+          "reported_out": 2,
           "unmodeled_injuries": [
+            {
+              "player": "Blake Freeland",
+              "position": "OL",
+              "status": "Out"
+            },
             {
               "player": "Anez Cooper",
               "position": "G",
@@ -2462,6 +2562,11 @@
             "trained_week": 12
           }
         }
+      },
+      "regular_margin_weighting": {
+        "version": "epa-margin-v2",
+        "prior_margin": -1.13,
+        "applied_delta": 0.6
       }
     },
     {
@@ -2471,9 +2576,9 @@
       "kickoff_utc": "2026-12-13T18:00:00+00:00",
       "home": "PHI",
       "away": "IND",
-      "projected_home_score": 21.9,
-      "projected_away_score": 19.2,
-      "projected_margin_home": 2.69,
+      "projected_home_score": 22.1,
+      "projected_away_score": 19.1,
+      "projected_margin_home": 2.97,
       "projected_total": 41.17,
       "predicted_winner": "PHI",
       "injury_adjustments": {
@@ -2481,12 +2586,37 @@
           "points": 0.0,
           "status": "starter_confirmation_required",
           "players": [],
-          "reported_out": 2,
+          "reported_out": 7,
           "unmodeled_injuries": [
+            {
+              "player": "Kelee Ringo",
+              "position": "CB",
+              "status": "Out"
+            },
+            {
+              "player": "Jonathan Jones",
+              "position": "CB",
+              "status": "Out"
+            },
+            {
+              "player": "Jeremiah Trotter Jr.",
+              "position": "LB",
+              "status": "Out"
+            },
+            {
+              "player": "Riq Woolen",
+              "position": "CB",
+              "status": "Out"
+            },
             {
               "player": "Tank Bigsby",
               "position": "RB",
               "status": "Injured Reserve"
+            },
+            {
+              "player": "Dallas Goedert",
+              "position": "TE",
+              "status": "Out"
             }
           ]
         },
@@ -2494,8 +2624,23 @@
           "points": 0.0,
           "status": "insufficient_verified_replacement_data",
           "players": [],
-          "reported_out": 3,
+          "reported_out": 6,
           "unmodeled_injuries": [
+            {
+              "player": "Seth McGowan",
+              "position": "RB",
+              "status": "Out"
+            },
+            {
+              "player": "Arden Key",
+              "position": "DE",
+              "status": "Out"
+            },
+            {
+              "player": "Will Mallory",
+              "position": "TE",
+              "status": "Out"
+            },
             {
               "player": "Micheal Clemons",
               "position": "DE",
@@ -2870,6 +3015,11 @@
             "trained_week": 12
           }
         }
+      },
+      "regular_margin_weighting": {
+        "version": "epa-margin-v2",
+        "prior_margin": 2.69,
+        "applied_delta": 0.28
       }
     },
     {
@@ -2879,9 +3029,9 @@
       "kickoff_utc": "2026-12-13T18:00:00+00:00",
       "home": "WAS",
       "away": "HOU",
-      "projected_home_score": 22.3,
-      "projected_away_score": 22.9,
-      "projected_margin_home": -0.61,
+      "projected_home_score": 21.7,
+      "projected_away_score": 23.5,
+      "projected_margin_home": -1.83,
       "projected_total": 45.14,
       "predicted_winner": "HOU",
       "injury_adjustments": {
@@ -2889,8 +3039,18 @@
           "points": 0.0,
           "status": "insufficient_verified_replacement_data",
           "players": [],
-          "reported_out": 2,
+          "reported_out": 4,
           "unmodeled_injuries": [
+            {
+              "player": "Charles Omenihu",
+              "position": "DE",
+              "status": "Out"
+            },
+            {
+              "player": "Luke McCaffrey",
+              "position": "WR",
+              "status": "Out"
+            },
             {
               "player": "Laremy Tunsil",
               "position": "OT",
@@ -2907,16 +3067,31 @@
           "points": 0.0,
           "status": "insufficient_verified_replacement_data",
           "players": [],
-          "reported_out": 2,
+          "reported_out": 5,
           "unmodeled_injuries": [
+            {
+              "player": "Aireontae Ersery",
+              "position": "OT",
+              "status": "Out"
+            },
+            {
+              "player": "Trent Brown",
+              "position": "OT",
+              "status": "Out"
+            },
+            {
+              "player": "Jake Hansen",
+              "position": "LB",
+              "status": "Out"
+            },
+            {
+              "player": "Kayshon Boutte",
+              "position": "WR",
+              "status": "Out"
+            },
             {
               "player": "David Montgomery",
               "position": "RB",
-              "status": "Injured Reserve"
-            },
-            {
-              "player": "Jake Hummel",
-              "position": "LB",
               "status": "Injured Reserve"
             }
           ]
@@ -3278,6 +3453,11 @@
             "trained_week": 12
           }
         }
+      },
+      "regular_margin_weighting": {
+        "version": "epa-margin-v2",
+        "prior_margin": -0.61,
+        "applied_delta": -1.22
       }
     },
     {
@@ -3287,9 +3467,9 @@
       "kickoff_utc": "2026-12-13T18:00:00+00:00",
       "home": "CIN",
       "away": "KC",
-      "projected_home_score": 22.5,
-      "projected_away_score": 25.3,
-      "projected_margin_home": -2.85,
+      "projected_home_score": 22.9,
+      "projected_away_score": 24.9,
+      "projected_margin_home": -1.98,
       "projected_total": 47.77,
       "predicted_winner": "KC",
       "injury_adjustments": {
@@ -3304,8 +3484,13 @@
           "points": 0.0,
           "status": "insufficient_verified_replacement_data",
           "players": [],
-          "reported_out": 2,
+          "reported_out": 3,
           "unmodeled_injuries": [
+            {
+              "player": "Omarr Norman-Lott",
+              "position": "DT",
+              "status": "Out"
+            },
             {
               "player": "L'Jarius Sneed",
               "position": "CB",
@@ -3675,6 +3860,11 @@
             "trained_week": 12
           }
         }
+      },
+      "regular_margin_weighting": {
+        "version": "epa-margin-v2",
+        "prior_margin": -2.85,
+        "applied_delta": 0.87
       }
     },
     {
@@ -3684,9 +3874,9 @@
       "kickoff_utc": "2026-12-13T21:05:00+00:00",
       "home": "LV",
       "away": "LAC",
-      "projected_home_score": 24.0,
-      "projected_away_score": 20.6,
-      "projected_margin_home": 3.49,
+      "projected_home_score": 24.8,
+      "projected_away_score": 19.8,
+      "projected_margin_home": 5.08,
       "projected_total": 44.59,
       "predicted_winner": "LV",
       "injury_adjustments": {
@@ -3694,8 +3884,18 @@
           "points": 0.0,
           "status": "insufficient_verified_replacement_data",
           "players": [],
-          "reported_out": 2,
+          "reported_out": 4,
           "unmodeled_injuries": [
+            {
+              "player": "JJ Pegues",
+              "position": "DT",
+              "status": "Out"
+            },
+            {
+              "player": "Darrell Luter Jr.",
+              "position": "CB",
+              "status": "Out"
+            },
             {
               "player": "Jackson Powers-Johnson",
               "position": "G",
@@ -3712,8 +3912,18 @@
           "points": 0.0,
           "status": "insufficient_verified_replacement_data",
           "players": [],
-          "reported_out": 1,
+          "reported_out": 3,
           "unmodeled_injuries": [
+            {
+              "player": "Daiyan Henley",
+              "position": "LB",
+              "status": "Out"
+            },
+            {
+              "player": "Kimani Vidal",
+              "position": "RB",
+              "status": "Out"
+            },
             {
               "player": "Brenen Thompson",
               "position": "WR",
@@ -4078,6 +4288,11 @@
             "trained_week": 12
           }
         }
+      },
+      "regular_margin_weighting": {
+        "version": "epa-margin-v2",
+        "prior_margin": 3.49,
+        "applied_delta": 1.59
       }
     },
     {
@@ -4087,18 +4302,28 @@
       "kickoff_utc": "2026-12-13T21:25:00+00:00",
       "home": "SEA",
       "away": "NYG",
-      "projected_home_score": 24.0,
-      "projected_away_score": 19.0,
-      "projected_margin_home": 5.06,
+      "projected_home_score": 23.6,
+      "projected_away_score": 19.4,
+      "projected_margin_home": 4.29,
       "projected_total": 43.0,
       "predicted_winner": "SEA",
       "injury_adjustments": {
         "SEA": {
           "points": 0.0,
-          "status": "starter_confirmation_required",
+          "status": "insufficient_verified_replacement_data",
           "players": [],
-          "reported_out": 3,
+          "reported_out": 4,
           "unmodeled_injuries": [
+            {
+              "player": "Abraham Lucas",
+              "position": "OT",
+              "status": "Out"
+            },
+            {
+              "player": "Nehemiah Pritchett",
+              "position": "CB",
+              "status": "Out"
+            },
             {
               "player": "Anthony Bradford",
               "position": "G",
@@ -4113,9 +4338,9 @@
         },
         "NYG": {
           "points": 0.0,
-          "status": "insufficient_verified_replacement_data",
+          "status": "starter_confirmation_required",
           "players": [],
-          "reported_out": 2,
+          "reported_out": 3,
           "unmodeled_injuries": [
             {
               "player": "Tyrone Tracy Jr.",
@@ -4486,6 +4711,11 @@
             "trained_week": 12
           }
         }
+      },
+      "regular_margin_weighting": {
+        "version": "epa-margin-v2",
+        "prior_margin": 5.06,
+        "applied_delta": -0.77
       }
     },
     {
@@ -4495,9 +4725,9 @@
       "kickoff_utc": "2026-12-13T21:25:00+00:00",
       "home": "SF",
       "away": "LA",
-      "projected_home_score": 25.0,
-      "projected_away_score": 21.6,
-      "projected_margin_home": 3.45,
+      "projected_home_score": 26.3,
+      "projected_away_score": 20.2,
+      "projected_margin_home": 6.11,
       "projected_total": 46.58,
       "predicted_winner": "SF",
       "injury_adjustments": {
@@ -4528,8 +4758,13 @@
           "points": 0.0,
           "status": "insufficient_verified_replacement_data",
           "players": [],
-          "reported_out": 2,
+          "reported_out": 3,
           "unmodeled_injuries": [
+            {
+              "player": "Omar Speights",
+              "position": "LB",
+              "status": "Out"
+            },
             {
               "player": "Ethan Evans",
               "position": "P",
@@ -4899,6 +5134,11 @@
             "trained_week": 12
           }
         }
+      },
+      "regular_margin_weighting": {
+        "version": "epa-margin-v2",
+        "prior_margin": 3.45,
+        "applied_delta": 2.66
       }
     },
     {
@@ -4908,9 +5148,9 @@
       "kickoff_utc": "2026-12-14T01:20:00+00:00",
       "home": "GB",
       "away": "BUF",
-      "projected_home_score": 20.3,
-      "projected_away_score": 22.3,
-      "projected_margin_home": -2.05,
+      "projected_home_score": 19.7,
+      "projected_away_score": 23.0,
+      "projected_margin_home": -3.32,
       "projected_total": 42.64,
       "predicted_winner": "BUF",
       "injury_adjustments": {
@@ -4918,17 +5158,22 @@
           "points": 0.0,
           "status": "insufficient_verified_replacement_data",
           "players": [],
-          "reported_out": 2,
+          "reported_out": 3,
           "unmodeled_injuries": [
+            {
+              "player": "Jacob Monk",
+              "position": "C",
+              "status": "Injured Reserve"
+            },
             {
               "player": "Collin Oliver",
               "position": "DE",
               "status": "Injured Reserve"
             },
             {
-              "player": "Jacob Monk",
-              "position": "C",
-              "status": "Injured Reserve"
+              "player": "Skyy Moore",
+              "position": "WR",
+              "status": "Out"
             }
           ]
         },
@@ -4936,8 +5181,13 @@
           "points": 0.0,
           "status": "insufficient_verified_replacement_data",
           "players": [],
-          "reported_out": 1,
+          "reported_out": 2,
           "unmodeled_injuries": [
+            {
+              "player": "Greg Rousseau",
+              "position": "LB",
+              "status": "Out"
+            },
             {
               "player": "Joshua Palmer",
               "position": "WR",
@@ -5302,6 +5552,11 @@
             "trained_week": 12
           }
         }
+      },
+      "regular_margin_weighting": {
+        "version": "epa-margin-v2",
+        "prior_margin": -2.05,
+        "applied_delta": -1.27
       }
     },
     {
@@ -5311,9 +5566,9 @@
       "kickoff_utc": "2026-12-15T01:15:00+00:00",
       "home": "JAX",
       "away": "PIT",
-      "projected_home_score": 22.2,
-      "projected_away_score": 19.1,
-      "projected_margin_home": 3.02,
+      "projected_home_score": 23.1,
+      "projected_away_score": 18.2,
+      "projected_margin_home": 4.98,
       "projected_total": 41.32,
       "predicted_winner": "JAX",
       "injury_adjustments": {
@@ -5334,8 +5589,13 @@
           "points": 0.0,
           "status": "insufficient_verified_replacement_data",
           "players": [],
-          "reported_out": 2,
+          "reported_out": 3,
           "unmodeled_injuries": [
+            {
+              "player": "Mason McCormick",
+              "position": "G",
+              "status": "Injured Reserve"
+            },
             {
               "player": "Donte Kent",
               "position": "CB",
@@ -5705,6 +5965,11 @@
             "trained_week": 12
           }
         }
+      },
+      "regular_margin_weighting": {
+        "version": "epa-margin-v2",
+        "prior_margin": 3.02,
+        "applied_delta": 1.96
       }
     }
   ],
