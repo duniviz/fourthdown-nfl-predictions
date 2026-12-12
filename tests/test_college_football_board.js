@@ -21,7 +21,7 @@ async function test(sport, id, target){
     ...data.upcoming, {...game,id:"5",home:"Tennessee",away:"Iowa",home_conference:"SEC",away_conference:"Big Ten",
                       kickoff:"2099-12-19T21:00:00Z",lines:{},display_lines:{home_spread:-4,display_only:true,observed_at:"2099-12-06T20:00:00Z"},
                       postseason_label:"College Football Playoff First Round Game"}]} : data;
-  vm.runInNewContext(fs.readFileSync("assets/college-record.js","utf8")+"\n"+fs.readFileSync("assets/college-"+sport+".js","utf8"),{
+  vm.runInNewContext(fs.readFileSync("assets/college-record.js","utf8")+"\n"+fs.readFileSync("assets/college-matchup.js","utf8")+"\n"+fs.readFileSync("assets/college-"+sport+".js","utf8"),{
     document,location:{hostname:"duniviz.github.io"},Date,Intl,Option,
     fetch:async url=>{requested.push(url);return requested.length===1?{ok:false,status:502}:{ok:true,json:async()=>seasonal};}
   });
@@ -64,7 +64,7 @@ async function testBasketballOldFeed(){
     "1":[game.kickoff,"Army","Navy","American","American"],
     "2":[other.kickoff,"Not Duke","Kansas","Invalid","Invalid"]
   }};
-  vm.runInNewContext(fs.readFileSync("assets/college-record.js","utf8")+"\n"+fs.readFileSync("assets/college-basketball.js","utf8"),{
+  vm.runInNewContext(fs.readFileSync("assets/college-record.js","utf8")+"\n"+fs.readFileSync("assets/college-matchup.js","utf8")+"\n"+fs.readFileSync("assets/college-basketball.js","utf8"),{
     document,location:{hostname:"localhost"},Date,Intl,Option,
     fetch:async url=>{requests.push(url);return {ok:true,json:async()=>url.endsWith("conferences.json")?asset:old};}
   });

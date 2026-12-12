@@ -25,7 +25,7 @@ async function render(games,counts=close){
   const store={},requested=[];
   const document={createElement:node,getElementById:key=>store[key]??=node()};
   const d={season:2099,generated_at:checked,training_games:400,upcoming:games};
-  vm.runInNewContext(js("fd-historical-scoreline")+"\n"+js("college-record")+"\n"+js("college-football"),{
+  vm.runInNewContext(js("fd-historical-scoreline")+"\n"+js("college-record")+"\n"+js("college-matchup")+"\n"+js("college-football"),{
     document,Date,Intl,location:{hostname:"localhost"},
     fetch:async url=>{requested.push(url);return url.includes("scoreline")?
       {ok:counts!==null,json:async()=>counts}:{ok:true,json:async()=>d};}
@@ -44,16 +44,16 @@ const textOf=el=>[el.textContent,...el.children.flatMap(textOf)].filter(Boolean)
   const push=withFixture({id:"6",lines:{...line,home_spread:-4.25},
     picks:{regular:{...sample.picks.regular,spread:null},ml:sample.picks.ml}});
   const [good,bad,display,staleCard,unverifiedCard,pushCard]=await render([sample,mismatch,espn,stale,unverified,push]);
-  const [regular,ml]=good.children[2].children;
-  assert.deepEqual(textOf(regular),["Our projection","Example score","Away One","20","Home One","24","Model: Home One by 4.25 · total 44.25"]);
-  assert.deepEqual(textOf(ml),["ML projection","Example score","Away One","24","Home One","20","Model: Away One by 4.25 · total 44.25"]);
-  assert.ok(textOf(bad.children[2].children[0]).includes("Projected average"),"inconsistent published pick does not get a plausible score");
+  const tiles=card=>card.children[1].children[0].children;
+  const [regular,ml]=tiles(good);
+  assert.deepEqual(textOf(regular),["Our projection","Example score","Away One","20","Home One","24"]);
+  assert.deepEqual(textOf(ml),["ML projection","Example score","Away One","24","Home One","20"]);
+  assert.ok(textOf(tiles(bad)[0]).includes("No matching whole-number score"),"inconsistent published pick does not get a plausible score");
   for(const card of [display,staleCard,unverifiedCard]){
     assert.equal(textOf(card).filter(x=>x==="Example score").length,0);
-    assert.equal(textOf(card).filter(x=>x==="Projected average").length,2);
   }
-  assert.ok(textOf(pushCard.children[2].children[0]).includes("Projected average"),"no integer exact-push candidate does not round silently");
+  assert.ok(textOf(tiles(pushCard)[0]).includes("No matching whole-number score"),"no integer exact-push candidate does not round silently");
   const [down]=await render([sample],null);
-  assert.equal(textOf(down).filter(x=>x==="Projected average").length,2,"history being down does not stop the model card");
+  assert.equal(textOf(down).filter(x=>x==="Rounded model average").length,2,"history being down does not stop the model card");
   console.log("FBS examples honor winner/verified sides, and fall back without fabricating a score.");
 })().catch(e=>{console.error(e);process.exitCode=1;});

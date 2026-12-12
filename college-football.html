@@ -13,30 +13,11 @@ main,nav{max-width:980px;margin:auto;padding:16px clamp(12px,4vw,28px)}nav{displ
 nav a,a{color:var(--lime)}nav strong{font-weight:900}nav strong span,.kicker{color:var(--lime)}
 h1{font-size:clamp(2rem,7vw,3.8rem);letter-spacing:-.045em;line-height:1;margin:.25em 0}h2,h3,p{margin:.5em 0}
 .kicker{font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.muted{color:var(--muted)}section{margin:28px 0}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card,details{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px}
-.card>p{font-size:.86rem}.card h3{font-size:1.15rem}.card table{width:100%;border-collapse:collapse;text-align:left;table-layout:fixed;font-size:.88rem}
-.card th,.card td{padding:7px 3px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
-.card th:first-child{width:24%}.card th{color:#c7d8e4}.card table tbody tr:last-child>*{border-bottom:0}
-.cf-score-projections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 16px}
-.cf-projection{border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:linear-gradient(145deg,#182c40,#0d1a29)}
-.cf-projection-regular{border-color:#627b3e;background:linear-gradient(145deg,#1b3329,#122537)}
-.cf-projection-ml{border-color:#34516a}
-.cf-projection-label{display:block;margin-bottom:7px;color:#c7d8e4;font-size:.75rem;font-weight:850;letter-spacing:.06em;text-transform:uppercase}
-.cf-projection-regular .cf-projection-label{color:#d2ff9b}
-.cf-projection-teams{display:grid;gap:4px}
-.cf-projection-team{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:9px;padding:4px 0}
-.cf-projection-team span{font-size:.92rem;font-weight:700;color:#d7e3eb;overflow-wrap:anywhere}
-.cf-projection-team strong{font-size:clamp(1.6rem,4vw,2.25rem);line-height:1;font-weight:950;letter-spacing:-.04em;color:#fff}
-.cf-projection-regular .cf-projection-team strong{color:#d5ff9f}
-.cf-score-view{display:block;color:#c7d8e4;font-size:.74rem}
-.cf-score-example{margin:7px 0 0;font-size:.77rem;color:#c7d8e4;border-top:1px solid var(--line);padding-top:6px}
-.status-hit{color:#baffd3}.status-miss{color:#ffb9bd}summary{cursor:pointer}time{white-space:normal}
-.advanced{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.advanced summary{font-weight:800;color:#d8e7f0}.advanced>p{font-size:.76rem;color:var(--muted)}.advanced-table{font-size:.8rem;min-width:500px}.advanced{overflow-x:auto}.advanced-table th,.advanced-table td{padding:6px 3px}
+#cf-backtest{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px}
 .game-filters{display:grid;grid-template-columns:minmax(180px,1.3fr) repeat(2,minmax(145px,1fr)) auto;gap:10px;align-items:end;margin:14px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:#0d1a29}.game-filters label{display:grid;gap:5px;color:#c7d8e4;font-size:.82rem;font-weight:750}.game-filters select,.game-filters input,.game-filters button{width:100%;min-height:42px;border:1px solid #405971;border-radius:9px;padding:8px 10px;background:#132336;color:var(--ink);font:inherit}.game-filters button{width:auto;cursor:pointer;font-weight:800;color:var(--lime)}.filter-count{margin:0 0 10px;color:var(--muted);font-size:.86rem}
-@media(max-width:700px){.cards{grid-template-columns:1fr}.cf-score-projections{gap:7px}.cf-projection{padding:10px}.cf-projection-team span{font-size:.82rem}.cf-projection-team strong{font-size:1.75rem}}
 @media(max-width:560px){.game-filters{grid-template-columns:1fr 1fr}.game-filters label:first-child{grid-column:1/-1}.game-filters button{grid-column:1/-1}}
 </style>
-<link rel="stylesheet" href="assets/college-sim.css?v=1"><script defer src="assets/college-sim.js?v=1"></script><script defer src="assets/college-record.js?v=1"></script><script defer src="assets/fd-historical-scoreline.js?v=1"></script><script defer src="assets/college-football.js?v=example-score"></script>
+<link rel="stylesheet" href="assets/college-sim.css?v=1"><script defer src="assets/college-sim.js?v=uniform-1"></script><script defer src="assets/college-record.js?v=1"></script><script defer src="assets/fd-historical-scoreline.js?v=1"></script><link rel="stylesheet" href="assets/college-matchup.css?v=1"><script defer src="assets/college-matchup.js?v=1"></script><script defer src="assets/college-football.js?v=uniform-1"></script>
 </head>
 <body>
 <nav aria-label="FourthDown"><strong>FOURTH<span>DOWN</span></strong><a href="index.html">NFL</a><span aria-current="page">College Football</span><a href="college-basketball.html">College Basketball</a></nav>
@@ -45,7 +26,7 @@ h1{font-size:clamp(2rem,7vw,3.8rem);letter-spacing:-.045em;line-height:1;margin:
 <h1>College Football</h1>
 <p class="muted">Our Regular projections and a separately trained ML model, side by side. Winner, spread and total only.</p>
 <p id="cf-status" class="muted" role="status">Loading college forecasts…</p>
-<section aria-labelledby="cf-up-title"><h2 id="cf-up-title">Upcoming games with DraftKings lines</h2><div class="game-filters" aria-label="Filter upcoming games"><label>Conference<select id="cf-conference" aria-describedby="cf-filter-count" disabled><option value="">All conferences</option></select></label><label>From date<input id="cf-date-from" type="date"></label><label>Through date<input id="cf-date-through" type="date"></label><button id="cf-filter-clear" type="button">Clear filters</button></div><p class="filter-count" id="cf-filter-count" aria-live="polite"></p><p class="muted" id="cf-coverage"></p><div class="cards" id="cf-up"></div></section>
+<section aria-labelledby="cf-up-title"><h2 id="cf-up-title">Upcoming games with DraftKings lines</h2><div class="game-filters" aria-label="Filter upcoming games"><label>Conference<select id="cf-conference" aria-describedby="cf-filter-count" disabled><option value="">All conferences</option></select></label><label>From date<input id="cf-date-from" type="date"></label><label>Through date<input id="cf-date-through" type="date"></label><button id="cf-filter-clear" type="button">Clear filters</button></div><p class="filter-count" id="cf-filter-count" aria-live="polite"></p><p class="muted" id="cf-coverage"></p><div class="college-matchups" id="cf-up"></div></section>
 <section aria-labelledby="cf-grade-title"><h2 id="cf-grade-title">Season results</h2><p class="muted" id="cf-record"></p></section><section><h2>Pregame DraftKings comparison</h2><p>Same-game hit counts for our picks, ML and the trial that blends ML with an earlier line. Picks are tested only on verified pregame lines.</p><div id="cf-trial" aria-live="polite"></div></section>
 <details id="cf-backtest" hidden><summary>Historical test</summary><p id="cf-test"></p></details>
 <p class="muted">Forecasts are estimates. Missing DraftKings lines are not estimated. Games without a saved pregame lock are not graded.</p>

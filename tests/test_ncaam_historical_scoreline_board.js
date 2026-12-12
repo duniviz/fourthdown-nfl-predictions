@@ -19,7 +19,7 @@ const html=fs.readFileSync("college-basketball.html","utf8");
 assert.ok(html.indexOf("assets/fd-historical-scoreline.js")>=0&&html.indexOf("assets/fd-historical-scoreline.js")<html.indexOf("assets/college-basketball.js"));
 function run(countsOK){
  const elements={};
- vm.runInNewContext(["assets/college-record.js","assets/fd-historical-scoreline.js","assets/college-basketball.js"].map(p=>fs.readFileSync(p,"utf8")).join("\n"),{
+ vm.runInNewContext(["assets/college-record.js","assets/fd-historical-scoreline.js","assets/college-matchup.js","assets/college-basketball.js"].map(p=>fs.readFileSync(p,"utf8")).join("\n"),{
   document:{createElement:node,getElementById:id=>elements[id]??=node()},location:{hostname:"localhost"},Date,Intl,
   Option:function Option(text,value){return {...node(),textContent:text,value}},
   fetch:async url=>url.includes("scoreline-counts")
@@ -28,17 +28,17 @@ function run(countsOK){
  });
  return elements;
 }
-function examples(n){return [n,...n.children.flatMap(examples)].filter(v=>v.className==="score-example");}
+function examples(n){return [n,...n.children.flatMap(examples)].filter(v=>v.textContent==="Example score");}
 const proper=run(true), missing=run(false);
 setImmediate(()=>{
  const [yes,notEspn,noMatch,staleQuote]=proper["ncaam-games"].children;
  const out=examples(yes);
  assert.equal(out.length,2);
  const findAll=(n,fn)=>[...(fn(n)?[n]:[]),...(n.children||[]).flatMap(x=>findAll(x,fn))];
- const tiles=findAll(yes,n=>n.className?.startsWith("score-tile "));
+ const tiles=findAll(yes,n=>n.className?.startsWith("college-score "));
  for(const [i,e] of out.entries()){
   assert.equal(e.textContent,"Example score");
-  const scores=findAll(tiles[i],n=>n.className==="score-team").map(n=>Number(n.children[1].textContent));
+  const scores=findAll(tiles[i],n=>n.className==="college-score-team").map(n=>Number(n.children[1].textContent));
   assert.equal(scores.length,2);
   const [away,home]=scores,p=i?verified.ml:verified.regular;
   assert.equal(Math.sign(home-away),Math.sign(p.home_margin));
@@ -53,6 +53,6 @@ setImmediate(()=>{
  assert.equal(examples(missing["ncaam-games"]).length,0);
  assert.equal(missing["ncaam-games"].children.length,4);
  const displayed=JSON.stringify(yes);
- assert.ok(displayed.includes("69.0")&&displayed.includes("75.3"));
+ assert.ok(!displayed.includes("68.95")&&!displayed.includes("75.35"));
  assert.ok(displayed.includes("145.5"));
 });
