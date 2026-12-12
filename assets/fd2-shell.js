@@ -27,33 +27,37 @@
   }
   function render() {
     if (document.querySelector('.fd2-header')) return;
-    const header = document.createElement('header');
-    header.className = 'fd2-header';
-    header.innerHTML = '<div class="fd2-shell"><a class="fd2-brand" href="index.html">FOURTH<b>DOWN</b><small>NFL &amp; COLLEGE PICKS</small></a><nav class="fd2-links" aria-label="Primary navigation">' + items.map(([href, label]) => link(href, label)).join('') + '</nav></div>';
-    if (!document.getElementById('fd2-tools-style')) {
-      const style = document.createElement('style');
-      style.id = 'fd2-tools-style';
-      style.textContent = '.fd2-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:min(1380px,calc(100% - 48px));margin:8px auto 12px}.fd2-tools>a{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 13px;border:1px solid #35536c;border-radius:10px;background:#101d2b;color:#dcebf4;text-decoration:none;font-size:12px;font-weight:800}.fd2-tools>a:hover,.fd2-tools>a:focus-visible{border-color:#ff9b69;color:#fff}.fd2-tools>a[aria-current="page"]{border-color:#b6d95e;background:#202d19;color:#d8ff81}@media(max-width:850px){.fd2-tools{width:auto;margin:8px 14px 12px;gap:7px}.fd2-tools>a{flex:1 1 auto;padding:8px 10px;min-height:40px}}';
-      document.head.append(style);
-    }
-    const toolsNav = document.createElement('nav');
-    toolsNav.className = 'fd2-tools';
-    toolsNav.setAttribute('aria-label', 'Help');
-    toolsNav.innerHTML = tools.map(([href, label]) => link(href, label)).join('');
+    // Public NFL pages define a small static sports header; the legacy shell
+    // still runs on other pages, including the separately hosted Dev Lab.
+    if (!document.querySelector('.fd-public-nfl-top')) {
+      const header = document.createElement('header');
+      header.className = 'fd2-header';
+      header.innerHTML = '<div class="fd2-shell"><a class="fd2-brand" href="index.html">FOURTH<b>DOWN</b><small>NFL &amp; COLLEGE PICKS</small></a><nav class="fd2-links" aria-label="Primary navigation">' + items.map(([href, label]) => link(href, label)).join('') + '</nav></div>';
+      if (!document.getElementById('fd2-tools-style')) {
+        const style = document.createElement('style');
+        style.id = 'fd2-tools-style';
+        style.textContent = '.fd2-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:min(1380px,calc(100% - 48px));margin:8px auto 12px}.fd2-tools>a{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 13px;border:1px solid #35536c;border-radius:10px;background:#101d2b;color:#dcebf4;text-decoration:none;font-size:12px;font-weight:800}.fd2-tools>a:hover,.fd2-tools>a:focus-visible{border-color:#ff9b69;color:#fff}.fd2-tools>a[aria-current="page"]{border-color:#b6d95e;background:#202d19;color:#d8ff81}@media(max-width:850px){.fd2-tools{width:auto;margin:8px 14px 12px;gap:7px}.fd2-tools>a{flex:1 1 auto;padding:8px 10px;min-height:40px}}';
+        document.head.append(style);
+      }
+      const toolsNav = document.createElement('nav');
+      toolsNav.className = 'fd2-tools';
+      toolsNav.setAttribute('aria-label', 'Help');
+      toolsNav.innerHTML = tools.map(([href, label]) => link(href, label)).join('');
 
-    document.body.insertBefore(header, document.body.firstChild);
-    const badge = document.getElementById('fd-freshness-badge');
-    const shell = header.querySelector('.fd2-shell');
-    const viewPicker = document.querySelector('.fd-view-picker');
-    if (viewPicker && shell) shell.append(viewPicker);
-    if (badge && shell) shell.append(badge);
-    const bottom = document.createElement('nav');
-    bottom.className = 'fd2-bottom';
-    bottom.setAttribute('aria-label', 'Mobile navigation');
-    // Keep both college boards reachable after removing the research links.
-    bottom.innerHTML = items.map(([href, label]) => link(href, label)).join('');
-    document.body.append(bottom);
-    header.insertAdjacentElement('afterend', toolsNav);
+      document.body.insertBefore(header, document.body.firstChild);
+      const badge = document.getElementById('fd-freshness-badge');
+      const shell = header.querySelector('.fd2-shell');
+      const viewPicker = document.querySelector('.fd-view-picker');
+      if (viewPicker && shell) shell.append(viewPicker);
+      if (badge && shell) shell.append(badge);
+      const bottom = document.createElement('nav');
+      bottom.className = 'fd2-bottom';
+      bottom.setAttribute('aria-label', 'Mobile navigation');
+      // Keep both college boards reachable after removing the research links.
+      bottom.innerHTML = items.map(([href, label]) => link(href, label)).join('');
+      document.body.append(bottom);
+      header.insertAdjacentElement('afterend', toolsNav);
+    }
     const hero = document.querySelector('.hero,.page-intro');
     if (hero) hero.classList.add('fd2-hero');
     if (onHome()) {

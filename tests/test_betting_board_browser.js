@@ -52,27 +52,24 @@ const assert = require('node:assert/strict');
       return !/Loading/.test(text);
     });
     await page.waitForFunction(() => document.querySelector('#fd-desk-games') && document.querySelector('#fd-desk-edges'));
-    const nav = page.locator('.fd2-links');
-    assert.doesNotMatch(await nav.innerText(), /Edges|More/);
-    assert.match(await nav.innerText(), /Games/);
-    assert.match(await nav.innerText(), /Props/);
-    assert.doesNotMatch(await nav.innerText(), /Results|Model Lab|Pipeline Health/);
-    const toolsNav = page.locator('.fd2-tools');
-    assert.doesNotMatch(await toolsNav.innerText(), /Model Lab|Pipeline Health/);
-    assert.match(await toolsNav.innerText(), /How to read/);
-    if (width === 400) {
-      assert.equal(await nav.evaluate(node => getComputedStyle(node).display), 'flex', 'mobile navigation should be in the header');
-      assert.equal(await page.locator('.fd2-bottom').evaluate(node => getComputedStyle(node).display), 'none', 'fixed bottom navigation should be hidden');
-    }
-    if (width === 1440) assert.equal(await page.locator('.fd2-bottom').evaluate(node => getComputedStyle(node).display), 'none');
+    const nav = page.locator('header .fd-public-sports');
+    assert.deepEqual(await nav.locator('a').allTextContents(),['NFL','NCAAF','NCAAM']);
+    assert.equal(await nav.isVisible(),true);
+    assert.equal(await page.locator('header #fd-view-choice,header #fd-freshness-badge,.fd2-bottom').count(),0);
+    assert.equal(await page.locator('main #fd-view-choice').isVisible(),true);
+    assert.equal(await page.locator('main #fd-freshness-badge').isVisible(),true);
+    const quick = page.locator('main .fd-public-nfl-local nav');
+    assert.match(await quick.innerText(), /Player Props/);
+    assert.match(await quick.innerText(), /How to read/);
     await page.locator('#fd-desk-games').evaluate(node => { node.open = false; });
-    const gamesLink = nav.locator('a[href="index.html#fd-slate-pulse"]');
+    const gamesLink = quick.locator('a[href="index.html#fd-slate-pulse"]');
     await gamesLink.click();
     await page.waitForFunction(() => location.hash === '#fd-slate-pulse' && document.getElementById('fd-desk-games')?.open === true);
     assert.equal(await page.locator('#fd-slate-pulse').isVisible(), true, 'Games link should reveal the Game Day Scoreboard');
     assert.equal(await page.locator('#scoreboard').isHidden(), true, 'The full game list stays collapsed until requested');
     await page.goto('http://127.0.0.1:8123/bets.html', {waitUntil: 'domcontentloaded'});
     await page.waitForSelector('#bet-cards');
+    assert.deepEqual(await page.locator('header .fd-public-sports a').allTextContents(),['NFL','NCAAF','NCAAM']);
     if (await page.locator('#bet-cards .fd-bet-ml-projection').count()) {
       assert.match(await page.locator('#bet-cards .fd-bet-ml-projection').first().innerText(), /ML projection, research/);
     }

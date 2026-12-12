@@ -13,6 +13,13 @@ assert.equal(redirect("nfl-history",root+"history.html?home=KC&away=CIN"),root+"
 assert.equal(redirect("nfl-detail",root+"model-lab.html#weekly-results"),root+"lab/nfl-detail.html#weekly-results");
 assert.equal(redirect("constructor",root+"results.html"),null);
 const publicPages=["index.html","bets.html","college-football.html","college-basketball.html"];
-for(const file of publicPages)assert.doesNotMatch(fs.readFileSync(file,"utf8"),/href=(?:"|')(?:(?:\.\/)?lab\/|model-lab\.html|pipeline-health\.html|history\.html|results\.html)/,file);
+for(const file of publicPages){
+  const html=fs.readFileSync(file,"utf8");
+  assert.doesNotMatch(html,/href=(?:"|')(?:(?:\.\/)?lab\/|model-lab\.html|pipeline-health\.html|history\.html|results\.html)/,file);
+  const menu=html.match(/<nav class="fd-public-sports"[^>]*>(.*?)<\/nav>/s)?.[1]??"";
+  const labels=[...menu.matchAll(/<a\b[^>]*>(.*?)<\/a>/g)].map(x=>x[1]);
+  assert.deepEqual(labels,["NFL","NCAAF","NCAAM"],file+" sport menu");
+  assert.equal((menu.match(/aria-current=/g)??[]).length,1,file+" active sport");
+}
 for(const file of ["lab/index.html","lab/results.html","lab/nfl-detail.html","lab/nfl-history.html"])assert.match(fs.readFileSync(file,"utf8"),/name="robots" content="noindex, nofollow"/,file);
 console.log("Public boards have no Dev Lab links and established research bookmarks retain their context.");

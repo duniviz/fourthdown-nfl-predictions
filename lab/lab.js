@@ -89,16 +89,25 @@
     root.append(el("p","Forecast snapshot: "+stamp(feed.generated_at_utc??feed.generated_at)+
       (feed.model_version?" · "+feed.model_version:"")+(number(feed.training_games)?" · "+fmt(feed.training_games)+" training games":""),"muted"));
     if(!valid.length){root.append(el("p","No upcoming games in the published forecast.","muted"));return;}
-    const rows=valid.slice(0,8).map(g=>{
+    const row=g=>{
       const main=nfl?score(g.projected_away_score,g.projected_home_score):score(g.regular?.away_points,g.regular?.home_points);
       const cmp=nfl?selectedNFL(feed,rotation,g):null;
       const ml=nfl?score(cmp?.away,cmp?.home):score(g.ml?.away_points,g.ml?.home_points);
       const note=nfl?(cmp?cmp.algorithms.join(" margin / ")+" total":"No same-refresh ML published"):(g.ml_variant==="pace_v1"?"Drive and snap pace":"");
       return [labeled(g.away+" at "+g.home,stamp(time(g))),labeled(main,undefined,true),labeled(ml,note,true)];
-    });
-    root.append(table("Next matchups",["Away at home","Our model","ML comparison"],rows),el("p",nfl?
+    };
+    const headers=["Away at home","Our model","ML comparison"];
+    root.append(table("Next matchups",headers,valid.slice(0,8).map(row)),el("p",nfl?
       "NFL ML is the separate research view selected for each market. Rows require a match to the same published forecast, before kickoff. Scores are model averages.":
       "College ML is published alongside the regular forecast. Scores are model averages; this list can include games without DraftKings lines.", "muted"));
+    if(valid.length>8){
+      const more=el("details",undefined,"lab-more-games");
+      more.append(el("summary","Show "+fmt(valid.length-8)+" more published matchups"));
+      more.addEventListener("toggle",()=>{
+        if(more.open&&more.children.length===1)more.append(table("Remaining upcoming matchups",headers,valid.slice(8).map(row)));
+      });
+      root.append(more);
+    }
   }
   function showCollege(root,feed){
     if(!feed)return;
