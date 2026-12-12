@@ -1,0 +1,727 @@
+{
+  "production_changed": false,
+  "design": "Same Ridge alpha and chronological paired inputs. Alter a standardized team's paired feature shrinkage, then relearn coefficients. 2019\u201322 development only; selected models and equal-weight comparator shown on untouched 2023\u201326 results.",
+  "candidate_count": 43,
+  "groups": {
+    "week": [
+      0
+    ],
+    "points_scored": [
+      1,
+      3
+    ],
+    "points_allowed": [
+      2,
+      4
+    ],
+    "offense_epa": [
+      5,
+      15
+    ],
+    "success_rate": [
+      6,
+      16
+    ],
+    "plays_per_game": [
+      7,
+      17
+    ],
+    "pass_rate": [
+      8,
+      18
+    ],
+    "pass_epa_and_duplicate_qb_proxy": [
+      9,
+      13,
+      19,
+      23
+    ],
+    "rush_epa": [
+      10,
+      20
+    ],
+    "defense_epa_allowed": [
+      11,
+      21
+    ],
+    "red_zone_play_share": [
+      12,
+      22
+    ],
+    "completion_pct_over_expected": [
+      14,
+      24
+    ]
+  },
+  "results": {
+    "margin": {
+      "selected_on_2019_2022_only": "pass_epa_and_duplicate_qb_proxy:0",
+      "development": {
+        "equal": {
+          "n": 863,
+          "mae": 10.459758,
+          "winner_hits": 562,
+          "tied_finals": 2
+        },
+        "week:0": {
+          "n": 863,
+          "mae": 10.480339,
+          "winner_hits": 563,
+          "tied_finals": 2
+        },
+        "week:0.5": {
+          "n": 863,
+          "mae": 10.462692,
+          "winner_hits": 563,
+          "tied_finals": 2
+        },
+        "week:2": {
+          "n": 863,
+          "mae": 10.459059,
+          "winner_hits": 561,
+          "tied_finals": 2
+        },
+        "points_scored:0": {
+          "n": 863,
+          "mae": 10.467312,
+          "winner_hits": 554,
+          "tied_finals": 2
+        },
+        "points_scored:0.5": {
+          "n": 863,
+          "mae": 10.462755,
+          "winner_hits": 556,
+          "tied_finals": 2
+        },
+        "points_scored:2": {
+          "n": 863,
+          "mae": 10.458687,
+          "winner_hits": 563,
+          "tied_finals": 2
+        },
+        "points_allowed:0": {
+          "n": 863,
+          "mae": 10.509516,
+          "winner_hits": 552,
+          "tied_finals": 2
+        },
+        "points_allowed:0.5": {
+          "n": 863,
+          "mae": 10.472608,
+          "winner_hits": 554,
+          "tied_finals": 2
+        },
+        "points_allowed:2": {
+          "n": 863,
+          "mae": 10.45489,
+          "winner_hits": 562,
+          "tied_finals": 2
+        },
+        "offense_epa:0": {
+          "n": 863,
+          "mae": 10.459319,
+          "winner_hits": 560,
+          "tied_finals": 2
+        },
+        "offense_epa:0.5": {
+          "n": 863,
+          "mae": 10.45941,
+          "winner_hits": 560,
+          "tied_finals": 2
+        },
+        "offense_epa:2": {
+          "n": 863,
+          "mae": 10.460773,
+          "winner_hits": 562,
+          "tied_finals": 2
+        },
+        "success_rate:0": {
+          "n": 863,
+          "mae": 10.543153,
+          "winner_hits": 540,
+          "tied_finals": 2
+        },
+        "success_rate:0.5": {
+          "n": 863,
+          "mae": 10.485704,
+          "winner_hits": 555,
+          "tied_finals": 2
+        },
+        "success_rate:2": {
+          "n": 863,
+          "mae": 10.454163,
+          "winner_hits": 555,
+          "tied_finals": 2
+        },
+        "plays_per_game:0": {
+          "n": 863,
+          "mae": 10.43168,
+          "winner_hits": 559,
+          "tied_finals": 2
+        },
+        "plays_per_game:0.5": {
+          "n": 863,
+          "mae": 10.45059,
+          "winner_hits": 559,
+          "tied_finals": 2
+        },
+        "plays_per_game:2": {
+          "n": 863,
+          "mae": 10.463815,
+          "winner_hits": 561,
+          "tied_finals": 2
+        },
+        "pass_rate:0": {
+          "n": 863,
+          "mae": 10.46902,
+          "winner_hits": 555,
+          "tied_finals": 2
+        },
+        "pass_rate:0.5": {
+          "n": 863,
+          "mae": 10.460139,
+          "winner_hits": 561,
+          "tied_finals": 2
+        },
+        "pass_rate:2": {
+          "n": 863,
+          "mae": 10.460058,
+          "winner_hits": 564,
+          "tied_finals": 2
+        },
+        "pass_epa_and_duplicate_qb_proxy:0": {
+          "n": 863,
+          "mae": 10.4483,
+          "winner_hits": 564,
+          "tied_finals": 2
+        },
+        "pass_epa_and_duplicate_qb_proxy:0.5": {
+          "n": 863,
+          "mae": 10.454273,
+          "winner_hits": 562,
+          "tied_finals": 2
+        },
+        "pass_epa_and_duplicate_qb_proxy:2": {
+          "n": 863,
+          "mae": 10.463261,
+          "winner_hits": 560,
+          "tied_finals": 2
+        },
+        "rush_epa:0": {
+          "n": 863,
+          "mae": 10.45934,
+          "winner_hits": 557,
+          "tied_finals": 2
+        },
+        "rush_epa:0.5": {
+          "n": 863,
+          "mae": 10.458018,
+          "winner_hits": 560,
+          "tied_finals": 2
+        },
+        "rush_epa:2": {
+          "n": 863,
+          "mae": 10.461573,
+          "winner_hits": 560,
+          "tied_finals": 2
+        },
+        "defense_epa_allowed:0": {
+          "n": 863,
+          "mae": 10.458451,
+          "winner_hits": 554,
+          "tied_finals": 2
+        },
+        "defense_epa_allowed:0.5": {
+          "n": 863,
+          "mae": 10.457371,
+          "winner_hits": 557,
+          "tied_finals": 2
+        },
+        "defense_epa_allowed:2": {
+          "n": 863,
+          "mae": 10.463987,
+          "winner_hits": 560,
+          "tied_finals": 2
+        },
+        "red_zone_play_share:0": {
+          "n": 863,
+          "mae": 10.432218,
+          "winner_hits": 563,
+          "tied_finals": 2
+        },
+        "red_zone_play_share:0.5": {
+          "n": 863,
+          "mae": 10.450142,
+          "winner_hits": 559,
+          "tied_finals": 2
+        },
+        "red_zone_play_share:2": {
+          "n": 863,
+          "mae": 10.464393,
+          "winner_hits": 560,
+          "tied_finals": 2
+        },
+        "completion_pct_over_expected:0": {
+          "n": 863,
+          "mae": 10.448869,
+          "winner_hits": 559,
+          "tied_finals": 2
+        },
+        "completion_pct_over_expected:0.5": {
+          "n": 863,
+          "mae": 10.454127,
+          "winner_hits": 560,
+          "tied_finals": 2
+        },
+        "completion_pct_over_expected:2": {
+          "n": 863,
+          "mae": 10.463727,
+          "winner_hits": 560,
+          "tied_finals": 2
+        },
+        "epa_over_score": {
+          "n": 863,
+          "mae": 10.481361,
+          "winner_hits": 556,
+          "tied_finals": 2
+        },
+        "score_over_epa": {
+          "n": 863,
+          "mae": 10.452862,
+          "winner_hits": 561,
+          "tied_finals": 2
+        },
+        "pace_and_mix": {
+          "n": 863,
+          "mae": 10.463914,
+          "winner_hits": 563,
+          "tied_finals": 2
+        },
+        "pass_over_rush": {
+          "n": 863,
+          "mae": 10.464088,
+          "winner_hits": 559,
+          "tied_finals": 2
+        },
+        "rush_over_pass": {
+          "n": 863,
+          "mae": 10.457558,
+          "winner_hits": 562,
+          "tied_finals": 2
+        },
+        "defense_over_offense": {
+          "n": 863,
+          "mae": 10.463233,
+          "winner_hits": 558,
+          "tied_finals": 2
+        }
+      },
+      "holdout": {
+        "equal": {
+          "n": 818,
+          "mae": 10.241383,
+          "winner_hits": 512,
+          "tied_finals": 2,
+          "official_DraftKings_n_hit_push": [
+            30,
+            12,
+            0
+          ]
+        },
+        "pass_epa_and_duplicate_qb_proxy:0": {
+          "n": 818,
+          "mae": 10.240779,
+          "winner_hits": 511,
+          "tied_finals": 2,
+          "official_DraftKings_n_hit_push": [
+            30,
+            12,
+            0
+          ]
+        }
+      },
+      "holdout_by_season": {
+        "2023": {
+          "equal": {
+            "n": 224,
+            "mae": 10.603914,
+            "winner_hits": 132,
+            "tied_finals": 0,
+            "official_DraftKings_n_hit_push": [
+              0,
+              0,
+              0
+            ]
+          },
+          "pass_epa_and_duplicate_qb_proxy:0": {
+            "n": 224,
+            "mae": 10.612459,
+            "winner_hits": 131,
+            "tied_finals": 0,
+            "official_DraftKings_n_hit_push": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "2024": {
+          "equal": {
+            "n": 224,
+            "mae": 10.2063,
+            "winner_hits": 147,
+            "tied_finals": 0,
+            "official_DraftKings_n_hit_push": [
+              0,
+              0,
+              0
+            ]
+          },
+          "pass_epa_and_duplicate_qb_proxy:0": {
+            "n": 224,
+            "mae": 10.201494,
+            "winner_hits": 147,
+            "tied_finals": 0,
+            "official_DraftKings_n_hit_push": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "2025": {
+          "equal": {
+            "n": 224,
+            "mae": 10.272688,
+            "winner_hits": 141,
+            "tied_finals": 1,
+            "official_DraftKings_n_hit_push": [
+              0,
+              0,
+              0
+            ]
+          },
+          "pass_epa_and_duplicate_qb_proxy:0": {
+            "n": 224,
+            "mae": 10.271748,
+            "winner_hits": 141,
+            "tied_finals": 1,
+            "official_DraftKings_n_hit_push": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "2026": {
+          "equal": {
+            "n": 146,
+            "mae": 9.690968,
+            "winner_hits": 92,
+            "tied_finals": 1,
+            "official_DraftKings_n_hit_push": [
+              30,
+              12,
+              0
+            ]
+          },
+          "pass_epa_and_duplicate_qb_proxy:0": {
+            "n": 146,
+            "mae": 9.683288,
+            "winner_hits": 92,
+            "tied_finals": 1,
+            "official_DraftKings_n_hit_push": [
+              30,
+              12,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "total": {
+      "selected_on_2019_2022_only": "success_rate:0",
+      "development": {
+        "equal": {
+          "n": 863,
+          "mae": 11.051266
+        },
+        "week:0": {
+          "n": 863,
+          "mae": 11.046404
+        },
+        "week:0.5": {
+          "n": 863,
+          "mae": 11.048537
+        },
+        "week:2": {
+          "n": 863,
+          "mae": 11.052784
+        },
+        "points_scored:0": {
+          "n": 863,
+          "mae": 11.060717
+        },
+        "points_scored:0.5": {
+          "n": 863,
+          "mae": 11.051783
+        },
+        "points_scored:2": {
+          "n": 863,
+          "mae": 11.056492
+        },
+        "points_allowed:0": {
+          "n": 863,
+          "mae": 11.064096
+        },
+        "points_allowed:0.5": {
+          "n": 863,
+          "mae": 11.054752
+        },
+        "points_allowed:2": {
+          "n": 863,
+          "mae": 11.052227
+        },
+        "offense_epa:0": {
+          "n": 863,
+          "mae": 11.049261
+        },
+        "offense_epa:0.5": {
+          "n": 863,
+          "mae": 11.049932
+        },
+        "offense_epa:2": {
+          "n": 863,
+          "mae": 11.053239
+        },
+        "success_rate:0": {
+          "n": 863,
+          "mae": 11.033319
+        },
+        "success_rate:0.5": {
+          "n": 863,
+          "mae": 11.043114
+        },
+        "success_rate:2": {
+          "n": 863,
+          "mae": 11.055904
+        },
+        "plays_per_game:0": {
+          "n": 863,
+          "mae": 11.044569
+        },
+        "plays_per_game:0.5": {
+          "n": 863,
+          "mae": 11.048258
+        },
+        "plays_per_game:2": {
+          "n": 863,
+          "mae": 11.053243
+        },
+        "pass_rate:0": {
+          "n": 863,
+          "mae": 11.130228
+        },
+        "pass_rate:0.5": {
+          "n": 863,
+          "mae": 11.063598
+        },
+        "pass_rate:2": {
+          "n": 863,
+          "mae": 11.050269
+        },
+        "pass_epa_and_duplicate_qb_proxy:0": {
+          "n": 863,
+          "mae": 11.06082
+        },
+        "pass_epa_and_duplicate_qb_proxy:0.5": {
+          "n": 863,
+          "mae": 11.055546
+        },
+        "pass_epa_and_duplicate_qb_proxy:2": {
+          "n": 863,
+          "mae": 11.048882
+        },
+        "rush_epa:0": {
+          "n": 863,
+          "mae": 11.061229
+        },
+        "rush_epa:0.5": {
+          "n": 863,
+          "mae": 11.055337
+        },
+        "rush_epa:2": {
+          "n": 863,
+          "mae": 11.050338
+        },
+        "defense_epa_allowed:0": {
+          "n": 863,
+          "mae": 11.054007
+        },
+        "defense_epa_allowed:0.5": {
+          "n": 863,
+          "mae": 11.051598
+        },
+        "defense_epa_allowed:2": {
+          "n": 863,
+          "mae": 11.051679
+        },
+        "red_zone_play_share:0": {
+          "n": 863,
+          "mae": 11.036398
+        },
+        "red_zone_play_share:0.5": {
+          "n": 863,
+          "mae": 11.044164
+        },
+        "red_zone_play_share:2": {
+          "n": 863,
+          "mae": 11.054878
+        },
+        "completion_pct_over_expected:0": {
+          "n": 863,
+          "mae": 11.051149
+        },
+        "completion_pct_over_expected:0.5": {
+          "n": 863,
+          "mae": 11.048143
+        },
+        "completion_pct_over_expected:2": {
+          "n": 863,
+          "mae": 11.054189
+        },
+        "epa_over_score": {
+          "n": 863,
+          "mae": 11.062059
+        },
+        "score_over_epa": {
+          "n": 863,
+          "mae": 11.059427
+        },
+        "pace_and_mix": {
+          "n": 863,
+          "mae": 11.051749
+        },
+        "pass_over_rush": {
+          "n": 863,
+          "mae": 11.054179
+        },
+        "rush_over_pass": {
+          "n": 863,
+          "mae": 11.055603
+        },
+        "defense_over_offense": {
+          "n": 863,
+          "mae": 11.05045
+        }
+      },
+      "holdout": {
+        "equal": {
+          "n": 818,
+          "mae": 10.530986,
+          "official_DraftKings_n_hit_push": [
+            30,
+            11,
+            0
+          ]
+        },
+        "success_rate:0": {
+          "n": 818,
+          "mae": 10.536386,
+          "official_DraftKings_n_hit_push": [
+            30,
+            11,
+            0
+          ]
+        }
+      },
+      "holdout_by_season": {
+        "2023": {
+          "equal": {
+            "n": 224,
+            "mae": 10.696266,
+            "official_DraftKings_n_hit_push": [
+              0,
+              0,
+              0
+            ]
+          },
+          "success_rate:0": {
+            "n": 224,
+            "mae": 10.71355,
+            "official_DraftKings_n_hit_push": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "2024": {
+          "equal": {
+            "n": 224,
+            "mae": 10.035236,
+            "official_DraftKings_n_hit_push": [
+              0,
+              0,
+              0
+            ]
+          },
+          "success_rate:0": {
+            "n": 224,
+            "mae": 10.029146,
+            "official_DraftKings_n_hit_push": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "2025": {
+          "equal": {
+            "n": 224,
+            "mae": 10.393547,
+            "official_DraftKings_n_hit_push": [
+              0,
+              0,
+              0
+            ]
+          },
+          "success_rate:0": {
+            "n": 224,
+            "mae": 10.391098,
+            "official_DraftKings_n_hit_push": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "2026": {
+          "equal": {
+            "n": 146,
+            "mae": 11.248871,
+            "official_DraftKings_n_hit_push": [
+              30,
+              11,
+              0
+            ]
+          },
+          "success_rate:0": {
+            "n": 146,
+            "mae": 11.265713,
+            "official_DraftKings_n_hit_push": [
+              30,
+              11,
+              0
+            ]
+          }
+        }
+      }
+    }
+  },
+  "sha256": {
+    "features": "a3ad23338e04cadeb9dceb159f29dfb5209841c88ffaca30d2caa7d7c01f7ee7",
+    "games": "2cf889b35f0c2b75ad4ed8f095e22ec5b12ece64632fe1f247c0c1c0f79c8496",
+    "locks": "7c3a719eb632f3c5065611747b90464d5c4bd03d87f90a86c50a34a27c32e7b8"
+  }
+}
