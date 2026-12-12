@@ -1,0 +1,32 @@
+.college-matchups{display:grid;gap:9px}
+.college-matchup{min-width:0;margin:0;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.college-matchup>summary{cursor:pointer;display:flex;gap:12px;align-items:center;justify-content:space-between;list-style:none;padding:10px 14px}
+.college-matchup>summary::-webkit-details-marker{display:none}
+.college-matchup>summary::after{content:"";width:8px;height:8px;flex-shrink:0;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 4px 4px 0}
+.college-matchup[open]>summary::after{transform:rotate(225deg);margin:4px 4px 0 0}
+.college-matchup>summary:focus-visible{outline:2px solid var(--lime);outline-offset:-3px;border-radius:12px}
+.college-matchup-heading{min-width:0}
+.college-matchup-heading strong,.college-matchup-heading small{display:block;overflow-wrap:anywhere}
+.college-matchup-heading small{color:var(--muted);font-size:.8rem}
+.college-matchup-panel{border-top:1px solid var(--line);padding:12px 14px 14px}
+.college-matchup-panel h3{font-size:.95rem;margin:12px 0 5px}
+.college-score-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.college-score{min-width:0;border:1px solid var(--line);padding:9px 10px;border-radius:9px;background:#15283a}
+.college-score-regular{border-color:#627b3e;background:#182d29}
+.college-score-label,.college-score-kind{display:block;overflow-wrap:anywhere}
+.college-score-label{font-size:.81rem}
+.college-score-kind{color:var(--muted);font-size:.72rem;margin-bottom:5px}
+.college-score-team{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px;padding:2px 0}
+.college-score-team span{font-size:.85rem;font-weight:700;overflow-wrap:anywhere}
+.college-score-team b{font-size:clamp(1.35rem,4vw,1.9rem);line-height:1.1;font-variant-numeric:tabular-nums}
+.college-score-regular b{color:#d5ff9f}
+.college-matchup-picks{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.83rem}
+.college-matchup-picks th,.college-matchup-picks td{text-align:left;vertical-align:top;padding:6px 4px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.college-matchup-picks th:first-child{width:23%}
+.college-matchup-picks th:nth-child(2){width:29%}
+.college-matchup-picks th{color:#c7d8e4}
+.college-matchup-picks tr:last-child td,.college-matchup-picks tbody tr:last-child th{border-bottom:0}
+.college-source-note,.college-matchup-empty p{color:var(--muted);font-size:.8rem;margin:7px 0 0}
+.college-matchup-panel>.college-sim{border:0;border-top:1px solid var(--line);border-radius:0;padding:0;margin-top:10px}
+.college-matchup-panel>.college-sim h3{margin-top:9px}
+@media(max-width:400px){.college-matchup-panel{padding-inline:9px}.college-score{padding-inline:7px}.college-matchup-picks th,.college-matchup-picks td{padding-inline:3px}}

@@ -5,8 +5,8 @@ globalThis.collegeSim = (game, options={}) => {
   const el=(tag,txt)=>{const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;return e;};
   const pct=n=>(100*n/s.draws).toFixed(1)+"%";
   const signed=n=>n>0?"+"+n:String(n);
-  const details=el("details");details.className="college-sim";
-  details.append(el("summary","10,000 simulations"));
+  const details=el(options.inline?"div":"details");details.className="college-sim";
+  details.append(el(options.inline?"h3":"summary","10,000 simulations"));
   const note=el("p","How often each outcome happened in the simulation. These are estimates, not guarantees.");note.className="college-sim-note";
   details.append(note);
   for(const text of options.notes||[]){
