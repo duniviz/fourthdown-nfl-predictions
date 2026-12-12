@@ -9,7 +9,7 @@
     ['college-football.html', 'College Football'],
     ['college-basketball.html', 'College Basketball'],
     ['bets.html', 'Player Props'],
-    ['history.html', 'Results']
+    ['results.html?sport=nfl', 'Results']
   ];
   const tools = [
     ['index.html#reading-guide', 'How to read picks'],
@@ -23,7 +23,7 @@
     if (href.indexOf('#scoreboard') !== -1) return home && location.hash === '#scoreboard';
     if (href.indexOf('#reading-guide') !== -1) return home && location.hash === '#reading-guide';
     if (href === 'index.html') return home && location.hash !== '#scoreboard';
-    return href.split('#')[0] === name;
+    return href.split(/[?#]/)[0] === name;
   }
   function link(href, label) {
     return '<a href="' + href + '"' + (current(href) ? ' aria-current="page"' : '') + '>' + label + '</a>';

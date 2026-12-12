@@ -81,7 +81,7 @@ assert.doesNotMatch(shell, /moreCurrent\(\) \? ' open' : ''/);
 const compact=fs.readFileSync('assets/fd-compact-desk.js','utf8');
 const compactCSS=fs.readFileSync('assets/fd-compact-desk.css','utf8');
 assert.match(compact,/fd-desk-games/);
-assert.match(compact,/fd-desk-more/);
+assert.doesNotMatch(compact,/fd-desk-more/);
 assert.match(compact,/fd-desk-research/);
 assert.match(compact,/fd-bb-results/);
 assert.match(compact,/hashchange/);

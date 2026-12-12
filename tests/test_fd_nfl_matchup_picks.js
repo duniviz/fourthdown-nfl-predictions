@@ -26,6 +26,21 @@ assert.match(rendered,/<th scope="col" class="fd-matchup-picks-regular">Our mode
 assert.match(rendered,/data-market="winner"/);
 assert.match(rendered,/Under 47\.5/);
 assert.doesNotMatch(card.render({...forecast,away:'<bad>'},lines,ml),/<bad>/);
+const sim={draws:10000,line:{home_spread:.5,total:47.5},models:{regular:{
+  spread:{home:5250,away:4750},total:{over:6000,under:4000}},ml:{spread:{home:5620,away:4380}}}};
+const odds={...lines,home_spread_verified_at:'2026-12-13T17:35:00Z',home_spread_price:-105,away_spread_price:-115};
+const compared=card.render(forecast,odds,ml,sim,Date.parse('2026-12-13T17:45:00Z'));
+assert.match(compared,/DK checked.*10m old/);
+assert.match(compared,/KC -0\.5<\/strong>.*\(-115\)/);
+assert.match(compared,/CIN \+0\.5<\/strong>.*\(-105\)/);
+assert.match(compared,/Simulated chance: 47\.5%.*Simulation favors the other side/);
+assert.equal((compared.match(/Simulation favors the other side/g)||[]).length,1);
+assert.doesNotMatch(card.render(forecast,odds,ml,{...sim,line:{...sim.line,home_spread:-2.5}}),/Simulated chance: 47\.5%/);
+const picks=require('../assets/fd-game-top-picks');
+const standouts=picks.render({projection:forecast,gameLine:lines,
+ gameSimulation:{home_win_pct:47,away_win_pct:52,dk_home_spread:.5,home_cover_pct:40,away_cover_pct:60,dk_total:47.5,over_cover_pct:51,under_cover_pct:49}});
+assert.doesNotMatch(standouts,/to win|Over 47\.5/);
+assert.match(standouts,/KC -0\.5/);
 const examples=require('../assets/fd-nfl-plausible-score');
 const history=require('../assets/fd-nfl-scoreline-counts');
 assert.equal(history.games,2639);

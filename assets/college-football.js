@@ -8,7 +8,6 @@
   };
   const markets = [["winner", "Winner"], ["spread", "Spread"], ["total", "Total"]];
   const date = new Intl.DateTimeFormat("en-US", {month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZone:"America/Chicago",timeZoneName:"short"});
-  const filterDate = new Intl.DateTimeFormat("en-CA", {year:"numeric",month:"2-digit",day:"2-digit",timeZone:"America/Chicago"});
   function record(results, key, tally) {
     if(tally) return tally.games||tally.pushes ? "Regular "+tally.regular_hits+"/"+tally.games+
       " vs. ML "+tally.ml_hits+"/"+tally.games+(tally.pushes?" · "+tally.pushes+" pushes":"") : null;
@@ -18,29 +17,6 @@
     return "Regular "+matched.filter(r=>r.grades.regular[key]==="hit").length+"/"+matched.length+
       " vs. ML "+matched.filter(r=>r.grades.ml[key]==="hit").length+"/"+matched.length+
       (pushes?" · "+pushes+" push"+(pushes===1?"":"es"):"");
-  }
-  function setupFilters(games) {
-    let selector=null, rendered=[];
-    const conference=get("cf-conference"), from=get("cf-date-from"), through=get("cf-date-through"), count=get("cf-filter-count");
-    const names=[...new Set(games.flatMap(g=>[g.home_conference,g.away_conference]).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
-    conference.replaceChildren(mk("option","All conferences"));conference.options[0].value="";
-    conference.disabled=!names.length;
-    conference.title=names.length?"":"Conference labels aren’t in this feed yet";
-    for(const name of names){const option=mk("option",name);option.value=name;conference.append(option);}
-    function day(value){const parts=Object.fromEntries(filterDate.formatToParts(new Date(value)).map(p=>[p.type,p.value]));return `${parts.year}-${parts.month}-${parts.day}`;}
-    function apply(){
-      const selected=conference.value, start=from.value, end=through.value;
-      const visible=games.filter(g=>(!selected||g.home_conference===selected||g.away_conference===selected)&&(!start||day(g.kickoff)>=start)&&(!end||day(g.kickoff)<=end));
-      count.textContent=`Showing ${visible.length} of ${games.length} games` +
-        (games.length&&!names.length?" · Conference labels are unavailable. You can still filter by date.":"");
-      rendered=visible.map(game=>[collegeMatchup.render(game,selector),game]);
-      const cards=visible.length?rendered.map(([card])=>card):[mk("p",games.length?"No games match those filters. Try another conference or date range.":"No upcoming games with DraftKings lines yet.")];
-      get("cf-up").replaceChildren(...cards);
-    }
-    conference.addEventListener("change",apply);from.addEventListener("change",apply);through.addEventListener("change",apply);
-    get("cf-filter-clear").addEventListener("click",()=>{conference.value="";from.value="";through.value="";apply();});
-    apply();
-    return value=>{selector=value;for(const [card,game] of rendered)collegeMatchup.updateScores(card,game,selector);};
   }
   async function draw(d) {
     const now=Date.now();
@@ -55,12 +31,12 @@
         return {...g,home_conference:entry[3],away_conference:entry[4]};
       });
     }
-    get("cf-status").textContent="Forecasts updated "+date.format(new Date(d.generated_at))+
-      " · "+d.training_games.toLocaleString()+" FBS training games"+
+    get("cf-status").textContent="Projections updated "+date.format(new Date(d.generated_at))+
+      (upcoming.length?"":" · No DraftKings lines to show");
+    get("cf-training-context").textContent=d.training_games.toLocaleString()+" FBS training games"+
       (d.training ? " ("+d.training.first_season+"–"+d.training.latest_season+"), latest training result: "+
-        date.format(new Date(d.training.latest_completed_kickoff))+" kickoff." : ".")+
-      (upcoming.some(g=>collegeMatchup.hasDkLine(g))?"":" No verified DraftKings lines in this update.");
-    const setSelector=setupFilters(upcoming);
+        date.format(new Date(d.training.latest_completed_kickoff))+" kickoff." : ".");
+    const setSelector=collegeMatchup.setupFilters(upcoming,{prefix:"cf",target:"cf-up",defaultRange:"all",now});
     if(upcoming.length&&typeof globalThis.FDHistoricalScoreline?.makeSelector==="function"){
       // Optional static enhancement. The board still renders if history is unavailable.
       read("assets/fd-fbs-scoreline-counts.json").then(counts=>{

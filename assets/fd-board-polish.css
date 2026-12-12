@@ -1,0 +1,66 @@
+/* One visual language for the live slate and the two college boards. */
+.fd-league-nav{
+  max-width:980px;margin:auto;padding:12px clamp(12px,4vw,28px);
+  display:flex;gap:12px;flex-wrap:wrap;align-items:center;
+}
+.fd-league-brand{
+  display:inline-flex;align-items:center;gap:8px;color:#f2f8fc!important;
+  text-decoration:none;letter-spacing:.085em;font-size:.93rem;font-weight:950;
+}
+.fd-league-brand b{color:#c6ff39}
+.fd-league-brand img{width:24px;height:24px;display:block}
+.fd-league-links{display:flex;align-items:center;gap:5px;min-width:0;flex-wrap:wrap;margin-left:auto}
+.fd-league-links a{
+  display:inline-flex;align-items:center;min-height:40px;padding:6px 9px;text-decoration:none;
+  border:1px solid transparent;border-radius:8px;color:#c8d8e6;font-size:.8rem;font-weight:780;
+}
+.fd-league-links a:hover,.fd-league-links a:focus-visible{border-color:#648596;color:#fff}
+.fd-league-links a[aria-current=page]{color:#dcffa3;background:#243627;border-color:#6a8647}
+.fd-board-hero{
+  position:relative;isolation:isolate;overflow:hidden;border:1px solid #3c565a;border-radius:15px;
+  padding:clamp(13px,3vw,22px) clamp(13px,4vw,28px);margin:0 0 14px;
+  background:linear-gradient(115deg,#112638 14%,#101d2d 50%,#172c29 100%);
+}
+.fd-board-hero::after{
+  position:absolute;inset:0;z-index:-1;content:"";pointer-events:none;
+  background:repeating-linear-gradient(118deg,transparent 0 30px,#c6ff3910 31px 32px,transparent 33px 47px);
+  mask-image:linear-gradient(90deg,transparent 43%,#000);
+}
+.fd-board-hero h1{margin:0 0 .08em;font-size:clamp(2rem,7vw,3.6rem);font-weight:900;letter-spacing:-.04em}
+.fd-board-hero p{margin:6px 0 0;color:#c2d4df}
+.fd-board-hero .kicker{margin:0 0 5px;color:#d9ff93}
+.fd-board-hero .fd-board-status{font-size:.79rem;color:#b9cbd7}
+.fd-board-hero .fd-board-status:not(:empty)::before{
+  content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#6fc7d3;margin:0 7px 2px 0;
+}
+body.fd-college-board #cf-up-title,body.fd-college-board #ncaam-up-title{font-size:clamp(1.2rem,4vw,1.65rem);letter-spacing:-.025em}
+body.fd-college-board .college-matchup{border-color:#2d4860;background:#102033}
+body.fd-college-board .college-matchup>summary{min-height:57px}
+body.fd-college-board .college-matchup[open]{border-color:#61818a}
+body.fd-college-board .college-matchup>summary:hover{background:#173044;border-radius:11px}
+body.fd-college-board .college-matchup-heading strong{font-weight:830;letter-spacing:-.015em}
+body.fd-college-board .college-score-grid .college-score-team b{font-size:clamp(1.6rem,5.6vw,2.2rem)}
+body.fd-college-board .college-score-grid .college-score-team+div{border-top:1px solid #ffffff17}
+body.fd-college-board .college-matchup-panel h3{letter-spacing:-.02em}
+body.fd-college-board .college-sim-grid section{background:#0e1b2a}
+#fd-slate-pulse .fd-live-board-card{position:relative;text-align:left}
+#fd-slate-pulse .fd-live-state{letter-spacing:.075em}
+#fd-slate-pulse .fd-live-card-number{text-transform:uppercase;letter-spacing:.06em;font-size:.65rem}
+#fd-slate-pulse .fd-live-team b{font-variant-numeric:tabular-nums;font-weight:900}
+#fd-slate-pulse .fd-live-board-card.is-upcoming .fd-live-team b{color:#dcf3ff}
+#fd-slate-pulse .fd-live-card-detail{color:#b6cbd8}
+#fd-slate-pulse .fd-live-team img{object-fit:contain}
+@media(max-width:520px){
+  .fd-league-nav{gap:5px;padding-bottom:5px}
+  .fd-league-links{width:100%;margin-left:0}
+  .fd-league-links a{font-size:.74rem;min-height:40px;padding-inline:7px}
+}
+@media(prefers-contrast:more){
+  .fd-board-hero,.fd-league-links a[aria-current=page],body.fd-college-board .college-matchup{border-color:#96b3c3}
+}
+body.fd-college-board .college-matchup-tinted>summary{
+  border-inline-start:3px solid color-mix(in srgb,var(--college-away-tint),#adc5d7 24%);
+  border-inline-end:3px solid color-mix(in srgb,var(--college-home-tint),#adc5d7 24%);
+  border-radius:10px;
+}
+.fd-league-links a:last-child{color:#e6f2fa}

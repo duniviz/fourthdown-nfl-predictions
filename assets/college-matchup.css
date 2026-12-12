@@ -33,3 +33,28 @@
 .college-matchup-panel>.college-sim{border:0;border-top:1px solid var(--line);border-radius:0;padding:0;margin-top:10px}
 .college-matchup-panel>.college-sim h3{margin-top:9px}
 @media(max-width:400px){.college-matchup-panel{padding-inline:9px}.college-score{padding-inline:7px}.college-matchup-picks th,.college-matchup-picks td{padding-inline:3px}}
+/* Shared scoreboard treatments and simple slate controls. */
+.college-matchup-heading strong{font-size:clamp(1.03rem,2.8vw,1.18rem);line-height:1.22;letter-spacing:-.01em}
+.college-matchup-heading small{margin-top:3px}
+.college-matchup[open]{border-color:#56728b}
+.college-score-team b{font-size:clamp(1.5rem,4.7vw,2.1rem)}
+.college-quote-line,.college-model-lean{display:block}
+.college-quote-time,.college-lean-chance,.college-lean-disagrees{display:block;font-size:.73rem;line-height:1.32;margin-top:4px}
+.college-quote-time,.college-lean-chance{color:var(--muted)}
+.college-model-lean{font-weight:700}
+.college-lean-disagrees{color:#ffdb97;border-left:2px solid #ae8144;padding-left:5px}
+.game-date-presets{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0}
+.game-date-presets button,.game-filters button{border:1px solid #405971;border-radius:9px;padding:7px 10px;background:#132336;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.game-date-presets button{font-size:.82rem;min-height:40px}
+.game-date-presets button[aria-pressed="true"]{border-color:#88a84d;background:#22332a;color:#dcffa6}
+.game-date-presets button:focus-visible,.game-filters :focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.game-filters{display:grid;grid-template-columns:repeat(2,minmax(125px,1.3fr)) repeat(2,minmax(120px,1fr)) auto;gap:8px;align-items:end;margin:8px 0 10px;padding:11px;border:1px solid var(--line);border-radius:12px;background:#0d1a29}
+.game-filters label{min-width:0;display:grid;gap:4px;color:#c7d8e4;font-size:.81rem;font-weight:750}
+.game-filters select,.game-filters input,.game-filters button{min-width:0;min-height:42px;border:1px solid #405971;border-radius:9px;padding:7px 8px;background:#132336;color:var(--ink);font:inherit}
+.game-filters input,.game-filters select{width:100%}
+.game-filters button{color:var(--lime);font-weight:750;font-size:.81rem}
+.filter-count{margin:0 0 7px;color:var(--muted);font-size:.86rem}
+@media(max-width:760px){.game-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.game-filters button{grid-column:1/-1}}
+@media(max-width:350px){.game-filters input,.game-filters select{padding-inline:4px;font-size:.77rem}.college-quote-time,.college-lean-chance,.college-lean-disagrees{font-size:.69rem}.college-matchup-label{gap:6px}}
+.college-feed-details{margin-top:12px;color:var(--muted);font-size:.84rem}
+.college-feed-details summary{width:max-content;cursor:pointer;font-weight:700}

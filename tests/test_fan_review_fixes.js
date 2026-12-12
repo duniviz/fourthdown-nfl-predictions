@@ -1,7 +1,7 @@
 const assert = require('assert');
 const {reportCardModel} = require('../assets/fd-insights.js');
 const {ledgerGap, recordedHits} = require('../assets/fd-prop-board.js');
-const {scoreboardStatus} = require('../slate-pulse.js');
+const {scoreboardStatus, scoreboardProjectedPair} = require('../slate-pulse.js');
 const {topPicksHeading} = require('../top-picks.js');
 const {missingSimulationMessage} = require('../assets/fd-five-visuals.js');
 
@@ -54,6 +54,12 @@ const aligned = ledgerGap(
 assert.strictEqual(aligned.outside, 0);
 assert.strictEqual(aligned.propsNote, '');
 
+const scorePreview = {away:'JAX', home:'LAR', projected_away_score:24.9, projected_home_score:22.2};
+assert.deepStrictEqual(scoreboardProjectedPair(scorePreview,'JAC','LA'),[25,22]);
+assert.deepStrictEqual(scoreboardProjectedPair(scorePreview,'LAR','JAC'),[22,25]);
+assert.strictEqual(scoreboardProjectedPair({...scorePreview,projected_away_score:null},'JAC','LA'),null);
+assert.strictEqual(scoreboardProjectedPair(scorePreview,'KC','LA'),null);
+
 assert.match(scoreboardStatus({live: 0, upcoming: 2, finals: 12, feed: 'ok'}), /No games in progress · Showing the next kickoffs/);
 assert.match(scoreboardStatus({live: 0, upcoming: 0, finals: 12, feed: 'ok'}), /No games in progress · Latest finals shown/);
 assert.match(scoreboardStatus({live: 1, upcoming: 0, finals: 12, feed: 'ok'}), /1 game in progress/);
@@ -63,7 +69,7 @@ assert.doesNotMatch(scoreboardStatus({live: 0, upcoming: 0, finals: 4, feed: 'st
 
 assert.deepStrictEqual(topPicksHeading(3), {
   title: 'Top Picks',
-  note: '3 qualifying picks this week. A pick needs a matching simulation above 50%, so fewer than five can qualify.'
+  note: '3 qualifying picks this week. A pick needs a matching simulation of at least 55%, so fewer than five can qualify.'
 });
 assert.strictEqual(topPicksHeading(5).title, 'Top 5 Picks');
 assert.strictEqual(topPicksHeading(0).note, '');

@@ -26,18 +26,18 @@
    const homePct=pct(gameSimulation.home_win_pct),awayPct=pct(gameSimulation.away_win_pct);
    if(homeScore!==awayScore){
     const team=homeScore>awayScore?home:away,confidence=team===home?homePct:awayPct;
-    if(confidence!==null&&confidence>50)candidates.push({kind:'Winner',pick:team+' to win',confidence,detail:'Simulated win chance · '+away+' '+fmt(awayScore)+' – '+home+' '+fmt(homeScore)});
+    if(confidence!==null&&confidence>=55)candidates.push({kind:'Winner',pick:team+' to win',confidence,detail:'Simulated win chance · '+away+' '+fmt(awayScore)+' – '+home+' '+fmt(homeScore)});
    }
    if(totalLine!==null&&number(gameSimulation.dk_total)===totalLine){
     const projectedTotal=homeScore+awayScore,over=projectedTotal>totalLine,confidence=pct(over?gameSimulation.over_cover_pct:gameSimulation.under_cover_pct);
-    if(projectedTotal!==totalLine&&confidence!==null&&confidence>50)candidates.push({kind:'Game total',pick:(over?'Over ':'Under ')+fmt(totalLine),confidence,detail:'Model total '+fmt(projectedTotal)+' · saved DK total '+fmt(totalLine)});
+    if(projectedTotal!==totalLine&&confidence!==null&&confidence>=55)candidates.push({kind:'Game total',pick:(over?'Over ':'Under ')+fmt(totalLine),confidence,detail:'Model total '+fmt(projectedTotal)+' · saved DK total '+fmt(totalLine)});
    }
    if(spread!==null&&number(gameSimulation.dk_home_spread)===spread){
     const edge=homeScore-awayScore+spread;
     if(edge!==0){
      const homePick=edge>0,confidence=pct(homePick?gameSimulation.home_cover_pct:gameSimulation.away_cover_pct);
      const pickTeam=homePick?home:away,line=homePick?spread:-spread;
-     if(confidence!==null&&confidence>50)candidates.push({kind:'Spread',pick:pickTeam+' '+(line>0?'+':'')+fmt(line),confidence,detail:'Model spread edge '+fmt(Math.abs(edge))+' points'});
+     if(confidence!==null&&confidence>=55)candidates.push({kind:'Spread',pick:pickTeam+' '+(line>0?'+':'')+fmt(line),confidence,detail:'Model spread edge '+fmt(Math.abs(edge))+' points'});
     }
    }
   }
@@ -66,7 +66,7 @@
    const rates=sideRates(sim,Number(x.dk_line));
    if(rates.over===null||rates.under===null)continue;
    const side=rates.over>=rates.under?'Over':'Under',confidence=side==='Over'?rates.over:rates.under;
-   if(confidence<=50)continue;
+   if(confidence<55)continue;
    const label=market==='passing_yards'?'Passing yards':market==='rushing_yards'?'Rushing yards':'Receiving yards';
    candidates.push({kind:label,pick:String(x.player)+' · '+side+' '+fmt(x.dk_line),confidence,
     detail:'Model '+fmt(x.projection)+' yards · saved DK line '+fmt(x.dk_line),
@@ -74,9 +74,9 @@
   }
   candidates.sort((a,b)=>b.confidence-a.confidence);
   const top=candidates.slice(0,3);
-  const body=top.length?top.map((x,i)=>'<article class="fd-top-pick"><div class="fd-top-pick-kicker">#'+(i+1)+' · '+esc(x.kind)+'</div><h3>'+esc(x.pick)+'</h3><p>'+esc(x.detail)+'</p><div class="fd-top-pick-prob"><div class="fd-top-pick-prob-bar"><i style="width:'+x.confidence.toFixed(1)+'%"></i><b style="width:'+(100-x.confidence).toFixed(1)+'%"></b></div><div><span>Pick '+x.confidence.toFixed(1)+'% simulated</span><span>Other outcomes</span></div></div></article>').join(''):'<p class="fd-top-pick-empty">No picks have both a saved pregame line and a matching simulation for this game.</p>';
-  const note=top.length<3?'Showing '+top.length+' qualifying pick'+(top.length===1?'':'s')+'. Yard picks need a saved pregame DraftKings line and a matching player simulation.':'Ranked by simulated hit chance · estimates, not guarantees.';
-  return '<section class="fd-modal-section fd-top-picks fd-game-top-picks" aria-label="Top simulated picks for this game"><h3>Top picks for this game</h3><div class="fd-top-picks-list">'+body+'</div><p class="fd-top-picks-note">'+esc(note)+' · Estimates, not guarantees.</p></section>';
+  const body=top.length?top.map((x,i)=>'<article class="fd-top-pick"><div class="fd-top-pick-kicker">#'+(i+1)+' · '+esc(x.kind)+'</div><h3>'+esc(x.pick)+'</h3><p>'+esc(x.detail)+'</p><div class="fd-top-pick-prob"><div class="fd-top-pick-prob-bar"><i style="width:'+x.confidence.toFixed(1)+'%"></i><b style="width:'+(100-x.confidence).toFixed(1)+'%"></b></div><div><span>Pick '+x.confidence.toFixed(1)+'% simulated</span><span>Other outcomes</span></div></div></article>').join(''):'<p class="fd-top-pick-empty">No standouts with a saved line and a matching simulation of at least 55%.</p>';
+  const note=top.length<3?'Showing '+top.length+' qualifying pick'+(top.length===1?'':'s')+' (55% minimum simulation chance).':'Ranked by simulated hit chance (55% minimum).';
+  return '<section class="fd-modal-section fd-top-picks fd-game-top-picks" aria-label="Simulation standouts for this game"><h3>Simulation standouts</h3><div class="fd-top-picks-list">'+body+'</div><p class="fd-top-picks-note">'+esc(note)+' · Estimates, not guarantees.</p></section>';
  }
  return {render};
 });

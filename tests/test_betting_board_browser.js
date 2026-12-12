@@ -24,7 +24,7 @@ const assert = require('node:assert/strict');
     }
     assert.match(await page.locator('#fd-bb-results').innerText(), /52\.4%/);
     assert.equal(await page.locator('[data-fd-bb-tab="all"]').getAttribute('aria-selected'),'true');
-    assert.equal(await page.locator('#fd-desk-more').evaluate(el=>el.open),false);
+    assert.equal(await page.locator('#fd-desk-more').count(),0);
     assert.equal(await page.locator('#fd-desk-research').evaluate(el=>el.open),false);
     if (hasCurrentPicks) {
       const add=page.locator('#fd-bb-table [data-fd-add-slip]').first();

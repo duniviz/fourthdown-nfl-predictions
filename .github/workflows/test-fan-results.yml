@@ -1,0 +1,19 @@
+name: Test fan results
+on:
+  pull_request:
+    paths:
+      - 'results.html'
+      - 'assets/fd-fan-results.*'
+      - 'tests/test_fd_fan_results.js'
+      - '.github/workflows/test-fan-results.yml'
+permissions:
+  contents: read
+jobs:
+  paired-results:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node tests/test_fd_fan_results.js

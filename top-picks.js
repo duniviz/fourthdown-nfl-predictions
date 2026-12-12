@@ -9,7 +9,7 @@ function topPicksHeading(count){
  if(n>=5) return {title:'Top 5 Picks', note:''};
  if(n<=0) return {title:'Top Picks', note:''};
  const noun=n===1?'pick':'picks';
- return {title:'Top Picks', note:n+' qualifying '+noun+' this week. A pick needs a matching simulation above 50%, so fewer than five can qualify.'};
+ return {title:'Top Picks', note:n+' qualifying '+noun+' this week. A pick needs a matching simulation of at least 55%, so fewer than five can qualify.'};
 }
 (function(){
  if(typeof document==='undefined') return;
@@ -40,11 +40,11 @@ function topPicksHeading(count){
   const heading=topPicksHeading(rows.length);
   const title=document.getElementById('fd-top-picks-title');
   if(title) title.textContent=heading.title;
-  root.innerHTML=rows.length?rows.map((x,i)=>'<article class="fd-top-pick"><div class="fd-top-pick-kicker">#'+(i+1)+' · '+esc(x.kind)+'</div><div class="fd-top-pick-matchup"><span>GAME</span><strong>'+esc(x.game||'Matchup unavailable')+'</strong></div><h3>'+esc(x.pick)+'</h3><details class="fd-pick-reason"><summary>Why this pick?</summary><p>'+esc(x.detail)+'</p></details>'+(Number.isFinite(x.overPct)&&Number.isFinite(x.underPct)?'<div class="fd-top-pick-prob"><div class="fd-top-pick-prob-bar"><i style="width:'+x.overPct+'%"></i><b style="width:'+x.underPct+'%"></b></div><div><span>Over '+x.overPct.toFixed(1)+'% sim</span><span>Under '+x.underPct.toFixed(1)+'% sim</span></div></div>':'')+'<div class="fd-top-pick-meta">'+(x.confidence!==null?'<strong>'+Number(x.confidence).toFixed(1)+'% simulated</strong>':'<strong>'+(x.line===null?'Projection only':'No matched simulation')+'</strong>')+'</div></article>').join(''):'<p class="fd-top-pick-empty">No current-slate yardage projections or eligible scoring picks are available yet. Yardage projections remain visible when a live DK prop line is unavailable.</p>';
+  root.innerHTML=rows.length?rows.map((x,i)=>'<article class="fd-top-pick"><div class="fd-top-pick-kicker">#'+(i+1)+' · '+esc(x.kind)+'</div><div class="fd-top-pick-matchup"><span>GAME</span><strong>'+esc(x.game||'Matchup unavailable')+'</strong></div><h3>'+esc(x.pick)+'</h3><details class="fd-pick-reason"><summary>Why this pick?</summary><p>'+esc(x.detail)+'</p></details>'+(Number.isFinite(x.overPct)&&Number.isFinite(x.underPct)?'<div class="fd-top-pick-prob"><div class="fd-top-pick-prob-bar"><i style="width:'+x.overPct+'%"></i><b style="width:'+x.underPct+'%"></b></div><div><span>Over '+x.overPct.toFixed(1)+'% sim</span><span>Under '+x.underPct.toFixed(1)+'% sim</span></div></div>':'')+'<div class="fd-top-pick-meta">'+(x.confidence!==null?'<strong>'+Number(x.confidence).toFixed(1)+'% simulated</strong>':'<strong>'+(x.line===null?'Projection only':'No matched simulation')+'</strong>')+'</div></article>').join(''):'<p class="fd-top-pick-empty">No standouts with a saved DraftKings line and a matching simulation of at least 55%.</p>';
   const tabsWrap=document.querySelector('.fd-top-picks-tabs');
   if(tabsWrap) tabsWrap.hidden=topPicksTabsCollapsed(boards);
   tabs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.fdTopPicksTab===active)));
-  const base=active==='players'?'Passing, rushing, and receiving yards only. Player cards show yardage projections, DK lines, and simulated over/under rates when available.':active==='scoring'?'One leading O/U, outright-winner, and spread pick, when current DraftKings lines and matching simulations support them.':'Top five across O/U, winner, spread, and player yardage picks with an exact matching simulation above 50%.';
+  const base=active==='players'?'Passing, rushing, and receiving yards only. Requires a saved DK line and at least 55% in a matching simulation.':active==='scoring'?'One leading O/U, outright-winner, and spread pick, when current DraftKings lines and matching simulations support them.':'Up to five across O/U, winner, spread, and player yardage picks with an exact matching simulation of at least 55%.';
   status.textContent=(heading.note?heading.note+' ':'')+base;
  }
  tabs.forEach(b=>b.addEventListener('click',()=>{active=b.dataset.fdTopPicksTab;render();}));
@@ -79,17 +79,17 @@ function topPicksHeading(count){
     const base={game:canon(p.away)+' @ '+canon(p.home),detail:'Projected score '+(home===null||away===null?'—':canon(p.away)+' '+away.toFixed(1)+' – '+canon(p.home)+' '+home.toFixed(1))};
     if(home!==null&&away!==null&&home!==away){
      const team=home>away?p.home:p.away,confidence=pct(team===p.home?s.home_win_pct:s.away_win_pct);
-     if(confidence!==null&&confidence>50)gamePicks.push({...base,kind:'Winner',pick:canon(team)+' to win',confidence});
+     if(confidence!==null&&confidence>=55)gamePicks.push({...base,kind:'Winner',pick:canon(team)+' to win',confidence});
     }
     const total=number(q.total),projected=home!==null&&away!==null?home+away:null;
     if(total!==null&&projected!==null&&number(s.dk_total)===total&&projected!==total){
      const over=projected>total,confidence=pct(over?s.over_cover_pct:s.under_cover_pct);
-     if(confidence!==null&&confidence>50)gamePicks.push({...base,kind:'O/U',pick:(over?'Over ':'Under ')+total.toFixed(1),confidence,detail:'Projected total '+projected.toFixed(1)+' · DK total '+total.toFixed(1)});
+     if(confidence!==null&&confidence>=55)gamePicks.push({...base,kind:'O/U',pick:(over?'Over ':'Under ')+total.toFixed(1),confidence,detail:'Projected total '+projected.toFixed(1)+' · DK total '+total.toFixed(1)});
     }
     const spread=number(q.home_spread);
     if(spread!==null&&number(s.dk_home_spread)===spread&&home!==null&&away!==null){
      const edge=(home-away)+spread;
-     if(edge!==0){const homePick=edge>0,confidence=pct(homePick?s.home_cover_pct:s.away_cover_pct);if(confidence!==null&&confidence>50)gamePicks.push({...base,kind:'Spread',pick:homePick?canon(p.home)+' '+(spread>0?'+':'')+spread.toFixed(1):canon(p.away)+' '+(-spread>0?'+':'')+(-spread).toFixed(1),confidence,detail:'Model spread edge '+Math.abs(edge).toFixed(1)+' pts'});}
+     if(edge!==0){const homePick=edge>0,confidence=pct(homePick?s.home_cover_pct:s.away_cover_pct);if(confidence!==null&&confidence>=55)gamePicks.push({...base,kind:'Spread',pick:homePick?canon(p.home)+' '+(spread>0?'+':'')+spread.toFixed(1):canon(p.away)+' '+(-spread>0?'+':'')+(-spread).toFixed(1),confidence,detail:'Model spread edge '+Math.abs(edge).toFixed(1)+' pts'});}
     }
    }
    boards.scoring=['O/U','Winner','Spread'].map(kind=>gamePicks.filter(x=>x.kind===kind).sort((a,b)=>b.confidence-a.confidence)[0]).filter(Boolean).sort((a,b)=>b.confidence-a.confidence);
@@ -120,11 +120,11 @@ function topPicksHeading(count){
       detail:line===null?'Model yardage projection · current DK prop line unavailable':'Model '+projection.toFixed(1)+' vs DK '+line.toFixed(1)+' · '+(gap>0?'+':'')+gap.toFixed(1)+' gap'+(rates.over===null?' · simulation unavailable':''),
       confidence,overPct:rates.over,underPct:rates.under,line,rank:line===null?projection:Math.abs(gap)/Math.max(1,Math.abs(line))};
      playerCandidates.push(item);
-     if(confidence!==null&&confidence>50)blend.push(item);
+     if(confidence!==null&&confidence>=55)blend.push(item);
     }
    }
    const seen=new Set();
-   boards.players=playerCandidates.sort((a,b)=>(b.confidence??-1)-(a.confidence??-1)||b.rank-a.rank).filter(x=>{const k=x.pick+'|'+x.kind;if(seen.has(k))return false;seen.add(k);return true;}).slice(0,5);
+   boards.players=playerCandidates.filter(x=>x.confidence!==null&&x.confidence>=55).sort((a,b)=>(b.confidence??-1)-(a.confidence??-1)||b.rank-a.rank).filter(x=>{const k=x.pick+'|'+x.kind;if(seen.has(k))return false;seen.add(k);return true;}).slice(0,5);
    boards.blended=blend.sort((a,b)=>b.confidence-a.confidence).slice(0,5);
    render();
    const heading=topPicksHeading((boards[active]||[]).length);
