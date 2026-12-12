@@ -1,15 +1,16 @@
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 (async()=>{
- const browser=await chromium.launch({headless:true,executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+ const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome',args:['--no-sandbox']});
  for(const width of [390,1440]){
   const page=await browser.newPage({viewport:{width,height:900}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.clock.install({time:new Date('2026-11-13T01:01:00Z')});
   const kickoff='2026-11-13T01:15:00Z',game='2026_10_WAS_NYG';
   await page.route('https://site.api.espn.com/**',r=>r.fulfill({json:{events:[{id:'game1',date:kickoff,competitions:[{competitors:[{homeAway:'home',team:{abbreviation:'NYG'},score:'0'},{homeAway:'away',team:{abbreviation:'WAS'},score:'0'}],status:{type:{state:'pre'}}}]}]}}));
   await page.route('**/data/**',r=>{const u=r.request().url();let d={};
-   if(u.includes('live-v2.json'))d={season:2026,week:10,generated_at_utc:'2026-11-13T00:30:00Z',games:[{game_id:game,home:'NYG',away:'WAS',kickoff_utc:kickoff,projected_home_score:22,projected_away_score:20,projected_total:42,predicted_winner:'NYG',analysis:{matchup_metrics:[{label:'EPA / pass',away_offense:{rank:21},home_defense:{rank:8},home_offense:{rank:15},away_defense:{rank:15}},{label:'EPA / rush',away_offense:{rank:16},home_defense:{rank:23},home_offense:{rank:22},away_defense:{rank:30}}]}}]};
+   if(u.includes('live-v2.json'))d={season:2026,week:10,generated_at_utc:'2026-11-13T00:30:00Z',games:[{game_id:game,home:'NYG',away:'WAS',kickoff_utc:kickoff,projected_home_score:22,projected_away_score:20,projected_total:42,predicted_winner:'NYG',game_ml_shadow:{markets:{game_margin_home:{candidate:-5},game_total:{candidate:45.2}}},analysis:{matchup_metrics:[{label:'EPA / pass',away_offense:{rank:21},home_defense:{rank:8},home_offense:{rank:15},away_defense:{rank:15}},{label:'EPA / rush',away_offense:{rank:16},home_defense:{rank:23},home_offense:{rank:22},away_defense:{rank:30}}]}}]};
    if(u.includes('game-official-pregame-locks'))d={records:[{game_id:game,home:'NYG',away:'WAS',kickoff_utc:kickoff,forecast_at_utc:'2026-11-13T00:30:00Z',captured_at_utc:'2026-11-13T01:00:01Z',lock_status:'last_available'}]};
+   if(u.includes('dk-game-line-history.json'))d={games:{['WAS|NYG|'+kickoff]:[{home_spread:3.5,total:43.5,captured_at_utc:'2026-11-13T00:50:00Z'}]}};
    if(u.includes('projection-changes.json'))d={schema_version:1,players:{},games:{[game]:[{at:'2026-11-12T00:30:00Z',home:21,away:20},{at:'2026-11-13T00:30:00Z',home:22,away:20}]}};
    if(u.includes('player-ml-runtime'))d={decisions:{passing_yards:{active:true,paired:120,weeks:5,baseline_mae:60,candidate_mae:55}}};
    if(u.includes('game-ml-runtime'))d={decisions:{game_total:{active:false,paired:110,weeks:6,baseline_mae:11,candidate_mae:12}}};
@@ -36,14 +37,18 @@ const assert=require('node:assert/strict');
   assert.match(await advantage.locator('.fd-mini-track i').first().getAttribute('style'),/background-color:#f1788b/);
   assert.match(await scoreboard.innerText(),/LOCKED/);
   assert.equal(await scoreboard.evaluate(node=>node.classList.contains('fd-team-game')),true);
-  assert.match(await scoreboard.locator('.fd-ml-game-card').innerText(),/Research only, not the pick/);
-  assert.match(await scoreboard.locator('.fd-ml-game-card').innerText(),/ATS vs DK spread/);
+  assert.match(await scoreboard.locator('.fd-ml-game-card').innerText(),/ML is a separate research comparison/);
+  assert.match(await scoreboard.locator('.fd-ml-game-card').innerText(),/Spread/i);
   await scoreboard.locator('.fd-modal-open').click();
   await page.waitForFunction(()=>document.querySelector('#fd-modal.open h2')?.textContent.includes('WAS @ NYG'));
   assert.equal(await page.locator('#fd-modal').evaluate(e=>e.classList.contains('open')),true);
   assert.match(await page.locator('#fd-modal h2').innerText(),/WAS @ NYG/);
-  assert.match(await page.locator('#fd-modal .fd-ml-game-card').innerText(),/ATS vs DK spread/);
-  assert.match(await page.locator('#fd-modal .fd-ml-game-card').innerText(),/Over \/ under vs DK total/);
+  const picks=page.locator('#fd-modal .fd-matchup-picks');
+  assert.match(await picks.locator('[data-market="winner"]').innerText(),/NYG[\s\S]*WAS/);
+  assert.match(await picks.locator('[data-market="spread"]').innerText(),/NYG \+3\.5[\s\S]*WAS -3\.5/);
+  assert.match(await picks.locator('[data-market="total"]').innerText(),/Under 43\.5[\s\S]*Over 43\.5/);
+  assert.ok(await picks.evaluate(e=>e.getBoundingClientRect().top <
+    [...document.querySelectorAll('#fd-modal a')].find(a=>a.textContent.includes('full game preview')).getBoundingClientRect().top));
   const overflowInfo=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+2).slice(0,12).map(e=>({tag:e.tagName,cls:e.className?.baseVal||e.className,id:e.id,right:Math.round(e.getBoundingClientRect().right)}))}));
   assert.equal(overflowInfo.scroll<=overflowInfo.width,true,`overflow ${width}: ${JSON.stringify(overflowInfo)}`);
   await page.goto('http://127.0.0.1:8123/model-lab.html',{waitUntil:'domcontentloaded'});

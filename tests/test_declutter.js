@@ -42,7 +42,8 @@ assert.match(home, /52\.4%/);
 assert.match(home, /pipeline-health\.html/);
 assert.match(home, /With model picks/);
 assert.match(home, /fd-card-detail/);
-assert.match(home, /Research only, not the pick/);
+assert.match(home, /FDMatchupPicks\.render/);
+assert.match(fs.readFileSync('assets/fd-nfl-matchup-picks.js','utf8'), /ML is a separate research comparison/);
 
 const shell = fs.readFileSync('assets/fd2-shell.js', 'utf8');
 assert.doesNotMatch(shell, /PREGAME INTELLIGENCE/);
