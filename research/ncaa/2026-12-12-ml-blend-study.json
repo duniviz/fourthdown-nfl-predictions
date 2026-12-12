@@ -1,0 +1,303 @@
+{
+  "as_of": "2026-12-12T19:18:00+00:00",
+  "base_sha256": {
+    "box_2027": "d80c9840e36f58c700ecb4389922107b1a3151702c2bf748bed19671d9358b7f",
+    "detailed": "d9e8fc8a22ea3ac74baf246af9ad49012fb55746c88ca34d1be483f43f7d71e3",
+    "results": "66fcadd1198890b10cf9fd518c9d93f3aea99b72aec4bfddfea4fa6d4b598ee9",
+    "schedule_2027": "0a4a2871bd19fc10d7f61302665f29483c540e0bb4b8220c9cbdd10e2ade557a",
+    "seasons": "50221c9fbe3caee9e8afc64107f25f1f3a360ebfc57032c0d9e2802287a0b27e",
+    "teams": "4248e6011aef22ea4f0a6c75c970612ae4ae77a3a31cc9738cbbbdb2cb9b5c14",
+    "tourney": "dfdbec10e7fd16fef3703955e29b1779fbcdb4dd23f4e68a8f8974929d6cb66b",
+    "tourney_detailed": "3819e6bf5f6fd3d6103ff6110073301148d4c58d0abb0eb838537e386869b7f8"
+  },
+  "design": "One production fit per cutoff, where training seasons precede all test season rows. No betting-performance claims.",
+  "folds": {
+    "2024": {
+      "held_out": 5674,
+      "policies": {
+        "0.3": {
+          "challenger_only": 9,
+          "full_winners": 4031,
+          "game_pairs": 5674,
+          "incumbent_only": 6,
+          "margin_mae": 9.200352485019387,
+          "policy_winners": 4034,
+          "total_mae": 13.386958054282692,
+          "winner_pairs": 5616
+        },
+        "0.4": {
+          "challenger_only": 4,
+          "full_winners": 4031,
+          "game_pairs": 5674,
+          "incumbent_only": 1,
+          "margin_mae": 9.197990835389495,
+          "policy_winners": 4034,
+          "total_mae": 13.383785689108214,
+          "winner_pairs": 5624
+        },
+        "0.55": {
+          "challenger_only": 0,
+          "full_winners": 4036,
+          "game_pairs": 5674,
+          "incumbent_only": 0,
+          "margin_mae": 9.197303489601692,
+          "policy_winners": 4036,
+          "total_mae": 13.380031723651745,
+          "winner_pairs": 5637
+        },
+        "0.7": {
+          "challenger_only": 1,
+          "full_winners": 4025,
+          "game_pairs": 5674,
+          "incumbent_only": 5,
+          "margin_mae": 9.197321113852661,
+          "policy_winners": 4021,
+          "total_mae": 13.37830454705675,
+          "winner_pairs": 5618
+        },
+        "0.8": {
+          "challenger_only": 10,
+          "full_winners": 4030,
+          "game_pairs": 5674,
+          "incumbent_only": 15,
+          "margin_mae": 9.198607684173423,
+          "policy_winners": 4025,
+          "total_mae": 13.377969686288333,
+          "winner_pairs": 5623
+        }
+      },
+      "training": 184133
+    },
+    "2025": {
+      "held_out": 5708,
+      "policies": {
+        "0.3": {
+          "challenger_only": 10,
+          "full_winners": 4097,
+          "game_pairs": 5708,
+          "incumbent_only": 14,
+          "margin_mae": 9.218517869656623,
+          "policy_winners": 4093,
+          "total_mae": 13.186405045550105,
+          "winner_pairs": 5668
+        },
+        "0.4": {
+          "challenger_only": 2,
+          "full_winners": 4101,
+          "game_pairs": 5708,
+          "incumbent_only": 5,
+          "margin_mae": 9.216800981079187,
+          "policy_winners": 4098,
+          "total_mae": 13.183128941836019,
+          "winner_pairs": 5669
+        },
+        "0.55": {
+          "challenger_only": 0,
+          "full_winners": 4110,
+          "game_pairs": 5708,
+          "incumbent_only": 0,
+          "margin_mae": 9.216065171688857,
+          "policy_winners": 4110,
+          "total_mae": 13.177049754730204,
+          "winner_pairs": 5689
+        },
+        "0.7": {
+          "challenger_only": 1,
+          "full_winners": 4101,
+          "game_pairs": 5708,
+          "incumbent_only": 4,
+          "margin_mae": 9.215539593552908,
+          "policy_winners": 4098,
+          "total_mae": 13.172547302032235,
+          "winner_pairs": 5675
+        },
+        "0.8": {
+          "challenger_only": 5,
+          "full_winners": 4097,
+          "game_pairs": 5708,
+          "incumbent_only": 11,
+          "margin_mae": 9.21676594253679,
+          "policy_winners": 4091,
+          "total_mae": 13.17051506657323,
+          "winner_pairs": 5668
+        }
+      },
+      "training": 189807
+    },
+    "2026": {
+      "held_out": 5647,
+      "policies": {
+        "0.3": {
+          "challenger_only": 12,
+          "full_winners": 4026,
+          "game_pairs": 5647,
+          "incumbent_only": 9,
+          "margin_mae": 9.302426066938198,
+          "policy_winners": 4029,
+          "total_mae": 13.95096511421994,
+          "winner_pairs": 5603
+        },
+        "0.4": {
+          "challenger_only": 4,
+          "full_winners": 4029,
+          "game_pairs": 5647,
+          "incumbent_only": 2,
+          "margin_mae": 9.302638569151762,
+          "policy_winners": 4031,
+          "total_mae": 13.947051531786789,
+          "winner_pairs": 5603
+        },
+        "0.55": {
+          "challenger_only": 0,
+          "full_winners": 4036,
+          "game_pairs": 5647,
+          "incumbent_only": 0,
+          "margin_mae": 9.301735434744112,
+          "policy_winners": 4036,
+          "total_mae": 13.94193377014344,
+          "winner_pairs": 5621
+        },
+        "0.7": {
+          "challenger_only": 6,
+          "full_winners": 4028,
+          "game_pairs": 5647,
+          "incumbent_only": 5,
+          "margin_mae": 9.302496901009386,
+          "policy_winners": 4029,
+          "total_mae": 13.938657694350983,
+          "winner_pairs": 5605
+        },
+        "0.8": {
+          "challenger_only": 10,
+          "full_winners": 4028,
+          "game_pairs": 5647,
+          "incumbent_only": 10,
+          "margin_mae": 9.303683371701789,
+          "policy_winners": 4028,
+          "total_mae": 13.937559766247565,
+          "winner_pairs": 5595
+        }
+      },
+      "training": 195515
+    },
+    "2027": {
+      "held_out": 2159,
+      "policies": {
+        "0.3": {
+          "challenger_only": 13,
+          "full_winners": 1658,
+          "game_pairs": 2159,
+          "incumbent_only": 22,
+          "margin_mae": 15.154701250578972,
+          "policy_winners": 1649,
+          "total_mae": 14.524038906901342,
+          "winner_pairs": 2143
+        },
+        "0.4": {
+          "challenger_only": 5,
+          "full_winners": 1657,
+          "game_pairs": 2159,
+          "incumbent_only": 12,
+          "margin_mae": 15.109634089856415,
+          "policy_winners": 1650,
+          "total_mae": 14.523668364983788,
+          "winner_pairs": 2142
+        },
+        "0.55": {
+          "challenger_only": 0,
+          "full_winners": 1661,
+          "game_pairs": 2159,
+          "incumbent_only": 0,
+          "margin_mae": 15.044001852709588,
+          "policy_winners": 1661,
+          "total_mae": 14.525382121352479,
+          "winner_pairs": 2147
+        },
+        "0.7": {
+          "challenger_only": 7,
+          "full_winners": 1659,
+          "game_pairs": 2159,
+          "incumbent_only": 2,
+          "margin_mae": 14.988420565076424,
+          "policy_winners": 1664,
+          "total_mae": 14.530940250115794,
+          "winner_pairs": 2145
+        },
+        "0.8": {
+          "challenger_only": 7,
+          "full_winners": 1659,
+          "game_pairs": 2159,
+          "incumbent_only": 4,
+          "margin_mae": 14.954423344140807,
+          "policy_winners": 1662,
+          "total_mae": 14.533117183881426,
+          "winner_pairs": 2142
+        }
+      },
+      "training": 201162
+    }
+  },
+  "policy_ridge_share": [
+    0.3,
+    0.4,
+    0.55,
+    0.7,
+    0.8
+  ],
+  "tune_2024_and_2025": {
+    "policies": {
+      "0.3": {
+        "challenger_only": 19,
+        "full_winners": 8128,
+        "game_pairs": 11382,
+        "incumbent_only": 20,
+        "margin_mae": 9.209462308908803,
+        "policy_winners": 8127,
+        "total_mae": 13.28638200667721,
+        "winner_pairs": 11284
+      },
+      "0.4": {
+        "challenger_only": 6,
+        "full_winners": 8132,
+        "game_pairs": 11382,
+        "incumbent_only": 6,
+        "margin_mae": 9.207424002811457,
+        "policy_winners": 8132,
+        "total_mae": 13.283157617290458,
+        "winner_pairs": 11293
+      },
+      "0.55": {
+        "challenger_only": 0,
+        "full_winners": 8146,
+        "game_pairs": 11382,
+        "incumbent_only": 0,
+        "margin_mae": 9.206712352837814,
+        "policy_winners": 8146,
+        "total_mae": 13.278237568089967,
+        "winner_pairs": 11326
+      },
+      "0.7": {
+        "challenger_only": 2,
+        "full_winners": 8126,
+        "game_pairs": 11382,
+        "incumbent_only": 9,
+        "margin_mae": 9.206457564575645,
+        "policy_winners": 8119,
+        "total_mae": 13.27511860832894,
+        "winner_pairs": 11293
+      },
+      "0.8": {
+        "challenger_only": 15,
+        "full_winners": 8127,
+        "game_pairs": 11382,
+        "incumbent_only": 26,
+        "margin_mae": 9.2077139342822,
+        "policy_winners": 8116,
+        "total_mae": 13.273932525039536,
+        "winner_pairs": 11291
+      }
+    },
+    "total_error": 0.8,
+    "winner": 0.55
+  }
+}
