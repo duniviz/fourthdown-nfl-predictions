@@ -5,6 +5,7 @@ from unittest.mock import patch
 from urllib.error import HTTPError
 from zipfile import ZipFile
 from datetime import datetime,timezone
+from dataclasses import replace
 from college_basketball import project as p
 
 UTC=timezone.utc
@@ -60,6 +61,40 @@ class LiveTRank(unittest.TestCase):
         del ratings[("20261205","iowa")]
         self.assertEqual(((4,140),{"source":p.REGULAR_BASELINE}),
                          p.regular_forecast(GAME,(4,140),((8,144),.25),ratings,["20261205"],NOW))
+
+    def test_mismatch_thresholds_remove_home_edge_and_work_in_both_directions(self):
+        for neutral,edge in ((True,0),(False,p.TRANK_HOME_EDGE)):
+            for sign in (-1,1):
+                self.assertAlmostEqual(.35,p.trank_margin_weight(sign*15+edge,neutral))
+                self.assertAlmostEqual(.675,p.trank_margin_weight(sign*17.5+edge,neutral))
+                self.assertAlmostEqual(1.,p.trank_margin_weight(sign*20+edge,neutral))
+                self.assertAlmostEqual(1.,p.trank_margin_weight(sign*40+edge,neutral))
+
+    def test_large_gap_adjusts_only_margin_and_leaves_totals_intact(self):
+        from tools.ncaam_external_ratings import rating_projection
+        for reverse in (False,True):
+            h,a=(125,88,72,.99),(92,112,68,.1)
+            if reverse:h,a=a,h
+            ratings={("20261205","iowa"):h,("20261205","indiana"):a}
+            args=(GAME,(7,140),((9,144),.25),ratings,["20261205"],NOW)
+            old,old_meta=p.regular_forecast(*args,mismatch_margin=False)
+            new,meta=p.regular_forecast(*args,mismatch_margin=True)
+            self.assertAlmostEqual(rating_projection(h,a,GAME.neutral)[0],new[0])
+            self.assertEqual(old[1],new[1])
+            self.assertEqual(p.pick(p.scores(old),{"total":145})["total"],
+                             p.pick(p.scores(new),{"total":145})["total"])
+            self.assertEqual(p.REGULAR_TRANK,old_meta["source"])
+            self.assertEqual(p.REGULAR_TRANK_MISMATCH,meta["source"])
+            self.assertEqual(1.,meta["trank_margin_weight"])
+            self.assertEqual(.35,meta["trank_weight"])
+
+    def test_small_gap_and_missing_rating_are_unchanged(self):
+        ratings={("20261205","iowa"):(110,91,68,.9),
+                 ("20261205","indiana"):(102,97,70,.72)}
+        for r in (ratings,{("20261205","iowa"):ratings[("20261205","iowa")]}):
+            args=(replace(GAME,neutral=True),(4,140),((8,144),.25),r,["20261205"],NOW)
+            self.assertEqual(p.regular_forecast(*args,mismatch_margin=False),
+                             p.regular_forecast(*args,mismatch_margin=True))
 
     def test_does_not_use_same_day_future_or_stale_dates(self):
         bad=["20261203","20261206","20261207"]
