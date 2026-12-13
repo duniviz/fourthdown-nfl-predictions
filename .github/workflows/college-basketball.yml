@@ -5,9 +5,9 @@ on:
     - cron: '8,38 * * * *'
   push:
     branches: [main]
-    paths: ['college/simulation-errors.json','college_basketball/project.py']
+    paths: ['college/simulation-errors.json','college_basketball/project.py','tools/ncaam_torvik_shadow.py']
   pull_request:
-    paths: ['assets/college-sim.js','assets/college-sim.css','college/simulate.py','college/simulation-errors.json','tests/test_college_simulate.py','tests/test_college_simulate_board.js','college/market_trial.py','assets/college-record.js','tests/test_college_market_trial.py','tests/test_college_football_board.js','college_basketball/**','assets/college-basketball.js','college-basketball.html','.github/workflows/college-basketball.yml','tests/test_college_basketball.py','tests/test_ncaam_live_trank.py','tests/test_ncaam_postseason.py','tests/test_ncaam_postseason_board.js','tools/ncaam_external_ratings.py','tools/ncaa_opponent_study.py']
+    paths: ['assets/college-sim.js','assets/college-sim.css','college/simulate.py','college/simulation-errors.json','tests/test_college_simulate.py','tests/test_college_simulate_board.js','college/market_trial.py','assets/college-record.js','tests/test_college_market_trial.py','tests/test_college_football_board.js','college_basketball/**','assets/college-basketball.js','college-basketball.html','.github/workflows/college-basketball.yml','tests/test_college_basketball.py','tests/test_ncaam_live_trank.py','tests/test_ncaam_postseason.py','tests/test_ncaam_postseason_board.js','tools/ncaam_external_ratings.py','tools/ncaa_opponent_study.py','tools/ncaam_torvik_shadow.py','tests/test_ncaam_torvik_shadow.py','lab/lab.js']
 permissions:
   contents: read
 concurrency:
@@ -24,6 +24,8 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p test_college_basketball.py -v
       - run: python -m unittest discover -s tests -p test_ncaam_live_trank.py -v
+      - run: python -m unittest discover -s tests -p test_ncaam_torvik_shadow.py -v
+      - run: node --check lab/lab.js
       - run: python -m unittest discover -s tests -p test_ncaam_postseason.py -v
       - run: python -m unittest discover -s tests -p test_college_market_trial.py -v
       - run: python -m unittest discover -s tests -p test_college_simulate.py -v
@@ -60,6 +62,20 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "Refresh men's college basketball projections"
           for n in 1 2 3 4; do
+            git fetch origin main && git rebase origin/main && git push origin HEAD:main && exit 0
+            sleep "$((n*3))"
+          done
+          exit 1
+        shell: bash
+      - name: Track research-only Torvik ML
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          python -m tools.ncaam_torvik_shadow
+          git add -- lab/data/ncaam-torvik-shadow.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Track research-only NCAAM Torvik ML"
+          for n in 1 2 3; do
             git fetch origin main && git rebase origin/main && git push origin HEAD:main && exit 0
             sleep "$((n*3))"
           done
