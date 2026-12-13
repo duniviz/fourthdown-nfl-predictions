@@ -10,6 +10,7 @@ import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from live.game_pregame_observations import committed_game_cards, dt
+from live.game_simulation_receipts import preserve as save_simulations
 from tools.weekly_card_comparison import published_game_cards
 from live.pregame_capture_guard import ACTIVE_WINDOW, LOCK_LEAD, LOCK_TOLERANCE, QUOTE_MAX_AGE
 
@@ -151,6 +152,11 @@ def main(card_batches=None):
     live=json.loads((ROOT/"live-v2.json").read_text())
     records=freeze(live, observations, old, now,
                    committed_game_cards() if card_batches is None else card_batches)
+    try:
+        simulation_feed=json.loads((ROOT/"simulations.json").read_text())
+        save_simulations(records,old,simulation_feed,lambda:datetime.now(timezone.utc))
+    except (OSError,ValueError,TypeError,KeyError) as exc:
+        print(f"NFL simulation receipts unavailable: {type(exc).__name__}")
     records.sort(key=lambda r:(str(r.get("kickoff_utc")),str(r.get("game_id"))))
     OUT.write_text(json.dumps({"schema_version":1,"records":records},indent=2)+"\n")
     print(f"Official game locks: {len(records)} total; {len(records)-len(old)} new")

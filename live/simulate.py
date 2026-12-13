@@ -100,21 +100,32 @@ def simulate_games(games, odds=()):
             ties+=h==a
         quote=game_quote(game,odds)
         market={}
+        raw_counts={"winner":{"home":wins,"away":DRAWS-wins-ties,"push":ties}}
         if quote:
             total_line=valid_line(quote.get("total"))
             home_spread=valid_line(quote.get("home_spread"))
             if total_line is not None:
+                raw_counts["total"]={"over":sum(v>total_line for v in totals),
+                    "under":sum(v<total_line for v in totals),"push":sum(v==total_line for v in totals)}
                 market.update(dk_total=total_line,
                     over_cover_pct=round(100*sum(v>total_line for v in totals)/DRAWS,1),
                     under_cover_pct=round(100*sum(v<total_line for v in totals)/DRAWS,1),
                     total_push_pct=round(100*sum(v==total_line for v in totals)/DRAWS,1))
             if home_spread is not None:
+                raw_counts["spread"]={"home":sum(v+home_spread>0 for v in margins),
+                    "away":sum(v+home_spread<0 for v in margins),"push":sum(v+home_spread==0 for v in margins)}
                 market.update(dk_home_spread=home_spread,
                     home_cover_pct=round(100*sum(v+home_spread>0 for v in margins)/DRAWS,1),
                     away_cover_pct=round(100*sum(v+home_spread<0 for v in margins)/DRAWS,1),
                     spread_push_pct=round(100*sum(v+home_spread==0 for v in margins)/DRAWS,1))
             market["dk_quote_updated_at_utc"]=quote.get("updated_at_utc")
+            market["dk_quote_kickoff_utc"]=quote.get("commence_time")
+            for field in ("home_spread","total"):
+                market[field+"_verified_at_utc"]=quote.get(field+"_last_verified_at_utc") or quote.get("updated_at_utc")
+                market[field+"_observed_at_utc"]=(quote.get(field+"_observed_at_utc") or
+                                                  quote.get("observed_at_utc") or quote.get("updated_at_utc"))
         output.append(dict(game_id=game["game_id"],home=game["home"],away=game["away"],
+            kickoff_utc=game.get("kickoff_utc"),forecast_points=[home,away],raw_counts=raw_counts,
             simulations=DRAWS,home_win_pct=round(wins/DRAWS*100,1),
             away_win_pct=round((DRAWS-wins-ties)/DRAWS*100,1),
             tie_pct=round(ties/DRAWS*100,1),
@@ -179,15 +190,17 @@ def simulate_players(players):
     return output
 
 def main():
-    games=json.loads(Path("data/live-v2.json").read_text())["games"]
+    forecast=json.loads(Path("data/live-v2.json").read_text())
+    games=forecast["games"]
     players=json.loads(Path("data/player-research.json").read_text())["players"]
     try:
         odds=json.loads(Path("data/dk-game-odds.json").read_text()).get("games",[])
     except (OSError,ValueError):
         odds=[]
-    result=dict(generated_at_utc=datetime.now(timezone.utc).isoformat(),simulations=DRAWS,
+    result=dict(forecast_generated_at_utc=forecast.get("generated_at_utc"),simulations=DRAWS,
         status="exploratory_uncalibrated",distribution_note="Correlated Gaussian game scores, gamma yardage, discrete count and Poisson TD/INT simulations; historical calibration pending",
         games=simulate_games(games,odds),players=simulate_players(players))
+    result["generated_at_utc"]=datetime.now(timezone.utc).isoformat()
     Path("data/simulations.json").write_text(json.dumps(result,separators=(",",":"))+"\n")
     print(f"Simulated {len(result['games'])} games and {len(result['players'])} player markets {DRAWS} times each")
 if __name__=="__main__": main()
