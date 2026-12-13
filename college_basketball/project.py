@@ -30,6 +30,11 @@ HALF_LIFE = 7
 MODEL_VERSION = "ncaam-v3-regular-trank-35"
 REGULAR_BASELINE = "rolling-four-factors"
 REGULAR_TRANK = "opponent-adjusted-plus-trank-35"
+REGULAR_TRANK_MISMATCH = "opponent-adjusted-plus-trank-mismatch-v1"
+TRANK_BASE_WEIGHT = .35
+TRANK_MISMATCH_START = 15.0
+TRANK_MISMATCH_FULL = 20.0
+TRANK_HOME_EDGE = 3.3
 MAX_TRANK_LAG_DAYS = 2
 GUARD = timedelta(hours=8)
 LOCK_START = timedelta(minutes=55)
@@ -373,8 +378,15 @@ def trank_inputs(season, now):
     return ratings, sorted({key[0] for key in ratings}, reverse=True)
 
 
-def regular_forecast(game, base, opponent, ratings, dates, now):
-    """Use exactly the backtested 35% blend when both pregame ratings are known."""
+def trank_margin_weight(torvik_margin, neutral):
+    """Ramp on the neutral-floor efficiency gap, not the market or rank number."""
+    neutral_gap=abs(torvik_margin-(0 if neutral else TRANK_HOME_EDGE))
+    ramp=max(0.,min(1.,(neutral_gap-TRANK_MISMATCH_START)/(TRANK_MISMATCH_FULL-TRANK_MISMATCH_START)))
+    return TRANK_BASE_WEIGHT+(1.-TRANK_BASE_WEIGHT)*ramp
+
+
+def regular_forecast(game, base, opponent, ratings, dates, now, *, mismatch_margin=False):
+    """Use dated Torvik ratings for Regular; optionally adapt only the margin."""
     from tools.ncaa_opponent_study import combine
     from tools.ncaam_external_ratings import name_key,rating_projection
     cutoff=min(now,game.date).astimezone(ZoneInfo("America/Chicago")).date()
@@ -393,8 +405,15 @@ def regular_forecast(game, base, opponent, ratings, dates, now):
         home,away=ratings.get((day,h)),ratings.get((day,a))
         if home and away:
             adjusted,weight=opponent
-            value=combine(combine(base,adjusted,weight),rating_projection(home,away,game.neutral),.35)
-            return value,{"source":REGULAR_TRANK,"ratings_date":day,"trank_weight":.35}
+            own=combine(base,adjusted,weight)
+            torvik=rating_projection(home,away,game.neutral)
+            value=combine(own,torvik,TRANK_BASE_WEIGHT)
+            meta={"source":REGULAR_TRANK,"ratings_date":day,"trank_weight":TRANK_BASE_WEIGHT}
+            margin_weight=trank_margin_weight(torvik[0],game.neutral) if mismatch_margin else TRANK_BASE_WEIGHT
+            if margin_weight>TRANK_BASE_WEIGHT:
+                value=(own[0]*(1-margin_weight)+torvik[0]*margin_weight,value[1])
+                meta.update(source=REGULAR_TRANK_MISMATCH,trank_margin_weight=round(margin_weight,4))
+            return value,meta
     return base,{"source":REGULAR_BASELINE}
 
 
@@ -437,9 +456,10 @@ def publish(now, live=None, records=None, clock=None, display=None):
         state="unavailable"
     observed=clock() if clock else now
     upcoming=[]
+    mismatch_margin=os.environ.get("FOURTHDOWN_NCAAM_TRANK_MISMATCH","").strip().lower() not in {"off","false","0"}
     for row,ml in zip(recent,predict(model,recent)):
         g,vector,reg=row; market=match_lines(g,lines,observed)
-        regular_score,regular_input=regular_forecast(g,reg,opponent.get(g.id),ratings,dates,now)
+        regular_score,regular_input=regular_forecast(g,reg,opponent.get(g.id),ratings,dates,now,mismatch_margin=mismatch_margin)
         regular,mlscore=scores(regular_score),scores(ml)
         def display_stats(offset):
             x=vector[offset:offset+7]; n=vector[offset+7]
@@ -469,11 +489,12 @@ def publish(now, live=None, records=None, clock=None, display=None):
                        "postseason_projections":sum(bool(r["postseason_label"]) for r in upcoming),
                        "espn_display_only":sum("display_lines" in r for r in upcoming)}
     print("Basketball DraftKings refresh: "+json.dumps(verified_coverage))
-    active=sum(r["regular_input"]["source"]==REGULAR_TRANK for r in upcoming)
-    print(f"T-Rank: {active}/{len(upcoming)} matchups use the tested Regular blend; others use the existing Regular")
+    active=sum(r["regular_input"]["source"] in {REGULAR_TRANK,REGULAR_TRANK_MISMATCH} for r in upcoming)
+    adjusted=sum(r["regular_input"]["source"]==REGULAR_TRANK_MISMATCH for r in upcoming)
+    print(f"T-Rank: {active}/{len(upcoming)} Regular matchups; {adjusted} use the mismatch margin adjustment")
     oldest=min(g.season for g,_,_ in finished)
     latest=max(g.date for g,_,_ in finished)
-    return {"league":"NCAAM","model_version":MODEL_VERSION,"market_trial":summary,"odds_coverage":verified_coverage,"training_inputs":{"trank_regular_games":active},"season":season,"generated_at":now.isoformat(),"training_games":len(finished),"training":{"first_season":oldest,"latest_season":max(g.season for g,_,_ in finished),"latest_completed_kickoff":latest.isoformat(),"half_life_seasons":HALF_LIFE},"upcoming":upcoming}
+    return {"league":"NCAAM","model_version":MODEL_VERSION,"market_trial":summary,"odds_coverage":verified_coverage,"training_inputs":{"trank_regular_games":active,"trank_mismatch_margin_games":adjusted},"season":season,"generated_at":now.isoformat(),"training_games":len(finished),"training":{"first_season":oldest,"latest_season":max(g.season for g,_,_ in finished),"latest_completed_kickoff":latest.isoformat(),"half_life_seasons":HALF_LIFE},"upcoming":upcoming}
 
 def main():
     parser=argparse.ArgumentParser()

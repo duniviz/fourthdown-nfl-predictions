@@ -5,7 +5,7 @@ on:
     - cron: '8,38 * * * *'
   push:
     branches: [main]
-    paths: ['college/simulation-errors.json']
+    paths: ['college/simulation-errors.json','college_basketball/project.py']
   pull_request:
     paths: ['assets/college-sim.js','assets/college-sim.css','college/simulate.py','college/simulation-errors.json','tests/test_college_simulate.py','tests/test_college_simulate_board.js','college/market_trial.py','assets/college-record.js','tests/test_college_market_trial.py','tests/test_college_football_board.js','college_basketball/**','assets/college-basketball.js','college-basketball.html','.github/workflows/college-basketball.yml','tests/test_college_basketball.py','tests/test_ncaam_live_trank.py','tests/test_ncaam_postseason.py','tests/test_ncaam_postseason_board.js','tools/ncaam_external_ratings.py','tools/ncaa_opponent_study.py']
 permissions:
@@ -49,6 +49,7 @@ jobs:
         shell: bash
         env:
           MODE: ${{ github.event_name }}
+          FOURTHDOWN_NCAAM_TRANK_MISMATCH: ${{ vars.FOURTHDOWN_NCAAM_TRANK_MISMATCH }}
           PARLAY_API_KEY: ${{ secrets.PARLAY_API_KEY }}
       - name: Publish projection feed
         run: |

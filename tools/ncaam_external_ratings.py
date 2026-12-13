@@ -94,7 +94,7 @@ def rating_projection(h,a,neutral):
     pace=(h[2]+a[2])/2
     hp=h[0]*a[1]/106 * pace/100
     ap=a[0]*h[1]/106 * pace/100
-    return hp-ap+(0 if neutral else 3.3),hp+ap
+    return hp-ap+(0 if neutral else mbb.TRANK_HOME_EDGE),hp+ap
 
 
 def evaluate(rows, values):
