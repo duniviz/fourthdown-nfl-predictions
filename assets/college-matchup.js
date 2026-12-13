@@ -55,8 +55,20 @@
     const tiles=models.map(([key,label])=>{
       const tile=make("div",undefined,"college-score college-score-"+key);
       tile.append(make("strong",label,"college-score-label"));
-      const score=scoreFor(g,key,selector);
-      tile.append(make("small",score?.label??"No matching whole-number score","college-score-kind"));
+      const score=scoreFor(g,key,selector), projected=g[key];
+      if(!score&&Number.isFinite(projected?.home_margin)&&Number.isFinite(projected?.total)){
+        const m=projected.home_margin, lead=m>0?g.home:m<0?g.away:null;
+        const row=(label,val)=>{
+          const r=make("div",undefined,"college-score-team");
+          r.append(make("span",label),make("b",val));return r;
+        };
+        const pts=n=>String(Math.round(n*100)/100);
+        tile.append(make("small","No matching whole-number score","college-score-kind"),
+          row("Projected margin",lead?lead+" by "+pts(Math.abs(m)):"Even"),
+          row("Projected total",pts(projected.total)));
+        return tile;
+      }
+      tile.append(make("small",score?.label??"Projection unavailable","college-score-kind"));
       for(const side of ["away","home"]){
         const row=make("div",undefined,"college-score-team");
         row.append(make("span",g[side]),make("b",score?String(score[side]):"—"));

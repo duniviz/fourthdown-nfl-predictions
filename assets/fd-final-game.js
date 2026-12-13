@@ -61,6 +61,37 @@
     return found.length === 1 ? found[0] : null;
   }
 
+  function selectedMl(lock) {
+    if (lock?.lock_status !== 'official') return null;
+    const forecast = Date.parse(lock.forecast_at_utc || ''), capture = Date.parse(lock.captured_at_utc || '');
+    const kickoff = Date.parse(lock.kickoff_utc || '');
+    if (!(forecast <= capture && capture < kickoff)) return null;
+    const result = {};
+    for (const key of ['game_margin_home', 'game_total']) {
+      const item = lock.game_ml_card_evidence?.[key], model = item?.selected?.model;
+      const generated = Date.parse(item?.generated_at_utc || ''), published = Date.parse(item?.published_at_utc || '');
+      const value = typeof model === 'string' && Object.hasOwn(item?.predictions || {}, model) ? item.predictions[model] : null;
+      if (!item || item.game_id !== lock.game_id || item.player_id !== 'GAME' || item.market !== key ||
+          Date.parse(item.kickoff_utc || '') !== kickoff || Date.parse(item.source_forecast_at_utc || '') !== forecast ||
+          !(forecast <= generated && generated <= published && published <= capture) || !finite(value)) return null;
+      result[key] = {candidate:Number(value),model};
+    }
+    if (result.game_total.candidate <= 0 ||
+        result.game_total.candidate < Math.abs(result.game_margin_home.candidate)) return null;
+    return result;
+  }
+
+  function savedLines(lock) {
+    const lines = {};
+    for (const [target,field] of [['home_spread','dk_home_spread'],['total','dk_total']]) {
+      if (validQuote(lock, field, field+'_observed_at_utc')) {
+        lines[target] = Number(lock[field]);
+        lines[target+'_verified_at'] = lock[field+'_updated_at_utc'] || lock.dk_at_utc;
+      }
+    }
+    return lines;
+  }
+
   function render(game, records) {
     const away = escape(canon(game.away?.abbr)), home = escape(canon(game.home?.abbr));
     const finalAway = finite(game.away?.score) ? escape(game.away.score) : '—';
@@ -79,11 +110,12 @@
       const regularMargin = finite(lock.projected_margin_home) ? Number(lock.projected_margin_home) : Number(lock.projected_home_score)-Number(lock.projected_away_score);
       const regularTotal = finite(lock.projected_total) ? Number(lock.projected_total) : Number(lock.projected_home_score)+Number(lock.projected_away_score);
       predictions = '<div class="fd-final-forecasts"><h4>Pregame lines &amp; results</h4><p class="fd-modal-muted fd-final-line">Saved DK spread: ' + lineText + ' · Total: ' + totalLine + '</p>' + row('Current model', 'PREGAME', lock.projected_away_score, lock.projected_home_score, regularMargin, regularTotal);
-      const markets = lock.game_ml_shadow?.markets || {};
+      const selected = selectedMl(lock);
+      const markets = selected || lock.game_ml_shadow?.markets || {};
       const margin = markets.game_margin_home?.candidate, total = markets.game_total?.candidate;
       if (finite(margin) && finite(total) && Number(total) >= Math.abs(Number(margin))) {
-        predictions += row('Machine learning', 'SAVED RESEARCH ESTIMATE', (Number(total)-Number(margin))/2, (Number(total)+Number(margin))/2, Number(margin), Number(total));
-        predictions += '<p class="fd-modal-muted">ML estimate saved with the forecast; an independently selected card model may have differed.</p>';
+        predictions += row('Machine learning', selected ? 'SAVED ML CARD' : 'SAVED RESEARCH ESTIMATE', (Number(total)-Number(margin))/2, (Number(total)+Number(margin))/2, Number(margin), Number(total));
+        if (!selected) predictions += '<p class="fd-modal-muted">ML estimate saved with the forecast; an independently selected card model may have differed.</p>';
       } else {
         predictions += '<p class="fd-modal-muted">No complete pregame ML estimate was saved for this game.</p>';
       }
@@ -91,5 +123,5 @@
     }
     return '<div class="fd-modal-pick fd-final-result"><h3>Final score</h3><div class="fd-modal-scores"><div><small>' + away + '</small>' + finalAway + '</div><small>FINAL</small><div><small>' + home + '</small>' + finalHome + '</div></div>' + predictions + '</div>';
   }
-  return {savedLock, ats, totalPick, render};
+  return {savedLock, selectedMl, savedLines, ats, totalPick, render};
 });
