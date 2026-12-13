@@ -19,6 +19,7 @@ from urllib.request import Request, urlopen
 from college import pace as fbs_pace
 from college import market_trial as trial
 from college import simulate as sim
+from college.simulation_receipts import preserve as save_simulations
 
 SCHEDULE = ("https://raw.githubusercontent.com/sportsdataverse/cfbfastR-data/"
             "main/schedules/csv/cfb_schedules_{season}.csv")
@@ -679,11 +680,13 @@ def main():
     historical.update((r["id"],r) for r in results)
     results=list(historical.values())
     result["record"]=trial.legacy_summary(results)
+    sim.attach(result)
     if not args.no_lock and (records or locks or results or saved):
+        save_simulations(result,records,observed,datetime.now(timezone.utc))
         trial.write(archive,{"season":season,"records":records,
                              "legacy_locks":saved.get("legacy_locks",{}) | locks,
                              "legacy_results":results})
-    trial.write(args.output,sim.attach(result))
+    trial.write(args.output,result)
     coverage = {k:sum(k in g["lines"] for g in result["upcoming"])
                 for k in ("home_moneyline","home_spread","total")}
     print(f"Generated {len(result['upcoming'])} FBS matchups, {len(locks)} pregame locks, "

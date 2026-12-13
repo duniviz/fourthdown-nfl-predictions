@@ -11,6 +11,10 @@ on:
       - 'tests/test_capture_pregame_snapshots.py'
       - 'tests/test_weather_adjustment_template.py'
       - '.github/workflows/test-pregame-capture.yml'
+      - 'tests/test_simulation_receipts.py'
+      - 'live/simulate.py'
+      - 'live/game_simulation_receipts.py'
+      - 'college/simulation_receipts.py'
   pull_request:
     paths:
       - 'scripts/capture_pregame_snapshots.py'
@@ -20,6 +24,10 @@ on:
       - 'tests/test_capture_pregame_snapshots.py'
       - 'tests/test_gb_car_pregame.py'
       - '.github/workflows/test-pregame-capture.yml'
+      - 'tests/test_simulation_receipts.py'
+      - 'live/simulate.py'
+      - 'live/game_simulation_receipts.py'
+      - 'college/simulation_receipts.py'
       - 'live/pregame_capture_guard.py'
       - 'live/game_official_pregame_locks.py'
       - 'live/game_pregame_observations.py'
@@ -67,6 +75,8 @@ jobs:
       - name: Validate Python syntax
         run: python -m py_compile scripts/capture_pregame_snapshots.py
 
+      - name: Verify exact game simulation receipts
+        run: python -m unittest tests.test_simulation_receipts -v
       - name: Validate T-30 slate and T-15 official lock
         run: python -m unittest tests.test_pregame_capture_guard tests.test_game_official_pregame_locks -v
   merge-validated-lock:
