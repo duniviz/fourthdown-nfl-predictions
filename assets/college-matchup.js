@@ -63,7 +63,7 @@
           r.append(make("span",label),make("b",val));return r;
         };
         const pts=n=>String(Math.round(n*100)/100);
-        tile.append(make("small","Whole-number score would change a pick","college-score-kind"),
+        tile.append(make("small","No matching whole-number score","college-score-kind"),
           row("Projected margin",lead?lead+" by "+pts(Math.abs(m)):"Even"),
           row("Projected total",pts(projected.total)));
         return tile;
