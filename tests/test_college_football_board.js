@@ -97,7 +97,23 @@ async function testBasketballOldFeed(){
   assert.ok(JSON.stringify(elements["ncaam-games"]).includes("Navy at Army"));
   assert.ok(!JSON.stringify(elements["ncaam-games"]).includes("Kansas at Duke"));
 }
-(async()=>{await test("football","cf","cf-up");await test("basketball","ncaam","ncaam-games");await testBasketballOldFeed();
+async function testFootballFreshness(){
+  const elements={};const document={createElement:node,getElementById:key=>elements[key]??=node()};
+  const old={...data,generated_at:"2099-12-11T12:00:00Z"};
+  const cfp={...game,id:"77",home:"Tennessee",away:"Iowa",kickoff:"2099-12-19T21:00:00Z",
+    lines:{},display_lines:{source:"DraftKings via ESPN",display_only:true,home_spread:-4,observed_at:"2099-12-11T16:00:00Z"},
+    postseason_label:"College Football Playoff First Round Game"};
+  const fresh={...old,upcoming:[...old.upcoming,cfp]};
+  for(const siteIsFresh of [true,false]){
+    vm.runInNewContext(fs.readFileSync("assets/college-matchup.js","utf8")+"\n"+fs.readFileSync("assets/college-football.js","utf8"),{
+      document,location:{hostname:"duniviz.github.io"},Date:class extends Date{static now(){return Date.parse("2099-12-11T18:00:00Z");}},Intl,Option,
+      fetch:async url=>({ok:true,json:async()=>url.startsWith("https:")!==siteIsFresh?fresh:old})
+    });
+    await new Promise(resolve=>setImmediate(resolve));
+    assert.ok(JSON.stringify(elements["cf-up"]).includes("Iowa at Tennessee"),"render the newer feed even if its projection timestamp is unchanged");
+  }
+}
+(async()=>{await testFootballFreshness();await test("football","cf","cf-up");await test("basketball","ncaam","ncaam-games");await testBasketballOldFeed();
 assert.ok(fs.readFileSync("index.html","utf8").includes('href="college-football.html">College Football</a>'));
 console.log("Both NCAA boards pass conference, Central date, intersecting filters, clear and feed fallback checks");})()
 .catch(err=>{console.error(err);process.exitCode=1;});

@@ -31,7 +31,28 @@
   const primary = location.hostname==="duniviz.github.io"
     ? "https://raw.githubusercontent.com/duniviz/fourthdown-nfl-predictions/main/"+relative
     : relative;
-  const read = url => fetch(url,{cache:"no-store"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json();});
-  read(primary).catch(e=>{if(primary===relative)throw e;return read(relative);})
+  const read = url => fetch(url,{cache:"no-store",
+    ...(typeof AbortSignal!=="undefined"&&typeof AbortSignal.timeout==="function"?{signal:AbortSignal.timeout(5000)}:{})
+  }).then(r=>{if(!r.ok)throw Error(r.status);return r.json();});
+  function freshness(feed){
+    if(!Array.isArray(feed?.upcoming)||!Number.isFinite(Date.parse(feed.generated_at)))return -Infinity;
+    return feed.upcoming.reduce((newest,g)=>{
+      for(const quote of [g.lines,g.display_lines]){
+        const seen=Date.parse(quote?.observed_at),kickoff=Date.parse(g.kickoff);
+        if(Number.isFinite(seen)&&seen<=Date.now()&&seen<kickoff&&collegeMatchup.hasDkLine(g))
+          newest=Math.max(newest,seen);
+      }
+      return newest;
+    },Date.parse(feed.generated_at));
+  }
+  async function load(){
+    if(primary===relative)return read(relative);
+    // Branch CDN and Pages deploy can each lag independently. A fresh market-only
+    // snapshot can be newer without pretending the forecasts were regenerated.
+    const [branch,site]=await Promise.all([read(primary).catch(()=>null),read(relative).catch(()=>null)]);
+    if(!Number.isFinite(Math.max(freshness(branch),freshness(site))))throw Error("No valid football feed");
+    return freshness(site)>freshness(branch)?site:branch;
+  }
+  load()
     .then(draw).catch(()=>{get("cf-status").textContent="College forecasts are temporarily unavailable.";});
 })();
