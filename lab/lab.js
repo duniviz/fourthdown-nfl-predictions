@@ -42,6 +42,20 @@
     }
     return result;
   }
+  function showTorvikShadow(root,data){
+    const panel=el("div",undefined,"tile");
+    panel.append(el("h3","Torvik ML challenger"),el("p","Research only. Same verified DraftKings locks as current ML; never replaces live picks.","muted"));
+    const groups=data?.markets;
+    if(!groups){panel.append(el("p","No verified challenger report published yet."));root.append(panel);return;}
+    const grid=el("ul");
+    for(const label of ["winner","spread","total"]){
+      const m=groups[label];
+      if(!m||![m.paired,m.ml_hits,m.shadow_hits,m.saved,m.pushes,m.no_pick].every(Number.isInteger))continue;
+      grid.append(el("li",pretty(label)+": "+(m.paired ? "Current ML "+m.ml_hits+"/"+m.paired+" · Torvik ML "+m.shadow_hits+"/"+m.paired : "No comparable grades yet")+" · "+m.saved+" saved"+(m.pushes?" · "+m.pushes+" pushes/ties":"")));
+    }
+    panel.append(grid);
+    root.append(panel);
+  }
   if(typeof module!=="undefined"&&module.exports){module.exports={selectedNFL,pairedCollege};return;}
   const get=id=>document.getElementById(id);
   function el(tag,text,cls){
@@ -207,7 +221,10 @@
       root.replaceChildren();
       showProjections(root,id,f,rotate);
       if(id==="nfl")showNFL(root,learn,weights,rotate,runtime);
-      else showCollege(root,f);
+      else {
+        showCollege(root,f);
+        if(id==="ncaam")read("lab/data/ncaam-torvik-shadow.json").then(data=>showTorvikShadow(root,data));
+      }
     }).catch(()=>{root.textContent="This sport’s snapshots couldn’t be rendered.";});
   }
   read("data/catalog.json",false).then(catalogPanel);
