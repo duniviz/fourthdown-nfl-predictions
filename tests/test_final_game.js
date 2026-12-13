@@ -39,4 +39,20 @@ assert.deepEqual(view.totalPick(atsGame,atsLock,48.5),{pick:'No total lean',resu
 assert.equal(view.totalPick(atsGame,{...atsLock,dk_total_observed_at_utc:'2026-11-22T18:01:00Z'},55),null);
 assert.equal(view.totalPick(atsGame,{...atsLock,dk_total:null},55),null);
 assert.match(view.render(atsGame,[{...atsLock,dk_home_spread:null}]),/Saved DK spread: Unavailable/);
+const evidence = key => ({
+  game_id:atsLock.game_id, player_id:'GAME', market:key, kickoff_utc:atsLock.kickoff_utc,
+  source_forecast_at_utc:atsLock.forecast_at_utc, generated_at_utc:'2026-11-22T17:29:00Z',
+  published_at_utc:'2026-11-22T17:29:30Z', selected:{model:'xgboost'},
+  predictions:{xgboost:key==='game_total'?40.35:8.52}
+});
+const saved={...atsLock,game_ml_card_evidence:Object.fromEntries(
+  ['game_margin_home','game_total'].map(k=>[k,evidence(k)]))};
+assert.equal(view.selectedMl(saved).game_total.candidate,40.35);
+assert.deepEqual(view.savedLines(saved),{home_spread:-3.5,home_spread_verified_at:atsLock.dk_at_utc,total:48.5,total_verified_at:atsLock.dk_at_utc});
+assert.match(view.render(atsGame,[saved]),/SAVED ML CARD/);
+assert.match(view.render(atsGame,[saved]),/Projected total 40\.4/);
+for (const invalid of [{published_at_utc:'2026-11-22T17:30:03Z'},{source_forecast_at_utc:'2026-11-22T17:27:00Z'},{game_id:'wrong'},{kickoff_utc:'2026-11-22T18:01:00Z'}]) {
+  assert.equal(view.selectedMl({...saved,game_ml_card_evidence:{...saved.game_ml_card_evidence,
+    game_total:{...evidence('game_total'),...invalid}}}),null);
+}
 console.log('Final game saved-projection checks passed');

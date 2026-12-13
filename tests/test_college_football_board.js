@@ -20,7 +20,9 @@ async function test(sport, id, target){
   const seasonal=sport==="football" ? {...data, odds_coverage:{status:"missing_key",postseason_projections:1,espn_display_only:1},upcoming:[
     ...data.upcoming, {...game,id:"5",home:"Tennessee",away:"Iowa",home_conference:"SEC",away_conference:"Big Ten",
                       kickoff:"2099-12-19T21:00:00Z",lines:{},display_lines:{home_spread:-4,display_only:true,observed_at:"2099-12-06T20:00:00Z"},
-                      postseason_label:"College Football Playoff First Round Game"}]} : data;
+                      postseason_label:"College Football Playoff First Round Game",
+                      ml:{home_margin:3.65,total:36.08,away_points:16.2,home_points:19.9},
+                      picks:{regular:{winner:"home"},ml:{winner:"home",spread:"away"}}}]} : data;
   vm.runInNewContext(fs.readFileSync("assets/college-matchup.js","utf8")+"\n"+fs.readFileSync("assets/college-"+sport+".js","utf8"),{
     document,location:{hostname:"duniviz.github.io"},Date:class extends Date{static now(){return Date.parse("2099-12-11T18:00:00Z");}},Intl,Option,
     fetch:async url=>{requested.push(url);return requested.length===1?{ok:false,status:502}:{ok:true,json:async()=>seasonal};}
@@ -35,6 +37,7 @@ async function test(sport, id, target){
   assert.ok(rendered().includes("Navy at Army"));
   if(sport==="football"){
     assert.ok(rendered().includes("Iowa at Tennessee"),"postseason slate still shows all dates by default");
+    assert.ok(rendered().includes("Tennessee by 3.65")&&rendered().includes("36.08"),"keep valid ML margin/total visible if rounding conflicts with a pick");
     preset("next").handlers.click();
     assert.ok(!rendered().includes("Kansas at Duke"),"Next up is optional");
   }
