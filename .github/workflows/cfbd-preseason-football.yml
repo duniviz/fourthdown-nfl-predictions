@@ -74,3 +74,5 @@ jobs:
           OPENBLAS_NUM_THREADS: 2
           OMP_NUM_THREADS: 2
         run: python3 research/cfbd/preseason_football_replay.py --inputs "$RUNNER_TEMP/fbs-inputs" --output "$RUNNER_TEMP/fbs-results.json"
+
+# Replay with normalized week labels in the 2026 schedule.
