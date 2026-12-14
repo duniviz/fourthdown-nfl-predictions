@@ -1,0 +1,76 @@
+name: Football preseason data ablation
+on:
+  push:
+    branches: [research/cfbd-free-key-check-20261214]
+    paths: [.github/workflows/cfbd-preseason-football.yml]
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch private inputs from the official API
+        env:
+          CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import http.client, json, os
+          from pathlib import Path
+          d=Path(os.environ["RUNNER_TEMP"])/"fbs-inputs"
+          d.mkdir(mode=0o700)
+          key=os.environ.get("CFBD_API_KEY","").strip()
+          if not key: raise SystemExit("CFBD_API_KEY unavailable")
+          for year in range(2020,2027):
+              for name, path in (("returning","/player/returning"),("talent","/talent")):
+                  c=http.client.HTTPSConnection("api.collegefootballdata.com",timeout=20)
+                  try:
+                      c.request("GET",f"{path}?year={year}",headers={"Authorization":"Bearer "+key,"Accept":"application/json"})
+                      r=c.getresponse()
+                      if r.status!=200: raise SystemExit(f"{name} {year}: HTTP {r.status}")
+                      body=r.read(8_000_000)
+                      value=json.loads(body)
+                      if not isinstance(value,list) or len(value)<75: raise SystemExit(f"{name} {year}: incomplete data")
+                      (d/f"{name}{year}.json").write_bytes(body)
+                      print(f"{name} {year}: {len(value)} rows")
+                  finally:
+                      c.close()
+          PY
+      - name: Install replay dependencies
+        run: python3 -m pip install -r college/requirements.txt
+      - name: Fetch public schedules and prior-game inputs
+        run: |
+          python3 - <<'PY'
+          import os, time
+          from concurrent.futures import ThreadPoolExecutor
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+          from college.project import SCHEDULE, ADVANCED_URL
+          from college.pace import URL as DRIVE_URL
+          d=Path(os.environ["RUNNER_TEMP"])/"fbs-inputs"
+          tasks=[(f"{y}.csv",SCHEDULE.format(season=y)) for y in range(2019,2027)]
+          tasks += [(f"{pref}{y}{suf}",url.format(season=y)) for y in range(2020,2027) for pref,suf,url in [("adv",".csv",ADVANCED_URL),("dr","",DRIVE_URL)]]
+          def fetch(pair):
+              name,url=pair
+              for retry in range(3):
+                  try:
+                      with urlopen(Request(url,headers={"User-Agent":"FourthDownResearch/1.0"}),timeout=45) as r:
+                          raw=r.read(18_000_000)
+                      if len(raw)<1000: raise ValueError("incomplete input")
+                      (d/name).write_bytes(raw)
+                      return name
+                  except (OSError,ValueError):
+                      if retry==2: raise
+                      time.sleep(2+retry)
+          with ThreadPoolExecutor(max_workers=5) as pool: print("Fetched:",", ".join(pool.map(fetch,tasks)))
+          PY
+      - name: Run season-forward ablation
+        env:
+          PYTHONPATH: .
+          LOKY_MAX_CPU_COUNT: 2
+          OPENBLAS_NUM_THREADS: 2
+          OMP_NUM_THREADS: 2
+        run: python3 research/cfbd/preseason_football_replay.py --inputs "$RUNNER_TEMP/fbs-inputs" --output "$RUNNER_TEMP/fbs-results.json"
