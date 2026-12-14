@@ -15,7 +15,15 @@ assert.equal(redirect("constructor",root+"results.html"),null);
 const publicPages=["index.html","bets.html","college-football.html","college-basketball.html"];
 for(const file of publicPages){
   const html=fs.readFileSync(file,"utf8");
-  assert.doesNotMatch(html,/href=(?:"|')(?:(?:\.\/)?lab\/|model-lab\.html|pipeline-health\.html|history\.html|results\.html)/,file);
+  const footerLink='<p><a href="lab/">Dev Lab</a></p>';
+  let publicContent=html;
+  if(file==="index.html"){
+    const footer=html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/)?.[0]??"";
+    assert.ok(footer.includes(footerLink),"Dev Lab shortcut belongs in the NFL footer");
+    assert.equal(new URL("lab/",root).href,root+"lab/");
+    publicContent=html.replace(footerLink,"");
+  }
+  assert.doesNotMatch(publicContent,/href=(?:"|')(?:(?:\.\/)?lab\/|model-lab\.html|pipeline-health\.html|history\.html|results\.html)/,file);
   const menu=html.match(/<nav class="fd-public-sports"[^>]*>(.*?)<\/nav>/s)?.[1]??"";
   const labels=[...menu.matchAll(/<a\b[^>]*>(.*?)<\/a>/g)].map(x=>x[1]);
   assert.deepEqual(labels,["NFL","NCAAF","NCAAM","NFL Props"],file+" sport menu");
@@ -23,4 +31,4 @@ for(const file of publicPages){
   assert.doesNotMatch(html,/>How to read picks<\/a>/,file+" duplicate help shortcut");
 }
 for(const file of ["lab/index.html","lab/results.html","lab/nfl-detail.html","lab/nfl-history.html"])assert.match(fs.readFileSync(file,"utf8"),/name="robots" content="noindex, nofollow"/,file);
-console.log("Public boards have no Dev Lab links and established research bookmarks retain their context.");
+console.log("Only the NFL footer links to Dev Lab; research bookmarks retain their context.");
