@@ -1,0 +1,75 @@
+name: Basketball preseason data ablation
+on:
+  push:
+    branches: [research/cfbd-free-key-check-20261214]
+    paths: [.github/workflows/cbbd-preseason-basketball.yml]
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch private inputs using the official API
+        env:
+          CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import http.client, json, os
+          from pathlib import Path
+          d=Path(os.environ["RUNNER_TEMP"])/"mbb-recruits"
+          d.mkdir(mode=0o700)
+          key=os.environ.get("CFBD_API_KEY","").strip()
+          if not key: raise SystemExit("CFBD_API_KEY unavailable")
+          for year in range(2021,2026):
+              c=http.client.HTTPSConnection("api.collegebasketballdata.com",timeout=20)
+              try:
+                  c.request("GET",f"/recruiting/teams?year={year}",headers={"Authorization":"Bearer "+key,"Accept":"application/json"})
+                  r=c.getresponse()
+                  if r.status!=200: raise SystemExit(f"recruiting {year}: HTTP {r.status}")
+                  body=r.read(8_000_000)
+                  value=json.loads(body)
+                  if not isinstance(value,list) or len(value)<75: raise SystemExit(f"recruiting {year}: incomplete data")
+                  (d/f"mbb_recruit{year}.json").write_bytes(body)
+                  print(f"recruiting {year}: {len(value)} rows")
+              finally:
+                  c.close()
+          PY
+      - name: Install replay dependencies
+        run: python3 -m pip install -r college_basketball/requirements.txt
+      - name: Fetch completed games, team boxes and dated Torvik snapshots
+        run: |
+          python3 - <<'PY'
+          import os, time
+          from concurrent.futures import ThreadPoolExecutor
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+          from college_basketball.project import SCHEDULE_URL, TEAM_BOX_URL
+          from tools.ncaam_external_ratings import ARCHIVE
+          d=Path(os.environ["RUNNER_TEMP"])/"mbb-public"
+          d.mkdir()
+          tasks=[(fmt.format(y=y),u.format(**{"year":y,"season":y})) for y in range(2023,2028) for fmt,u in [("mbb_schedule_{y}.csv",SCHEDULE_URL),("team_box_{y}.csv",TEAM_BOX_URL),("{y}.zip",ARCHIVE)]]
+          def fetch(pair):
+              name,url=pair
+              for retry in range(3):
+                  try:
+                      with urlopen(Request(url,headers={"User-Agent":"FourthDownResearch/1.0"}),timeout=35) as r:
+                          raw=r.read(31_000_000)
+                      if len(raw)<1000 or (name.endswith(".zip") and not raw.startswith(b"PK")): raise ValueError("incomplete input")
+                      (d/name).write_bytes(raw)
+                      return name
+                  except (OSError,ValueError):
+                      if retry==2: raise
+                      time.sleep(2+retry)
+          with ThreadPoolExecutor(max_workers=4) as pool: print("Fetched:",", ".join(pool.map(fetch,tasks)))
+          PY
+      - name: Compare lagged recruiting on earlier-season training only
+        env:
+          PYTHONPATH: .
+          LOKY_MAX_CPU_COUNT: 2
+          OPENBLAS_NUM_THREADS: 2
+          OMP_NUM_THREADS: 2
+        run: python3 research/cfbd/ncaam_lagged_recruiting_replay.py --recruit-dir "$RUNNER_TEMP/mbb-recruits" --cache "$RUNNER_TEMP/mbb-public" --as-of "2026-12-14T21:30:00Z"
