@@ -73,3 +73,5 @@ jobs:
           OPENBLAS_NUM_THREADS: 2
           OMP_NUM_THREADS: 2
         run: python3 research/cfbd/ncaam_lagged_recruiting_replay.py --recruit-dir "$RUNNER_TEMP/mbb-recruits" --cache "$RUNNER_TEMP/mbb-public" --as-of "2026-12-14T21:30:00Z"
+
+# Run the verified archived recruiting configuration.
