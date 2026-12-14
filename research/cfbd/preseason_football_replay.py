@@ -34,6 +34,38 @@ def stats(rows,ref,variant):
             c["paired"]+=1;c["base_hits"]+=(m>0)==(a[0]>0);c["candidate_hits"]+=(m>0)==(b[0]>0)
         e=[i+j for i,j in zip(e,(abs(a[0]-m),abs(b[0]-m),abs(a[1]-t),abs(b[1]-t)),strict=True)]
     return dict(c,margin_mae=[round(x/len(rows),4) for x in e[:2]],total_mae=[round(x/len(rows),4) for x in e[2:]])
+def ats_archive(rows, baseline, trial, snapshots):
+    from math import isclose
+    out=Counter()
+    for (g,_,_),b,c in zip(rows,baseline,trial,strict=True):
+        values=set()
+        for r in snapshots.get(g.id,[]):
+            if str(r.get("homeTeamId"))!=str(g.home_id) or str(r.get("awayTeamId"))!=str(g.away_id):
+                continue
+            dt=p.stamp(r.get("startDate"))
+            if dt is None or abs((dt-g.time).total_seconds())>3600 or (r.get("homeScore"),r.get("awayScore"))!=g.scores:continue
+            for src in r.get("lines",[]):
+                if norm(src.get("provider"))!="draftkings":continue
+                num=p.number(src.get("spread"))
+                if num is None or abs(num)>100:continue
+                if num==0:
+                    values.add(0.);continue
+                desc=re.fullmatch(r"(.+?)\s*[-−]\s*(\d+(?:\.\d+)?)\s*",str(src.get("formattedSpread") or ""))
+                if not desc or not isclose(abs(num),float(desc[2]),abs_tol=.001):continue
+                fav=norm(desc[1])
+                if fav==norm(r.get("homeTeam")) and num<0 or fav==norm(r.get("awayTeam")) and num>0: values.add(num)
+        if len(values)!=1: continue
+        spread=values.pop();out["lines"]+=1
+        y=g.scores[0]-g.scores[1]+spread
+        a, z=b[0]+spread,c[0]+spread
+        if y==0:out["push"]+=1
+        elif a==0 or z==0:out["no_pick"]+=1
+        else:
+            out["paired"]+=1
+            out["base_hits"]+=(a*y)>0
+            out["talent_hits"]+=(z*y)>0
+    return dict(out)
+
 def run(d,now):
     digest={}
     def read(name,optional=False):
@@ -72,7 +104,11 @@ def run(d,now):
         retx=ret[g.season][home]+ret[g.season][away]
         talx=talent[g.season][home]+talent[g.season][away]
         candidates.append(((g,x,r),retx,talx))
-    results={}
+    results={}; snapshots=defaultdict(list)
+    for y in range(2023,2027):
+        doc=read(f"lines{y}.json",optional=True)
+        for r in json.loads(doc or "[]"):
+            snapshots[str(r.get("id"))].append(r)
     for y in (2023,2024,2025,2026):
         test=[v for v in candidates if v[0][0].season==y]
         if not test:continue
@@ -89,6 +125,8 @@ def run(d,now):
             which=[i for i,row in enumerate(rows) if subset(row[0])]
             results[y][name]={family:stats([rows[i] for i in which],[forecasts[""][i] for i in which],
                      [fc[i] for i in which]) for family,fc in forecasts.items() if family and which}
+        subset=[i for i,row in enumerate(rows) if early(row[0])]
+        results[y]["early_archived_dk_spread"] = ats_archive([rows[i] for i in subset],[forecasts[""][i] for i in subset],[forecasts["talent"][i] for i in subset],snapshots)
         print(y,results[y],flush=True)
     return {"cutoff":now.isoformat(),"inputs_sha256":digest,"using":"production-style EPA, efficiency, drive pace and 55/45 blend; offline replay, no DK or original forecast claims","results":results}
 if __name__=="__main__":
