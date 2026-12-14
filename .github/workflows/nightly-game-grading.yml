@@ -10,10 +10,13 @@ on:
       - 'tests/test_game_official_results.py'
       - 'scripts/postgame_evidence_coverage.py'
       - 'tests/test_postgame_evidence_coverage.py'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/nightly-game-grading.yml']
   schedule:
-    # 11 PM Central, including daylight saving time.
-    - cron: '0 23 * * *'
-      timezone: America/Chicago
+    # 23:11 Central is 04:11 UTC in summer and 05:11 UTC in winter.
+    # The due check handles the season, delayed jobs and the morning retry.
+    - cron: '11 4,5,13 * * *'
 
 permissions:
   contents: write
