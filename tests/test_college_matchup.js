@@ -68,3 +68,27 @@ assert.equal(card.open,true);
 assert.equal(card.children[1],panel);
 assert.ok(texts(ctx.collegeMatchup.render({...g,simulation:null},null)).includes("Simulation stats aren’t available for this matchup."));
 console.log("Uniform cards: collapsed summary, inline paired simulations, preserved picks and truthful scores.");
+
+const displaysOnly={
+  ...g,home:"Tennessee",away:"Iowa",kickoff:"2026-12-19T17:00:00Z",lines:{},simulation:null,
+  display_lines:{source:"DraftKings via ESPN",display_only:true,home_spread:-4,total:36.5,observed_at:"2026-12-14T14:11:55Z"},
+  regular:{home_margin:2.4,total:44,home_points:23.2,away_points:20.8},
+  ml:{home_margin:3.94,total:37.85,home_points:20.895,away_points:16.955},
+  picks:{regular:{winner:"home",spread:"away",total:"over"},ml:{winner:"home",spread:"away",total:"over"}}
+};
+const hist=require("../assets/fd-historical-scoreline.js").makeSelector(
+  require("../assets/fd-fbs-scoreline-counts.json"),{maxTotalGap:5,maxMarginGap:5,totalScale:3.5,marginScale:2.6});
+const mlTile=card=>trees(card).find(x=>x.className==="college-score college-score-ml");
+const example=ctx.collegeMatchup.render(displaysOnly,hist);
+const items=texts(mlTile(example));
+assert.ok(items.includes("Example score"),"ESPN rounding conflict should allow a labeled example");
+const awayPoints=Number(items[items.indexOf("Iowa")+1]),homePoints=Number(items[items.indexOf("Tennessee")+1]);
+assert.ok(homePoints>awayPoints&&homePoints-awayPoints<4&&homePoints+awayPoints>36.5);
+assert.ok(texts(example).includes("DraftKings via ESPN, not used for grading."));
+assert.ok(texts(example).includes("Rounded model average"),"preserve compatible original display");
+for(const variant of [
+  {...displaysOnly,display_lines:{...displaysOnly.display_lines,observed_at:displaysOnly.kickoff}},
+  {...displaysOnly,display_lines:{...displaysOnly.display_lines,source:"unknown"}}
+])assert.ok(texts(mlTile(ctx.collegeMatchup.render(variant,hist))).includes("No matching whole-number score"));
+assert.ok(texts(mlTile(ctx.collegeMatchup.render(displaysOnly,{choose:()=>({home:21,away:17})}))).includes("No matching whole-number score"));
+console.log("Iowa–Tennessee ESPN example preserves all picks: Tennessee "+homePoints+"–"+awayPoints);
