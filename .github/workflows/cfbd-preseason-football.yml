@@ -25,7 +25,7 @@ jobs:
           key=os.environ.get("CFBD_API_KEY","").strip()
           if not key: raise SystemExit("CFBD_API_KEY unavailable")
           for year in range(2020,2027):
-              for name, path in (("returning","/player/returning"),("talent","/talent")):
+              for name, path in (("returning","/player/returning"),("talent","/talent")) + ((("lines","/lines"),) if year>=2023 else ()):
                   c=http.client.HTTPSConnection("api.collegefootballdata.com",timeout=20)
                   try:
                       c.request("GET",f"{path}?year={year}",headers={"Authorization":"Bearer "+key,"Accept":"application/json"})
