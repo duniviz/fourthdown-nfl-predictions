@@ -2,7 +2,10 @@ name: College basketball projections
 on:
   workflow_dispatch:
   schedule:
+    # Keep the regular refresh cadence and add retries during likely tipoff hours.
+    # The project skips heavy work when no capture, final or refresh is due.
     - cron: '8,38 * * * *'
+    - cron: '23,53 0-6,14-23 * * *'
   push:
     branches: [main]
     paths: ['college/simulation-errors.json','college_basketball/project.py','tools/ncaam_torvik_shadow.py']
