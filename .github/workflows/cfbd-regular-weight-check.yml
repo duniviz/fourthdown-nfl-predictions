@@ -1,0 +1,53 @@
+name: Regular football weights historical spread and total check
+on:
+  push:
+    branches: [research/cfbd-free-key-check-20261214]
+    paths: [.github/workflows/cfbd-regular-weight-check.yml]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch historical lines without displaying raw responses
+        env:
+          CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import http.client, json, os
+          from pathlib import Path
+          folder=Path(os.environ["RUNNER_TEMP"])/"fbs-weight-data"
+          folder.mkdir(mode=0o700)
+          key=os.environ.get("CFBD_API_KEY","").strip()
+          if not key: raise SystemExit("CFBD_API_KEY unavailable")
+          for y in (2025,2026):
+              c=http.client.HTTPSConnection("api.collegefootballdata.com",timeout=30)
+              try:
+                  c.request("GET",f"/lines?year={y}&seasonType=both",headers={"Authorization":"Bearer "+key,"Accept":"application/json"})
+                  r=c.getresponse()
+                  if r.status!=200: raise SystemExit(f"HTTP {r.status} for archived lines {y}")
+                  value=r.read(16_000_000)
+                  if len(json.loads(value))<50: raise SystemExit("Insufficient historical lines")
+                  (folder/f"lines{y}.json").write_bytes(value)
+              finally: c.close()
+          PY
+      - name: Replay regular weights on separate holdouts
+        run: |
+          python3 -m pip install numpy
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          from urllib.request import urlopen
+          from college.project import SCHEDULE
+          folder=Path(os.environ["RUNNER_TEMP"])/"fbs-weight-data"
+          for y in range(2019,2027):
+              with urlopen(SCHEDULE.format(season=y),timeout=30) as r:
+                  (folder/f"{y}.csv").write_bytes(r.read(8_000_000))
+          PY
+          export PYTHONPATH="$GITHUB_WORKSPACE"
+          cd "$RUNNER_TEMP/fbs-weight-data"
+          python3 "$GITHUB_WORKSPACE/research/cfbd/regular_football_weight_check.py"
