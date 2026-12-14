@@ -38,7 +38,7 @@ def evaluate(games,index,cutoff):
         if not all(type(v) in (int,float) and math.isfinite(v) for v in (margin,total,hp,ap)) or hp==ap:continue
         cov['paired']+=1
         rows.append((y,[hr-ar,hr+ar],(margin,total),(hp-ap,hp+ap)))
-    return {'coverage':coverage,'folds':replay(rows),'limitation':'Previous completed academic season's recruiting class only; historical export revisions lack an as-of archive. Exact normalized names only. No portal, roster retention, or DraftKings claims.'}
+    return {'coverage':coverage,'folds':replay(rows),'limitation':'Recruiting class from the prior completed academic season only; historical export revisions lack an as-of archive. Exact normalized names only. No portal, roster retention, or DraftKings claims.'}
 
 def make_forecasts(home,cutoff):
     from college_basketball import project as m
