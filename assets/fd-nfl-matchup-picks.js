@@ -118,7 +118,9 @@
       '<th scope="col" class="fd-matchup-picks-ml">ML model<small>Model lean</small></th></tr></thead>' +
       '<tbody><tr class="fd-matchup-picks-scores"><th scope="row">Example score</th><td><strong>' +
       escape(data.regularScore || 'Unavailable') + '</strong></td><td><strong>' + escape(data.mlScore || 'Unavailable') +
-      '</strong></td></tr>' + rows + '</tbody></table><p class="fd-ml-note">'+notesText+'</p></section>';
+      '</strong></td></tr>' + rows + '</tbody></table>' +
+      '<p class="fd-ml-note"><a href="https://www.actionnetwork.com/nfl/public-betting" target="_blank" rel="noopener noreferrer">Public Lean: NFL betting splits</a> · Action Network’s multi-book sample; game availability varies.</p>' +
+      '<p class="fd-ml-note">'+notesText+'</p></section>';
   }
 
   return {build, render};
