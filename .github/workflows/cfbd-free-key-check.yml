@@ -1,0 +1,53 @@
+name: CFBD free-key research check
+on:
+  push:
+    branches: [research/cfbd-free-key-check-20261214]
+    paths: [.github/workflows/cfbd-free-key-check.yml]
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify read-only access (status and row counts only)
+        env:
+          CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import http.client, json, os
+          key = os.getenv("CFBD_API_KEY", "").strip()
+          if not key:
+              print("Repository secret CFBD_API_KEY is missing or unavailable in this run.")
+              raise SystemExit(1)
+          targets = [
+              ("football games", "api.collegefootballdata.com", "/games?year=2025&team=Iowa"),
+              ("football returning production", "api.collegefootballdata.com", "/player/returning?year=2025"),
+              ("football team talent", "api.collegefootballdata.com", "/talent?year=2025"),
+              ("football historical lines", "api.collegefootballdata.com", "/lines?year=2025&team=Iowa"),
+              ("basketball games", "api.collegebasketballdata.com", "/games?season=2026&team=Iowa"),
+              ("basketball team recruiting", "api.collegebasketballdata.com", "/recruiting/teams?year=2025"),
+              ("basketball transfer portal", "api.collegebasketballdata.com", "/recruiting/portal?year=2025"),
+              ("basketball historical lines", "api.collegebasketballdata.com", "/lines?season=2026&team=Iowa")
+          ]
+          valid = 0
+          for label, host, path in targets:
+              conn = http.client.HTTPSConnection(host, timeout=12)
+              try:
+                  conn.request("GET", path, headers={"Authorization": "Bearer " + key, "Accept": "application/json"})
+                  res = conn.getresponse()
+                  if res.status != 200:
+                      print(f"{label}: HTTP {res.status}")
+                      continue
+                  payload = json.loads(res.read(16000000))
+                  if isinstance(payload, list):
+                      print(f"{label}: HTTP 200, {len(payload)} rows")
+                      valid += bool(payload)
+                  else:
+                      print(f"{label}: HTTP 200, unexpected shape")
+              except (OSError, ValueError, http.client.HTTPException):
+                  print(f"{label}: response unavailable or invalid")
+              finally:
+                  conn.close()
+          if not valid:
+              raise SystemExit(1)
+          PY
