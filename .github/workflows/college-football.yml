@@ -68,7 +68,10 @@ jobs:
           git add data/college-football.json
           if [ -d research/ncaa/live/college-football ]; then git add research/ncaa/live/college-football; fi
           git diff --cached --quiet && exit 0
-          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Publish independent college football forecasts"
+          # Rebase may replay the commit after main moves and needs the same identity.
+          git config --local user.name "github-actions[bot]"
+          git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish independent college football forecasts"
           for n in 1 2 3 4; do
             git fetch origin main
             git rebase origin/main
