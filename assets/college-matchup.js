@@ -163,7 +163,11 @@
       card.className+=" college-matchup-tinted";
     }
   }
-  function render(g,selector){
+  const publicLeanUrls = new Map([
+    ["cf","https://www.actionnetwork.com/ncaaf/public-betting"],
+    ["ncaam","https://www.actionnetwork.com/ncaab/public-betting"],
+  ]);
+  function render(g,selector,publicLeanUrl){
     const card=make("details",undefined,"college-matchup");
     setTeamAccent(card,g);
     const header=make("summary");
@@ -216,6 +220,15 @@
       body.append(row);
     });
     table.append(body);panel.append(table);
+    if(publicLeanUrl){
+      const link=make("a","Public Lean: college betting splits");
+      link.href=publicLeanUrl;
+      link.target="_blank";
+      link.rel="noopener noreferrer";
+      const source=make("p",undefined,"college-source-note");
+      source.append(link,make("span"," · Action Network’s multi-book sample; game availability varies."));
+      panel.append(source);
+    }
     if(l.display_only)panel.append(make("p","DraftKings via ESPN, not used for grading.","college-source-note"));
     const missingPrice=(Number.isFinite(l.home_spread)&&![l.home_spread_price,l.away_spread_price].some(validOdds))||
       (Number.isFinite(l.total)&&l.total>0&&![l.over_price,l.under_price].some(validOdds));
@@ -269,7 +282,7 @@
       count.textContent="Showing "+visible.length+" of "+games.length+" games"+
         (games.length&&!names.length?" · Conference labels are unavailable.":"");
       const shown=visible.map(game=>{
-        if(!cards.has(game))cards.set(game,render(game,selector));
+        if(!cards.has(game))cards.set(game,render(game,selector,publicLeanUrls.get(prefix)));
         return cards.get(game);
       });
       grid.replaceChildren(...(shown.length?shown:[make("p",games.length?
