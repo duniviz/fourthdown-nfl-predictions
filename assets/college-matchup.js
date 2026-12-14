@@ -45,9 +45,18 @@
     // Without a nearby verified example, only show rounded averages if they
     // preserve the model's winner, margin/total directions and the card picks.
     const away=Math.round(p.away_points),home=Math.round(p.home_points);
-    if(away<0||home<0||Math.sign(home-away)!==Math.sign(p.home_margin)||
-       !compatible(home-away,home+away,pick,spread,line))return null;
-    return {away,home,label:"Rounded model average"};
+    if(away>=0&&home>=0&&Math.sign(home-away)===Math.sign(p.home_margin)&&
+       compatible(home-away,home+away,pick,spread,line))return {away,home,label:"Rounded model average"};
+    // An ESPN DraftKings line may constrain the illustration, not verify a
+    // quote or make it gradeable. Keep an already-valid rounded score above.
+    if(selector&&l.display_only===true&&l.source==="DraftKings via ESPN"&&
+       Number.isFinite(seen)&&seen<Date.parse(g.kickoff)&&(spread!==null||line!==null)&&
+       compatible(p.home_margin,p.total,pick,spread,line,true)){
+      const example=selector.choose({margin:p.home_margin,total:p.total,spread,line});
+      if(example&&compatible(example.home-example.away,example.home+example.away,pick,spread,line,true))
+        return {...example,label:"Example score"};
+    }
+    return null;
   }
   const scoreGrids=new WeakMap();
   function updateScores(card,g,selector){
