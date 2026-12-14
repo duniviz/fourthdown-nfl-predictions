@@ -39,7 +39,7 @@ jobs:
                   c.close()
           PY
       - name: Install replay dependencies
-        run: python3 -m pip install -r college_basketball/requirements.txt
+        run: python3 -m pip install -r college_basketball/requirements.txt pyarrow
       - name: Fetch completed games, team boxes and dated Torvik snapshots
         run: |
           python3 - <<'PY'
@@ -48,17 +48,17 @@ jobs:
           from pathlib import Path
           from urllib.request import Request, urlopen
           from college_basketball.project import SCHEDULE_URL, TEAM_BOX_URL
-          from tools.ncaam_external_ratings import ARCHIVE
+          ARCHIVE = 'https://basketball-data.billmill.org/ncaam/torvik/torvik_ratings_daily/season={year}/data.parquet'
           d=Path(os.environ["RUNNER_TEMP"])/"mbb-public"
           d.mkdir()
-          tasks=[(fmt.format(y=y),u.format(**{"year":y,"season":y})) for y in range(2023,2028) for fmt,u in [("mbb_schedule_{y}.csv",SCHEDULE_URL),("team_box_{y}.csv",TEAM_BOX_URL),("{y}.zip",ARCHIVE)]]
+          tasks=[(fmt.format(y=y),u.format(**{"year":y,"season":y})) for y in range(2023,2028) for fmt,u in [("mbb_schedule_{y}.csv",SCHEDULE_URL),("team_box_{y}.csv",TEAM_BOX_URL),("{y}.parquet",ARCHIVE)]]
           def fetch(pair):
               name,url=pair
               for retry in range(3):
                   try:
                       with urlopen(Request(url,headers={"User-Agent":"FourthDownResearch/1.0"}),timeout=35) as r:
                           raw=r.read(31_000_000)
-                      if len(raw)<1000 or (name.endswith(".zip") and not raw.startswith(b"PK")): raise ValueError("incomplete input")
+                      if len(raw)<1000 or (name.endswith(".parquet") and not raw.startswith(b"PAR1")): raise ValueError("incomplete input")
                       (d/name).write_bytes(raw)
                       return name
                   except (OSError,ValueError):
