@@ -43,20 +43,23 @@ def evaluate(games,index,cutoff):
 def make_forecasts(home,cutoff):
     from college_basketball import project as m
     from tools.ncaa_opponent_study import opponent_rows
-    from tools.ncaam_external_ratings import read_bundle
+    from tools.ncaam_external_ratings import read_rating_rows
+    from pyarrow.parquet import ParquetFile
     games=[];boxes={};ratings={}
     for path in sorted(home.glob('mbb_schedule_*.csv')):
-        y=int(path.stem.split('_')[-1]); bp=home/f'team_box_{y}.csv'; rp=home/f'{y}.zip'
+        y=int(path.stem.split('_')[-1]); bp=home/f'team_box_{y}.csv'; rp=home/f'{y}.parquet'
         if not bp.is_file() or not rp.is_file():continue
         games+=m.current_schedule(path.read_text(),y)
-        boxes.update(m.current_box_advanced(bp.read_text()));ratings[y]=read_bundle(rp.read_bytes())
+        boxes.update(m.current_box_advanced(bp.read_text()));ratings[y]=read_rating_rows(
+            dict(date=row["date"].strftime("%Y%m%d"),team=row["team"],adjoe=row["adj_oe"],adjde=row["adj_de"],adjt=row["adj_tempo"],barthag=row["barthag"])
+            for row in ParquetFile(rp).read(columns=["date","team","adj_oe","adj_de","adj_tempo","barthag"]).to_pylist())
     games=list({(g.season,g.id):g for g in games}.values())
     for (g,_,b),(other,_,a,w) in zip(m.feature_rows(games,cutoff,boxes),opponent_rows(games,cutoff,'basketball',boxes),strict=True):
         assert g is other
         if not g.scores or g.date+m.GUARD>cutoff or g.date.astimezone(CT).month not in (11,12):continue
         now=g.date-timedelta(seconds=1)
         day=now.astimezone(CT).date()
-        prior=[(day-timedelta(days=i)).strftime("%Y%m%d") for i in range(1,m.MAX_TRANK_LAG_DAYS+1)]
+        prior=[(day-timedelta(days=i)).strftime("%Y%m%d") for i in range(2,m.MAX_TRANK_LAG_DAYS+1)]
         p,meta=m.regular_forecast(g,b,(a,w),ratings[g.season],prior,now)
         if meta.get('trank_weight')!=.35:continue
         yield dict(season=g.season,game_id=g.id,kickoff=g.date.isoformat(),forecast_asof=now.isoformat(),
