@@ -83,7 +83,7 @@ def run(d,now):
         rows=vector(test,"")
         forecasts={family:p.predict(p.train(vector(train,family)),vector(test,family))
               for family in ("","returning","talent","returning+talent")}
-        def early(g):return g.stage=="regular" and str(g.week).isdigit() and 0<=int(g.week)<=4
+        def early(g):return g.stage=="regular" and str(g.week).strip().isdigit() and 0<=int(g.week)<=4
         results[y]={"training":len(train),"eligible":len(rows),"all_complete":sum(g.season==y and g.scores is not None and g.time+p.FINAL_GUARD<=now for g in games)}
         for name,subset in (("weeks_0_to_4",lambda g:early(g)),("later",lambda g:not early(g))):
             which=[i for i,row in enumerate(rows) if subset(row[0])]
