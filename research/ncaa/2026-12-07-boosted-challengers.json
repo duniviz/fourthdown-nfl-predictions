@@ -1,0 +1,544 @@
+{
+  "football": {
+    "metadata": {
+      "drive_seasons": [
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "advanced_rows": 21135
+    },
+    "folds": {
+      "2023": {
+        "train_games": 15073,
+        "pace_games": 456,
+        "metrics": {
+          "Live ML": {
+            "games": 792,
+            "winner_hits": 572,
+            "winner_no_picks": 1,
+            "winner_ties": 0,
+            "margin_mae": 12.8137,
+            "total_mae": 13.1308
+          },
+          "CatBoost": {
+            "games": 792,
+            "winner_hits": 566,
+            "winner_no_picks": 0,
+            "winner_ties": 0,
+            "margin_mae": 12.8446,
+            "total_mae": 13.1246
+          },
+          "XGBoost": {
+            "games": 792,
+            "winner_hits": 576,
+            "winner_no_picks": 0,
+            "winner_ties": 0,
+            "margin_mae": 12.9349,
+            "total_mae": 13.1302
+          }
+        }
+      },
+      "2024": {
+        "train_games": 15865,
+        "pace_games": 427,
+        "metrics": {
+          "Live ML": {
+            "games": 798,
+            "winner_hits": 552,
+            "winner_no_picks": 0,
+            "winner_ties": 0,
+            "margin_mae": 13.0838,
+            "total_mae": 12.8491
+          },
+          "CatBoost": {
+            "games": 798,
+            "winner_hits": 550,
+            "winner_no_picks": 0,
+            "winner_ties": 0,
+            "margin_mae": 13.0646,
+            "total_mae": 12.8518
+          },
+          "XGBoost": {
+            "games": 798,
+            "winner_hits": 548,
+            "winner_no_picks": 0,
+            "winner_ties": 0,
+            "margin_mae": 13.0613,
+            "total_mae": 12.7555
+          }
+        }
+      },
+      "2025": {
+        "train_games": 16663,
+        "pace_games": 589,
+        "metrics": {
+          "Live ML": {
+            "games": 808,
+            "winner_hits": 571,
+            "winner_no_picks": 0,
+            "winner_ties": 0,
+            "margin_mae": 12.7659,
+            "total_mae": 12.7829
+          },
+          "CatBoost": {
+            "games": 808,
+            "winner_hits": 575,
+            "winner_no_picks": 1,
+            "winner_ties": 0,
+            "margin_mae": 12.7876,
+            "total_mae": 12.8072
+          },
+          "XGBoost": {
+            "games": 808,
+            "winner_hits": 582,
+            "winner_no_picks": 0,
+            "winner_ties": 0,
+            "margin_mae": 12.8254,
+            "total_mae": 12.844
+          }
+        }
+      },
+      "2026": {
+        "train_games": 17471,
+        "pace_games": 592,
+        "metrics": {
+          "Live ML": {
+            "games": 774,
+            "winner_hits": 554,
+            "winner_no_picks": 0,
+            "winner_ties": 0,
+            "margin_mae": 12.5664,
+            "total_mae": 12.5456
+          },
+          "CatBoost": {
+            "games": 774,
+            "winner_hits": 553,
+            "winner_no_picks": 0,
+            "winner_ties": 0,
+            "margin_mae": 12.507,
+            "total_mae": 12.5454
+          },
+          "XGBoost": {
+            "games": 774,
+            "winner_hits": 546,
+            "winner_no_picks": 0,
+            "winner_ties": 0,
+            "margin_mae": 12.5272,
+            "total_mae": 12.4927
+          }
+        }
+      }
+    },
+    "aggregate": {
+      "Live ML": {
+        "games": 3172,
+        "winner_hits": 2249,
+        "winner_no_picks": 1,
+        "winner_ties": 0,
+        "margin_mae": 12.8091,
+        "total_mae": 12.8285
+      },
+      "CatBoost": {
+        "games": 3172,
+        "winner_hits": 2244,
+        "winner_no_picks": 1,
+        "winner_ties": 0,
+        "margin_mae": 12.8031,
+        "total_mae": 12.8338
+      },
+      "XGBoost": {
+        "games": 3172,
+        "winner_hits": 2252,
+        "winner_no_picks": 0,
+        "winner_ties": 0,
+        "margin_mae": 12.8393,
+        "total_mae": 12.8075
+      }
+    },
+    "paired_winners": {
+      "all": 3172,
+      "paired": 3170,
+      "Live ML": 2249,
+      "CatBoost": 2243,
+      "XGBoost": 2252,
+      "CatBoost only": 40,
+      "Live only vs CatBoost": 46,
+      "XGBoost only": 84,
+      "Live only vs XGBoost": 81
+    },
+    "by_year_paired_winners": {
+      "2023": {
+        "all": 792,
+        "paired": 791,
+        "Live ML": 572,
+        "CatBoost": 565,
+        "XGBoost": 576,
+        "CatBoost only": 6,
+        "Live only vs CatBoost": 13,
+        "XGBoost only": 21,
+        "Live only vs XGBoost": 17
+      },
+      "2024": {
+        "all": 798,
+        "paired": 798,
+        "Live ML": 552,
+        "CatBoost": 550,
+        "XGBoost": 548,
+        "CatBoost only": 9,
+        "Live only vs CatBoost": 11,
+        "XGBoost only": 22,
+        "Live only vs XGBoost": 26
+      },
+      "2025": {
+        "all": 808,
+        "paired": 807,
+        "Live ML": 571,
+        "CatBoost": 575,
+        "XGBoost": 582,
+        "CatBoost only": 17,
+        "Live only vs CatBoost": 13,
+        "XGBoost only": 28,
+        "Live only vs XGBoost": 17
+      },
+      "2026": {
+        "all": 774,
+        "paired": 774,
+        "Live ML": 554,
+        "CatBoost": 553,
+        "XGBoost": 546,
+        "CatBoost only": 8,
+        "Live only vs CatBoost": 9,
+        "XGBoost only": 13,
+        "Live only vs XGBoost": 21
+      }
+    },
+    "market_pilot": {
+      "spread": {
+        "cohort": 1942,
+        "paired": 1890,
+        "Live ML": 945,
+        "CatBoost": 939,
+        "XGBoost": 944,
+        "paired_all": 1888,
+        "all: Live ML": 945,
+        "all: Live ML + early line": 940,
+        "all: CatBoost": 938,
+        "all: CatBoost + early line": 944,
+        "all: XGBoost": 943,
+        "all: XGBoost + early line": 929,
+        "push": 47,
+        "no_pick": 5
+      }
+    }
+  },
+  "basketball": {
+    "metadata": {
+      "advanced_rows": 255858
+    },
+    "folds": {
+      "2023": {
+        "train_games": 178464,
+        "pace_games": 0,
+        "metrics": {
+          "Live ML": {
+            "games": 5669,
+            "winner_hits": 4037,
+            "winner_no_picks": 27,
+            "winner_ties": 0,
+            "margin_mae": 9.1718,
+            "total_mae": 13.348
+          },
+          "CatBoost": {
+            "games": 5669,
+            "winner_hits": 4026,
+            "winner_no_picks": 26,
+            "winner_ties": 0,
+            "margin_mae": 9.1863,
+            "total_mae": 13.369
+          },
+          "XGBoost": {
+            "games": 5669,
+            "winner_hits": 4025,
+            "winner_no_picks": 27,
+            "winner_ties": 0,
+            "margin_mae": 9.2012,
+            "total_mae": 13.3746
+          }
+        }
+      },
+      "2024": {
+        "train_games": 184133,
+        "pace_games": 0,
+        "metrics": {
+          "Live ML": {
+            "games": 5674,
+            "winner_hits": 4036,
+            "winner_no_picks": 37,
+            "winner_ties": 0,
+            "margin_mae": 9.1973,
+            "total_mae": 13.38
+          },
+          "CatBoost": {
+            "games": 5674,
+            "winner_hits": 4046,
+            "winner_no_picks": 21,
+            "winner_ties": 0,
+            "margin_mae": 9.2008,
+            "total_mae": 13.4048
+          },
+          "XGBoost": {
+            "games": 5674,
+            "winner_hits": 4045,
+            "winner_no_picks": 21,
+            "winner_ties": 0,
+            "margin_mae": 9.1997,
+            "total_mae": 13.4201
+          }
+        }
+      },
+      "2025": {
+        "train_games": 189807,
+        "pace_games": 0,
+        "metrics": {
+          "Live ML": {
+            "games": 5708,
+            "winner_hits": 4110,
+            "winner_no_picks": 19,
+            "winner_ties": 0,
+            "margin_mae": 9.2161,
+            "total_mae": 13.177
+          },
+          "CatBoost": {
+            "games": 5708,
+            "winner_hits": 4100,
+            "winner_no_picks": 26,
+            "winner_ties": 0,
+            "margin_mae": 9.2165,
+            "total_mae": 13.1872
+          },
+          "XGBoost": {
+            "games": 5708,
+            "winner_hits": 4098,
+            "winner_no_picks": 18,
+            "winner_ties": 0,
+            "margin_mae": 9.2109,
+            "total_mae": 13.1796
+          }
+        }
+      },
+      "2026": {
+        "train_games": 195515,
+        "pace_games": 0,
+        "metrics": {
+          "Live ML": {
+            "games": 5647,
+            "winner_hits": 4036,
+            "winner_no_picks": 26,
+            "winner_ties": 0,
+            "margin_mae": 9.3017,
+            "total_mae": 13.9419
+          },
+          "CatBoost": {
+            "games": 5647,
+            "winner_hits": 4038,
+            "winner_no_picks": 16,
+            "winner_ties": 0,
+            "margin_mae": 9.2989,
+            "total_mae": 13.9543
+          },
+          "XGBoost": {
+            "games": 5647,
+            "winner_hits": 4032,
+            "winner_no_picks": 24,
+            "winner_ties": 0,
+            "margin_mae": 9.3061,
+            "total_mae": 13.957
+          }
+        }
+      },
+      "2027": {
+        "train_games": 201162,
+        "pace_games": 0,
+        "metrics": {
+          "Live ML": {
+            "games": 1952,
+            "winner_hits": 1497,
+            "winner_no_picks": 11,
+            "winner_ties": 0,
+            "margin_mae": 15.0264,
+            "total_mae": 14.5183
+          },
+          "CatBoost": {
+            "games": 1952,
+            "winner_hits": 1497,
+            "winner_no_picks": 7,
+            "winner_ties": 0,
+            "margin_mae": 15.142,
+            "total_mae": 14.5433
+          },
+          "XGBoost": {
+            "games": 1952,
+            "winner_hits": 1488,
+            "winner_no_picks": 4,
+            "winner_ties": 0,
+            "margin_mae": 14.9676,
+            "total_mae": 14.5241
+          }
+        }
+      }
+    },
+    "aggregate": {
+      "Live ML": {
+        "games": 24650,
+        "winner_hits": 17716,
+        "winner_no_picks": 120,
+        "winner_ties": 0,
+        "margin_mae": 9.6813,
+        "total_mae": 13.5445
+      },
+      "CatBoost": {
+        "games": 24650,
+        "winner_hits": 17707,
+        "winner_no_picks": 96,
+        "winner_ties": 0,
+        "margin_mae": 9.694,
+        "total_mae": 13.5622
+      },
+      "XGBoost": {
+        "games": 24650,
+        "winner_hits": 17688,
+        "winner_no_picks": 94,
+        "winner_ties": 0,
+        "margin_mae": 9.6838,
+        "total_mae": 13.5644
+      }
+    },
+    "paired_winners": {
+      "all": 24650,
+      "paired": 24358,
+      "Live ML": 17634,
+      "CatBoost": 17617,
+      "XGBoost": 17591,
+      "CatBoost only": 163,
+      "Live only vs CatBoost": 180,
+      "XGBoost only": 174,
+      "Live only vs XGBoost": 217
+    },
+    "by_year_paired_winners": {
+      "2023": {
+        "all": 5669,
+        "paired": 5595,
+        "Live ML": 4013,
+        "CatBoost": 4002,
+        "XGBoost": 4001,
+        "CatBoost only": 36,
+        "Live only vs CatBoost": 47,
+        "XGBoost only": 50,
+        "Live only vs XGBoost": 62
+      },
+      "2024": {
+        "all": 5674,
+        "paired": 5601,
+        "Live ML": 4018,
+        "CatBoost": 4026,
+        "XGBoost": 4015,
+        "CatBoost only": 32,
+        "Live only vs CatBoost": 24,
+        "XGBoost only": 34,
+        "Live only vs XGBoost": 37
+      },
+      "2025": {
+        "all": 5708,
+        "paired": 5647,
+        "Live ML": 4093,
+        "CatBoost": 4083,
+        "XGBoost": 4079,
+        "CatBoost only": 35,
+        "Live only vs CatBoost": 45,
+        "XGBoost only": 39,
+        "Live only vs XGBoost": 53
+      },
+      "2026": {
+        "all": 5647,
+        "paired": 5584,
+        "Live ML": 4021,
+        "CatBoost": 4017,
+        "XGBoost": 4014,
+        "CatBoost only": 30,
+        "Live only vs CatBoost": 34,
+        "XGBoost only": 23,
+        "Live only vs XGBoost": 30
+      },
+      "2027": {
+        "all": 1952,
+        "paired": 1931,
+        "Live ML": 1489,
+        "CatBoost": 1489,
+        "XGBoost": 1482,
+        "CatBoost only": 30,
+        "Live only vs CatBoost": 30,
+        "XGBoost only": 28,
+        "Live only vs XGBoost": 35
+      }
+    },
+    "market_pilot": {
+      "winner": {
+        "cohort": 79,
+        "paired": 79,
+        "Live ML": 52,
+        "CatBoost": 52,
+        "XGBoost": 52,
+        "Opening DK favorite": 55,
+        "paired_all": 78,
+        "all: Live ML": 51,
+        "all: Live ML + early line": 54,
+        "all: CatBoost": 51,
+        "all: CatBoost + early line": 54,
+        "all: XGBoost": 51,
+        "all: XGBoost + early line": 53,
+        "all: Opening DK favorite": 55
+      },
+      "spread": {
+        "cohort": 80,
+        "paired": 79,
+        "Live ML": 40,
+        "CatBoost": 41,
+        "XGBoost": 40,
+        "paired_all": 75,
+        "all: Live ML": 39,
+        "all: Live ML + early line": 40,
+        "all: CatBoost": 40,
+        "all: CatBoost + early line": 41,
+        "all: XGBoost": 39,
+        "all: XGBoost + early line": 43,
+        "no_pick": 1
+      },
+      "total": {
+        "cohort": 80,
+        "paired": 77,
+        "Live ML": 31,
+        "CatBoost": 35,
+        "XGBoost": 34,
+        "paired_all": 76,
+        "all: Live ML": 31,
+        "all: Live ML + early line": 34,
+        "all: CatBoost": 35,
+        "all: CatBoost + early line": 36,
+        "all: XGBoost": 34,
+        "all: XGBoost + early line": 37,
+        "no_pick": 3
+      }
+    }
+  }
+}
