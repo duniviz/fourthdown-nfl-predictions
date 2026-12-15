@@ -4,6 +4,24 @@ from datetime import datetime, timezone
 from college_basketball import project as basketball
 
 
+class WeekdayOddsRefreshTests(unittest.TestCase):
+    def test_weekday_afternoon_window_and_daylight_time(self):
+        dt = datetime.fromisoformat
+        for start, too_early, end in (
+            ("2026-12-14T21:15:00+00:00", "2026-12-14T21:14:59+00:00", "2026-12-14T23:45:00+00:00"),
+            ("2027-03-15T20:15:00+00:00", "2027-03-15T20:14:59+00:00", "2027-03-15T22:45:00+00:00"),
+        ):
+            with self.subTest(start=start):
+                self.assertTrue(basketball.weekday_odds_refresh_due(dt(start), dt(too_early)))
+                self.assertFalse(basketball.weekday_odds_refresh_due(dt(start), dt(start)))
+                self.assertFalse(basketball.weekday_odds_refresh_due(dt(too_early), None))
+                self.assertFalse(basketball.weekday_odds_refresh_due(dt(end), None))
+
+    def test_weekend_does_not_get_an_extra_refresh(self):
+        saturday = datetime(2026, 12, 19, 21, 19, tzinfo=timezone.utc)
+        self.assertFalse(basketball.weekday_odds_refresh_due(saturday, None))
+
+
 class CollegeBasketballHistoryTests(unittest.TestCase):
     def test_kaggle_day_zero_date_format_is_accepted(self):
         self.assertEqual(
