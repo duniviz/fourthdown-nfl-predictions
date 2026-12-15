@@ -497,6 +497,15 @@ def publish(now, live=None, records=None, clock=None, display=None):
     latest=max(g.date for g,_,_ in finished)
     return {"league":"NCAAM","model_version":MODEL_VERSION,"market_trial":summary,"odds_coverage":verified_coverage,"training_inputs":{"trank_regular_games":active,"trank_mismatch_margin_games":adjusted},"season":season,"generated_at":now.isoformat(),"training_games":len(finished),"training":{"first_season":oldest,"latest_season":max(g.season for g,_,_ in finished),"latest_completed_kickoff":latest.isoformat(),"half_life_seasons":HALF_LIFE},"upcoming":upcoming}
 
+def weekday_odds_refresh_due(now, prior):
+    """Refresh once in the weekday afternoon, even without a due tipoff."""
+    local = now.astimezone(ZoneInfo("America/Chicago"))
+    start = local.replace(hour=15, minute=15, second=0, microsecond=0)
+    end = local.replace(hour=17, minute=45, second=0, microsecond=0)
+    return local.weekday() < 5 and start <= local < end and (
+        prior is None or prior < start
+    )
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--output",default=str(OUT))
@@ -519,7 +528,9 @@ def main():
         snapshots=post.load_snapshots(season,now,lambda url:get(url,timeout=12),clock,False)
         live,_=post.supplement(live,snapshots,season,now,Game,dt)
     if args.scheduled and prior and now-prior<timedelta(hours=5,minutes=45) and not (
-            trial.picks_due(live,records,now,lambda g:g.date) or trial.finals_due(live,records,lambda g:g.date)):
+            weekday_odds_refresh_due(now, prior)
+            or trial.picks_due(live,records,now,lambda g:g.date)
+            or trial.finals_due(live,records,lambda g:g.date)):
         print("No NCAAM capture, final or regular refresh due")
         return
     display={}
