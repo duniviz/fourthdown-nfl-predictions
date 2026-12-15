@@ -6,6 +6,8 @@ on:
     # The project skips heavy work when no capture, final or refresh is due.
     - cron: '8,38 * * * *'
     - cron: '23,53 0-6,14-23 * * *'
+    # Extra weekday afternoon ticks across CST/CDT; the publish guard deduplicates.
+    - cron: '19 20-22 * * 1-5'
   push:
     branches: [main]
     paths: ['college/simulation-errors.json','college_basketball/project.py','tools/ncaam_torvik_shadow.py']
