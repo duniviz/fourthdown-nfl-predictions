@@ -1,6 +1,6 @@
 {
   "status": "timestamped_pregame_accuracy_only",
-  "generated_at_utc": "2026-12-14T05:16:57.490895+00:00",
+  "generated_at_utc": "2026-12-16T06:44:40.571530+00:00",
   "graded_weeks": 7,
   "weekly_reports": [
     {
@@ -200,47 +200,77 @@
       "week": 14,
       "locked_at_utc": "2026-12-09T00:14:56.233820+00:00",
       "status": "graded_observed_only",
-      "completed_games": 14,
+      "completed_games": 15,
       "game_metrics": {
         "home_margin": {
-          "samples": 14,
-          "mae": 9.71,
-          "rmse": 13.94,
-          "bias": -0.4
+          "samples": 15,
+          "mae": 9.97,
+          "rmse": 13.92,
+          "bias": -1.28
         },
         "total": {
-          "samples": 14,
-          "mae": 13.02,
-          "rmse": 17.08,
-          "bias": -4.57
+          "samples": 15,
+          "mae": 12.65,
+          "rmse": 16.61,
+          "bias": -3.77
         }
       },
       "player_metrics": {
         "passing_yards": {
-          "samples": 25,
-          "mae": 61.43,
-          "rmse": 77.78,
-          "bias": -5.04
+          "samples": 28,
+          "mae": 59.5,
+          "rmse": 75.64,
+          "bias": -3.01
         },
         "rushing_yards": {
-          "samples": 44,
-          "mae": 25.29,
-          "rmse": 31.97,
-          "bias": 2.62
+          "samples": 52,
+          "mae": 24.86,
+          "rmse": 30.85,
+          "bias": 1.68
         },
         "receiving_yards": {
-          "samples": 59,
-          "mae": 23.83,
-          "rmse": 30.47,
-          "bias": 6.47
+          "samples": 65,
+          "mae": 24.52,
+          "rmse": 31.18,
+          "bias": 4.45
         }
       },
       "market_diagnostics": {
-        "spread_lines_present_not_graded": 14,
-        "total_lines_present": 14,
-        "total_side_incorrect": 6,
+        "spread_lines_present_not_graded": 15,
+        "total_lines_present": 15,
+        "total_side_incorrect": 7,
         "total_side_correct": 8
       },
+      "note": "Only timestamped pre-kickoff snapshots are graded. Missing players/lines are not counted as misses. ATS omitted until sportsbook line sign and timestamp are verified."
+    },
+    {
+      "season": 2026,
+      "week": 15,
+      "locked_at_utc": "2026-12-16T06:44:40.571530+00:00",
+      "status": "awaiting_completed_games",
+      "completed_games": 0,
+      "game_metrics": {},
+      "player_metrics": {
+        "passing_yards": {
+          "samples": 0,
+          "mae": null,
+          "rmse": null,
+          "bias": null
+        },
+        "rushing_yards": {
+          "samples": 0,
+          "mae": null,
+          "rmse": null,
+          "bias": null
+        },
+        "receiving_yards": {
+          "samples": 0,
+          "mae": null,
+          "rmse": null,
+          "bias": null
+        }
+      },
+      "market_diagnostics": {},
       "note": "Only timestamped pre-kickoff snapshots are graded. Missing players/lines are not counted as misses. ATS omitted until sportsbook line sign and timestamp are verified."
     },
     {
@@ -343,31 +373,31 @@
   "season_to_date": {
     "player_metrics": {
       "passing_yards": {
-        "samples": 180,
-        "mae": 68.41,
-        "rmse": 85.98
+        "samples": 183,
+        "mae": 68.0,
+        "rmse": 85.56
       },
       "rushing_yards": {
-        "samples": 340,
-        "mae": 26.39,
-        "rmse": 34.36
+        "samples": 348,
+        "mae": 26.3,
+        "rmse": 34.16
       },
       "receiving_yards": {
-        "samples": 419,
-        "mae": 28.35,
+        "samples": 425,
+        "mae": 28.39,
         "rmse": 37.71
       }
     },
     "game_metrics": {
       "home_margin": {
-        "samples": 100,
-        "mae": 10.55,
-        "rmse": 13.24
+        "samples": 101,
+        "mae": 10.58,
+        "rmse": 13.25
       },
       "total": {
-        "samples": 100,
-        "mae": 11.32,
-        "rmse": 14.79
+        "samples": 101,
+        "mae": 11.28,
+        "rmse": 14.73
       }
     }
   },
