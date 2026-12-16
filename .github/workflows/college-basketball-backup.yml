@@ -1,0 +1,13 @@
+name: College basketball refresh backup
+on:
+  push:
+    branches: [main]
+    paths: ['.github/triggers/ncaam-refresh.json']
+permissions:
+  contents: write
+jobs:
+  refresh:
+    uses: ./.github/workflows/college-basketball.yml
+    with:
+      backup: true
+    secrets: inherit
