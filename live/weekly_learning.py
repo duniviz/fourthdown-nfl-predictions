@@ -6,6 +6,7 @@ Adjusts current forecasts only when a market has demonstrated lower walk-forward
 """
 import json
 from collections import defaultdict
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from live.game_pregame_observations import dt
 
@@ -79,6 +80,27 @@ def evaluate(archive,schedules,target_season,target_week,official_locks=None):
                         'learner_mae':round(learned,3) if learned is not None else None}
     return decision
 
+def comparison_runtime(runtime, season, week, schedule_loader):
+    """Refit only when the weekly promotion artifact cannot cover this slate."""
+    from live.game_ml_runtime import missing_markets,with_comparison_models
+    if not missing_markets(runtime, season, week):
+        return runtime
+    try:
+        from tools.train_deployable_game_ml import fit_models
+        fitted = fit_models(schedule_loader(list(range(2016, season + 1))).to_dicts(), season, week)
+        return with_comparison_models(runtime, fitted, season, week)
+    except Exception as exc:
+        # Missing provider/training data must not stop the Regular forecast.
+        print(f'::warning::NFL ML comparison refit unavailable ({type(exc).__name__}): {exc}')
+        return runtime
+
+
+def comparison_window(game, now, locked_ids):
+    kickoff = dt(game.get('kickoff_utc'))
+    return (str(game.get('game_id')) not in locked_ids
+            and kickoff is not None and now < kickoff - timedelta(minutes=15))
+
+
 def main():
     import nflreadpy as nfl
     live_path=Path('data/live-v2.json')
@@ -91,6 +113,13 @@ def main():
     decision=evaluate(archive,schedules,season,week,locks)
     from live.game_ml_runtime import load_runtime,apply
     game_ml=load_runtime()
+    locked={str(r['game_id']) for r in locks if r.get('game_id')
+            and r.get('lock_status') in ('official','forecast_only','last_available')}
+    now=datetime.now(timezone.utc)
+    comparison=(comparison_runtime(game_ml, season, week, nfl.load_schedules)
+                if any(comparison_window(g, now, locked) for g in live['games']) else game_ml)
+    now=datetime.now(timezone.utc)
+    fresh_comparisons=0
     for game in live['games']:
         if game.get('weekly_learning'):continue
         margin=float(game['projected_margin_home'])+decision['margin']['adjustment']
@@ -101,10 +130,13 @@ def main():
                     predicted_winner=game['home'] if home>away else game['away'],
                     weekly_learning={'version':'bias-v1','margin_adjustment':decision['margin']['adjustment'],
                                      'total_adjustment':decision['total']['adjustment']})
-        apply(game,game_ml)
+        apply(game,comparison if comparison_window(game, now, locked) else game_ml)
+        markets=game.get('game_ml_shadow',{}).get('markets',{})
+        fresh_comparisons+=any(m.get('source')=='fresh_comparison_refit' for m in markets.values())
     live['weekly_learning']={'method':'chronological_shrunk_residual','validation':decision,
                              'note':'Validated margin and total bias corrections only; ATS/total probabilities are not calibrated.'}
     live_path.write_text(json.dumps(live,indent=2)+'\n')
     Path('data/game-learning-status.json').write_text(json.dumps({'season':season,'week':week,'validation':decision},indent=2)+'\n')
+    print(f'NFL ML comparison-only refit: {fresh_comparisons} unlocked pregame games')
     print(json.dumps(decision,indent=2))
 if __name__=='__main__':main()

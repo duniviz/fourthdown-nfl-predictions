@@ -76,9 +76,8 @@ def decide(records,previous):
     return out
 
 
-def main():
-    target=json.loads(Path('data/live-v2.json').read_text()); season=int(target['season']);week=int(target['week'])
-    schedules=nfl.load_schedules(list(range(2016,season+1))).to_dicts()
+def fit_models(schedules, season, week):
+    """Fit portable Ridge coefficients using completed weeks before the target."""
     _,fitted=train(schedules,season,week)
     models={}
     eligible=[(int(g['season']),int(g['week'])) for g in schedules if g.get('game_type')=='REG' and number(g.get('home_score')) is not None and number(g.get('away_score')) is not None and (int(g['season']),int(g['week']))<(season,week)]
@@ -87,6 +86,13 @@ def main():
     for market,models_by_name in fitted.items():
         m=models_by_name['ml_ridge']; scaler=m.named_steps['standardscaler'];ridge=m.named_steps['ridge'];coef=ridge.coef_/scaler.scale_
         models[market]={'coefficients':[float(x) for x in coef],'intercept':float(ridge.intercept_-np.dot(coef,scaler.mean_)),'trained_season':year,'trained_week':last_week}
+    return models
+
+
+def main():
+    target=json.loads(Path('data/live-v2.json').read_text()); season=int(target['season']);week=int(target['week'])
+    schedules=nfl.load_schedules(list(range(2016,season+1))).to_dicts()
+    models=fit_models(schedules, season, week)
     if not models:raise ValueError('No game models trained; retaining previous runtime')
     def load(path,default):
         try:return json.loads(Path(path).read_text())
