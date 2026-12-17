@@ -1,6 +1,6 @@
 import unittest
 from datetime import datetime, timedelta, timezone
-from live.schedule_flex_check import changed_games
+from live.schedule_flex_check import changed_games, next_week_due
 
 
 class FlexWakeTests(unittest.TestCase):
@@ -31,6 +31,43 @@ class FlexWakeTests(unittest.TestCase):
         self.assertEqual(changed_games(self.live, self.feed, self.now + timedelta(minutes=26)), [])
         self.live['games'][0]['kickoff_utc'] = '2026-11-22T17:10Z'
         self.assertEqual(changed_games(self.live, self.feed, self.now), [])
+
+
+    def rollover(self):
+        self.live.update(season=2026, week=11)
+        self.live['games'][0]['kickoff_utc'] = (self.now - timedelta(days=3)).isoformat()
+        self.event.update(id='12345', week={'number': 12}, status={'type': {'state': 'pre'}})
+        self.event['date'] = self.event['competitions'][0]['date'] = (self.now + timedelta(days=2)).isoformat()
+
+    def test_rollover_wakes_without_ml_and_stops_once_current(self):
+        self.rollover()
+        self.assertTrue(next_week_due(self.live, self.feed, self.now))
+        self.live['week'] = 12
+        self.assertFalse(next_week_due(self.live, self.feed, self.now))
+
+    def test_rollover_rejects_stale_duplicate_and_out_of_sequence_evidence(self):
+        self.rollover()
+        for hours in (-13, 1):
+            self.feed['updated_at_utc'] = (self.now + timedelta(hours=hours)).isoformat()
+            self.assertFalse(next_week_due(self.live, self.feed, self.now))
+        self.feed['updated_at_utc'] = self.now.isoformat()
+        self.feed['events'].append(self.event)
+        self.assertFalse(next_week_due(self.live, self.feed, self.now))
+        self.feed['events'].pop()
+        self.event['week']['number'] = 13
+        self.assertFalse(next_week_due(self.live, self.feed, self.now))
+
+    def test_rollover_respects_old_slate_and_pregame_buffer(self):
+        self.rollover()
+        self.live['games'][0]['kickoff_utc'] = (self.now - timedelta(hours=2)).isoformat()
+        self.assertFalse(next_week_due(self.live, self.feed, self.now))
+        self.rollover()
+        self.event['date'] = self.event['competitions'][0]['date'] = (self.now + timedelta(minutes=89)).isoformat()
+        self.assertFalse(next_week_due(self.live, self.feed, self.now))
+        self.rollover()
+        self.event['competitions'][0]['date'] = (self.now + timedelta(days=2, minutes=1)).isoformat()
+        self.assertNotEqual(self.event['date'], self.event['competitions'][0]['date'])
+        self.assertFalse(next_week_due(self.live, self.feed, self.now))
 
 
 if __name__ == '__main__':
