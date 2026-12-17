@@ -11,14 +11,16 @@ WORKFLOW = ROOT / ".github/workflows/publish-v2.yml"
 
 
 class ForecastRefreshScheduleTests(unittest.TestCase):
-    def test_clock_specific_jobs_declare_central_time(self):
-        expected = {
-            'tuesday-preforecast-evaluation.yml': "cron: '0 6 * * 2'",
-            'nightly-game-grading.yml': "cron: '0 23 * * *'",
-        }
-        for filename, cron in expected.items():
-            source = (ROOT / '.github/workflows' / filename).read_text()
-            self.assertIn(cron + "\n      timezone: America/Chicago", source)
+    def test_tuesday_evaluation_declares_central_time(self):
+        source = (ROOT / '.github/workflows/tuesday-preforecast-evaluation.yml').read_text()
+        self.assertIn("cron: '0 6 * * 2'\n      timezone: America/Chicago", source)
+
+    def test_nightly_grading_uses_utc_ticks_and_central_due_guard(self):
+        source = (ROOT / '.github/workflows/nightly-game-grading.yml').read_text()
+        # 23:11 Central in summer/winter, plus the morning retry.
+        self.assertIn("cron: '11 4,5,13 * * *'", source)
+        self.assertIn('python -m live.game_official_results --due', source)
+        self.assertNotIn("timezone:", source)
 
     def test_publish_keeps_daily_and_five_minute_forecast_checks(self):
         source = WORKFLOW.read_text()
