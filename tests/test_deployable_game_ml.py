@@ -1,5 +1,8 @@
 import unittest
-from live.game_ml_runtime import apply, FAMILY
+from datetime import datetime, timedelta, timezone
+from unittest.mock import Mock, patch
+from live.game_ml_runtime import apply, FAMILY, with_comparison_models
+from live.weekly_learning import comparison_runtime, comparison_window
 from tools.train_deployable_game_ml import decide,pairs
 
 def game():
@@ -27,6 +30,49 @@ class GameMLTests(unittest.TestCase):
         self.assertNotIn('game_ml_shadow',apply(game(),r))
         r['models']['game_margin_home']['trained_week']=7;r['models']['game_total']['trained_week']=7
         self.assertNotIn('game_ml_shadow',apply(game(),r))
+    def test_expired_week_12_refits_week_15_comparison_without_promotion(self):
+        stale = runtime(True)
+        for row in stale['models'].values(): row['trained_week'] = 12
+        fresh = runtime(False)['models']
+        for row in fresh.values(): row['trained_week'] = 14
+        g = {**game(), 'week': 15, 'projected_home_score': 24, 'projected_away_score': 20}
+        self.assertNotIn('game_ml_shadow', apply(dict(g), stale))
+        loader = Mock()
+        with patch('tools.train_deployable_game_ml.fit_models', return_value=fresh) as fit:
+            recovered = comparison_runtime(stale, 2026, 15, loader)
+        fit.assert_called_once()
+        saved = apply(dict(g), recovered)
+        self.assertEqual({k:v for k,v in saved.items() if k != 'game_ml_shadow'}, g)
+        markets = saved['game_ml_shadow']['markets']
+        self.assertEqual(set(markets), {'game_margin_home', 'game_total'})
+        self.assertTrue(all(m['trained_week'] == 14 and not m['active']
+                            and m['source'] == 'fresh_comparison_refit' for m in markets.values()))
+        self.assertTrue(all(d['active'] for d in stale['decisions'].values()))
+
+    def test_keeps_fresh_promoted_market_and_rejects_same_week_refit(self):
+        saved = runtime(True)
+        saved['models']['game_margin_home']['trained_week'] = 7
+        fresh = runtime(False)['models']
+        fresh['game_margin_home']['trained_week'] = 10
+        recovered = with_comparison_models(saved, fresh, 2026, 10)
+        g = apply(game(), recovered)
+        self.assertNotIn('game_margin_home', g['game_ml_shadow']['markets'])
+        self.assertTrue(g['game_ml_shadow']['markets']['game_total']['active'])
+        with patch('tools.train_deployable_game_ml.fit_models') as fit:
+            comparison_runtime(runtime(False), 2026, 10, Mock())
+        fit.assert_not_called()
+
+    def test_comparison_refit_failure_leaves_regular_and_respects_lock(self):
+        stale = runtime(False)
+        with patch('tools.train_deployable_game_ml.fit_models', side_effect=ValueError('no data')):
+            self.assertIs(comparison_runtime(stale, 2026, 15, Mock()), stale)
+        now = datetime(2026, 12, 17, 13, 30, tzinfo=timezone.utc)
+        early = {'game_id': 'SF_LAC', 'kickoff_utc': (now + timedelta(minutes=30)).isoformat()}
+        self.assertTrue(comparison_window(early, now, set()))
+        self.assertFalse(comparison_window(early, now, {'SF_LAC'}))
+        self.assertFalse(comparison_window(early, now + timedelta(minutes=15), set()))
+        self.assertFalse(comparison_window(early, now + timedelta(hours=1), set()))
+
     def test_promote_and_rollback(self):
         initial=decide(samples(),{})
         self.assertTrue(initial['game_margin_home']['active']);self.assertTrue(initial['game_total']['active'])
