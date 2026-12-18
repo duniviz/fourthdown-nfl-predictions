@@ -1,6 +1,104 @@
 {
-  "generated_at_utc": "2026-12-18T06:37:06.248045+00:00",
+  "generated_at_utc": "2026-12-18T10:30:03.283684+00:00",
   "weeks": [
+    {
+      "season": 2026,
+      "week": 15,
+      "markets": [
+        {
+          "market": "game_margin_home",
+          "label": "Game margin",
+          "samples": 1,
+          "regular_mae": 2.88,
+          "ml_mae": 6.26,
+          "winner": "regular",
+          "regular_wins": 1,
+          "ml_wins": 0,
+          "ties": 0,
+          "regular_hits": {
+            "hits": 1,
+            "misses": 0,
+            "pushes": 0,
+            "no_picks": 0,
+            "unavailable": 0,
+            "hit_pct": 100.0
+          },
+          "ml_hits": {
+            "hits": 0,
+            "misses": 1,
+            "pushes": 0,
+            "no_picks": 0,
+            "unavailable": 0,
+            "hit_pct": 0.0
+          },
+          "details": [
+            {
+              "game_id": "2026_15_SF_LAC",
+              "market": "game_margin_home",
+              "label": "SF @ LAC",
+              "actual": -10.0,
+              "regular": -12.88,
+              "ml": -3.74,
+              "regular_error": 2.88,
+              "ml_error": 6.26,
+              "winner": "regular",
+              "ml_model": "ridge",
+              "dk_line": 9.5,
+              "evidence_source": "official_lock",
+              "position": null,
+              "regular_pick_result": "hit",
+              "ml_pick_result": "miss"
+            }
+          ]
+        },
+        {
+          "market": "game_total",
+          "label": "Game total",
+          "samples": 1,
+          "regular_mae": 3.32,
+          "ml_mae": 4.98,
+          "winner": "regular",
+          "regular_wins": 1,
+          "ml_wins": 0,
+          "ties": 0,
+          "regular_hits": {
+            "hits": 0,
+            "misses": 1,
+            "pushes": 0,
+            "no_picks": 0,
+            "unavailable": 0,
+            "hit_pct": 0.0
+          },
+          "ml_hits": {
+            "hits": 0,
+            "misses": 1,
+            "pushes": 0,
+            "no_picks": 0,
+            "unavailable": 0,
+            "hit_pct": 0.0
+          },
+          "details": [
+            {
+              "game_id": "2026_15_SF_LAC",
+              "market": "game_total",
+              "label": "SF @ LAC",
+              "actual": 52.0,
+              "regular": 48.68,
+              "ml": 47.02,
+              "regular_error": 3.32,
+              "ml_error": 4.98,
+              "winner": "regular",
+              "ml_model": "Existing ML estimate",
+              "dk_line": 50.5,
+              "evidence_source": "official_lock",
+              "position": null,
+              "regular_pick_result": "miss",
+              "ml_pick_result": "miss"
+            }
+          ]
+        }
+      ]
+    },
     {
       "season": 2026,
       "week": 14,
@@ -34715,6 +34813,50 @@
     }
   ],
   "game_shadow_comparisons": [
+    {
+      "season": 2026,
+      "week": 15,
+      "markets": [
+        {
+          "market": "game_margin_home",
+          "samples": 1,
+          "regular_mae": 2.88,
+          "shadow_mae": 4.97,
+          "details": [
+            {
+              "game_id": "2026_15_SF_LAC",
+              "market": "game_margin_home",
+              "actual": -10.0,
+              "regular": -12.88,
+              "shadow": -5.03,
+              "regular_error": 2.88,
+              "shadow_error": 4.97,
+              "lock_status": "official",
+              "captured_at_utc": "2026-12-18T00:45:00.632072+00:00"
+            }
+          ]
+        },
+        {
+          "market": "game_total",
+          "samples": 1,
+          "regular_mae": 3.32,
+          "shadow_mae": 4.98,
+          "details": [
+            {
+              "game_id": "2026_15_SF_LAC",
+              "market": "game_total",
+              "actual": 52.0,
+              "regular": 48.68,
+              "shadow": 47.02,
+              "regular_error": 3.32,
+              "shadow_error": 4.98,
+              "lock_status": "official",
+              "captured_at_utc": "2026-12-18T00:45:00.632072+00:00"
+            }
+          ]
+        }
+      ]
+    },
     {
       "season": 2026,
       "week": 14,
