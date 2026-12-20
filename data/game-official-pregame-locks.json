@@ -6577,6 +6577,390 @@
           }
         }
       }
+    },
+    {
+      "game_id": "2026_15_NYJ_ARI",
+      "season": 2026,
+      "week": 15,
+      "home": "ARI",
+      "away": "NYJ",
+      "kickoff_utc": "2026-12-20T21:05:00+00:00",
+      "forecast_at_utc": "2026-12-20T19:30:43.846046+00:00",
+      "dk_at_utc": "2026-12-20T20:35:19.557695+00:00",
+      "captured_at_utc": "2026-12-20T20:35:32.869674+00:00",
+      "predicted_winner": "NYJ",
+      "projected_margin_home": -2.93,
+      "projected_total": 44.6,
+      "dk_home_spread": 4.5,
+      "dk_total": 43.5,
+      "dk_home_spread_updated_at_utc": "2026-12-20T20:34:29+00:00",
+      "dk_total_updated_at_utc": "2026-12-20T20:34:29+00:00",
+      "dk_home_spread_observed_at_utc": "2026-12-20T20:35:19.557695+00:00",
+      "dk_total_observed_at_utc": "2026-12-20T20:35:19.557695+00:00",
+      "source": "DraftKings",
+      "projected_home_score": 20.8,
+      "projected_away_score": 23.8,
+      "game_ml_shadow": {
+        "family": "game-score-ridge-v1",
+        "markets": {
+          "game_margin_home": {
+            "baseline": -1.58,
+            "candidate": -2.76,
+            "active": false,
+            "trained_season": 2026,
+            "trained_week": 14,
+            "source": "fresh_comparison_refit"
+          },
+          "game_total": {
+            "baseline": 44.6,
+            "candidate": 41.93,
+            "active": false,
+            "trained_season": 2026,
+            "trained_week": 14,
+            "source": "fresh_comparison_refit"
+          }
+        }
+      },
+      "game_ml_card_evidence": {
+        "game_margin_home": {
+          "game_id": "2026_15_NYJ_ARI",
+          "player_id": "GAME",
+          "market": "game_margin_home",
+          "predictions": {
+            "ridge": -2.763,
+            "random_forest": -2.294,
+            "gradient_boosting": -3.717,
+            "xgboost": -0.346,
+            "current": -2.76
+          },
+          "generated_at_utc": "2026-12-20T19:31:12.798680+00:00",
+          "kickoff_utc": "2026-12-20T21:05:00+00:00",
+          "source_forecast_at_utc": "2026-12-20T19:30:43.846046+00:00",
+          "model_version": "same-refresh-v1",
+          "training_archive_sha256": null,
+          "selected": {
+            "model": "ridge",
+            "season": 2026,
+            "week": 14,
+            "samples": 15,
+            "mae": 9.85,
+            "errors": {
+              "ridge": 9.85,
+              "random_forest": 10.599,
+              "gradient_boosting": 10.672,
+              "xgboost": 10.886,
+              "current": 9.861
+            }
+          },
+          "source_commit": "86c3c34ef4dac2166fc5f6ec7ccbc8b728cae29b",
+          "published_at_utc": "2026-12-20T20:23:31Z"
+        },
+        "game_total": {
+          "game_id": "2026_15_NYJ_ARI",
+          "player_id": "GAME",
+          "market": "game_total",
+          "predictions": {
+            "ridge": 41.933,
+            "random_forest": 44.966,
+            "gradient_boosting": 44.972,
+            "xgboost": 45.048,
+            "current": 41.93
+          },
+          "generated_at_utc": "2026-12-20T19:31:12.798680+00:00",
+          "kickoff_utc": "2026-12-20T21:05:00+00:00",
+          "source_forecast_at_utc": "2026-12-20T19:30:43.846046+00:00",
+          "model_version": "same-refresh-v1",
+          "training_archive_sha256": null,
+          "selected": {
+            "model": "current",
+            "season": 2026,
+            "week": 14,
+            "samples": 15,
+            "mae": 13.289,
+            "errors": {
+              "ridge": 13.325,
+              "random_forest": 13.313,
+              "gradient_boosting": 13.735,
+              "xgboost": 13.679,
+              "current": 13.289
+            }
+          },
+          "source_commit": "86c3c34ef4dac2166fc5f6ec7ccbc8b728cae29b",
+          "published_at_utc": "2026-12-20T20:23:31Z"
+        }
+      },
+      "lock_cutoff_utc": "2026-12-20T20:35:00+00:00",
+      "lock_status": "official",
+      "pregame_simulation": {
+        "draws": 10000,
+        "method": "nfl-matchup-panel-v1",
+        "forecast_at": "2026-12-20T19:30:43.846046+00:00",
+        "regular_simulated_at": "2026-12-20T19:31:22.494660+00:00",
+        "saved_at": "2026-12-20T20:35:33.085388+00:00",
+        "quotes": {},
+        "models": {
+          "regular": {
+            "winner": {
+              "home": 4002,
+              "away": 5715,
+              "push": 283
+            }
+          },
+          "ml": {
+            "winner": {
+              "home": 4138,
+              "away": 5578,
+              "push": 284
+            }
+          }
+        },
+        "ml_inputs": {
+          "game_margin_home": {
+            "candidate": -2.763,
+            "model": "ridge",
+            "source_commit": "86c3c34ef4dac2166fc5f6ec7ccbc8b728cae29b"
+          },
+          "game_total": {
+            "candidate": 41.93,
+            "model": "current",
+            "source_commit": "86c3c34ef4dac2166fc5f6ec7ccbc8b728cae29b"
+          }
+        }
+      }
+    },
+    {
+      "game_id": "2026_15_DAL_LA",
+      "season": 2026,
+      "week": 15,
+      "home": "LA",
+      "away": "DAL",
+      "predicted_winner": "LA",
+      "projected_home_score": 25.8,
+      "projected_away_score": 22.4,
+      "projected_margin_home": 3.45,
+      "projected_total": 48.16,
+      "kickoff_utc": "2026-12-20T21:25:00+00:00",
+      "forecast_at_utc": "2026-12-20T19:30:43.846046+00:00",
+      "dk_total": 51.5,
+      "dk_home_spread": -4.5,
+      "dk_at_utc": "2026-12-20T20:35:19.557695+00:00",
+      "game_ml_shadow": {
+        "family": "game-score-ridge-v1",
+        "markets": {
+          "game_margin_home": {
+            "baseline": 4.54,
+            "candidate": 3.34,
+            "active": false,
+            "trained_season": 2026,
+            "trained_week": 14,
+            "source": "fresh_comparison_refit"
+          },
+          "game_total": {
+            "baseline": 48.16,
+            "candidate": 47.96,
+            "active": false,
+            "trained_season": 2026,
+            "trained_week": 14,
+            "source": "fresh_comparison_refit"
+          }
+        }
+      },
+      "regular_margin_weighting": {
+        "version": "epa-margin-v2",
+        "prior_margin": 4.54,
+        "applied_delta": -1.09
+      },
+      "game_ml_card_evidence": {
+        "game_margin_home": {
+          "game_id": "2026_15_DAL_LA",
+          "player_id": "GAME",
+          "market": "game_margin_home",
+          "predictions": {
+            "ridge": 3.34,
+            "random_forest": 1.287,
+            "gradient_boosting": 2.169,
+            "xgboost": 0.651,
+            "current": 3.34
+          },
+          "generated_at_utc": "2026-12-20T19:31:12.798680+00:00",
+          "kickoff_utc": "2026-12-20T21:25:00+00:00",
+          "source_forecast_at_utc": "2026-12-20T19:30:43.846046+00:00",
+          "model_version": "same-refresh-v1",
+          "training_archive_sha256": null,
+          "selected": {
+            "model": "ridge",
+            "season": 2026,
+            "week": 14,
+            "samples": 15,
+            "mae": 9.85,
+            "errors": {
+              "ridge": 9.85,
+              "random_forest": 10.599,
+              "gradient_boosting": 10.672,
+              "xgboost": 10.886,
+              "current": 9.861
+            }
+          },
+          "source_commit": "86c3c34ef4dac2166fc5f6ec7ccbc8b728cae29b",
+          "published_at_utc": "2026-12-20T20:23:31Z"
+        },
+        "game_total": {
+          "game_id": "2026_15_DAL_LA",
+          "player_id": "GAME",
+          "market": "game_total",
+          "predictions": {
+            "ridge": 47.962,
+            "random_forest": 47.11,
+            "gradient_boosting": 48.253,
+            "xgboost": 49.415,
+            "current": 47.96
+          },
+          "generated_at_utc": "2026-12-20T19:31:12.798680+00:00",
+          "kickoff_utc": "2026-12-20T21:25:00+00:00",
+          "source_forecast_at_utc": "2026-12-20T19:30:43.846046+00:00",
+          "model_version": "same-refresh-v1",
+          "training_archive_sha256": null,
+          "selected": {
+            "model": "current",
+            "season": 2026,
+            "week": 14,
+            "samples": 15,
+            "mae": 13.289,
+            "errors": {
+              "ridge": 13.325,
+              "random_forest": 13.313,
+              "gradient_boosting": 13.735,
+              "xgboost": 13.679,
+              "current": 13.289
+            }
+          },
+          "source_commit": "86c3c34ef4dac2166fc5f6ec7ccbc8b728cae29b",
+          "published_at_utc": "2026-12-20T20:23:31Z"
+        }
+      },
+      "dk_total_observed_at_utc": "2026-12-20T20:35:19.557695+00:00",
+      "dk_home_spread_observed_at_utc": "2026-12-20T20:35:19.557695+00:00",
+      "lock_status": "early_pregame",
+      "lock_cutoff_utc": "2026-12-20T20:55:00+00:00",
+      "captured_at_utc": "2026-12-20T20:35:32.897467+00:00",
+      "source": "published pregame forecast and available verified DK observations"
+    },
+    {
+      "game_id": "2026_15_DEN_LV",
+      "season": 2026,
+      "week": 15,
+      "home": "LV",
+      "away": "DEN",
+      "predicted_winner": "DEN",
+      "projected_home_score": 20.5,
+      "projected_away_score": 24.4,
+      "projected_margin_home": -3.92,
+      "projected_total": 44.86,
+      "kickoff_utc": "2026-12-20T21:25:00+00:00",
+      "forecast_at_utc": "2026-12-20T19:30:43.846046+00:00",
+      "dk_total": 44.5,
+      "dk_home_spread": 6.5,
+      "dk_at_utc": "2026-12-20T20:35:19.557695+00:00",
+      "game_ml_shadow": {
+        "family": "game-score-ridge-v1",
+        "markets": {
+          "game_margin_home": {
+            "baseline": -4.82,
+            "candidate": -6.19,
+            "active": false,
+            "trained_season": 2026,
+            "trained_week": 14,
+            "source": "fresh_comparison_refit"
+          },
+          "game_total": {
+            "baseline": 44.86,
+            "candidate": 44.5,
+            "active": false,
+            "trained_season": 2026,
+            "trained_week": 14,
+            "source": "fresh_comparison_refit"
+          }
+        }
+      },
+      "regular_margin_weighting": {
+        "version": "epa-margin-v2",
+        "prior_margin": -4.82,
+        "applied_delta": 0.9
+      },
+      "game_ml_card_evidence": {
+        "game_margin_home": {
+          "game_id": "2026_15_DEN_LV",
+          "player_id": "GAME",
+          "market": "game_margin_home",
+          "predictions": {
+            "ridge": -6.191,
+            "random_forest": -6.059,
+            "gradient_boosting": -6.172,
+            "xgboost": -5.887,
+            "current": -6.19
+          },
+          "generated_at_utc": "2026-12-20T19:31:12.798680+00:00",
+          "kickoff_utc": "2026-12-20T21:25:00+00:00",
+          "source_forecast_at_utc": "2026-12-20T19:30:43.846046+00:00",
+          "model_version": "same-refresh-v1",
+          "training_archive_sha256": null,
+          "selected": {
+            "model": "ridge",
+            "season": 2026,
+            "week": 14,
+            "samples": 15,
+            "mae": 9.85,
+            "errors": {
+              "ridge": 9.85,
+              "random_forest": 10.599,
+              "gradient_boosting": 10.672,
+              "xgboost": 10.886,
+              "current": 9.861
+            }
+          },
+          "source_commit": "86c3c34ef4dac2166fc5f6ec7ccbc8b728cae29b",
+          "published_at_utc": "2026-12-20T20:23:31Z"
+        },
+        "game_total": {
+          "game_id": "2026_15_DEN_LV",
+          "player_id": "GAME",
+          "market": "game_total",
+          "predictions": {
+            "ridge": 44.505,
+            "random_forest": 42.002,
+            "gradient_boosting": 44.071,
+            "xgboost": 42.871,
+            "current": 44.5
+          },
+          "generated_at_utc": "2026-12-20T19:31:12.798680+00:00",
+          "kickoff_utc": "2026-12-20T21:25:00+00:00",
+          "source_forecast_at_utc": "2026-12-20T19:30:43.846046+00:00",
+          "model_version": "same-refresh-v1",
+          "training_archive_sha256": null,
+          "selected": {
+            "model": "current",
+            "season": 2026,
+            "week": 14,
+            "samples": 15,
+            "mae": 13.289,
+            "errors": {
+              "ridge": 13.325,
+              "random_forest": 13.313,
+              "gradient_boosting": 13.735,
+              "xgboost": 13.679,
+              "current": 13.289
+            }
+          },
+          "source_commit": "86c3c34ef4dac2166fc5f6ec7ccbc8b728cae29b",
+          "published_at_utc": "2026-12-20T20:23:31Z"
+        }
+      },
+      "dk_total_observed_at_utc": "2026-12-20T20:35:19.557695+00:00",
+      "dk_home_spread_observed_at_utc": "2026-12-20T20:35:19.557695+00:00",
+      "lock_status": "early_pregame",
+      "lock_cutoff_utc": "2026-12-20T20:55:00+00:00",
+      "captured_at_utc": "2026-12-20T20:35:32.897467+00:00",
+      "source": "published pregame forecast and available verified DK observations"
     }
   ]
 }
