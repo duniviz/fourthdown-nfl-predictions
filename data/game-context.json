@@ -157,6 +157,34 @@
         "players": [
           {
             "detail": "out",
+            "player": "Eli Heidenreich",
+            "position": "RB",
+            "status": "Out",
+            "team": "PIT"
+          },
+          {
+            "detail": "out",
+            "player": "Kaden Wetjen",
+            "position": "WR",
+            "status": "Out",
+            "team": "PIT"
+          },
+          {
+            "detail": "out",
+            "player": "Drew Allar",
+            "position": "QB",
+            "status": "Out",
+            "team": "PIT"
+          },
+          {
+            "detail": "out",
+            "player": "Esezi Otomewo",
+            "position": "DT",
+            "status": "Out",
+            "team": "PIT"
+          },
+          {
+            "detail": "out",
             "player": "Jack Sawyer",
             "position": "LB",
             "status": "Out",
@@ -164,51 +192,23 @@
           },
           {
             "detail": "out",
-            "player": "Donte Kent",
-            "position": "CB",
+            "player": "Adam Randall",
+            "position": "RB",
             "status": "Out",
-            "team": "PIT"
+            "team": "BAL"
           },
           {
             "detail": "out",
-            "player": "Sean Murphy-Bunting",
+            "player": "Nate Wiggins",
             "position": "CB",
             "status": "Out",
-            "team": "PIT"
-          },
-          {
-            "detail": "questionable",
-            "player": "Chris Boswell",
-            "position": "PK",
-            "status": "Questionable",
-            "team": "PIT"
-          },
-          {
-            "detail": "Injured Reserve",
-            "player": "Mason McCormick",
-            "position": "G",
-            "status": "Injured Reserve",
-            "team": "PIT"
-          },
-          {
-            "detail": "Injured Reserve",
-            "player": "Bilhal Kone",
-            "position": "CB",
-            "status": "Injured Reserve",
             "team": "BAL"
           },
           {
-            "detail": "Injured Reserve",
-            "player": "Devontez Walker",
-            "position": "WR",
-            "status": "Injured Reserve",
-            "team": "BAL"
-          },
-          {
-            "detail": "questionable",
-            "player": "Tyler Loop",
-            "position": "PK",
-            "status": "Questionable",
+            "detail": "out",
+            "player": "Aeneas Peebles",
+            "position": "DT",
+            "status": "Out",
             "team": "BAL"
           },
           {
@@ -219,10 +219,10 @@
             "team": "BAL"
           },
           {
-            "detail": "questionable",
-            "player": "Mike Green",
-            "position": "LB",
-            "status": "Questionable",
+            "detail": "out",
+            "player": "Rayshawn Jenkins",
+            "position": "S",
+            "status": "Out",
             "team": "BAL"
           }
         ],
@@ -343,7 +343,12 @@
           "status": "injury_report_only"
         },
         "PIT": {
-          "confirmed_out": [],
+          "confirmed_out": [
+            {
+              "player": "Drew Allar",
+              "status": "Out"
+            }
+          ],
           "expected_starter": null,
           "source": "ESPN game summary",
           "starter_verified": false,
@@ -377,189 +382,29 @@
         }
       }
     },
-    "2026_15_CHI_BUF": {
-      "availability": {
-        "source": "ESPN game summary",
-        "status": "unavailable"
-      },
-      "head_to_head": {
-        "games": [],
-        "source": "ESPN team schedule",
-        "status": "unavailable"
-      },
-      "kickoff_utc": "2026-12-20T01:20:00+00:00",
-      "model_metrics": {
-        "away": {
-          "defense_epa_rating": -0.0374,
-          "defense_rank": 6,
-          "offense_epa_rating": 0.0192,
-          "offense_rank": 11,
-          "recent_form": {
-            "avg_margin": 7.8,
-            "avg_points_against": 20.8,
-            "avg_points_for": 28.6,
-            "games": 5,
-            "results": [
-              {
-                "points_against": 24,
-                "points_for": 27,
-                "result": "W",
-                "week": 9
-              },
-              {
-                "points_against": 13,
-                "points_for": 21,
-                "result": "W",
-                "week": 11
-              },
-              {
-                "points_against": 35,
-                "points_for": 39,
-                "result": "W",
-                "week": 12
-              },
-              {
-                "points_against": 9,
-                "points_for": 27,
-                "result": "W",
-                "week": 13
-              },
-              {
-                "points_against": 23,
-                "points_for": 29,
-                "result": "W",
-                "week": 14
-              }
-            ],
-            "wins": 5
-          }
-        },
-        "home": {
-          "defense_epa_rating": -0.015,
-          "defense_rank": 12,
-          "offense_epa_rating": 0.0622,
-          "offense_rank": 4,
-          "recent_form": {
-            "avg_margin": 8.0,
-            "avg_points_against": 18.8,
-            "avg_points_for": 26.8,
-            "games": 5,
-            "results": [
-              {
-                "points_against": 12,
-                "points_for": 31,
-                "result": "W",
-                "week": 10
-              },
-              {
-                "points_against": 9,
-                "points_for": 26,
-                "result": "W",
-                "week": 11
-              },
-              {
-                "points_against": 10,
-                "points_for": 13,
-                "result": "W",
-                "week": 12
-              },
-              {
-                "points_against": 26,
-                "points_for": 24,
-                "result": "L",
-                "week": 13
-              },
-              {
-                "points_against": 37,
-                "points_for": 40,
-                "result": "W",
-                "week": 14
-              }
-            ],
-            "wins": 4
-          }
-        },
-        "scoring_edge_components": {
-          "away_offense_vs_home_defense": 0.19,
-          "away_qb_adjustment_points": 0.0,
-          "home_field_points": 1.5,
-          "home_offense_vs_away_defense": 1.11,
-          "home_qb_adjustment_points": 0.0
-        }
-      },
-      "quarterbacks": {
-        "BUF": {
-          "confirmed_out": [],
-          "expected_starter": null,
-          "source": "ESPN game summary",
-          "starter_verified": false,
-          "status": "unavailable"
-        },
-        "CHI": {
-          "confirmed_out": [],
-          "expected_starter": null,
-          "source": "ESPN game summary",
-          "starter_verified": false,
-          "status": "unavailable"
-        }
-      },
-      "recent": {
-        "away": {
-          "source": "ESPN team schedule",
-          "status": "unavailable"
-        },
-        "home": {
-          "source": "ESPN team schedule",
-          "status": "unavailable"
-        }
-      },
-      "rest": {
-        "away": {
-          "bye_week": false,
-          "days_since_last_game": 6,
-          "previous_game_utc": "2026-12-13T18:00:00Z",
-          "source": "ESPN team schedule",
-          "status": "verified"
-        },
-        "home": {
-          "bye_week": false,
-          "days_since_last_game": 6,
-          "previous_game_utc": "2026-12-14T01:20:00Z",
-          "source": "ESPN team schedule",
-          "status": "verified"
-        }
-      }
-    },
     "2026_15_CIN_CAR": {
       "availability": {
         "event_id": "401873129",
         "players": [
           {
             "detail": "out",
-            "player": "Ikem Ekwonu",
-            "position": "OT",
+            "player": "Haynes King",
+            "position": "QB",
             "status": "Out",
             "team": "CAR"
           },
           {
-            "detail": "Injured Reserve",
-            "player": "Feleipe Franks",
-            "position": "TE",
-            "status": "Injured Reserve",
+            "detail": "out",
+            "player": "Devin Lloyd",
+            "position": "LB",
+            "status": "Out",
             "team": "CAR"
           },
           {
-            "detail": "Injured Reserve",
-            "player": "Jaycee Horn",
-            "position": "CB",
-            "status": "Injured Reserve",
-            "team": "CAR"
-          },
-          {
-            "detail": "questionable",
-            "player": "Damien Lewis",
-            "position": "G",
-            "status": "Questionable",
+            "detail": "out",
+            "player": "Sam Hecht",
+            "position": "C",
+            "status": "Out",
             "team": "CAR"
           },
           {
@@ -570,38 +415,45 @@
             "team": "CAR"
           },
           {
-            "detail": "Injured Reserve",
-            "player": "Oren Burks",
-            "position": "LB",
-            "status": "Injured Reserve",
+            "detail": "out",
+            "player": "TeRah Edwards",
+            "position": "DT",
+            "status": "Out",
+            "team": "CAR"
+          },
+          {
+            "detail": "out",
+            "player": "Mitchell Tinsley",
+            "position": "WR",
+            "status": "Out",
             "team": "CIN"
           },
           {
-            "detail": "questionable",
-            "player": "Samaje Perine",
-            "position": "RB",
-            "status": "Questionable",
+            "detail": "out",
+            "player": "Brian Parker II",
+            "position": "OT",
+            "status": "Out",
             "team": "CIN"
           },
           {
-            "detail": "Injured Reserve",
-            "player": "Cashius Howell",
-            "position": "DE",
-            "status": "Injured Reserve",
+            "detail": "out",
+            "player": "Landon Robinson",
+            "position": "DT",
+            "status": "Out",
             "team": "CIN"
           },
           {
-            "detail": "Injured Reserve",
-            "player": "Erick All Jr.",
-            "position": "TE",
-            "status": "Injured Reserve",
+            "detail": "out",
+            "player": "Jalen Davis",
+            "position": "CB",
+            "status": "Out",
             "team": "CIN"
           },
           {
-            "detail": "Injured Reserve",
-            "player": "Tanner Hudson",
-            "position": "TE",
-            "status": "Injured Reserve",
+            "detail": "out",
+            "player": "Jacob Bayer",
+            "position": "C",
+            "status": "Out",
             "team": "CIN"
           }
         ],
@@ -715,7 +567,12 @@
       },
       "quarterbacks": {
         "CAR": {
-          "confirmed_out": [],
+          "confirmed_out": [
+            {
+              "player": "Haynes King",
+              "status": "Out"
+            }
+          ],
           "expected_starter": null,
           "source": "ESPN game summary",
           "starter_verified": false,
@@ -761,10 +618,17 @@
         "event_id": "401873130",
         "players": [
           {
-            "detail": "Injured Reserve",
-            "player": "Korie Black",
-            "position": "CB",
-            "status": "Injured Reserve",
+            "detail": "out",
+            "player": "Dominic Zvada",
+            "position": "PK",
+            "status": "Out",
+            "team": "NYG"
+          },
+          {
+            "detail": "out",
+            "player": "Tavierre Thomas",
+            "position": "S",
+            "status": "Out",
             "team": "NYG"
           },
           {
@@ -776,36 +640,36 @@
           },
           {
             "detail": "out",
+            "player": "Von Miller",
+            "position": "LB",
+            "status": "Out",
+            "team": "NYG"
+          },
+          {
+            "detail": "out",
             "player": "Darnell Mooney",
             "position": "WR",
             "status": "Out",
             "team": "NYG"
           },
           {
-            "detail": "Injured Reserve",
-            "player": "Bryan Hudson",
-            "position": "C",
-            "status": "Injured Reserve",
-            "team": "NYG"
-          },
-          {
-            "detail": "Injured Reserve",
-            "player": "Chauncey Golston",
-            "position": "DE",
-            "status": "Injured Reserve",
-            "team": "NYG"
-          },
-          {
-            "detail": "questionable",
-            "player": "Denzel Boston",
+            "detail": "out",
+            "player": "Isaiah Bond",
             "position": "WR",
-            "status": "Questionable",
+            "status": "Out",
             "team": "CLE"
           },
           {
             "detail": "out",
-            "player": "Mike Hall Jr.",
-            "position": "DT",
+            "player": "Toriano Pride Jr.",
+            "position": "CB",
+            "status": "Out",
+            "team": "CLE"
+          },
+          {
+            "detail": "out",
+            "player": "Justin Jefferson",
+            "position": "LB",
             "status": "Out",
             "team": "CLE"
           },
@@ -817,17 +681,10 @@
             "team": "CLE"
           },
           {
-            "detail": "Injured Reserve",
-            "player": "Carson Schwesinger",
-            "position": "LB",
-            "status": "Injured Reserve",
-            "team": "CLE"
-          },
-          {
-            "detail": "Injured Reserve",
-            "player": "Deshaun Watson",
+            "detail": "out",
+            "player": "Taylen Green",
             "position": "QB",
-            "status": "Injured Reserve",
+            "status": "Out",
             "team": "CLE"
           }
         ],
@@ -943,8 +800,8 @@
         "CLE": {
           "confirmed_out": [
             {
-              "player": "Deshaun Watson",
-              "status": "Injured Reserve"
+              "player": "Taylen Green",
+              "status": "Out"
             }
           ],
           "expected_starter": null,
@@ -1521,58 +1378,58 @@
         "event_id": "401873131",
         "players": [
           {
-            "detail": "Injured Reserve",
-            "player": "Tommy Townsend",
-            "position": "P",
-            "status": "Injured Reserve",
-            "team": "TEN"
-          },
-          {
-            "detail": "Injured Reserve",
-            "player": "Jackson Slater",
+            "detail": "out",
+            "player": "Chandler Zavala",
             "position": "G",
-            "status": "Injured Reserve",
+            "status": "Out",
             "team": "TEN"
           },
           {
-            "detail": "Injured Reserve",
-            "player": "James Williams Sr.",
-            "position": "LB",
-            "status": "Injured Reserve",
-            "team": "TEN"
-          },
-          {
-            "detail": "questionable",
-            "player": "Peter Skoronski",
-            "position": "G",
-            "status": "Questionable",
-            "team": "TEN"
-          },
-          {
-            "detail": "questionable",
-            "player": "JC Latham",
-            "position": "OT",
-            "status": "Questionable",
-            "team": "TEN"
-          },
-          {
-            "detail": "Injured Reserve",
-            "player": "Will Mallory",
-            "position": "TE",
-            "status": "Injured Reserve",
-            "team": "IND"
-          },
-          {
-            "detail": "questionable",
-            "player": "Johnathan Edwards",
+            "detail": "out",
+            "player": "Corey Thornton",
             "position": "CB",
-            "status": "Questionable",
+            "status": "Out",
+            "team": "TEN"
+          },
+          {
+            "detail": "out",
+            "player": "Truman Jones",
+            "position": "DE",
+            "status": "Out",
+            "team": "TEN"
+          },
+          {
+            "detail": "out",
+            "player": "DeMonte Capehart",
+            "position": "DT",
+            "status": "Out",
+            "team": "TEN"
+          },
+          {
+            "detail": "out",
+            "player": "Tatum Bethune",
+            "position": "LB",
+            "status": "Out",
+            "team": "TEN"
+          },
+          {
+            "detail": "out",
+            "player": "Shane Buechele",
+            "position": "QB",
+            "status": "Out",
             "team": "IND"
           },
           {
             "detail": "out",
-            "player": "Arden Key",
-            "position": "DE",
+            "player": "Tim Smith",
+            "position": "DT",
+            "status": "Out",
+            "team": "IND"
+          },
+          {
+            "detail": "out",
+            "player": "Wanya Morris",
+            "position": "OT",
             "status": "Out",
             "team": "IND"
           },
@@ -1584,10 +1441,10 @@
             "team": "IND"
           },
           {
-            "detail": "Injured Reserve",
-            "player": "Sauce Gardner",
+            "detail": "out",
+            "player": "Kenneth Harris",
             "position": "CB",
-            "status": "Injured Reserve",
+            "status": "Out",
             "team": "IND"
           }
         ],
@@ -1701,7 +1558,12 @@
       },
       "quarterbacks": {
         "IND": {
-          "confirmed_out": [],
+          "confirmed_out": [
+            {
+              "player": "Shane Buechele",
+              "status": "Out"
+            }
+          ],
           "expected_starter": null,
           "source": "ESPN game summary",
           "starter_verified": false,
@@ -1747,52 +1609,66 @@
         "event_id": "401873132",
         "players": [
           {
-            "detail": "questionable",
-            "player": "Henry To'oTo'o",
-            "position": "LB",
-            "status": "Questionable",
-            "team": "HOU"
-          },
-          {
-            "detail": "questionable",
-            "player": "Aireontae Ersery",
-            "position": "OT",
-            "status": "Questionable",
-            "team": "HOU"
-          },
-          {
-            "detail": "questionable",
-            "player": "Trent Brown",
-            "position": "OT",
-            "status": "Questionable",
+            "detail": "out",
+            "player": "Kayshon Boutte",
+            "position": "WR",
+            "status": "Out",
             "team": "HOU"
           },
           {
             "detail": "out",
-            "player": "Ed Ingram",
+            "player": "Wyatt Teller",
             "position": "G",
             "status": "Out",
             "team": "HOU"
           },
           {
-            "detail": "questionable",
-            "player": "Christian Barmore",
-            "position": "DT",
-            "status": "Questionable",
+            "detail": "out",
+            "player": "Marlin Klein",
+            "position": "TE",
+            "status": "Out",
             "team": "HOU"
           },
           {
             "detail": "out",
-            "player": "Trevor Lawrence",
-            "position": "QB",
+            "player": "Logan Hall",
+            "position": "DE",
+            "status": "Out",
+            "team": "HOU"
+          },
+          {
+            "detail": "out",
+            "player": "Jake Hansen",
+            "position": "LB",
+            "status": "Out",
+            "team": "HOU"
+          },
+          {
+            "detail": "out",
+            "player": "Kaevon Merriweather",
+            "position": "S",
             "status": "Out",
             "team": "JAX"
           },
           {
-            "detail": "questionable",
-            "player": "Kaevon Merriweather",
-            "position": "S",
-            "status": "Questionable",
+            "detail": "out",
+            "player": "CJ Williams",
+            "position": "WR",
+            "status": "Out",
+            "team": "JAX"
+          },
+          {
+            "detail": "out",
+            "player": "Albert Regis",
+            "position": "DT",
+            "status": "Out",
+            "team": "JAX"
+          },
+          {
+            "detail": "out",
+            "player": "Bryan Thomas Jr.",
+            "position": "DE",
+            "status": "Out",
             "team": "JAX"
           },
           {
@@ -1800,20 +1676,6 @@
             "player": "Jalen McLeod",
             "position": "LB",
             "status": "Out",
-            "team": "JAX"
-          },
-          {
-            "detail": "Injured Reserve",
-            "player": "Matt Dickerson",
-            "position": "DE",
-            "status": "Injured Reserve",
-            "team": "JAX"
-          },
-          {
-            "detail": "Injured Reserve",
-            "player": "Walker Little",
-            "position": "OT",
-            "status": "Injured Reserve",
             "team": "JAX"
           }
         ],
@@ -1934,12 +1796,7 @@
           "status": "injury_report_only"
         },
         "JAX": {
-          "confirmed_out": [
-            {
-              "player": "Trevor Lawrence",
-              "status": "Out"
-            }
-          ],
+          "confirmed_out": [],
           "expected_starter": null,
           "source": "ESPN game summary",
           "starter_verified": false,
@@ -1978,73 +1835,73 @@
         "event_id": "401873133",
         "players": [
           {
-            "detail": "Injured Reserve",
-            "player": "Karl Brooks",
-            "position": "DT",
-            "status": "Injured Reserve",
+            "detail": "out",
+            "player": "MarShawn Lloyd",
+            "position": "RB",
+            "status": "Out",
             "team": "GB"
           },
           {
-            "detail": "questionable",
-            "player": "Aaron Banks",
+            "detail": "out",
+            "player": "Donovan Jennings",
             "position": "G",
-            "status": "Questionable",
+            "status": "Out",
             "team": "GB"
           },
           {
-            "detail": "Injured Reserve",
-            "player": "Collin Oliver",
-            "position": "DE",
-            "status": "Injured Reserve",
+            "detail": "out",
+            "player": "Jager Burton",
+            "position": "C",
+            "status": "Out",
             "team": "GB"
           },
           {
-            "detail": "Injured Reserve",
-            "player": "Warren Brinson",
-            "position": "DT",
-            "status": "Injured Reserve",
+            "detail": "out",
+            "player": "Brandon Cisse",
+            "position": "CB",
+            "status": "Out",
             "team": "GB"
           },
           {
-            "detail": "questionable",
-            "player": "Skyy Moore",
-            "position": "WR",
-            "status": "Questionable",
+            "detail": "out",
+            "player": "Tanner Arkin",
+            "position": "TE",
+            "status": "Out",
             "team": "GB"
           },
           {
-            "detail": "Injured Reserve",
-            "player": "Trey Moore",
-            "position": "LB",
-            "status": "Injured Reserve",
-            "team": "MIA"
-          },
-          {
-            "detail": "questionable",
-            "player": "Malik Willis",
-            "position": "QB",
-            "status": "Questionable",
-            "team": "MIA"
-          },
-          {
-            "detail": "doubtful",
-            "player": "Dante Trader Jr.",
-            "position": "S",
-            "status": "Doubtful",
-            "team": "MIA"
-          },
-          {
-            "detail": "questionable",
-            "player": "Zayne Anderson",
-            "position": "S",
-            "status": "Questionable",
-            "team": "MIA"
-          },
-          {
-            "detail": "questionable",
+            "detail": "out",
             "player": "Ollie Gordon II",
             "position": "RB",
-            "status": "Questionable",
+            "status": "Out",
+            "team": "MIA"
+          },
+          {
+            "detail": "out",
+            "player": "Dante Trader Jr.",
+            "position": "S",
+            "status": "Out",
+            "team": "MIA"
+          },
+          {
+            "detail": "out",
+            "player": "Christian Haynes",
+            "position": "G",
+            "status": "Out",
+            "team": "MIA"
+          },
+          {
+            "detail": "out",
+            "player": "Brady Cook",
+            "position": "QB",
+            "status": "Out",
+            "team": "MIA"
+          },
+          {
+            "detail": "out",
+            "player": "Marcellas Dial Jr.",
+            "position": "CB",
+            "status": "Out",
             "team": "MIA"
           }
         ],
@@ -2165,7 +2022,12 @@
           "status": "injury_report_only"
         },
         "MIA": {
-          "confirmed_out": [],
+          "confirmed_out": [
+            {
+              "player": "Brady Cook",
+              "status": "Out"
+            }
+          ],
           "expected_starter": null,
           "source": "ESPN game summary",
           "starter_verified": false,
@@ -2358,8 +2220,15 @@
         "players": [
           {
             "detail": "out",
-            "player": "Bucky Irving",
-            "position": "RB",
+            "player": "Antoine Winfield Jr.",
+            "position": "S",
+            "status": "Out",
+            "team": "TB"
+          },
+          {
+            "detail": "out",
+            "player": "Elijah Roberts",
+            "position": "DE",
             "status": "Out",
             "team": "TB"
           },
@@ -2371,30 +2240,23 @@
             "team": "TB"
           },
           {
-            "detail": "questionable",
-            "player": "Alex Anzalone",
-            "position": "LB",
-            "status": "Questionable",
-            "team": "TB"
-          },
-          {
             "detail": "out",
-            "player": "Antoine Winfield Jr.",
-            "position": "S",
+            "player": "Easton Stick",
+            "position": "QB",
             "status": "Out",
             "team": "TB"
           },
           {
-            "detail": "Injured Reserve",
-            "player": "Kenny Gainwell",
+            "detail": "out",
+            "player": "Bucky Irving",
             "position": "RB",
-            "status": "Injured Reserve",
+            "status": "Out",
             "team": "TB"
           },
           {
             "detail": "out",
-            "player": "Martin Emerson Jr.",
-            "position": "CB",
+            "player": "Bryce Lance",
+            "position": "WR",
             "status": "Out",
             "team": "NO"
           },
@@ -2406,24 +2268,24 @@
             "team": "NO"
           },
           {
-            "detail": "questionable",
-            "player": "Kaden Elliss",
-            "position": "LB",
-            "status": "Questionable",
-            "team": "NO"
-          },
-          {
             "detail": "out",
-            "player": "Barion Brown",
-            "position": "WR",
+            "player": "Asim Richards",
+            "position": "OT",
             "status": "Out",
             "team": "NO"
           },
           {
-            "detail": "questionable",
-            "player": "Isaiah Stalbird",
-            "position": "LB",
-            "status": "Questionable",
+            "detail": "out",
+            "player": "Nathan Shepherd",
+            "position": "DT",
+            "status": "Out",
+            "team": "NO"
+          },
+          {
+            "detail": "out",
+            "player": "Tyler Shough",
+            "position": "QB",
+            "status": "Out",
             "team": "NO"
           }
         ],
@@ -2537,14 +2399,24 @@
       },
       "quarterbacks": {
         "NO": {
-          "confirmed_out": [],
+          "confirmed_out": [
+            {
+              "player": "Tyler Shough",
+              "status": "Out"
+            }
+          ],
           "expected_starter": null,
           "source": "ESPN game summary",
           "starter_verified": false,
           "status": "injury_report_only"
         },
         "TB": {
-          "confirmed_out": [],
+          "confirmed_out": [
+            {
+              "player": "Easton Stick",
+              "status": "Out"
+            }
+          ],
           "expected_starter": null,
           "source": "ESPN game summary",
           "starter_verified": false,
@@ -2583,6 +2455,13 @@
         "event_id": "401873135",
         "players": [
           {
+            "detail": "questionable",
+            "player": "Carson Beck",
+            "position": "QB",
+            "status": "Questionable",
+            "team": "ARI"
+          },
+          {
             "detail": "Injured Reserve",
             "player": "Jeremiyah Love",
             "position": "RB",
@@ -2604,13 +2483,6 @@
             "team": "ARI"
           },
           {
-            "detail": "questionable",
-            "player": "Carson Beck",
-            "position": "QB",
-            "status": "Questionable",
-            "team": "ARI"
-          },
-          {
             "detail": "Injured Reserve",
             "player": "James Conner",
             "position": "RB",
@@ -2621,6 +2493,13 @@
             "detail": "questionable",
             "player": "Max Mitchell",
             "position": "OT",
+            "status": "Questionable",
+            "team": "NYJ"
+          },
+          {
+            "detail": "questionable",
+            "player": "Marcelino McCrary-Ball",
+            "position": "LB",
             "status": "Questionable",
             "team": "NYJ"
           },
@@ -2642,13 +2521,6 @@
             "detail": "Injured Reserve",
             "player": "Anez Cooper",
             "position": "G",
-            "status": "Injured Reserve",
-            "team": "NYJ"
-          },
-          {
-            "detail": "Injured Reserve",
-            "player": "Kiko Mauigoa",
-            "position": "LB",
             "status": "Injured Reserve",
             "team": "NYJ"
           }
@@ -2805,6 +2677,6 @@
       }
     }
   },
-  "generated_at_utc": "2026-12-20T12:06:25Z",
+  "generated_at_utc": "2026-12-20T17:17:26Z",
   "schema_version": 1
 }
