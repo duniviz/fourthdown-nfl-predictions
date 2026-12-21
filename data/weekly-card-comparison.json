@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-21T07:10:48.851641+00:00",
+  "generated_at_utc": "2026-12-21T11:44:17.849028+00:00",
   "weeks": [
     {
       "season": 2026,
@@ -8,28 +8,28 @@
         {
           "market": "game_margin_home",
           "label": "Game margin",
-          "samples": 14,
-          "regular_mae": 7.87,
-          "ml_mae": 9.28,
+          "samples": 15,
+          "regular_mae": 7.44,
+          "ml_mae": 8.9,
           "winner": "regular",
-          "regular_wins": 11,
+          "regular_wins": 12,
           "ml_wins": 3,
           "ties": 0,
           "regular_hits": {
-            "hits": 8,
+            "hits": 9,
             "misses": 6,
             "pushes": 0,
             "no_picks": 0,
             "unavailable": 0,
-            "hit_pct": 57.1
+            "hit_pct": 60.0
           },
           "ml_hits": {
-            "hits": 5,
+            "hits": 6,
             "misses": 9,
             "pushes": 0,
             "no_picks": 0,
             "unavailable": 0,
-            "hit_pct": 35.7
+            "hit_pct": 40.0
           },
           "details": [
             {
@@ -269,34 +269,51 @@
               "position": null,
               "regular_pick_result": "hit",
               "ml_pick_result": "hit"
+            },
+            {
+              "game_id": "2026_15_DET_MIN",
+              "market": "game_margin_home",
+              "label": "DET @ MIN",
+              "actual": -3.0,
+              "regular": -4.43,
+              "ml": 0.57,
+              "regular_error": 1.43,
+              "ml_error": 3.57,
+              "winner": "regular",
+              "ml_model": "ridge",
+              "dk_line": -3.5,
+              "evidence_source": "official_lock",
+              "position": null,
+              "regular_pick_result": "hit",
+              "ml_pick_result": "hit"
             }
           ]
         },
         {
           "market": "game_total",
           "label": "Game total",
-          "samples": 14,
-          "regular_mae": 9.46,
-          "ml_mae": 10.3,
+          "samples": 15,
+          "regular_mae": 9.32,
+          "ml_mae": 9.96,
           "winner": "regular",
           "regular_wins": 11,
-          "ml_wins": 3,
+          "ml_wins": 4,
           "ties": 0,
           "regular_hits": {
             "hits": 5,
-            "misses": 9,
+            "misses": 10,
             "pushes": 0,
             "no_picks": 0,
             "unavailable": 0,
-            "hit_pct": 35.7
+            "hit_pct": 33.3
           },
           "ml_hits": {
             "hits": 3,
-            "misses": 10,
+            "misses": 11,
             "pushes": 0,
             "no_picks": 1,
             "unavailable": 0,
-            "hit_pct": 23.1
+            "hit_pct": 21.4
           },
           "details": [
             {
@@ -536,6 +553,23 @@
               "position": null,
               "regular_pick_result": "hit",
               "ml_pick_result": "no_pick"
+            },
+            {
+              "game_id": "2026_15_DET_MIN",
+              "market": "game_total",
+              "label": "DET @ MIN",
+              "actual": 51.0,
+              "regular": 43.52,
+              "ml": 45.86,
+              "regular_error": 7.48,
+              "ml_error": 5.14,
+              "winner": "ml",
+              "ml_model": "Existing ML estimate",
+              "dk_line": 46.5,
+              "evidence_source": "official_lock",
+              "position": null,
+              "regular_pick_result": "miss",
+              "ml_pick_result": "miss"
             }
           ]
         },
@@ -42932,9 +42966,9 @@
       "markets": [
         {
           "market": "game_margin_home",
-          "samples": 14,
-          "regular_mae": 7.87,
-          "shadow_mae": 9.02,
+          "samples": 15,
+          "regular_mae": 7.44,
+          "shadow_mae": 8.66,
           "details": [
             {
               "game_id": "2026_15_SF_LAC",
@@ -43089,14 +43123,25 @@
               "shadow_error": 5.19,
               "lock_status": "early_pregame",
               "captured_at_utc": "2026-12-20T20:53:03.715190+00:00"
+            },
+            {
+              "game_id": "2026_15_DET_MIN",
+              "market": "game_margin_home",
+              "actual": -3.0,
+              "regular": -4.43,
+              "shadow": 0.57,
+              "regular_error": 1.43,
+              "shadow_error": 3.57,
+              "lock_status": "official",
+              "captured_at_utc": "2026-12-21T00:50:00.570040+00:00"
             }
           ]
         },
         {
           "market": "game_total",
-          "samples": 14,
-          "regular_mae": 9.46,
-          "shadow_mae": 10.3,
+          "samples": 15,
+          "regular_mae": 9.32,
+          "shadow_mae": 9.96,
           "details": [
             {
               "game_id": "2026_15_SF_LAC",
@@ -43251,6 +43296,17 @@
               "shadow_error": 16.5,
               "lock_status": "early_pregame",
               "captured_at_utc": "2026-12-20T20:53:03.715190+00:00"
+            },
+            {
+              "game_id": "2026_15_DET_MIN",
+              "market": "game_total",
+              "actual": 51.0,
+              "regular": 43.52,
+              "shadow": 45.86,
+              "regular_error": 7.48,
+              "shadow_error": 5.14,
+              "lock_status": "official",
+              "captured_at_utc": "2026-12-21T00:50:00.570040+00:00"
             }
           ]
         }
