@@ -74,10 +74,32 @@ class Receipts(unittest.TestCase):
         self.assertEqual(self.feed["games"][0]["raw_counts"],r["models"]["regular"])
         self.assertEqual(42.5,r["quotes"]["total"]["value"])
         self.assertEqual(ago(57),r["quotes"]["spread"]["observed"])
-        other={**self.lock,"dk_total_observed_at_utc":ago(56)}
+        other={**self.lock,"dk_total_observed_at_utc":ago(29)}
         self.assertNotIn("total",receipt(other,self.feed,NOW)["models"]["ml"])
         self.assertIsNone(receipt(self.lock,self.feed,START))
         self.assertIsNone(receipt(self.lock,{**self.feed,"forecast_generated_at_utc":ago(61)},NOW))
+
+    def test_nfl_newer_locked_total_is_simulated_without_touching_other_markets(self):
+        original = receipt(self.lock,self.feed,NOW)
+        untouched = copy.deepcopy(self.feed)
+        new_lock = {**self.lock,"dk_total":46.0,
+                    "dk_total_updated_at_utc":ago(33),"dk_total_observed_at_utc":ago(32)}
+        expected = simulate_games([self.lock],[{"bookmaker":"draftkings",
+                 "home":"JAC","away":"PIT","commence_time":ago(0),"total":46.0}])[0]
+        result = receipt(new_lock,self.feed,NOW)
+        self.assertEqual(NOW.isoformat(),result["total_simulated_at"])
+        self.assertEqual({"value":46.0,"quoted":ago(33),"observed":ago(32)},result["quotes"]["total"])
+        self.assertEqual(expected["raw_counts"]["total"],result["models"]["regular"]["total"])
+        self.assertEqual(self.feed,untouched)
+        for model in ("regular","ml"):
+            self.assertEqual(10000,sum(result["models"][model]["total"].values()))
+            for market in ("winner","spread"):
+                self.assertEqual(original["models"][model][market],result["models"][model][market])
+        for invalid in ({"source":"unverified"},{"dk_total_updated_at_utc":None},
+                        {"dk_total_observed_at_utc":ago(61)},{"dk_total_observed_at_utc":ago(29)}):
+            row=receipt({**new_lock,**invalid},self.feed,NOW)
+            self.assertNotIn("total",row["quotes"])
+        self.assertIsNone(receipt(new_lock,self.feed,START))
 
     def test_nfl_no_backfill_and_missing_ml_does_not_erase_regular(self):
         row=copy.deepcopy(self.lock)
