@@ -6,6 +6,8 @@ from datetime import timedelta
 
 from college.simulation_receipts import DRAWS, exact_counts
 from live.game_pregame_observations import dt
+from live.pregame_capture_guard import QUOTE_MAX_AGE
+from live.simulate import simulate_games
 
 NODE = """const fs=require('fs');
 const {build}=require('./assets/fd-nfl-simulation.js');
@@ -73,9 +75,35 @@ def receipt(lock, feed, now, ml_builder=None):
                 regular[market]=counts
                 line[field]=value
                 matched[market]={"value":value,"quoted":quoted.isoformat(),"observed":seen.isoformat()}
+    # The odds refresh can observe a new total after the score simulation.
+    # Simulate the same frozen forecast against that exact lock-time quote,
+    # rather than attaching counts from the earlier quote or changing the feed.
+    total_refreshed = False
+    if "total" not in matched:
+        value = lock.get("dk_total")
+        quoted = dt(lock.get("dk_total_updated_at_utc"))
+        seen = dt(lock.get("dk_total_observed_at_utc"))
+        if (number(value) and value > 0 and lock.get("source") == "DraftKings"
+                and quoted and seen and start-QUOTE_MAX_AGE <= seen <= capture
+                and quoted <= seen and seen-quoted <= timedelta(hours=2)):
+            quote = {"bookmaker":"draftkings", "home":lock["home"], "away":lock["away"],
+                     "commence_time":lock["kickoff_utc"], "total":value,
+                     "total_last_verified_at_utc":quoted.isoformat(),
+                     "total_observed_at_utc":seen.isoformat()}
+            fresh = simulate_games([lock], [quote])[0]
+            counts = exact_counts(fresh["raw_counts"].get("total"),"total")
+            if counts:
+                regular["total"] = counts
+                line["total"] = value
+                matched["total"] = {"value":value,"quoted":quoted.isoformat(),"observed":seen.isoformat()}
+                r = {**r, **{key:fresh[key] for key in
+                     ("dk_total","over_cover_pct","under_cover_pct","total_push_pct")}}
+                total_refreshed = True
     result={"draws":DRAWS,"method":"nfl-matchup-panel-v1","forecast_at":forecast.isoformat(),
             "regular_simulated_at":sim_at.isoformat(),"saved_at":now.isoformat(),
             "quotes":matched,"models":{"regular":regular}}
+    if total_refreshed:
+        result["total_simulated_at"] = now.isoformat()
     candidates=selected(lock,forecast,start,capture)
     if candidates:
         inputs={"projection":{k:lock[k] for k in ("game_id","kickoff_utc")},
