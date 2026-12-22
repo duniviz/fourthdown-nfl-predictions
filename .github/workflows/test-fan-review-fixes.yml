@@ -7,6 +7,12 @@ on:
       - 'history.html'
       - 'model-lab.html'
       - 'slate-pulse.js'
+      - 'college-*.html'
+      - 'assets/college-matchup.js'
+      - 'assets/fd-fan-preferences.js'
+      - 'tests/test_fan_preferences.js'
+      - 'tests/test_fan_preferences_browser.js'
+      - 'assets/fd-board-polish.css'
       - 'top-picks.js'
       - 'assets/fd-insights.js'
       - 'assets/fd-prop-board.js'
@@ -27,7 +33,8 @@ jobs:
         with:
           node-version: '20'
       - run: npm install --no-save playwright
-      - run: node tests/test_fan_review_fixes.js
+      - run: node tests/test_fan_review_fixes.js && node tests/test_fan_preferences.js
       - run: |
           python -m http.server 8123 --bind 127.0.0.1 >/tmp/fd-fan-review-server.log 2>&1 &
           node tests/test_fan_review_browser.js
+          node tests/test_fan_preferences_browser.js

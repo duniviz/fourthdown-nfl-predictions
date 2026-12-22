@@ -45,7 +45,7 @@ function scoreboardProjectedPair(projection, away, home) {
   allGamesToggle.setAttribute('aria-expanded','false');
   allGamesToggle.addEventListener('click',event=>{
    event.preventDefault();
-   showAllGames=!showAllGames;
+   if(favorite?.isFiltered()){favorite.clearFilter();showAllGames=true;}else showAllGames=!showAllGames;
    allGamesToggle.setAttribute('aria-expanded',String(showAllGames));
    allGamesToggle.innerHTML=showAllGames?'Show fewer <span aria-hidden="true">↗</span>':'All games <span aria-hidden="true">↗</span>';
    render();
@@ -62,7 +62,8 @@ function scoreboardProjectedPair(projection, away, home) {
  const teamLogo=t=>'https://a.espncdn.com/i/teamlogos/nfl/500/'+encodeURIComponent(canon(t).toLowerCase())+'.png';
  const teamMarkup=(team,score,showScore)=>'<div class="fd-live-team"><img src="'+esc(teamLogo(team.abbr||team.name))+'" alt="'+esc(team.abbr||team.name||'Team')+' logo" loading="lazy"><strong>'+esc(window.fdTeams?window.fdTeams.label(team.abbr||team.name):team.abbr||team.name)+'</strong><b>'+esc(showScore&&n(score)?score:'—')+'</b></div>';
  const ct=(x,opts)=>new Date(x).toLocaleString('en-US',{timeZone:'America/Chicago',...opts});
- let forecasts=[];
+ let forecasts=[], lockedGames=new Map();
+ const favorite=globalThis.fdFanPreferences?.mount($('fd-nfl-favorites'),'nfl',render);
  function projectionFor(g){
   return forecasts.find(p=>{
    const same=(canon(p.home)===canon(g.home.abbr)&&canon(p.away)===canon(g.away.abbr))||(canon(p.away)===canon(g.home.abbr)&&canon(p.home)===canon(g.away.abbr));
@@ -71,9 +72,10 @@ function scoreboardProjectedPair(projection, away, home) {
  }
  function card(g,state){
   const live=state==='in',final=state==='post',projection=projectionFor(g),kick=Date.parse(g.date);
-  const label=live?'LIVE':final?'FINAL':Number.isFinite(kick)?ct(g.date,{weekday:'short',hour:'numeric',minute:'2-digit',timeZoneName:'short'}):'UPCOMING';
+  const frozen=lockedGames.get(String(g.id))===kick;
+  const label=live?'LIVE':final?'FINAL':(frozen?'LOCKED':'UPCOMING')+(Number.isFinite(kick)?' · '+ct(g.date,{weekday:'short',hour:'numeric',minute:'2-digit',timeZoneName:'short'}):'');
   const actual=live||final, projected=actual?null:scoreboardProjectedPair(projection,g.away.abbr,g.home.abbr);
-  const aux=live?(g.status||'In progress'):final?'Final score':projected?'Rounded model score':'Score projection unavailable';
+  const aux=live?(g.status||'In progress'):final?'Final score':projected?'Projected score':'Score projection not available yet';
   const score=actual||!!projected;
   return '<button type="button" class="fd-live-board-card '+(live?'is-live':final?'is-final':'is-upcoming')+'" data-game-id="'+esc(g.id)+'" aria-label="'+esc((live?'Open live matchup: ':final?'Open final matchup: ':'Open matchup: ')+g.away.abbr+' at '+g.home.abbr+(actual?', '+g.away.score+' to '+g.home.score:'') )+'">'+
    '<span class="fd-live-card-kicker"><span class="fd-live-state">'+esc(label)+'</span><span class="fd-live-card-number">'+(projected?'Projection':actual?'Actual':'')+'</span></span>'+
@@ -101,11 +103,15 @@ function scoreboardProjectedPair(projection, away, home) {
    }).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));
    showingForecastFallback=upcoming.length>0;
   }
-  const chosen=showAllGames?all.filter(Boolean):(live.length?live.slice(0,5):upcoming.length?upcoming.slice(0,4):finals.slice(0,4));
+  const pool=[...live,...upcoming,...finals];
+  favorite?.setTeams([...pool.flatMap(g=>[canon(g.away.abbr),canon(g.home.abbr)]),...forecasts.flatMap(g=>[canon(g.away),canon(g.home)])]);
+  const filtered=favorite?.isFiltered();
+  const chosen=filtered?pool.filter(g=>favorite.matches(canon(g.away.abbr),canon(g.home.abbr))):
+    showAllGames?(showingForecastFallback?pool:all.filter(Boolean)):(live.length?live.slice(0,5):upcoming.length?upcoming.slice(0,4):finals.slice(0,4));
   const mode=feed==='loading'&&!all.length?'LIVE SCOREBOARD':live.length?'LIVE NOW':upcoming.length?'UP NEXT':finals.length?'FINAL SCORES':'LIVE SCOREBOARD';
   $('fd-live-board-kicker').textContent=mode+' · NFL WEEK '+(forecasts[0]?.week||'');
   $('fd-live-board-status').textContent=scoreboardStatus({live:live.length,upcoming:showingForecastFallback?0:upcoming.length,finals:finals.length,feed,forecastFallback:showingForecastFallback});
-  $('fd-live-board-cards').innerHTML=chosen.length?chosen.map(g=>card(g,g.state)).join(''):'<p class="fd-live-board-empty">Waiting for the live scoreboard and forecast feeds…</p>';
+  $('fd-live-board-cards').innerHTML=chosen.length?chosen.map(g=>card(g,g.state)).join('') :'<p class="fd-live-board-empty">'+(filtered?'No favorite teams on this slate. Choose Show all teams to see every game.':'Waiting for the live scoreboard and forecast feeds…')+'</p>';
  }
  root.addEventListener('click',event=>{
   const button=event.target.closest('[data-game-id]');
@@ -119,6 +125,10 @@ function scoreboardProjectedPair(projection, away, home) {
    const get=async path=>{try{const r=await fetch(path+'?t='+Date.now(),{cache:'no-store'});return r.ok?await r.json():{};}catch{return {};}};
    const [live,locked]=await Promise.all([get('data/live-v2.json'),get('data/game-official-pregame-locks.json')]);
    forecasts=Array.isArray(live.games)?live.games.slice():[];
+   lockedGames=new Map((Array.isArray(locked.records)?locked.records:[]).flatMap(row=>{
+    const kickoff=Date.parse(row.kickoff_utc),captured=Date.parse(row.captured_at_utc||row.forecast_at_utc);
+    return row.game_id!=null&&Number(row.week)===Number(live.week)&&Number.isFinite(kickoff)&&Number.isFinite(captured)&&captured<kickoff?[[String(row.game_id),kickoff]]:[];
+   }));
    const ids=new Set(forecasts.map(g=>String(g.game_id||'')));
    for(const row of Array.isArray(locked.records)?locked.records:[]){
     if(Number(row.week)!==Number(live.week)||ids.has(String(row.game_id||'')))continue;

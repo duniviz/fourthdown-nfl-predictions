@@ -185,8 +185,11 @@
     const title=make("span",undefined,"college-matchup-heading");
     title.append(make("strong",g.away+" at "+g.home),
       make("small",date.format(new Date(g.kickoff))+(g.neutral?" · Neutral site":"")+
-        (g.postseason_label?" · "+g.postseason_label:"")+
-        (g.locked_at&&!book(g).display_only?" · Locked pregame":"")));
+        (g.postseason_label?" · "+g.postseason_label:"")));
+    const captured=Date.parse(g.locked_at),locked=Number.isFinite(captured)&&captured<Date.parse(g.kickoff)&&!book(g).display_only;
+    const badge=make("span",g.final?"Final":locked?"Locked":"Upcoming",
+      "fd-game-status-badge"+(g.final?" is-final":locked?" is-locked":""));
+    title.append(badge);
     const label=make("span",undefined,"college-matchup-label");
     const logos=logosFor(g);
     if(logos)label.append(logos);
@@ -197,8 +200,8 @@
     scoreGrids.set(card,scores);
     updateScores(card,g,selector);
     panel.append(scores);
-    panel.append(make("h3","Model leans"));
-    panel.append(make("p","Leans come from the point forecast. The simulated chance for each lean is shown below it.","college-source-note"));
+    panel.append(make("h3","What the models predict"));
+    panel.append(make("p","Each pick is based on the projected score. The percentages show how often it happened in 10,000 simulations.","college-source-note"));
     const table=make("table",undefined,"college-matchup-picks");
     const head=make("thead"), headerRow=make("tr");
     for(const label of ["Market","DraftKings","Our Model","ML"]){
@@ -243,7 +246,7 @@
     if(l.display_only)panel.append(make("p","DraftKings via ESPN, not used for grading.","college-source-note"));
     const missingPrice=(Number.isFinite(l.home_spread)&&![l.home_spread_price,l.away_spread_price].some(validOdds))||
       (Number.isFinite(l.total)&&l.total>0&&![l.over_price,l.under_price].some(validOdds));
-    if(missingPrice)panel.append(make("p","Some lines are provided without a price.","college-source-note"));
+    if(missingPrice)panel.append(make("p","Some DraftKings lines don’t include a price.","college-source-note"));
     const simulation=globalThis.collegeSim?.(g,{inline:true});
     if(simulation)panel.append(simulation);
     else{
@@ -277,9 +280,22 @@
     const today=dateKey(now);
     // Add calendar days rather than 24 local hours (a DST change can shift midnight).
     const lastWeekDay=new Date(Date.parse(today)+6*86400000).toISOString().slice(0,10);
+    const pref=globalThis.fdFanPreferences;
+    const saved=pref?.read(prefix+":filters",{})||{};
+    const validDate=x=>typeof x==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x));
+    if(names.includes(saved.conference))conference.value=saved.conference;
+    if(team&&typeof saved.team==="string")team.value=saved.team.slice(0,100);
+    if(["next","today","week","all"].includes(saved.range)&&presets.some(([mode])=>mode===saved.range))range=saved.range;
+    if(saved.range==="custom"&&(!saved.through||validDate(saved.through)&&saved.through>=today)){
+      from.value=validDate(saved.from)?saved.from:"";
+      through.value=validDate(saved.through)?saved.through:"";
+      if(from.value||through.value)range="custom";
+    }
+    const favorite=pref?.mount(get("favorites"),prefix,apply);
+    favorite?.setTeams(games.flatMap(g=>[g.away,g.home]));
     function apply(){
       const selected=conference.value,start=from.value,end=through.value,query=searchKey(team?.value);
-      const matched=games.filter(g=>(!selected||g.home_conference===selected||g.away_conference===selected)&&
+      const matched=games.filter(g=>(!favorite||favorite.matches(g.away,g.home))&&(!selected||g.home_conference===selected||g.away_conference===selected)&&
         (!query||[g.home,g.away,g.away+" "+g.home].some(name=>searchKey(name).includes(query))));
       const next=range==="next"&&matched.length?matched.map(g=>dateKey(g.kickoff)).sort()[0]:null;
       const visible=matched.filter(g=>{
@@ -290,6 +306,7 @@
         return (!start||day>=start)&&(!end||day<=end);
       });
       for(const [mode,button] of presets)button.ariaPressed=String(range===mode);
+      pref?.write(prefix+":filters",{conference:selected,team:team?.value||"",range,from:start,through:end});
       count.textContent="Showing "+visible.length+" of "+games.length+" games"+
         (games.length&&!names.length?" · Conference labels are unavailable.":"");
       const shown=visible.map(game=>{
@@ -297,14 +314,14 @@
         return cards.get(game);
       });
       grid.replaceChildren(...(shown.length?shown:[make("p",games.length?
-        "No games match those filters. Try All dates or change your search.":"No upcoming games with DraftKings lines yet.","empty")]));
+        "No games match those filters. Try All dates, change your search or clear filters.":"No upcoming games with DraftKings lines yet.","empty")]));
     }
     conference.addEventListener("change",apply);
     team?.addEventListener("input",apply);
     for(const control of [from,through])control.addEventListener("change",()=>{range=from.value||through.value?"custom":"all";apply();});
     for(const [mode,button] of presets)button.addEventListener("click",()=>{range=mode;from.value="";through.value="";apply();});
     get("filter-clear").addEventListener("click",()=>{
-      conference.value="";from.value="";through.value="";if(team)team.value="";range="all";apply();
+      conference.value="";from.value="";through.value="";if(team)team.value="";range="all";favorite?.clearFilter();apply();
     });
     apply();
     return value=>{selector=value;for(const [game,card] of cards)updateScores(card,game,selector);};

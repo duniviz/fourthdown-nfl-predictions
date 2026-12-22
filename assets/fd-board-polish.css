@@ -84,3 +84,17 @@ nav.fd-public-sports>a:focus-visible{
  outline:2px solid #ccfc7c;outline-offset:-4px;
 }
 nav.fd-public-sports>a:hover{border-color:#a7bf86!important}
+
+/* Compact, optional preferences: the slate stays first. */
+.fd-favorites-panel{margin:8px 0 12px;border:1px solid #365263;background:#102033;border-radius:10px;color:#e2edf4}
+.fd-favorites-panel>summary{cursor:pointer;padding:9px 12px;font-weight:800;font-size:.87rem;color:#c9e3ed}
+.fd-favorites-controls{display:flex;flex-wrap:wrap;gap:8px;padding:0 12px 12px;align-items:end}
+.fd-favorites-controls label{display:flex;flex-direction:column;gap:3px;flex:1 1 180px;font-size:.75rem;color:#b8c9d5;min-width:0}
+.fd-favorites-controls select,.fd-favorites-controls button{min-height:40px;max-width:100%;border:1px solid #486478;border-radius:7px;padding:6px 9px;background:#172c3e;color:#eaf4fb;font:inherit}
+.fd-favorites-controls button{font-size:.8rem;cursor:pointer;font-weight:750}
+.fd-favorites-controls button[aria-pressed=true]{border-color:#bedf71;color:#ecffbc}
+.fd-favorites-controls button:disabled{opacity:.5;cursor:default}
+.fd-favorites-controls small{flex-basis:100%;color:#afc5d6;overflow-wrap:anywhere}
+.fd-game-status-badge{display:inline-block;white-space:nowrap;font-size:.68rem;font-weight:800;letter-spacing:.035em;padding:2px 7px;border:1px solid #49677b;border-radius:99px;color:#b8dbe8;background:#142d40}
+.fd-game-status-badge.is-locked{background:#243a2c;border-color:#6c9257;color:#ddf5a2}
+.fd-game-status-badge.is-final{background:#27303c;color:#cbd6e0}
