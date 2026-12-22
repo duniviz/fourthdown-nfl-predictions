@@ -15,7 +15,7 @@ on:
     - cron: '19 20-22 * * 1-5'
   push:
     branches: [main]
-    paths: ['college/simulation-errors.json','college_basketball/project.py','tools/ncaam_torvik_shadow.py']
+    paths: ['college/simulation-errors.json','college_basketball/project.py','tools/ncaam_torvik_shadow.py','tools/ncaam_external_ratings.py']
   pull_request:
     paths: ['.github/workflows/college-basketball-backup.yml','assets/college-sim.js','assets/college-sim.css','college/simulate.py','college/simulation-errors.json','tests/test_college_simulate.py','tests/test_college_simulate_board.js','college/market_trial.py','assets/college-record.js','tests/test_college_market_trial.py','tests/test_college_football_board.js','college_basketball/**','assets/college-basketball.js','college-basketball.html','.github/workflows/college-basketball.yml','tests/test_college_basketball.py','tests/test_ncaam_live_trank.py','tests/test_ncaam_postseason.py','tests/test_ncaam_postseason_board.js','tools/ncaam_external_ratings.py','tools/ncaa_opponent_study.py','tools/ncaam_torvik_shadow.py','tests/test_ncaam_torvik_shadow.py','lab/lab.js']
 permissions:
@@ -34,6 +34,7 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p test_college_basketball.py -v
       - run: python -m unittest discover -s tests -p test_ncaam_live_trank.py -v
+      - run: python -m unittest discover -s tests -p test_ncaam_external_ratings.py -v
       - run: python -m unittest discover -s tests -p test_ncaam_torvik_shadow.py -v
       - run: node --check lab/lab.js
       - run: python -m unittest discover -s tests -p test_ncaam_postseason.py -v

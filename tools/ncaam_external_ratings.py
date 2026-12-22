@@ -26,6 +26,37 @@ T_RANK_ALIASES = {
     "louisianastate": "lsu", "southerncalifornia": "usc",
     "californiabaptist": "calbaptist", "missourikansascity": "umkc",
 }
+# Explicit ESPN "State" vs Torvik "St." identities verified against the
+# dated 2026-12-21 ratings and current D-I schedule. Never globally expand
+# "St": it also appears in Saint school names. Keys remain distinct, and
+# read_rating_rows continues to reject conflicting duplicate daily ratings.
+_TORVIK_STATE_PREFIXES = (
+    "washington", "utah", "alabama", "easttennessee", "weber", "arkansas",
+    "kansas", "northdakota", "georgia", "boise", "southdakota", "sandiego",
+    "idaho", "morgan", "indiana", "murray", "coppin", "norfolk", "jacksonville",
+    "alcorn", "delaware", "fresno", "missouri", "mississippivalley", "cleveland",
+    "sacramento", "illinois", "penn", "northwestern", "oklahoma", "iowa",
+    "jackson", "michigan", "wright", "morehead", "oregon", "ball",
+    "southeastmissouri", "montana", "southcarolina", "florida", "ohio",
+    "mississippi", "newmexico", "sanjose", "arizona", "wichita", "portland",
+    "tarleton", "kennesaw", "colorado", "tennessee", "youngstown", "chicago",
+)
+T_RANK_ALIASES.update({prefix + "state": prefix + "st" for prefix in _TORVIK_STATE_PREFIXES})
+# Other distinct names verified in the same ESPN and dated Torvik sources.
+# Texas A&M Corpus Christi is truncated literally in the Torvik CSV.
+T_RANK_ALIASES.update({
+    "americanuniversity": "american", "appstate": "appalachianst",
+    "calstatebakersfield": "calstbakersfield", "calstatefullerton": "calstfullerton",
+    "calstatenorthridge": "calstnorthridge", "floridainternational": "fiu",
+    "grambling": "gramblingst", "iuindianapolis": "iuindy", "kansascity": "umkc",
+    "longislanduniversity": "liu", "loyolamaryland": "loyolamd",
+    "nicholls": "nichollsst", "omaha": "nebraskaomaha", "queensuniversity": "queens",
+    "selouisiana": "southeasternlouisiana", "samhouston": "samhoustonst",
+    "seattleu": "seattle", "southcarolinaupstate": "uscupstate",
+    "texasamcorpuschristi": "texasamcorpuschris", "ualbany": "albany",
+    "uic": "illinoischicago", "ulmonroe": "louisianamonroe", "utmartin": "tennesseemartin",
+    "lsuneworleans": "neworleans",
+})
 FIELDS = ("adjoe", "adjde", "adjt", "barthag")
 START_SEASON = 2022
 HOLDOUTS = (2025, 2026)
