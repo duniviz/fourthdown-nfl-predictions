@@ -16,3 +16,13 @@ assert.strictEqual(create(recent,live,players,counts,now)('g','p','passing_yards
 
 const formRecent={...rotation,candidates:[{...rotation.candidates[0],selected:{model:'xgboost_form_recent',samples:20,week:10,season:2026},predictions:{xgboost_form_recent:240}}]};
 assert.strictEqual(create(formRecent,live,players,counts,now)('g','p','passing_yards').candidate,240);
+
+const expandedModel='research_efficiency_ridge_v1';
+const expandedMargin={game_id:'g',player_id:'GAME',market:'game_margin_home',
+ kickoff_utc:'2026-11-19T18:00:00Z',selected:{model:expandedModel,reason:'approved_expanded_margin',samples:800},
+ predictions:{[expandedModel]:-7.2,current:3},
+ expanded_margin_source:{game_id:'g',kickoff_utc:'2026-11-19T18:00:00Z',training_rows:800,projected_margin_home:-7.2}};
+const oneML={...rotation,candidates:[...rotation.candidates,expandedMargin]};
+assert.strictEqual(create(oneML,live,players,counts,now)('g','GAME','game_margin_home').candidate,-7.2);
+assert.strictEqual(create(oneML,live,players,counts,now)('g','p','passing_yards').candidate,245);
+assert.strictEqual(create({...oneML,candidates:[{...expandedMargin,expanded_margin_source:{...expandedMargin.expanded_margin_source,projected_margin_home:100}}]},live,players,counts,now)('g','GAME','game_margin_home'),null);

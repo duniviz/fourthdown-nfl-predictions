@@ -16,7 +16,14 @@
    const row=byKey.get([game,player,market].join('|'));
    if(!row||Date.parse(row.kickoff_utc)<=now)return null;
    const d=row.selected;
-   if(!d||!algorithms.has(d.model)||!Number.isInteger(d.samples)||d.samples<(player==='GAME'?4:10))return null;
+   const expanded=d?.model==='research_efficiency_ridge_v1';
+   if(expanded){
+    const proof=row.expanded_margin_source;
+    if(player!=='GAME'||market!=='game_margin_home'||d.reason!=='approved_expanded_margin'||!proof||
+       !Number.isInteger(d.samples)||d.samples<150||proof.training_rows!==d.samples||
+       proof.game_id!==game||Date.parse(proof.kickoff_utc)!==Date.parse(row.kickoff_utc)||
+       proof.projected_margin_home!==row.predictions?.[d.model])return null;
+   }else if(!d||!algorithms.has(d.model)||!Number.isInteger(d.samples)||d.samples<(player==='GAME'?4:10))return null;
    if(player!=='GAME'){
     const count=String(market).startsWith('player_');
     if(count ? rotation.count_generated_at_utc!==counts?.generated_at_utc : rotation.player_generated_at_utc!==players?.generated_at_utc)return null;

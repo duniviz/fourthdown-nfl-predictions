@@ -6,6 +6,7 @@ from collections import defaultdict
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from tools.count_prop_lineage import COUNT_MARKETS
+from research.select_expanded_margin import EFFICIENCY, valid_selection
 
 DATA = Path('data')
 MARKETS = {'player_pass_yds': 'passing_yards', 'player_rush_yds': 'rushing_yards',
@@ -58,6 +59,8 @@ def batch_value(batch, incumbent, forecast_at, saved_at, kickoff):
     model = selected.get('model')
     if not model: return (current, 'Existing ML estimate') if current is not None else None
     if model == 'current': return (current, 'Existing ML estimate') if current is not None else None
+    if model == EFFICIENCY:
+        return (number(predictions[model]), 'Expanded efficiency ridge') if valid_selection(batch) else None
     valid_models={n+s for n in ('ridge','random_forest','gradient_boosting','xgboost') for s in ('','_recent','_form','_form_recent')}
     minimum=4 if str(batch.get('player_id'))=='GAME' else 10
     if model not in valid_models or not isinstance(selected.get('samples'),int) or selected['samples']<minimum: return None

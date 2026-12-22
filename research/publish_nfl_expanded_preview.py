@@ -5,7 +5,7 @@ from research.nfl_game_context_shadow import EFFICIENCY,MIN_TRAIN,PROSPECTIVE_LE
 
 MAX_AGE=dt.timedelta(hours=72)
 
-def validated(preview, live, now):
+def validated(preview, live, now, *, selection_lead=PROSPECTIVE_LEAD):
     """Only exact current-slate, pregame, rich receipts remain eligible."""
     if (preview.get("schema_version")!=1 or preview.get("status")!="verified_future_slate"
             or preview.get("model")!=EFFICIENCY or preview.get("minimum_lead_minutes")!=30
@@ -26,7 +26,8 @@ def validated(preview, live, now):
         current=matches[0]
         kickoff=stamp(g.get("kickoff_utc"));recorded=stamp(g.get("forecast_at_utc"))
         if (not kickoff or not recorded or kickoff!=stamp(current.get("kickoff_utc"))
-                or not source<=recorded<=generated<=now<=kickoff-PROSPECTIVE_LEAD
+                or not source<=recorded<=generated<=min(now,kickoff-PROSPECTIVE_LEAD)
+                or now>kickoff-selection_lead
                 or (g.get("home"),g.get("away"))!=(current.get("home"),current.get("away"))
                 or not all(g.get(f) for f in ("game_id","home","away"))
                 or num(g.get("projected_margin_home")) is None

@@ -3,16 +3,23 @@ on:
   workflow_dispatch:
     inputs:
       publish_preview:
-        description: Publish verified upcoming expanded margin comparison to the separate live-sidecar file
+        description: Publish verified expanded margin as the existing NFL ML margin
         type: boolean
         default: false
   schedule:
     - cron: '35 23 * 1,9-12 3'
     - cron: '35 14 * 1,9-12 4,6'
+  push:
+    branches: [main]
+    paths:
+      - 'research/select_expanded_margin.py'
+      - '.github/workflows/nfl-expanded-margin-preview.yml'
   pull_request:
     paths:
       - 'research/nfl_game_context_shadow.py'
       - 'research/publish_nfl_expanded_preview.py'
+      - 'research/select_expanded_margin.py'
+      - 'tests/test_select_expanded_margin.py'
       - 'tests/test_nfl_game_context_shadow.py'
       - 'research/grade_expanded_nfl_margin.py'
       - 'tests/test_grade_expanded_nfl_margin.py'
@@ -42,6 +49,8 @@ jobs:
         run: |
           PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests -p test_grade_expanded_nfl_margin.py -v
           node tests/test_nfl_expanded_margin.js
+          python -m unittest discover -s tests -p test_select_expanded_margin.py -v
+          node tests/test_ml_card_rotation.js
       - name: Freeze independent prospective margins only
         if: github.event_name != 'pull_request'
         run: |
@@ -58,7 +67,7 @@ jobs:
           retention-days: 60
   publish-preview:
     needs: research
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.publish_preview))
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish_preview))
     runs-on: ubuntu-latest
     timeout-minutes: 8
     permissions:
@@ -74,13 +83,13 @@ jobs:
         with:
           name: nfl-expanded-margin-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/expanded-margin/
-      - name: Validate against the newest main slate and publish only the separate preview
+      - name: Validate against newest main and select existing ML margin
         shell: bash
         run: |
           set -euo pipefail
           PREVIEW="$RUNNER_TEMP/expanded-margin/preview.json"
           if [[ ! -s "$PREVIEW" ]]; then
-            echo 'No eligible rich preview artifact; retain previous sidecar (viewer hides stale rows).'
+            echo 'No eligible rich preview artifact; retain existing ML forecasts.'
             exit 0
           fi
           git config user.name 'github-actions[bot]'
@@ -95,12 +104,13 @@ jobs:
               echo 'Preview unchanged or no longer eligible.'
               exit 0
             fi
-            git add -f data/nfl-expanded-ml-margin.json
-            if [[ "$(git diff --cached --name-only)" != 'data/nfl-expanded-ml-margin.json' ]]; then
+            PYTHONDONTWRITEBYTECODE=1 python -m research.select_expanded_margin
+            git add -f data/nfl-expanded-ml-margin.json data/ml-card-rotation.json data/ml-card-batches.json data/ml-card-batch-history.json
+            if git diff --cached --name-only | grep -vEx 'data/(nfl-expanded-ml-margin|ml-card-rotation|ml-card-batches|ml-card-batch-history)\.json'; then
               echo 'Unexpected changed file; refusing publish.'
               exit 1
             fi
-            git commit -m 'Research: refresh separate expanded NFL margin preview [skip ci]'
+            git commit -m 'Refresh approved expanded NFL ML margin [skip ci]'
             if git push origin HEAD:main; then exit 0; fi
             sleep 5
           done

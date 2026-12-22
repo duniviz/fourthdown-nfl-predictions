@@ -8,6 +8,7 @@ from collections import defaultdict
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from tools.count_prop_lineage import count_row_hash
+from research.select_expanded_margin import apply as select_expanded, valid_selection, EFFICIENCY
 import numpy as np
 from scripts.freeze_game_ml_predictions import train as train_games
 from scripts.freeze_player_ml_predictions import fit as train_yards
@@ -85,7 +86,8 @@ def select(history, actual, target, versions=None):
             if r.get('model_version')!=expected or not week or week>=target or not kick or not captured or captured>kick-timedelta(minutes=15) or val is None:continue
             names=YARD_NAMES if market in YARDS and expected=='same-refresh-v2' else NAMES
             required=(*names,'current') if market in REQUIRED_CURRENT else names
-            if set(p)!=set(required) or any(number(p[n]) is None for n in required):continue
+            if set(p)!=set(required) and not (set(p)==set(required)|{EFFICIENCY} and valid_selection(r)):continue
+            if any(number(p[n]) is None for n in required):continue
             grouped[(week,market)].append((val,p))
         except (KeyError,TypeError):continue
     decisions={}
@@ -312,6 +314,9 @@ def run(now=None):
     for row in candidates:
         row['generated_at_utc']=finished.isoformat()
         row['selected']=decisions.get(row['market'])
+    candidates=select_expanded(candidates,live,read('nfl-expanded-ml-margin.json',{}),
+        read('game-official-pregame-locks.json',{}).get('records'),finished)
+    for row in candidates:
         key=(row['game_id'],row['player_id'],row['market'])
         if finished<=stamp(row['kickoff_utc'])-timedelta(minutes=15):
             stored[key]=row
