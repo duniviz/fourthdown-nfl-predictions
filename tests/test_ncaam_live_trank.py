@@ -101,6 +101,23 @@ class LiveTRank(unittest.TestCase):
         r={(d,t):(110,91,68,.9) for d in bad for t in ("iowa","indiana")}
         self.assertEqual(p.REGULAR_BASELINE,p.regular_forecast(GAME,(4,140),((8,144),.25),r,bad,NOW)[1]["source"])
 
+    def test_florida_state_uses_dated_torvik_without_forcing_large_market_spread(self):
+        from tools.ncaam_external_ratings import read_rating_rows
+        games=p.Game("fsu",2027,datetime(2026,12,22,23,tzinfo=UTC),
+                     "Florida State","Bethune-Cookman",False,None)
+        now=datetime(2026,12,22,17,tzinfo=UTC)
+        rows=[dict(zip(("date","team","adjoe","adjde","adjt","barthag"),x))
+              for x in [("20261221","Florida St.",116.9048,102.9821,72.7632,.8),
+                        ("20261221","Bethune Cookman",106.2353,107.6708,69.0917,.4)]]
+        ratings=read_rating_rows(rows)
+        val,meta=p.regular_forecast(games,(11.4,148.7),((15,151),.25),ratings,["20261221"],now,mismatch_margin=True)
+        self.assertEqual(p.REGULAR_TRANK,meta["source"])
+        self.assertEqual(.35,meta["trank_weight"])
+        self.assertGreater(val[0],11.4)
+        self.assertLess(val[0],21.5)
+        self.assertEqual(p.REGULAR_BASELINE,p.regular_forecast(games,(11.4,148.7),((15,151),.25),
+            ratings,["20261221"],games.date,mismatch_margin=True)[1]["source"])
+
     def test_started_game_never_receives_this_blend(self):
         self.assertEqual(p.REGULAR_BASELINE,p.regular_forecast(GAME,(4,140),((8,144),.25),{},[],GAME.date)[1]["source"])
 
