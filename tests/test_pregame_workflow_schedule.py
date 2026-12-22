@@ -29,7 +29,7 @@ class CaptureTimingTests(unittest.TestCase):
     def test_writer_runs_only_when_a_window_is_due(self):
         source = CAPTURE.read_text(encoding="utf-8")
         self.assertIn("python -m scripts.pregame_window_wait --role capture", source)
-        self.assertIn("timeout-minutes: 45", source)
+        self.assertIn("timeout-minutes: 60", source)
         self.assertIn("group: pregame-pipeline", source)
         preflight = source.split("capture:", 1)[0]
         self.assertIn("pregame-capture-arm", preflight)

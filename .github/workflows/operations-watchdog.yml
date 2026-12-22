@@ -10,6 +10,12 @@ on:
       - 'tests/test_operations_watchdog.py'
       - 'scripts/pregame_data_health.py'
       - 'tests/test_pregame_data_health.py'
+      - 'scripts/publication_checkpoints.py'
+      - '.github/workflows/automation-failure-alerts.yml'
+      - 'scripts/automation_failure_alerts.js'
+      - 'tests/test_automation_failure_alerts.js'
+      - 'tests/test_publication_checkpoints.py'
+      - 'scripts/verify_weekly_learning_evidence.py'
 permissions:
   contents: read
 jobs:
@@ -24,6 +30,10 @@ jobs:
         run: python -m unittest discover -s tests -p test_operations_watchdog.py -v
       - name: Test pregame data health
         run: python -m unittest discover -s tests -p test_pregame_data_health.py -v
+      - name: Test failure alert deduplication
+        run: node tests/test_automation_failure_alerts.js
+      - name: Test secondary publication checkpoints
+        run: python -m unittest discover -s tests -p test_publication_checkpoints.py -v
       - name: Check active slate and frozen pregame records
         id: check
         if: github.event_name != 'pull_request'
@@ -31,3 +41,6 @@ jobs:
       - name: Report pregame data health for NFL, NCAAF and NCAAM
         if: always() && github.event_name != 'pull_request'
         run: python -m scripts.pregame_data_health
+      - name: Report secondary publication checkpoints
+        if: always() && github.event_name != 'pull_request'
+        run: python -m scripts.publication_checkpoints

@@ -24,6 +24,8 @@ class PregameFreshnessTests(unittest.TestCase):
             "commence_time": self.kickoff.isoformat(),
             "total": 44.5,
             "total_observed_at_utc": observed.isoformat(),
+            "total_last_verified_at_utc": observed.isoformat(),
+            "provider_timestamp_status": "valid",
         }
 
     def test_draftkings_total_must_be_captured_within_hour_before_kickoff(self):

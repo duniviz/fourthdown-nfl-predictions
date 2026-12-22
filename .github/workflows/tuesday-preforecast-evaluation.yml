@@ -1,53 +1,91 @@
 name: Tuesday pre-forecast evaluation
 on:
   workflow_dispatch:
+  # Scoped repair catch-up only; normal main changes must not start the cycle.
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/tuesday-preforecast-evaluation.yml'
+      - 'scripts/weekly_cycle_guard.py'
+  pull_request:
+    paths:
+      - '.github/workflows/tuesday-preforecast-evaluation.yml'
+      - 'scripts/weekly_cycle_guard.py'
+      - 'tests/test_weekly_cycle_guard.py'
   schedule:
-    # Tuesday at 6 AM Central, across daylight saving time.
-    - cron: '0 6 * * 2'
-      timezone: America/Chicago
+    # Multiple UTC deliveries cover Tuesday and a bounded Wed/Thu backup.
+    # The Python guard uses Central time, actual completed week and next kickoff.
+    - cron: '13 12,16,20 * * 2'
+    - cron: '13 0,12,16 * * 3'
+    - cron: '13 12 * * 4'
 permissions:
   contents: write
 concurrency:
   group: tuesday-preforecast-evaluation
   cancel-in-progress: false
 jobs:
+  test:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s tests -p 'test_weekly_cycle_guard.py' -v
   evaluate:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    concurrency:
+      group: pregame-pipeline
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Check Tuesday Central Time schedule
-        id: schedule_guard
-        shell: bash
-        run: |
-          if [[ "${{ github.event_name }}" == "schedule" && "$(TZ=America/Chicago date +%u:%H)" != "2:06" ]]; then
-            echo "run=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          echo "run=true" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
-        if: steps.schedule_guard.outputs.run == 'true'
         with:
           python-version: '3.11'
+      - name: Check bounded Central Time evaluation window
+        id: window
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if python -m scripts.weekly_cycle_guard window --event "$EVENT_NAME"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: Install forecast dependencies
-        if: steps.schedule_guard.outputs.run == 'true'
+        if: steps.window.outputs.run == 'true'
         run: python -m pip install -r requirements-backtest.txt
+      - name: Plan the actual completed-week evaluation
+        if: steps.window.outputs.run == 'true'
+        id: plan
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: python -m scripts.weekly_cycle_guard plan --role evaluation --event "$EVENT_NAME" --output-file "$GITHUB_OUTPUT"
       - name: Grade the completed slate
-        if: steps.schedule_guard.outputs.run == 'true'
+        if: steps.plan.outputs.run == 'true'
         run: python -m live.player_results
       - name: Learn from validated pregame player forecasts
-        if: steps.schedule_guard.outputs.run == 'true'
+        if: steps.plan.outputs.run == 'true'
         run: python -m live.player_weight_learning
+      - name: Verify and record actual evaluation
+        if: steps.plan.outputs.run == 'true'
+        env:
+          TARGET: ${{ steps.plan.outputs.target }}
+          STARTED: ${{ steps.plan.outputs.started }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: python -m scripts.weekly_cycle_guard record-evaluation --target "$TARGET" --started "$STARTED" --event "$EVENT_NAME" --run-id "$GITHUB_RUN_ID"
       - name: Publish pre-forecast evaluation evidence
-        if: steps.schedule_guard.outputs.run == 'true'
+        if: steps.plan.outputs.run == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f data/player-results.json data/player-calibration.json data/player-weight-learning.json
+          git add -f data/player-results.json data/player-calibration.json data/player-weight-learning.json data/tuesday-evaluation-receipt.json
           if ! git diff --cached --quiet; then
             git commit -m "data: evaluate completed slate before weekly forecasts"
             bash scripts/publish_with_retry.sh origin main
           fi
-

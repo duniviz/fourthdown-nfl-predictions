@@ -59,8 +59,9 @@ class PregameWindowWaitTests(unittest.TestCase):
         self.assertEqual(capture_plan(games, at(29, 11, 20)).action, "run")
         self.assertEqual(capture_plan(games, at(29, 11, 18)).action, "run")
         # 3:05 is past T-30. Follow-up must not start another capture of that group.
-        nxt = capture_plan(games, at(29, 14, 40), later_only=True)
-        self.assertNotEqual(nxt.action, "run")
+        nxt = capture_plan(games, at(29, 14, 40))
+        self.assertEqual(nxt.action, "run")
+        self.assertEqual(nxt.kickoff, at(29,15,25))
         self.assertTrue(follow_up_arms(nxt))
 
     def test_a_tick_hours_away_chains_and_a_far_tick_does_not(self):
@@ -83,7 +84,7 @@ class PregameWindowWaitTests(unittest.TestCase):
         decision = capture_plan(games, now)
         self.assertEqual(decision.action, "skip")
         self.assertFalse(follow_up_arms(decision))
-        self.assertEqual(capture_plan(games, now, later_only=True).action, "skip")
+        self.assertEqual(capture_plan(games, now).action, "skip")
         # The dispatched run used to see "within 45 minutes" and capture again.
         self.assertNotEqual(capture_plan(games, kickoff - timedelta(minutes=20)).action, "run")
         self.assertEqual(capture_plan(games, kickoff - timedelta(minutes=30)).action, "skip")
@@ -95,7 +96,7 @@ class PregameWindowWaitTests(unittest.TestCase):
             {"kickoff_utc": at(30, 19, 15).isoformat()},
         ]
         now = at(29, 12, 0) - timedelta(minutes=25)
-        decision = capture_plan(games, now, later_only=True)
+        decision = capture_plan(games, now)
         self.assertIn(decision.action, ("sleep", "chain"))
         self.assertNotEqual(capture_plan(games, now).action, "run")
         self.assertTrue(follow_up_arms(decision))

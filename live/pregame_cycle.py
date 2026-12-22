@@ -1,5 +1,6 @@
 """Single writer for kickoff checkpoints, the DK refresh budget, and official locks."""
 import json
+import math
 import os
 import subprocess
 import sys
@@ -12,7 +13,8 @@ from live import game_official_pregame_locks as locks, game_pregame_observations
 from live import line_history
 from live.dk_archive import archive
 from live.dk_identity import QuoteIndex, market
-from live.pregame_capture_guard import LOCK_LEAD, cycle_due, due_refresh, evening_key, lock_wait_seconds, slates
+from live.pregame_capture_guard import (LOCK_LEAD, cycle_due, due_refresh, evening_key, lock_wait_seconds, slates,
+    pending_lock_games, next_open_capture, target_capture_games)
 from scripts.capture_pregame_snapshots import collect, STATS
 from tools.projection_change_tracker import main as build_projection_changes
 
@@ -78,30 +80,33 @@ def backup_needed(games, keys, stamp):
                for src in ("player-research","count-projections") for p in read(src,{}).get("players",[]))
 
 def fresh_dk_totals(games, keys, stamp):
-    """Require a real DraftKings total quote captured within an hour of kickoff."""
+    """Every target game must have a matching current DraftKings total."""
     targets={key for key in keys if not key.startswith("evening:")}
     if not targets:
         return True
     odds=read("dk-game-odds",{}).get("games",[])
     for kickoff_key in targets:
         kickoff=observations.dt(kickoff_key)
-        if not kickoff:
+        if not kickoff or not stamp<kickoff:
             return False
-        game=next((g for g in games if observations.dt(g.get("kickoff_utc"))==kickoff),None)
-        if not game:
+        group=[g for g in games if observations.dt(g.get("kickoff_utc"))==kickoff]
+        if not group:
             return False
-        match=next((row for row in odds if row.get("bookmaker")=="draftkings"
-                    and row.get("away")==game.get("away") and row.get("home")==game.get("home")
-                    and observations.dt(row.get("commence_time"))==kickoff
-                    and row.get("total") is not None),None)
-        if not match:
-            return False
-        observed=observations.dt(match.get("total_observed_at_utc") or match.get("observed_at_utc")
-                                 or match.get("total_last_verified_at_utc") or match.get("updated_at_utc"))
-        if not observed or not kickoff-timedelta(hours=1)<=observed<=stamp:
-            return False
+        for game in group:
+            matches=[row for row in odds if row.get("bookmaker")=="draftkings"
+                     and row.get("away")==game.get("away") and row.get("home")==game.get("home")
+                     and observations.dt(row.get("commence_time"))==kickoff
+                     and isinstance(row.get("total"),(int,float)) and not isinstance(row["total"],bool)
+                     and math.isfinite(row["total"]) and row["total"]>0]
+            if len(matches)!=1:
+                return False
+            match=matches[0]
+            observed=observations.dt(match.get("total_observed_at_utc"))
+            verified=observations.dt(match.get("total_last_verified_at_utc"))
+            if (not observed or not verified or not verified<=observed<=stamp or not kickoff-timedelta(hours=1)<=observed
+                    or match.get("provider_timestamp_status") not in (None,"valid")):
+                return False
     return True
-
 
 def refresh(keys,games,stamp):
     state=read("dk-slate-refreshes",{"slates":[]})
@@ -206,6 +211,10 @@ def refresh(keys,games,stamp):
             state["slates"]=sorted(set(state.get("slates",[]))|{key})
     save("dk-slate-refreshes",state)
 
+class IncompletePregameLock(RuntimeError):
+    """The checkpoint published, but one or more required locks are incomplete."""
+
+
 def validate_due_locks(games, stamp):
     saved=read("game-official-pregame-locks",{}).get("records",[])
     by_game={(str(row.get("game_id")),observations.dt(row.get("kickoff_utc"))):row
@@ -227,11 +236,11 @@ def validate_due_locks(games, stamp):
             missing.append(f"{game.get('away')} @ {game.get('home')} ({game.get('game_id')})"
                            f" [forecast fresh={fresh_forecast}, DK total fresh={fresh_total}]")
     if missing:
-        raise RuntimeError("Pregame save incomplete: no fresh final lock by T-30 for "+", ".join(missing))
+        raise IncompletePregameLock("Pregame save incomplete: no fresh final lock by T-30 for "+", ".join(missing))
     if any(row.get("lock_status")=="forecast_only" for row in saved):
         print("::warning::One or more forecasts were saved without current DraftKings lines; missing odds remain blank.")
 
-def checkpoint(games):
+def checkpoint(games, game_ids=None):
     stamp=now()
     if any(k>stamp for k in slates(games)):
         collect(DATA,stamp)
@@ -240,7 +249,7 @@ def checkpoint(games):
         if rows!=stored["rows"]:save("dk-pregame-lines",{**stored,"rows":rows})
         card_batches=observations.committed_game_cards()
         observations.main(card_batches)
-        locks.main(card_batches)
+        locks.main(card_batches, game_ids=game_ids)
     build_projection_changes(DATA,stamp)
     publish("Save pregame scoring, player projections and verified DK observations")
     validate_due_locks(games,now())
@@ -249,31 +258,73 @@ def next_wake(games,done,stamp):
     times={k-LOCK_LEAD for k in slates(games) if stamp<k-LOCK_LEAD<=stamp+timedelta(hours=4)}
     return min((t for t in times if stamp<t<=stamp+timedelta(hours=4)),default=None)
 
-def main():
-    subprocess.run(["git","pull","--ff-only","origin","main"],check=True)
-    games=read("live-v2")["games"]
-    if not games:raise ValueError("Published schedule has no games")
+def final_receipts():
+    return read("game-official-pregame-locks",{}).get("records",[])
+
+
+def capture_once(games, target=None):
     stamp=now()
+    if target and not target_capture_games(games,final_receipts(),target,stamp):
+        print("Armed kickoff no longer has a pending safe capture; nothing to repeat")
+        return False
+    active = pending_lock_games(games, final_receipts(), stamp) if target else games
     refresh_state=read("dk-slate-refreshes",{"slates":[]})
     done=set(refresh_state.get("slates",[]))
     # Older marker files recorded a slate before the requests completed.
     # Reopen only those legacy markers while they are still in the safe
     # refresh window; historical markers remain untouched.
-    for kickoff in due_refresh(games,set(),stamp):
+    for kickoff in due_refresh(active,set(),stamp):
         key=kickoff.isoformat()
         if key in done and not slate_done(refresh_state,key):
             done.discard(key)
-    if not cycle_due(games, done, stamp):
+    if not cycle_due(active, done, stamp):
         print("No pregame refresh or official-lock window is due")
-        return
-    keys=slots(games,done,stamp)
+        return False
+    keys=slots(active,done,stamp)
     if keys:
-        # Fetch the window's lines before writing the lock, so a T-15 snapshot
-        # cannot freeze the quote this run is about to replace.
+        # Retain the existing market-request budget and per-group markers.
         refresh(keys,games,stamp)
-    wait=lock_wait_seconds(games, now())
+    # Ignore an earlier kickoff that already has a final receipt. An explicit
+    # scheduled target waits for its own cutoff, not a prior group's cutoff.
+    pending = pending_lock_games(games, final_receipts(), now())
+    waiting = [g for g in pending if observations.dt(g.get("kickoff_utc"))==target] if target else pending
+    wait=lock_wait_seconds(waiting, now())
     if wait:
-        print(f"Waiting {int(wait)}s until the T-15 lock for the active kickoff")
+        print(f"Waiting {int(wait)}s until T-30 for the selected kickoff")
         time.sleep(wait)
-    checkpoint(games)
+    selected=target_capture_games(games,final_receipts(),target,now()) if target else None
+    if target and not selected:
+        print("Selected kickoff now finalized or too close to start; no late automated checkpoint")
+        return False
+    checkpoint(games, game_ids={str(g.get("game_id")) for g in selected} if target else None)
+    return True
+
+
+def main():
+    subprocess.run(["git","pull","--ff-only","origin","main"],check=True)
+    games=read("live-v2")["games"]
+    if not games:raise ValueError("Published schedule has no games")
+    raw_target=os.environ.get("CAPTURE_TARGET_UTC","")
+    target=observations.dt(raw_target)
+    if raw_target and not target:
+        raise ValueError("Invalid selected kickoff")
+    incomplete = None
+    try:
+        capture_once(games,target)
+    except IncompletePregameLock as exc:
+        # A published partial checkpoint must not block the next eligible group.
+        # Preserve the failure status after attempting the bounded continuation.
+        incomplete = exc
+    # A close second group can already be inside T-45..T-30 when the first
+    # checkpoint completes. Use this writer once more rather than rely on the
+    # dispatch queue during the remaining minutes. Never wait for a distant
+    # kickoff or loop; the existing follow-up arm handles those.
+    if target:
+        next_target=next_open_capture(games,final_receipts(),now())
+        if next_target and next_target>target:
+            print(f"Continuing directly to overlapping kickoff {next_target.isoformat()}")
+            capture_once(games,next_target)
+    if incomplete:
+        raise incomplete
+
 if __name__=="__main__":main()

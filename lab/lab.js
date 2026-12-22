@@ -5,24 +5,40 @@
     ncaaf:{path:"college-football"},
     ncaam:{path:"college-basketball"},
   };
-  const models={current:"Existing ML",ridge:"Ridge",random_forest:"Random forest",gradient_boosting:"Gradient boosting",xgboost:"XGBoost"};
+  const models={current:"Existing ML",ridge:"Ridge",random_forest:"Random forest",gradient_boosting:"Gradient boosting",xgboost:"XGBoost",research_efficiency_ridge_v1:"Research efficiency ridge"};
   const labels={game_margin_home:"Game margin",game_total:"Game total",passing_yards:"Passing yards",receiving_yards:"Receiving yards",rushing_yards:"Rushing yards",player_receptions:"Receptions",player_rushing_attempts:"Carries",player_passing_attempts:"Pass attempts",player_completions:"Completions",winner:"Winner",spread:"Spread",total:"Over / under",margin:"Margin"};
   const compact=new Intl.NumberFormat("en-US",{maximumFractionDigits:3}),date=new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"});
   const number=Number.isFinite, fmt=x=>number(x)?compact.format(x):"—";
   const stamp=x=>Number.isFinite(Date.parse(x))?date.format(new Date(x)):"date unavailable";
   const pretty=key=>labels[key]??String(key).replaceAll("_"," ").replace(/^./,s=>s.toUpperCase());
   function selectedNFL(feed, rotation, game) {
-    if(!rotation?.research_only||!Array.isArray(rotation.candidates))return null;
+    if(rotation?.research_only!==true||!Array.isArray(rotation.candidates))return null;
     const found=[];
     for(const market of ["game_margin_home","game_total"]){
-      const matches=rotation.candidates.filter(r=>r?.game_id===game.game_id&&r.player_id==="GAME"&&r.market===market&&
-        Date.parse(r.source_forecast_at_utc)===Date.parse(feed.generated_at_utc)&&
-        Date.parse(r.kickoff_utc)===Date.parse(game.kickoff_utc)&&
-        Date.parse(r.source_forecast_at_utc)<=Date.parse(r.generated_at_utc)&&
-        Date.parse(r.generated_at_utc)<Date.parse(game.kickoff_utc)&&
-        Object.hasOwn(models,r.selected?.model)&&number(r.predictions?.[r.selected.model]));
+      // Reject any duplicate key, even when one duplicate has invalid source metadata.
+      const matches=rotation.candidates.filter(r=>r?.game_id===game.game_id&&r.player_id==="GAME"&&r.market===market);
       if(matches.length!==1)return null;
-      found.push(matches[0]);
+      const row=matches[0],selected=row.selected;
+      if(Date.parse(row.source_forecast_at_utc)!==Date.parse(feed.generated_at_utc)||
+        Date.parse(row.kickoff_utc)!==Date.parse(game.kickoff_utc)||
+        !(Date.parse(row.source_forecast_at_utc)<=Date.parse(row.generated_at_utc))||
+        !(Date.parse(row.generated_at_utc)<Date.parse(game.kickoff_utc))||
+        !Object.hasOwn(models,selected?.model)||!number(row.predictions?.[selected.model]))return null;
+      if(selected.model==="research_efficiency_ridge_v1"){
+        // Match the public rotation's approved expanded-margin proof checks. The
+        // Lab additionally verifies teams and pregame proof timing; only the
+        // source's same-refresh rotation row supplies the displayed forecast.
+        const proof=row.expanded_margin_source;
+        if(market!=="game_margin_home"||selected.reason!=="approved_expanded_margin"||!proof||
+          !Number.isInteger(selected.samples)||selected.samples<150||proof.training_rows!==selected.samples||
+          proof.game_id!==game.game_id||proof.home!==game.home||proof.away!==game.away||
+          Date.parse(proof.kickoff_utc)!==Date.parse(row.kickoff_utc)||
+          proof.projected_margin_home!==row.predictions[selected.model]||
+          !(Date.parse(proof.source_forecast_at_utc)<=Date.parse(proof.forecast_at_utc))||
+          !(Date.parse(proof.forecast_at_utc)<=Date.parse(proof.generated_at_utc))||
+          !(Date.parse(proof.generated_at_utc)<=Date.parse(row.generated_at_utc)))return null;
+      }
+      found.push(row);
     }
     const [[margin,total],algorithms]=[
       found.map(r=>r.predictions[r.selected.model]),

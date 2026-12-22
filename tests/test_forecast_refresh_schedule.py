@@ -11,9 +11,14 @@ WORKFLOW = ROOT / ".github/workflows/publish-v2.yml"
 
 
 class ForecastRefreshScheduleTests(unittest.TestCase):
-    def test_tuesday_evaluation_declares_central_time(self):
+    def test_tuesday_evaluation_uses_bounded_central_catchup(self):
         source = (ROOT / '.github/workflows/tuesday-preforecast-evaluation.yml').read_text()
-        self.assertIn("cron: '0 6 * * 2'\n      timezone: America/Chicago", source)
+        self.assertIn("cron: '13 12,16,20 * * 2'", source)
+        self.assertIn("cron: '13 0,12,16 * * 3'", source)
+        self.assertIn("cron: '13 12 * * 4'", source)
+        self.assertIn("scripts.weekly_cycle_guard window", source)
+        self.assertIn("scripts.weekly_cycle_guard record-evaluation", source)
+        self.assertNotIn('date +%u:%H', source)
 
     def test_nightly_grading_uses_utc_ticks_and_central_due_guard(self):
         source = (ROOT / '.github/workflows/nightly-game-grading.yml').read_text()

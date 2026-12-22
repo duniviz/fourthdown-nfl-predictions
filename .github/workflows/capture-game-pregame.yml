@@ -28,6 +28,7 @@ jobs:
       cancel-in-progress: false
     outputs:
       due: ${{ steps.guard.outputs.due }}
+      target_utc: ${{ steps.guard.outputs.target_utc }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -57,7 +58,7 @@ jobs:
     needs: preflight
     if: needs.preflight.outputs.due == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     concurrency:
       group: pregame-pipeline
       cancel-in-progress: false
@@ -72,6 +73,7 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_projection_change_tracker.py' -v
       - name: Save and refresh pregame snapshots
         env:
+          CAPTURE_TARGET_UTC: ${{ needs.preflight.outputs.target_utc }}
           PARLAY_API_KEY: ${{ secrets.PARLAY_API_KEY }}
           SPORTSGAMEODDS_API_KEY: ${{ secrets.SPORTSGAMEODDS_API_KEY }}
         run: python -m live.pregame_cycle
