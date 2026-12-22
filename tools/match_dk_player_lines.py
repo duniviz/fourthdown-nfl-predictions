@@ -11,7 +11,7 @@ MARKETS={"passing_yards":{"player_pass_yds","player_passing_yards"},
          "receiving_yards":{"player_rec_yds","player_receiving_yards"}}
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from live.dk_identity import canonical_player, team
+from live.dk_identity import canonical_player, norm, team
 
 def timestamp(x):
     try:
