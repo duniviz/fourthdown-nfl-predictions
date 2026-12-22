@@ -94,9 +94,69 @@ window.FDDraftKings = (() => {
     };
     return {find, market, team, rows:[...rows.values()].filter(q => !q.ambiguous)};
   }
-  const ready = fetch('assets/dk-markets.json').then(r => {
+  // Legacy read-only panels use the same quote matcher and a verified current
+  // slate. Desk research rows may omit game_id: both teams and the feed's
+  // season/week must resolve one exact current matchup, never a name alone.
+  function createSlate(contract, odds, slate, feeds, now = Date.now()) {
+    const accepted = Array.isArray(odds?.rows) && odds.bookmaker === 'draftkings' ? odds.rows : [];
+    const empty = create(contract, [], now);
+    const fresh = value => Number.isFinite(time(value)) && time(value)<=now && now-time(value)<=36*3600000;
+    const slateValid = fresh(slate?.generated_at_utc) && Number.isInteger(slate?.season) && Number.isInteger(slate?.week);
+    const sameSlate = feed => slateValid && feed?.season===slate.season && feed?.week===slate.week && fresh(feed.generated_at_utc);
+    const games = slateValid ? (slate.games||[]).filter(g=>g.game_id && Number.isFinite(time(g.kickoff_utc)) && time(g.kickoff_utc)>now &&
+      empty.team(g.home) && empty.team(g.away) && empty.team(g.home)!==empty.team(g.away)) : [];
+    function context(row, feed) {
+      if (!sameSlate(feed) || !row?.player_id || !empty.team(row.team) || !empty.team(row.opponent)) return null;
+      const player = row.player || row.player_name;
+      const market = empty.market(row.market_key || row.stat_key || row.market);
+      const matches = games.filter(g=> (!row.game_id || String(row.game_id)===String(g.game_id)) &&
+        ((empty.team(row.team)===empty.team(g.home)&&empty.team(row.opponent)===empty.team(g.away)) ||
+         (empty.team(row.team)===empty.team(g.away)&&empty.team(row.opponent)===empty.team(g.home))) &&
+        (!row.kickoff_utc || time(row.kickoff_utc)===time(g.kickoff_utc)) &&
+        time(feed.generated_at_utc)<time(g.kickoff_utc));
+      if (!player || !market || matches.length!==1) return null;
+      return {row:{...row,player,market_key:market,game_id:matches[0].game_id},game:matches[0]};
+    }
+    const roster = [];
+    for (const feed of feeds||[]) {
+      for (const row of feed?.players || feed?.comparisons || []) {
+        const c=context(row,feed);
+        if(c) roster.push(c.row);
+      }
+    }
+    const rosterAvailable = sameSlate(feeds?.[0]) && Array.isArray(feeds[0].players) && feeds[0].players.length>0;
+    const index=create(contract,rosterAvailable&&fresh(odds?.generated_at_utc)?accepted:[],now,roster);
+    function find(row,feed) {
+      const c=context(row,feed);
+      if (!c) return null;
+      const quote=index.find(c.row,c.game.kickoff_utc);
+      return {...c,quote:quote && now-quote.last_update<=36*3600000 ? quote : null};
+    }
+    // The season-stat modal receives a name-only UI click. Only resolve an
+    // upcoming quote when its verified ESPN athlete ID joins to one GSIS ID,
+    // one game and one same-market current forecast. A history name alone is
+    // never sufficient to attach a future quote.
+    function findAthlete(athleteId, market, modelFeeds) {
+      if (!athleteId || !/^\d+$/.test(String(athleteId))) return null;
+      const owners=roster.filter(r=>String(r.espn_athlete_id||'')===String(athleteId));
+      const ids=new Set(owners.map(r=>[r.player_id,r.game_id,r.team,r.opponent].join('|')));
+      if(ids.size!==1) return null;
+      const owner=owners[0];
+      for(const feed of modelFeeds||[]) {
+        const rows=(feed?.players||feed?.comparisons||[]).filter(r=>String(r.player_id)===String(owner.player_id) &&
+          empty.market(r.market_key||r.stat_key||r.market)===market);
+        const matches=rows.map(r=>find(r,feed)).filter(c=>c && c.row.game_id===owner.game_id &&
+          empty.team(c.row.team)===empty.team(owner.team) && empty.team(c.row.opponent)===empty.team(owner.opponent));
+        if(matches.length>1)return null;
+        if(matches.length===1)return matches[0];
+      }
+      return null;
+    }
+    return {context,find,findAthlete};
+  }
+  const ready = fetch('assets/dk-markets.json',{cache:'no-store'}).then(r => {
     if (!r.ok) throw Error('DraftKings market definitions unavailable');
     return r.json();
   });
-  return {name, create, ready};
+  return {name, create, createSlate, ready};
 })();

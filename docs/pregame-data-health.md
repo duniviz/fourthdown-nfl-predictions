@@ -1,0 +1,9 @@
+# Pregame data health
+The read-only operations watchdog now checks all three sports every two hours on the existing schedule. Open the Actions run summary for counts of upcoming games within seven days, verified timestamped markets, partial markets, missing quotes, display-only lines and detected issues. No extra API calls, no writes to data files and no changes to refresh, lock, model or archive behavior.
+
+NFL checks independent ESPN scoreboard match, exact ordered team identity and scoreboard kickoff within 15 minutes (exact for verified DK quotes), current selected ML card evidence tied to the exact live forecast timestamp or valid published fallback, and separately timestamped DraftKings quote markets, plus primary player/count feeds and stale research desk. College checks embedded schedule/forecast identity, regular and ML projections, per-market timestamps, event ID reuse and provider coverage. ESPN display-only odds are not verified. The college schedule is not an independent schedule feed; provider unmatched counts do not identify specific games and include events outside the report horizon. No quote is not a failed pick or a fabricated line. A verified observation older than two hours in the six hours before kickoff is a stale warning. A missing individual market is a warning, not a forecast loss.
+
+Run locally from repository root: `python -m scripts.pregame_data_health`.
+Tests: `python -m unittest discover -s tests -p test_pregame_data_health.py -v`.
+
+Malformed/missing feeds, invalid game identity, missing regular or ML forecasts including the guarded fallback, and stale feed generation timestamps fail the check. Market absence, age, unmatched events, unchecked odds status, secondary prop desk issues and display-only coverage are reported without failing a healthy forecast pipeline. The existing watchdog's frozen-lock checks remain unchanged.

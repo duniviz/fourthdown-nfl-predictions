@@ -199,6 +199,8 @@
       if(Array.isArray(experiments)&&experiments.length){
         root.append(el("h3","What we learned"));
         const grid=el("div",undefined,"grid");
+        const archiveGrid=el("div",undefined,"grid");
+        let archived=0;
         for(const x of experiments){
           const t=el("div",undefined,"tile"),status=x.status??"research";
           const tag=el("span",status,"tag");tag.dataset.status=status;
@@ -207,9 +209,13 @@
           if(meta)t.append(el("p",meta,"muted"));
           const href=x.source&&url(x.source);
           if(href){const link=el("a","Evidence");link.href=href;t.append(link);}
-          grid.append(t);
+          if(status==="not promoted"){
+            archiveGrid.append(t);
+            archived++;
+          }else grid.append(t);
         }
-        root.append(grid);
+        if(grid.childElementCount)root.append(grid);
+        if(archived)root.append(detail("Archived experiments ("+archived+")",archiveGrid));
       }
     }
   }

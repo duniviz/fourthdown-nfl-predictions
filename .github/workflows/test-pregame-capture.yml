@@ -38,6 +38,10 @@ on:
       - 'tools/refresh_parlayapi_odds.py'
       - 'tools/refresh_sportsgameodds_backup.py'
       - 'assets/dk-lines.js'
+      - 'top-picks.js'
+      - 'opportunities.js'
+      - 'player-season-stats.js'
+      - 'tests/test_legacy_dk_slate_lookup.js'
       - 'assets/dk-markets.json'
       - 'tests/test_dk_lines_frontend.js'
       - 'tests/test_verified_nfl_name_aliases.py'
@@ -65,7 +69,7 @@ jobs:
       - name: Run snapshot unit tests
         run: python -m unittest discover -s tests -p 'test_capture_pregame_snapshots.py' -v
       - name: Test frontend DraftKings identity and freshness
-        run: node tests/test_dk_lines_frontend.js && node tests/test_dk_identity_browser.js
+        run: node tests/test_dk_lines_frontend.js && node tests/test_dk_identity_browser.js && node tests/test_legacy_dk_slate_lookup.js
       - name: Verify player aliases through pregame capture
         run: python -m unittest discover -s tests -p test_verified_nfl_name_aliases.py -v
       - name: Test saved odds through capture and grading

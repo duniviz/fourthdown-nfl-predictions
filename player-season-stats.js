@@ -6,27 +6,9 @@ const labels={player_pass_yds:'Passing yards',player_rush_yds:'Rushing yards',pl
 let dataPromise,oddsPromise,projectionPromise;
 const loadOdds=()=>oddsPromise||(oddsPromise=fetch('data/dk-odds.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({})));
 const loadProjections=()=>projectionPromise||(projectionPromise=Promise.all([
- fetch('data/count-projections.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({})),
- fetch('data/research-prop-desk.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({}))
-]).then(([count,research])=>({count,research})));
-const playerProjection=(source,name,market,kickoff)=>{
- const research=Array.isArray(source?.comparisons);
- const rows=research?source.comparisons:(Array.isArray(source?.players)?source.players:[]);
- const captured=Date.parse(source?.generated_at_utc);
- const start=Date.parse(kickoff);
- if(Number.isFinite(captured)&&Number.isFinite(start)&&captured>=start)return null;
- const researchMarkets={player_pass_yds:'passing_yards',player_rush_yds:'rushing_yards',player_rec_yds:'receiving_yards'};
- const expectedMarket=research?(researchMarkets[market]||market):market;
- const matches=rows.filter(x=>norm(research?x.player_name:x.player)===norm(name)&&(research?x.market:(x.market_key||x.stat_key))===expectedMarket&&
-   (research?(x.projected_yards!==null&&x.projected_yards!==undefined&&Number.isFinite(Number(x.projected_yards))):(x.projection!==null&&x.projection!==undefined&&x.projection!==''&&Number.isFinite(Number(x.projection)))));
- if(matches.length!==1)return null;
- return {value:Number(research?matches[0].projected_yards:matches[0].projection),kind:research?'Research estimate':'Model projection'};
-};
-const findPlayerProjection=(sources,name,market,kickoff)=>{
- const model=playerProjection(sources.count,name,market,kickoff);
- return model||playerProjection(sources.research,name,market,kickoff);
-};
-const currentQuote=(rows,name,market)=>{const now=Date.now();return (rows||[]).filter(q=>norm(q.player)===norm(name)&&q.market_key===market&&q.line!==null&&q.line!==''&&Number.isFinite(Number(q.line))&&Date.parse(q.commence_time)>now&&Date.parse(q.last_update)<=now).sort((a,b)=>Date.parse(b.last_update)-Date.parse(a.last_update))[0]};
+ ...['count-projections','research-prop-desk','player-research','live-v2'].map(name=>
+ fetch('data/'+name+'.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({})))
+]).then(([count,research,roster,slate])=>({count,research,roster,slate})));
 const load=()=>dataPromise||(dataPromise=fetch('data/player-recent-games.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('No player history');return r.json()}));
 const style=document.createElement('style');style.textContent=`
 .fd-stat-name{cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:4px;color:#e8fff8}
@@ -84,7 +66,8 @@ async function openPlayer(name){
  document.body.appendChild(overlay);const close=()=>{overlay.remove();document.removeEventListener('keydown',onKey)};const onKey=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',onKey);overlay.querySelector('button').focus();overlay.querySelector('button').onclick=close;overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
  const body=overlay.querySelector('.fd-stat-content');
  try{const [data,odds,projections]=await Promise.all([load(),loadOdds(),loadProjections()]);if(!overlay.isConnected)return;const key=norm(name),matches=Object.entries(data.by_name||{}).filter(([k])=>k.startsWith(key+'|'));if(!matches.length){body.innerHTML='<p>No verified completed-game statistics are available for this player in the published feed.</p>';return}
- const athleteId=matches.map(([,v])=>v.athlete_id).find(id=>/^[0-9]+$/.test(String(id||'')));
+ const athleteIds=[...new Set(matches.map(([,v])=>String(v.athlete_id||'')).filter(id=>/^[0-9]+$/.test(id)))];
+ const athleteId=athleteIds.length===1?athleteIds[0]:null;
  if(athleteId){const h=overlay.querySelector('.fd-stat-identity');const img=document.createElement('img');img.className='fd-stat-headshot';img.alt=name+' headshot';img.loading='lazy';img.referrerPolicy='no-referrer';img.src='https://a.espncdn.com/i/headshots/nfl/players/full/'+athleteId+'.png';img.onerror=()=>{img.style.display='none'};h.prepend(img)}
  const order=['player_rush_attempts','player_rush_yds','player_receptions','player_rec_yds','player_pass_yds','player_pass_completions','player_pass_attempts'];
  const cols=matches.map(([k,v])=>({market:k.slice(key.length+1),games:(v.games||[]).filter(g=>g.actual!==null&&Number.isFinite(Number(g.actual)))})).filter(x=>x.games.length).sort((a,b)=>order.indexOf(a.market)-order.indexOf(b.market));
@@ -92,8 +75,19 @@ async function openPlayer(name){
  const short={player_pass_yds:'PASS YDS',player_pass_completions:'CMP',player_pass_attempts:'ATT',player_rush_yds:'RUSH YDS',player_rush_attempts:'CAR',player_rec_yds:'REC YDS',player_receptions:'REC'};
  const row=(label,fn)=>'<tr'+(['Total','Avg','Last 5'].includes(label)?' class="fd-stat-summary fd-stat-'+(label==='Last 5'?'last-5':label.toLowerCase())+'"':'')+'><th>'+esc(label)+'</th>'+cols.map(x=>'<td>'+esc(fn(x))+'</td>').join('')+'</tr>';
  const average=gs=>gs.length?(gs.reduce((a,g)=>a+Number(g.actual),0)/gs.length).toFixed(1):'—';
- const quotes=cols.map(x=>({market:x.market,q:currentQuote(odds.rows,name,x.market)})).filter(x=>x.q);
- body.innerHTML='<div class="fd-stat-table-wrap"><table class="fd-stat-compact"><thead><tr><th>Week</th>'+cols.map(x=>'<th title="'+esc(labels[x.market]||x.market)+'">'+esc(short[x.market]||x.market)+'</th>').join('')+'</tr></thead><tbody>'+weeks.map(w=>row(''+w,x=>{const g=x.games.find(g=>Number(g.week)===w);return g?Number(g.actual).toFixed(0):'—'})).join('')+row('Total',x=>x.games.reduce((a,g)=>a+Number(g.actual),0).toFixed(0))+row('Avg',x=>average(x.games))+row('Last 5',x=>average(x.games.slice(-5)))+'</tbody></table></div>'+(quotes.length?'<div class="fd-stat-quotes"><div class="fd-stat-quotes-head"><strong>Upcoming DraftKings lines</strong><small>Line compared with published projection</small></div><div class="fd-stat-market-grid">'+quotes.map(x=>{const projection=findPlayerProjection(projections,name,x.market,x.q.commence_time),dk=Number(x.q.line),difference=projection?projection.value-dk:null;return '<article class="fd-stat-market-card"><h3>'+esc(labels[x.market]||short[x.market]||x.market)+'</h3><div class="fd-stat-market-values"><div><small>DK line</small><b>'+dk.toFixed(1)+'</b></div><div class="fd-stat-projection"><small>Projection</small><b class="'+(projection?'':'fd-stat-market-empty')+'">'+(projection?projection.value.toFixed(1):'—')+'</b></div><div><small>Proj. − line</small><b class="'+(difference===null?'fd-stat-market-empty':'')+'">'+(difference===null?'—':(difference>0?'+':'')+difference.toFixed(1))+'</b></div></div><small class="fd-stat-market-source">'+(projection?(projection.kind==='Research estimate'?'Research estimate · experimental':'FOURTHDOWN model projection · not a betting recommendation'):'No published projection for this player and metric.')+'</small></article>'}).join('')+'</div><small>Upcoming quotes only. Projections are estimates, not betting recommendations.</small></div>':'')+'<p class="fd-stat-source">Source: ESPN verified completed games. A dash means no available stat.</p>';
+ const shared=window.FDDraftKings;
+ const lookup=shared&&await shared.ready.then(contract=>shared.createSlate(contract,odds,projections.slate,
+  [projections.roster,projections.count,projections.research])).catch(()=>null);
+ if(!overlay.isConnected)return;
+ const quotes=cols.map(x=>{
+  const matched=lookup?.findAthlete(athleteId,x.market,[projections.count,projections.roster,projections.research]);
+  if(!matched?.quote)return null;
+  const raw=matched.row.projection??matched.row.projected_yards;
+  const projection=raw!==null&&raw!==undefined&&raw!==''&&Number.isFinite(Number(raw))?
+   {value:Number(raw),kind:matched.row.projection==null?'Research estimate':'Model projection'}:null;
+  return {market:x.market,q:matched.quote,projection};
+ }).filter(Boolean);
+ body.innerHTML='<div class="fd-stat-table-wrap"><table class="fd-stat-compact"><thead><tr><th>Week</th>'+cols.map(x=>'<th title="'+esc(labels[x.market]||x.market)+'">'+esc(short[x.market]||x.market)+'</th>').join('')+'</tr></thead><tbody>'+weeks.map(w=>row(''+w,x=>{const g=x.games.find(g=>Number(g.week)===w);return g?Number(g.actual).toFixed(0):'—'})).join('')+row('Total',x=>x.games.reduce((a,g)=>a+Number(g.actual),0).toFixed(0))+row('Avg',x=>average(x.games))+row('Last 5',x=>average(x.games.slice(-5)))+'</tbody></table></div>'+(quotes.length?'<div class="fd-stat-quotes"><div class="fd-stat-quotes-head"><strong>Upcoming DraftKings lines</strong><small>Line compared with published projection</small></div><div class="fd-stat-market-grid">'+quotes.map(x=>{const projection=x.projection,dk=Number(x.q.line),difference=projection?projection.value-dk:null;return '<article class="fd-stat-market-card"><h3>'+esc(labels[x.market]||short[x.market]||x.market)+'</h3><div class="fd-stat-market-values"><div><small>DK line</small><b>'+dk.toFixed(1)+'</b></div><div class="fd-stat-projection"><small>Projection</small><b class="'+(projection?'':'fd-stat-market-empty')+'">'+(projection?projection.value.toFixed(1):'—')+'</b></div><div><small>Proj. − line</small><b class="'+(difference===null?'fd-stat-market-empty':'')+'">'+(difference===null?'—':(difference>0?'+':'')+difference.toFixed(1))+'</b></div></div><small class="fd-stat-market-source">'+(projection?(projection.kind==='Research estimate'?'Research estimate · experimental':'FOURTHDOWN model projection · not a betting recommendation'):'No published projection for this player and metric.')+'</small></article>'}).join('')+'</div><small>Upcoming quotes only. Projections are estimates, not betting recommendations.</small></div>':'')+'<p class="fd-stat-source">Source: ESPN verified completed games. A dash means no available stat.</p>';
 
  }catch(e){body.innerHTML='<p>Player game statistics could not be loaded right now.</p>'}
 }
