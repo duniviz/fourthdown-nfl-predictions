@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T20:13:00Z",
+  "generated_at": "2026-12-22T18:30:00Z",
   "sports": [
     {
       "id": "nfl",
@@ -7,23 +7,37 @@
         {
           "name": "Regular NFL margin",
           "status": "live",
-          "note": "EPA margin v2 applies to eligible unlocked games. It does not change the Regular model’s projected total, player props, or previous game locks.",
+          "note": "EPA margin v2 applies to eligible unlocked games. It does not change the Regular model\u2019s projected total, player props, or previous game locks.",
           "weights": [
-            {"label": "Offensive EPA coefficient", "value": "1.4× prior"},
-            {"label": "Defensive EPA coefficient", "value": "0.8× prior"},
-            {"label": "Recency half-life", "value": "8 weeks (was 4)"}
+            {
+              "label": "Offensive EPA coefficient",
+              "value": "1.4\u00d7 prior"
+            },
+            {
+              "label": "Defensive EPA coefficient",
+              "value": "0.8\u00d7 prior"
+            },
+            {
+              "label": "Recency half-life",
+              "value": "8 weeks (was 4)"
+            }
           ]
         },
         {
           "name": "NFL ML comparison",
           "status": "live",
-          "note": "Shown to fans alongside Regular. Showing a challenger is not the same as making it the model that drives production. Check each market’s published active status for that distinction."
+          "note": "Shown to fans alongside Regular. Showing a challenger is not the same as making it the model that drives production. Check each market\u2019s published active status for that distinction."
         },
         {
           "name": "DraftKings baseline and equal blend",
           "status": "research",
           "note": "Compare the saved spread/total alone with each independent model and a fixed equal mix. Neither model is replaced by the market.",
-          "weights": [{"label": "Research mix", "value": "50% model / 50% saved line"}]
+          "weights": [
+            {
+              "label": "Research mix",
+              "value": "50% model / 50% saved line"
+            }
+          ]
         }
       ],
       "experiments": [
@@ -39,8 +53,8 @@
           "title": "DraftKings as a score benchmark",
           "status": "research",
           "date": "2026-12-12",
-          "finding": "On the same 19 games, mean final-margin error was 8.00 points for the saved line, 9.95 for Regular, and 10.37 for ML. Fixed 50/50 blends missed by 8.65–8.86. Neither model produced positive realized returns for winners, spreads or totals on those saved prices. This small replay is a benchmark, not proof of an edge.",
-          "sample": "19 paired pregame locks with independently verified finals, Nov 22–Dec 10 CT"
+          "finding": "On the same 19 games, mean final-margin error was 8.00 points for the saved line, 9.95 for Regular, and 10.37 for ML. Fixed 50/50 blends missed by 8.65\u20138.86. Neither model produced positive realized returns for winners, spreads or totals on those saved prices. This small replay is a benchmark, not proof of an edge.",
+          "sample": "19 paired pregame locks with independently verified finals, Nov 22\u2013Dec 10 CT"
         },
         {
           "title": "More signals and longer history",
@@ -48,20 +62,45 @@
           "date": "2026-12-12",
           "finding": "More years and additional offensive-line, situational efficiency or travel inputs did not show a durable gain on the held-out games. A result confined to one season is not enough.",
           "source": "https://github.com/duniviz/fourthdown-nfl-predictions/pull/693"
+        },
+        {
+          "title": "Self-correcting game model",
+          "status": "research",
+          "date": "2026-12-22",
+          "finding": "Daily residual learner tests how earlier model errors can adjust the current margin and total. Historical replay and separately saved prospective research comparisons; no automatic promotion.",
+          "sample": "85,043 retrospective out-of-sample forecasts across all three sports; exact live evidence tracked separately.",
+          "source": "https://duniviz.github.io/fourthdown-nfl-predictions/lab/self-correcting.html"
         }
       ]
     },
     {
       "id": "ncaaf",
       "models": [
-        {"name": "Regular college football", "status": "live", "note": "Independent point projection; DraftKings spread and total are comparison lines, not the point forecast."},
+        {
+          "name": "Regular college football",
+          "status": "live",
+          "note": "Independent point projection; DraftKings spread and total are comparison lines, not the point forecast."
+        },
         {
           "name": "College football ML",
           "status": "live",
           "note": "Margin and total are modeled separately. Drive and snap pace can be added when the required pregame data is available; otherwise the baseline is used.",
-          "weights": [{"label": "Ridge", "value": "55%"}, {"label": "Boosted trees", "value": "45%"}]
+          "weights": [
+            {
+              "label": "Ridge",
+              "value": "55%"
+            },
+            {
+              "label": "Boosted trees",
+              "value": "45%"
+            }
+          ]
         },
-        {"name": "Earlier-line blend", "status": "research", "note": "Scored separately from Regular and ML when the archive has both eligible pregame quotes."}
+        {
+          "name": "Earlier-line blend",
+          "status": "research",
+          "note": "Scored separately from Regular and ML when the archive has both eligible pregame quotes."
+        }
       ],
       "experiments": [
         {
@@ -86,6 +125,14 @@
           "finding": "With recent seasons weighted more, the full history picked 554 of 774 latest-season winners versus 549 with five seasons and 550 with ten. These are held-out winner results, not a profit test.",
           "sample": "774 latest-season decisions",
           "source": "https://github.com/duniviz/fourthdown-nfl-predictions/pull/692"
+        },
+        {
+          "title": "Self-correcting game model",
+          "status": "research",
+          "date": "2026-12-22",
+          "finding": "Daily residual learner tests how earlier model errors can adjust the current margin and total. Historical replay and separately saved prospective research comparisons; no automatic promotion.",
+          "sample": "85,043 retrospective out-of-sample forecasts across all three sports; exact live evidence tracked separately.",
+          "source": "https://duniviz.github.io/fourthdown-nfl-predictions/lab/self-correcting.html"
         }
       ]
     },
@@ -93,18 +140,40 @@
       "id": "ncaam",
       "models": [
         {
-          "name": "Regular men’s basketball",
+          "name": "Regular men\u2019s basketball",
           "status": "live",
           "note": "Uses opponent-adjusted form and blends dated Bart Torvik ratings when eligible. Games without an eligible snapshot fall back to the internal baseline.",
-          "weights": [{"label": "Internal model, when ratings qualify", "value": "65%"}, {"label": "Bart Torvik T-Rank", "value": "35%"}]
+          "weights": [
+            {
+              "label": "Internal model, when ratings qualify",
+              "value": "65%"
+            },
+            {
+              "label": "Bart Torvik T-Rank",
+              "value": "35%"
+            }
+          ]
         },
         {
-          "name": "Men’s basketball ML",
+          "name": "Men\u2019s basketball ML",
           "status": "live",
           "note": "Separate margin and total forecasts. These are independently shown on the matchup card.",
-          "weights": [{"label": "Ridge", "value": "55%"}, {"label": "Boosted trees", "value": "45%"}]
+          "weights": [
+            {
+              "label": "Ridge",
+              "value": "55%"
+            },
+            {
+              "label": "Boosted trees",
+              "value": "45%"
+            }
+          ]
         },
-        {"name": "Earlier-line blend", "status": "research", "note": "Scored as a separate trial where eligible archived quotes exist."}
+        {
+          "name": "Earlier-line blend",
+          "status": "research",
+          "note": "Scored as a separate trial where eligible archived quotes exist."
+        }
       ],
       "experiments": [
         {
@@ -127,7 +196,15 @@
           "status": "research",
           "date": "2026-12-12",
           "finding": "The Regular and ML margins averaged 10.24 and 7.72 points of error; totals averaged 12.48 and 12.73. Both totals were within 10 points four times. The sample cannot establish a performance edge.",
-          "sample": "9 paired completed games, Dec 8–10 CT"
+          "sample": "9 paired completed games, Dec 8\u201310 CT"
+        },
+        {
+          "title": "Self-correcting game model",
+          "status": "research",
+          "date": "2026-12-22",
+          "finding": "Daily residual learner tests how earlier model errors can adjust the current margin and total. Historical replay and separately saved prospective research comparisons; no automatic promotion.",
+          "sample": "85,043 retrospective out-of-sample forecasts across all three sports; exact live evidence tracked separately.",
+          "source": "https://duniviz.github.io/fourthdown-nfl-predictions/lab/self-correcting.html"
         }
       ]
     }
