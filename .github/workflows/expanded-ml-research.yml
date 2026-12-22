@@ -1,0 +1,71 @@
+name: Expanded ML research (isolated)
+on:
+  workflow_dispatch:
+    inputs:
+      research:
+        description: "Run one isolated research experiment"
+        type: choice
+        options: [nfl_games, nfl_props, ncaaf, ncaam]
+        default: nfl_games
+  pull_request:
+    paths:
+      - 'research/nfl_game_context_shadow.py'
+      - 'research/expanded_player_feature_lab.py'
+      - 'tools/fbs_rich_features.py'
+      - 'tools/fbs_rich_replay.py'
+      - 'tools/ncaam_omr_shadow.py'
+      - 'tests/test_nfl_game_context_shadow.py'
+      - 'tests/test_expanded_player_feature_lab.py'
+      - 'tests/test_fbs_rich_features.py'
+      - 'tests/test_ncaam_omr_shadow.py'
+      - '.github/workflows/expanded-ml-research.yml'
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install existing research dependencies
+        run: python -m pip install -r requirements-backtest.txt -r college_basketball/requirements.txt
+      - name: Verify pregame feature and research isolation tests
+        run: |
+          python -m unittest discover -s tests -p test_nfl_game_context_shadow.py -v
+          python -m unittest discover -s tests -p test_expanded_player_feature_lab.py -v
+          python -m unittest discover -s tests -p test_fbs_rich_features.py -v
+          python -m unittest discover -s tests -p test_ncaam_omr_shadow.py -v
+      - name: Evaluate NFL game context
+        if: github.event_name == 'workflow_dispatch' && inputs.research == 'nfl_games'
+        run: python -m research.nfl_game_context_shadow --output "${{ runner.temp }}/expanded-ml/nfl-game.json"
+      - name: Evaluate NFL player features
+        if: github.event_name == 'workflow_dispatch' && inputs.research == 'nfl_props'
+        run: |
+          mkdir -p "${{ runner.temp }}/expanded-ml"
+          python -m tools.refresh_weekly_player_ml_data --start 2023 --output "${{ runner.temp }}/expanded-ml/player-training.csv"
+          python -m research.expanded_player_feature_lab --start 2023 --input "${{ runner.temp }}/expanded-ml/player-training.csv" > "${{ runner.temp }}/expanded-ml/nfl-props.json"
+          rm "${{ runner.temp }}/expanded-ml/player-training.csv"
+      - name: Evaluate college football features
+        if: github.event_name == 'workflow_dispatch' && inputs.research == 'ncaaf'
+        run: |
+          mkdir -p "${{ runner.temp }}/expanded-ml"
+          python -m tools.fbs_rich_replay --fetch --holdout 2025 --holdout 2026 > "${{ runner.temp }}/expanded-ml/ncaaf.json"
+      - name: Evaluate college basketball pre-tip shadow
+        if: github.event_name == 'workflow_dispatch' && inputs.research == 'ncaam'
+        run: |
+          mkdir -p "${{ runner.temp }}/expanded-ml"
+          python -m tools.ncaam_omr_shadow
+          test -s lab/data/ncaam-omr-shadow.json && cp lab/data/ncaam-omr-shadow.json "${{ runner.temp }}/expanded-ml/ncaam.json"
+      - name: Upload research results only
+        if: github.event_name == 'workflow_dispatch' && always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: expanded-ml-${{ inputs.research }}
+          path: ${{ runner.temp }}/expanded-ml/*.json
+          if-no-files-found: warn
