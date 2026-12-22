@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from live.player_ml_runtime import load_runtime, use_projection
 from live.advanced_player_ml import load_pair as load_advanced_ml_pair, candidate as advanced_ml_candidate
-from live.qb_starter_eligibility import verified_qb_starter
+from live.qb_starter_eligibility import verified_qb_starter, unique_starter, same_player
 try:
     import nflreadpy as nfl
 except ModuleNotFoundError:  # lets pure projection helpers be unit tested locally
@@ -87,7 +87,7 @@ def current_roster_team(starters, player_name):
     if not name:
         return None
     teams={team for (_,team,_), rows in starters.items()
-           if any(str(row.get("player","")).strip().casefold()==name for row in rows)}
+           if any(same_player(row.get("player"),player_name) for row in rows)}
     return next(iter(teams)) if len(teams)==1 else None
 
 
@@ -103,8 +103,7 @@ def aggregate_player_history(history):
 
 def verified_game_starter(starters, game_id, team, position, player_name):
     key=(str(game_id),str(team).upper(),str(position or "").upper())
-    name=str(player_name or "").casefold()
-    return next((row for row in starters.get(key,[]) if str(row.get("player","")).casefold()==name),None)
+    return unique_starter(starters.get(key,[]),player_name)
 
 
 def num(x):

@@ -19,6 +19,21 @@ def norm(value):
         words.pop()
     return "".join(words)
 
+# These aliases are for comparisons, not raw archived provider names. Retaining
+# quote_key's original normalization avoids collapsing earlier saved rows.
+PLAYER_ALIASES = {norm(v): norm(canonical) for canonical, names in CONTRACT.get("player_aliases", {}).items()
+                  for v in [canonical, *names]}
+
+def canonical_player(value):
+    name = norm(value)
+    return PLAYER_ALIASES.get(name, name)
+
+def player_suffix(value):
+    raw = str(value or "").strip().casefold()
+    match = re.search(r"(?:[\s.,-]+)(jr|junior|sr|senior|ii|iii|iv|v)\.?$", raw)
+    return {"junior": "jr", "senior": "sr"}.get(match[1], match[1]) if match else ""
+
+
 def team(value):
     return TEAM_CODES.get(str(value or "").strip().lower())
 
@@ -51,12 +66,20 @@ class QuoteIndex:
                 continue
             if line is None or line <= 0 or stamp > now or stamp >= kick:
                 continue
-            self.rows[(name, mk, frozenset((away, home)), kick)].append((stamp, q, kick, line))
+            self.rows[(canonical_player(q.get("player")), mk, frozenset((away, home)), kick)].append((stamp, q, kick, line))
 
     def find(self, p, kickoff):
-        key = (norm(p.get("player")), market(p.get("market_key") or p.get("market")),
+        key = (canonical_player(p.get("player")), market(p.get("market_key") or p.get("market")),
                frozenset((team(p.get("team")), team(p.get("opponent")))), kickoff)
-        matches = self.rows.get(key, [])
+        requested = player_suffix(p.get("player"))
+        matches = [r for r in self.rows.get(key, [])
+                   if not requested or not player_suffix(r[1].get("player"))
+                   or requested == player_suffix(r[1].get("player"))]
+        # An unsuffixed projection cannot choose between conflicting explicit
+        # identities, even if one quote happened to be observed later.
+        if not requested and len({player_suffix(r[1].get("player")) for r in matches
+                                  if player_suffix(r[1].get("player"))}) > 1:
+            return None
         if not matches:
             return None
         latest = max(row[0] for row in matches)

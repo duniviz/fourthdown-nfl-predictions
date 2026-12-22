@@ -13,12 +13,15 @@ window.FDDraftKings = (() => {
     [key, ...values].map(value => [value.toLowerCase(), key])));
   function create(contract, quotes, now = Date.now(), players = []) {
     const teams = aliases(contract.teams), markets = aliases(contract.markets);
+    const playerAliases = new Map(Object.entries(contract.player_aliases || {}).flatMap(([canonical, variants]) =>
+      [canonical, ...variants].map(value => [name(value), name(canonical)])));
+    const canonicalPlayer = value => playerAliases.get(name(value)) || name(value);
     const team = value => teams.get(String(value || '').toLowerCase());
     const market = value => markets.get(String(value || '').toLowerCase()) || value;
     const identity = (p, m, a, b, k) => {
       const pair = [team(a), team(b)];
       if (!name(p) || !m || !pair.every(Boolean) || pair[0] === pair[1] || !Number.isFinite(k)) return null;
-      return [name(p), market(m), ...pair.sort(), k].join('|');
+      return [canonicalPlayer(p), market(m), ...pair.sort(), k].join('|');
     };
     const rows = new Map();
     for (const q of quotes) {
@@ -67,7 +70,7 @@ window.FDDraftKings = (() => {
       const uniqueRoster = new Map();
       for (const r of allRoster) {
         const rosterName = r.player || r.player_name;
-        const key = [name(rosterName), suffix(rosterName), team(r.team), team(r.opponent),
+        const key = [canonicalPlayer(rosterName), suffix(rosterName), team(r.team), team(r.opponent),
           market(r.market_key || r.stat_key || r.market), String(r.player_id || '')].join('|');
         if (!uniqueRoster.has(key)) uniqueRoster.set(key, r);
       }
