@@ -62,7 +62,9 @@ jobs:
       - name: Test DraftKings game market prices
         run: python -m unittest discover -s tests -p 'test_dk_game_refresh.py' -v
       - name: Test player-name ambiguity safeguards
-        run: node tests/test_dk_identity_browser.js
+        run: node tests/test_dk_identity_browser.js && node tests/test_legacy_dk_slate_lookup.js
+      - name: Verify archived experiments remain accessible in Dev Lab
+        run: node tests/test_lab_archived_experiments.js
       - name: Test five premium visualization data safeguards
         run: node tests/test_fd_five_visuals.js
       - name: Test NFL matchup simulation panel

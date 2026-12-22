@@ -1,0 +1,40 @@
+const assert=require('node:assert/strict'),fs=require('node:fs');
+global.window=global;
+global.fetch=async()=>({ok:true,json:async()=>JSON.parse(fs.readFileSync('assets/dk-markets.json'))});
+require('../assets/dk-lines.js');
+(async()=>{
+ const contract=await FDDraftKings.ready;
+ const now=Date.parse('2026-12-22T18:00:00Z'), kickoff='2026-12-25T18:00:00Z';
+ const time='2026-12-22T17:00:00Z';
+ const game={game_id:'2026_16_NYG_DET',away:'NYG',home:'DET',kickoff_utc:kickoff};
+ const slate={season:2026,week:16,generated_at_utc:time,games:[game]};
+ const p={player:'Cam Skattebo',player_id:'00-0040715',espn_athlete_id:'4696981',team:'NYG',opponent:'DET',game_id:game.game_id,market_key:'player_rush_yds',projection:55};
+ const quote={player:'Cameron Skattebo',away_team:'New York Giants',home_team:'Detroit Lions',market_key:'player_rush_yds',commence_time:kickoff,last_update:time,observed_at_utc:time,line:50.5,bookmaker:'draftkings'};
+ const f=(players)=>({season:2026,week:16,generated_at_utc:time,players});
+ const desk={season:2026,week:16,generated_at_utc:time,comparisons:[{player_name:p.player,player_id:p.player_id,team:p.team,opponent:p.opponent,market:'rushing_yards',projected_yards:55}]};
+ const odds=(rows)=>({bookmaker:'draftkings',generated_at_utc:time,rows});
+ const create=(rows=[quote],feeds=[f([p]),desk],s=slate)=>FDDraftKings.createSlate(contract,odds(rows),s,feeds,now);
+ assert.equal(create().find(desk.comparisons[0],desk).quote.line,50.5);
+ assert.equal(create().find(p,f([p])).quote.line,50.5);
+ assert.equal(create().findAthlete('4696981','player_rush_yds',[desk,f([p])]).quote.line,50.5);
+ assert.equal(create().findAthlete('wrong','player_rush_yds',[desk,f([p])]),null);
+ assert.equal(create().find({...p,opponent:'GB'},f([p])),null);
+ assert.equal(create().find({...p,game_id:'wrong'},f([p])),null);
+ assert.equal(create().find({...p,kickoff_utc:'2026-12-25T17:59:00Z'},f([p])),null);
+ assert.equal(create().find({...p,opponent:null},f([p])),null);
+ assert.equal(create().find(p,{...f([p]),week:15}),null);
+ assert.equal(create().find(p,{...f([p]),generated_at_utc:'2026-12-21T00:00:00Z'}),null);
+ assert.equal(create([{...quote,commence_time:'2026-12-25T17:59:00Z'}]).find(p,f([p])).quote,null);
+ assert.equal(create([{...quote,home_team:'Detroit Lions reserves'}]).find(p,f([p])).quote,null);
+ assert.equal(create([quote],[{},desk]).find(desk.comparisons[0],desk).quote,null);
+ assert.equal(create([quote,{...quote,line:52.5}]).find(p,f([p])).quote,null);
+ const rival={...p,player:'Cameron Skattebo',player_id:'other',team:'DET',opponent:'NYG',espn_athlete_id:'other'};
+ assert.equal(create([quote],[f([p,rival])]).find(p,f([p])).quote,null);
+ assert.equal(create([quote],[f([p,{...rival,espn_athlete_id:p.espn_athlete_id}])]).findAthlete('4696981','player_rush_yds',[f([p])]),null);
+ assert.equal(create([quote],[f([p])],{...slate,games:[game,{...game,game_id:'other'}]}).find(desk.comparisons[0],desk),null);
+ for(const [name,alias] of [['Chig Okonkwo','Chigoziem Okonkwo'],['Jacory Croskey-Merritt','Jacory Merritt'],['KC Concepcion','Kevin Concepcion']]){
+  const r={...p,player:name};
+  assert.equal(create([{...quote,player:alias}],[f([r])]).find(r,f([r])).quote.line,50.5);
+ }
+ console.log('Legacy slate identity: aliases, exact matchup, no stale feed, duplicates and athlete-ID history join passed');
+})().catch(e=>{console.error(e);process.exitCode=1});

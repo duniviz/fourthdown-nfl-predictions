@@ -18,13 +18,9 @@ function topPicksHeading(count){
  const tabs=[...document.querySelectorAll('[data-fd-top-picks-tab]')];
  let active='blended',boards={players:[],scoring:[],blended:[]};
  const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const norm=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]/g,'');
  const canon=x=>window.fdTeams?window.fdTeams.label(x):({JAX:'JAC',LA:'LAR',WSH:'WAS'}[String(x||'').toUpperCase()]||String(x||'').toUpperCase());
- const teams={ARI:'arizona cardinals',ATL:'atlanta falcons',BAL:'baltimore ravens',BUF:'buffalo bills',CAR:'carolina panthers',CHI:'chicago bears',CIN:'cincinnati bengals',CLE:'cleveland browns',DAL:'dallas cowboys',DEN:'denver broncos',DET:'detroit lions',GB:'green bay packers',HOU:'houston texans',IND:'indianapolis colts',JAC:'jacksonville jaguars',KC:'kansas city chiefs',LV:'las vegas raiders',LAC:'los angeles chargers',LAR:'los angeles rams',MIA:'miami dolphins',MIN:'minnesota vikings',NE:'new england patriots',NO:'new orleans saints',NYG:'new york giants',NYJ:'new york jets',PHI:'philadelphia eagles',PIT:'pittsburgh steelers',SF:'san francisco 49ers',SEA:'seattle seahawks',TB:'tampa bay buccaneers',TEN:'tennessee titans',WAS:'washington commanders'};
  const marketNames={passing_yards:'Passing yards',rushing_yards:'Rushing yards',receiving_yards:'Receiving yards'};
  const quoteMarkets={passing_yards:'player_pass_yds',rushing_yards:'player_rush_yds',receiving_yards:'player_rec_yds'};
- const nameOf=x=>teams[canon(x)]||String(x||'');
- const teamMatches=(value,abbr)=>canon(value)===canon(abbr)||norm(value)===norm(nameOf(abbr))||norm(value).includes(norm(nameOf(abbr)));
  function sideRates(sim,line){
   const stored=number(sim?.dk_line),over=pct(sim?.over_pct),under=pct(sim?.under_pct);
   if(stored!==null&&Math.abs(stored-line)<.0001&&over!==null&&under!==null)return {over,under};
@@ -50,10 +46,10 @@ function topPicksHeading(count){
  tabs.forEach(b=>b.addEventListener('click',()=>{active=b.dataset.fdTopPicksTab;render();}));
  async function refresh(){
   try{
-   const paths=['data/live-v2.json','data/dk-game-odds.json','data/simulations.json','data/dk-odds.json','data/research-prop-desk.json'];
+   const paths=['data/live-v2.json','data/dk-game-odds.json','data/simulations.json','data/dk-odds.json','data/research-prop-desk.json','data/player-research.json','data/count-projections.json'];
    const rs=await Promise.all(paths.map(p=>fetch(p+'?t='+Date.now(),{cache:'no-store'})));
    if(!rs[0].ok||!rs[4].ok)throw Error('Forecast or yardage feed unavailable');
-   const [forecast,market,sim,dk,desk]=await Promise.all(rs.map(r=>r.ok?r.json():Promise.resolve({})));
+   const [forecast,market,sim,dk,desk,roster,counts]=await Promise.all(rs.map(r=>r.ok?r.json():Promise.resolve({})));
    const now=Date.now(),stamp=Date.parse(forecast.generated_at_utc),quoteStamp=Date.parse(market.snapshot_date_utc),simStamp=Date.parse(sim.generated_at_utc);
    if(!Number.isFinite(stamp)||stamp>now+300000||now-stamp>36*3600000)throw Error('Stale forecast feed');
    const gameOddsFresh=Number.isFinite(quoteStamp)&&quoteStamp<=now+300000&&now-quoteStamp<=36*3600000;
@@ -96,22 +92,19 @@ function topPicksHeading(count){
    const blend=[...gamePicks];
    const playerCandidates=[];
    const yardStamp=Date.parse(desk.generated_at_utc);
+   const shared=window.FDDraftKings;
+   const lookup=shared&&await shared.ready.then(contract=>shared.createSlate(contract,dk,forecast,[roster,counts,desk],now)).catch(()=>null);
    if(Number.isFinite(yardStamp)&&yardStamp<=now&&now-yardStamp<=36*3600000){
     for(const x of desk.comparisons||[]){
-     const key=x.market,marketKey=quoteMarkets[key],team=canon(x.team),opponent=canon(x.opponent);
-     const game=upcoming.find(g=>(canon(g.away)===team&&canon(g.home)===opponent)||(canon(g.home)===team&&canon(g.away)===opponent));
-     if(!marketKey||!game)continue;
-     const start=Date.parse(game.kickoff_utc);
-     const quote=(dk.rows||[]).filter(q=>norm(q.player)===norm(x.player_name)&&q.market_key===marketKey&&
-       teamMatches(q.away_team||q.away,game.away)&&teamMatches(q.home_team||q.home,game.home)&&
-       Math.abs(Date.parse(q.commence_time)-start)<3600000)
-      .filter(q=>{const t=Date.parse(q.last_update||q.updated_at_utc);return Number.isFinite(t)&&t<=now&&now-t<=36*3600000&&t<start;})
-      .sort((a,b)=>Date.parse(b.last_update||b.updated_at_utc)-Date.parse(a.last_update||a.updated_at_utc))[0];
+     const key=x.market,marketKey=quoteMarkets[key];
+     const match=marketKey&&lookup?.find(x,desk);
+     const game=match?.game,quote=match?.quote;
+     if(!game||!upcoming.some(g=>g.game_id===game.game_id))continue;
      const projection=number(x.projected_yards),line=number(quote?.line);
      if(projection===null)continue;
      const gap=line===null?null:projection-line;
      const playerSim=playerSims.find(s=>String(s.game_id)===String(game.game_id)&&s.stat_key===key&&
-      ((String(s.player_id)===String(x.player_id))||(norm(s.player)===norm(x.player_name))));
+      String(s.player_id)===String(x.player_id));
      const rates=line===null?{over:null,under:null}:sideRates(playerSim,line);
      let side=rates.over!==null&&rates.under!==null?(rates.over>=rates.under?'Over':'Under'):gap===null?null:gap>0?'Over':gap<0?'Under':null;
      const confidence=side==='Over'?rates.over:side==='Under'?rates.under:null;

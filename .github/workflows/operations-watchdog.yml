@@ -8,6 +8,8 @@ on:
       - '.github/workflows/operations-watchdog.yml'
       - 'scripts/operations_watchdog.py'
       - 'tests/test_operations_watchdog.py'
+      - 'scripts/pregame_data_health.py'
+      - 'tests/test_pregame_data_health.py'
 permissions:
   contents: read
 jobs:
@@ -20,7 +22,12 @@ jobs:
           python-version: '3.12'
       - name: Test watchdog failure and recovery behavior
         run: python -m unittest discover -s tests -p test_operations_watchdog.py -v
+      - name: Test pregame data health
+        run: python -m unittest discover -s tests -p test_pregame_data_health.py -v
       - name: Check active slate and frozen pregame records
         id: check
         if: github.event_name != 'pull_request'
         run: python -m scripts.operations_watchdog
+      - name: Report pregame data health for NFL, NCAAF and NCAAM
+        if: always() && github.event_name != 'pull_request'
+        run: python -m scripts.pregame_data_health
