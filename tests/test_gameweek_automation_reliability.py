@@ -38,11 +38,14 @@ class CountSourceReliabilityTests(unittest.TestCase):
     def test_failed_count_projections_are_retried_once_before_alerting(self):
         workflow=(ROOT/'.github/workflows/automation-failure-alerts.yml').read_text()
         self.assertIn('actions: write',workflow)
-        self.assertIn("run.name === 'Publish count prop projections'",workflow)
-        self.assertIn("run.head_branch === 'main'",workflow)
-        self.assertIn('Number(run.run_attempt || 1) === 1',workflow)
-        self.assertIn('reRunWorkflowFailedJobs',workflow)
-        self.assertIn('const title =',workflow)
+        self.assertIn("scripts/automation_failure_alerts.js",workflow)
+        policy=(ROOT/'scripts/automation_failure_alerts.js').read_text()
+        self.assertIn("run.name==='Publish count prop projections'",policy)
+        self.assertIn("run.head_branch === 'main'",policy)
+        self.assertIn("Number(run.run_attempt||1)===1",policy)
+        self.assertIn("reRunWorkflowFailedJobs",policy)
+        self.assertIn("const title=",policy)
+        self.assertIn("fourthdown-alert-run:",policy)
 
     def test_pregame_cycle_is_the_automatic_game_day_retry(self):
         capture=(ROOT/'.github/workflows/capture-game-pregame.yml').read_text()

@@ -145,11 +145,16 @@ def freeze(live, observations, old, now, card_batches=()):
             indexed[gid]=row
     return list(indexed.values())
 
-def main(card_batches=None):
+def main(card_batches=None, game_ids=None):
     now=datetime.now(timezone.utc)
     observations=json.loads(SOURCE.read_text()).get("records",[])
     old=json.loads(OUT.read_text()).get("records",[]) if OUT.exists() else []
     live=json.loads((ROOT/"live-v2.json").read_text())
+    if game_ids is not None:
+        # Targeted automated capture is restricted to not-yet-final game IDs.
+        # Keep all existing locks in the output; never reconsider their rows.
+        live={**live,"games":[g for g in live.get("games",[]) if str(g.get("game_id")) in game_ids]}
+        observations=[r for r in observations if str(r.get("game_id")) in game_ids]
     records=freeze(live, observations, old, now,
                    committed_game_cards() if card_batches is None else card_batches)
     try:

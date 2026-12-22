@@ -25,6 +25,43 @@ def slates(games):
     starts=sorted({dt(g.get("kickoff_utc")) for g in games if dt(g.get("kickoff_utc"))})
     return starts
 
+def pending_lock_games(games, records, now):
+    """Exact final receipts, not refresh markers, prove a kickoff group was processed.
+
+    Forecast-only is terminal when no quote was available. Early checkpoints,
+    mismatched identities, and future or late captures are not final receipts.
+    """
+    final_statuses = {"official", "last_available", "forecast_only"}
+    completed = set()
+    for row in records or ():
+        if not isinstance(row, dict) or row.get("lock_status") not in final_statuses:
+            continue
+        gid = row.get("game_id")
+        kick, forecast, captured = (dt(row.get(key)) for key in
+                                    ("kickoff_utc", "forecast_at_utc", "captured_at_utc"))
+        if (gid and kick and forecast and captured
+                and kick-timedelta(hours=2) <= forecast <= captured <= now < kick
+                and captured >= kick-LOCK_LEAD-LOCK_TOLERANCE):
+            completed.add((str(gid), kick, row.get("away"), row.get("home")))
+    return [g for g in games if isinstance(g, dict)
+            and dt(g.get("kickoff_utc")) and dt(g["kickoff_utc"]) > now
+            and (str(g.get("game_id")),dt(g["kickoff_utc"]),g.get("away"),g.get("home")) not in completed]
+
+
+def next_open_capture(games, records, now):
+    """A not-yet-final kickoff whose automated capture-start window is open."""
+    pending = pending_lock_games(games, records, now)
+    return min((k for k in slates(pending) if LOCK_LEAD < k-now <= timedelta(minutes=45)), default=None)
+
+
+def target_capture_games(games, records, target, now):
+    """Validate an armed group on entry to the writer queue; never begin after T-15."""
+    if not target or not timedelta(minutes=15) <= target-now <= timedelta(minutes=45):
+        return []
+    return [g for g in pending_lock_games(games, records, now)
+            if dt(g["kickoff_utc"]) == target]
+
+
 def due_refresh(games, done, now):
     # Refresh each kickoff about an hour ahead. A delayed tick can still run
     # as late as five minutes before kickoff.

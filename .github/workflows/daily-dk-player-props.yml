@@ -70,33 +70,44 @@ jobs:
             fi
           fi
           echo "run=true" >> "$GITHUB_OUTPUT"
+      - name: Record daily refresh start and slate identity
+        id: refresh_start
+        if: steps.schedule_guard.outputs.daily == 'true' && steps.schedule_guard.outputs.run == 'true'
+        run: python -m live.dk_daily_completion prepare
       - name: Check for a completed daily refresh
         id: daily_completion
-        if: steps.schedule_guard.outputs.daily == 'true' && steps.schedule_guard.outputs.run == 'true'
+        if: steps.schedule_guard.outputs.daily == 'true' && steps.schedule_guard.outputs.run == 'true' && steps.refresh_start.outputs.eligible == 'true'
         uses: actions/cache/restore@v4
         with:
           path: .daily-dk-complete
-          key: daily-dk-complete-${{ steps.schedule_guard.outputs.date }}
+          key: daily-dk-complete-v2-${{ steps.schedule_guard.outputs.date }}-${{ steps.refresh_start.outputs.slate }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            daily-dk-complete-v2-${{ steps.schedule_guard.outputs.date }}-${{ steps.refresh_start.outputs.slate }}-
+      - name: Verify restored receipt against published odds
+        id: completion_check
+        if: steps.schedule_guard.outputs.daily == 'true' && steps.schedule_guard.outputs.run == 'true' && steps.refresh_start.outputs.eligible == 'true'
+        run: python -m live.dk_daily_completion cached
       - name: Refresh upcoming DK game spreads, totals, and moneylines
         id: game_refresh
-        if: steps.schedule_guard.outputs.run == 'true' && steps.daily_completion.outputs.cache-hit != 'true' && github.event.schedule != '37 * * * 1,4,5,6'
+        if: steps.schedule_guard.outputs.run == 'true' && steps.completion_check.outputs.complete != 'true' && steps.refresh_start.outputs.eligible != 'false' && github.event.schedule != '37 * * * 1,4,5,6'
         continue-on-error: true
         env:
           PARLAY_API_KEY: ${{ secrets.PARLAY_API_KEY }}
         run: python -m live.dk_game_refresh
       - name: Refresh DK player props from primary feed
-        if: steps.schedule_guard.outputs.run == 'true' && steps.daily_completion.outputs.cache-hit != 'true'
+        if: steps.schedule_guard.outputs.run == 'true' && steps.completion_check.outputs.complete != 'true' && steps.refresh_start.outputs.eligible != 'false'
         continue-on-error: true
         env:
           PARLAY_API_KEY: ${{ secrets.PARLAY_API_KEY }}
         run: python -m tools.refresh_parlayapi_odds --props-only
       - name: Fill missing or stale DK props from backup feed
-        if: steps.schedule_guard.outputs.run == 'true' && steps.daily_completion.outputs.cache-hit != 'true'
+        if: steps.schedule_guard.outputs.run == 'true' && steps.completion_check.outputs.complete != 'true' && steps.refresh_start.outputs.eligible != 'false'
+        continue-on-error: ${{ steps.schedule_guard.outputs.daily == 'true' }}
         env:
           SPORTSGAMEODDS_API_KEY: ${{ secrets.SPORTSGAMEODDS_API_KEY }}
         run: python -m tools.refresh_sportsgameodds_backup
       - name: Publish refreshed DK player quotes and game lines
-        if: steps.schedule_guard.outputs.run == 'true' && steps.daily_completion.outputs.cache-hit != 'true'
+        if: steps.schedule_guard.outputs.run == 'true' && steps.completion_check.outputs.complete != 'true' && steps.refresh_start.outputs.eligible != 'false'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -110,15 +121,16 @@ jobs:
           else
             echo "No new verified DK quotes; saved lines remain intact."
           fi
-      - name: Mark daily refresh complete
-        if: steps.schedule_guard.outputs.daily == 'true' && steps.schedule_guard.outputs.run == 'true' && steps.daily_completion.outputs.cache-hit != 'true' && steps.game_refresh.outcome == 'success'
-        run: echo "${{ steps.schedule_guard.outputs.date }}" > .daily-dk-complete
-      - name: Save daily completion marker
-        if: steps.schedule_guard.outputs.daily == 'true' && steps.schedule_guard.outputs.run == 'true' && steps.daily_completion.outputs.cache-hit != 'true' && steps.game_refresh.outcome == 'success'
+      - name: Verify actual daily DK refresh completion
+        id: verified_completion
+        if: steps.schedule_guard.outputs.daily == 'true' && steps.schedule_guard.outputs.run == 'true' && steps.completion_check.outputs.complete != 'true' && steps.refresh_start.outputs.eligible != 'false'
+        run: python -m live.dk_daily_completion verify
+      - name: Save verified daily completion marker
+        if: steps.verified_completion.outputs.complete == 'true'
         uses: actions/cache/save@v4
         with:
           path: .daily-dk-complete
-          key: daily-dk-complete-${{ steps.schedule_guard.outputs.date }}
+          key: daily-dk-complete-v2-${{ steps.schedule_guard.outputs.date }}-${{ steps.refresh_start.outputs.slate }}-${{ github.run_id }}-${{ github.run_attempt }}
 
 # Manual game-day recovery requested on 2026-11-22.
 

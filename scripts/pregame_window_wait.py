@@ -17,7 +17,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from live.game_pregame_observations import dt
-from live.pregame_capture_guard import cycle_due
+from live.pregame_capture_guard import cycle_due, pending_lock_games
 from scripts.check_pregame_forecast_window import FORECAST_FRESH, MAX_MINUTES, MIN_MINUTES
 from scripts.stale_forecast_recovery import recovery_due
 
@@ -33,10 +33,11 @@ WORKFLOWS = {"forecast": "publish-v2.yml", "capture": "capture-game-pregame.yml"
 
 
 class Decision:
-    def __init__(self, action, seconds=0, reason=""):
+    def __init__(self, action, seconds=0, reason="", kickoff=None):
         self.action = action
         self.seconds = max(0, int(seconds))
         self.reason = reason
+        self.kickoff = kickoff
 
     def __repr__(self):
         return f"Decision({self.action!r}, {self.seconds}, {self.reason!r})"
@@ -94,34 +95,28 @@ def forecast_plan(games, generated, now):
     return Decision("skip", 0, "forecast windows already closed")
 
 
-def capture_plan(games, now, later_only=False):
-    """One capture per kickoff group, and only while that group is inside T-45 to T-30.
-
-    After T-30 the group is locked. Returning "run" there made every follow-up
-    dispatch another capture, which committed and dispatched again.
-    """
-    future = [kickoff for kickoff in kickoffs_of(games) if (kickoff - now) > timedelta(minutes=30)]
-    if later_only:
-        # The group whose window already opened has its one run. Arm only later kickoffs.
-        future = [kickoff for kickoff in future if (kickoff - now) > timedelta(minutes=CAPTURE_OPEN_MINUTES)]
+def capture_plan(games, now, records=()):
+    """Arm the earliest unfinished group in T-45..T-30 using final receipts."""
+    pending = pending_lock_games(games, records, now)
+    future = [kickoff for kickoff in kickoffs_of(pending) if kickoff-now > timedelta(minutes=30)]
     if not future:
         return Decision("skip", 0, "no upcoming capture")
     earliest = future[0]
     remaining = (earliest - now).total_seconds() / 60
     if remaining <= CAPTURE_OPEN_MINUTES:
-        return Decision("run", 0, "inside T-45 to T-30")
+        return Decision("run", 0, "unfinished group inside T-45 to T-30", earliest)
     if (earliest - now).total_seconds() > HORIZON_SECONDS:
         return Decision("skip", 0, "next capture is outside the horizon")
     target = earliest - timedelta(minutes=CAPTURE_TARGET_MINUTES)
     delay = (target - now).total_seconds()
     if delay <= MAX_SLEEP_SECONDS:
-        return Decision("sleep", delay, "waiting until T-42")
-    return Decision("chain", MAX_SLEEP_SECONDS, "capture window is further out")
+        return Decision("sleep", delay, "waiting until T-42", earliest)
+    return Decision("chain", MAX_SLEEP_SECONDS, "capture window is further out", earliest)
 
 
 def follow_up_arms(decision):
-    """Dispatch only to wait for a later window, never to rerun the group just captured."""
-    return decision.action in ("sleep", "chain")
+    """Immediate dispatch only for an explicitly identified unfinished capture group."""
+    return decision.action in ("sleep", "chain") or (decision.action=="run" and decision.kickoff is not None)
 
 
 def should_wait(event, arm):
@@ -131,7 +126,7 @@ def should_wait(event, arm):
 
 
 def gate(role, games, generated, now, event="schedule", schedule="", workflow_name="",
-         conclusion="success", arm=False, later_only=False, manual_capture_due=False):
+         conclusion="success", arm=False, manual_capture_due=False, records=()):
     if role == "forecast" and event == "workflow_run" and conclusion not in ("success", "", None):
         return Decision("skip", 0, "upstream workflow did not succeed")
     if not should_wait(event, arm):
@@ -148,7 +143,7 @@ def gate(role, games, generated, now, event="schedule", schedule="", workflow_na
         return Decision("run", 0, "daily schedule")
     if role == "forecast":
         return forecast_plan(games, generated, now)
-    return capture_plan(games, now, later_only=later_only)
+    return capture_plan(games, now, records)
 
 
 def load_slate():
@@ -167,6 +162,25 @@ def load_done():
         return set(json.loads(path.read_text()).get("slates", []))
     except (OSError, ValueError, TypeError):
         return set()
+
+
+def emit_target(kickoff):
+    if kickoff is None:
+        return
+    value = kickoff.isoformat()
+    print(f"target_utc={value}", flush=True)
+    path = os.environ.get("GITHUB_OUTPUT")
+    if path:
+        with open(path, "a", encoding="utf-8") as handle:
+            handle.write(f"target_utc={value}\n")
+
+
+def load_locks():
+    path = Path("data/game-official-pregame-locks.json")
+    try:
+        return json.loads(path.read_text()).get("records", [])
+    except (OSError, ValueError, TypeError, AttributeError):
+        return []
 
 
 def emit(name, enabled):
@@ -227,10 +241,10 @@ def decide_from_env(role, follow_up):
     if follow_up:
         if role == "forecast":
             return forecast_plan(games, generated, now), slate, games, generated
-        return capture_plan(games, now, later_only=True), slate, games, generated
+        return capture_plan(games, now, load_locks()), slate, games, generated
     manual_due = cycle_due(games, load_done(), now) if role == "capture" else False
     return gate(role, games, generated, now, event, schedule, workflow_name, conclusion, arm,
-                manual_capture_due=manual_due), slate, games, generated
+                manual_capture_due=manual_due, records=load_locks() if role=="capture" else ()), slate, games, generated
 
 
 def main():
@@ -242,8 +256,8 @@ def main():
     if args.follow_up:
         decision, _, _, _ = decide_from_env(args.role, True)
         print(f"follow-up {decision}", flush=True)
-        # Sleep or chain waits for a later kickoff. "run" would dispatch an immediate
-        # second capture of the group this job just saved.
+        # Final receipts exclude the just-completed group; an overlapping unprocessed
+        # group may already be inside its open window.
         if follow_up_arms(decision):
             try:
                 dispatch(args.role)
@@ -256,9 +270,11 @@ def main():
         decision, slate, games, generated = decide_from_env(args.role, False)
         print(decision, flush=True)
         if decision.action in ("sleep", "chain") and decision.seconds <= 1:
-            decision = Decision("run", 0, decision.reason)
+            decision = Decision("run", 0, decision.reason, decision.kickoff)
         if decision.action == "run":
             emit(output, True)
+            if args.role == "capture":
+                emit_target(decision.kickoff)
             return 0
         if decision.action == "skip":
             event = os.environ.get("EVENT_NAME", "schedule")
