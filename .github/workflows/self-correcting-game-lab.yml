@@ -1,0 +1,59 @@
+name: Self-correcting game Lab
+on:
+  workflow_dispatch:
+  schedule:
+    # Two regular research updates, no provider calls or production writes.
+    - cron: '37 13,21 * * *'
+  push:
+    branches: [main]
+    paths: ['tools/self_correcting_game_lab.py','.github/workflows/self-correcting-game-lab.yml','lab/data/self-correcting-ncaaf-seed.json']
+  pull_request:
+    paths: ['tools/self_correcting_game_lab.py','tests/test_self_correcting_game_lab.py','.github/workflows/self-correcting-game-lab.yml','lab/self-correcting.html','lab/self-correcting.js','research/self_correcting_historical.py']
+permissions:
+  contents: read
+concurrency:
+  group: self-correcting-game-research
+  cancel-in-progress: false
+jobs:
+  test:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || 'main' }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scikit-learn
+      - run: python -m unittest discover -s tests -p test_self_correcting_game_lab.py -v
+      - run: node --check lab/self-correcting.js
+      - name: Refit using frozen earlier game results (research only)
+        run: python -m tools.self_correcting_game_lab
+  lab:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scikit-learn
+      - run: python -m unittest discover -s tests -p test_self_correcting_game_lab.py -v
+      - name: Refit from verified frozen earlier games
+        run: python -m tools.self_correcting_game_lab
+      - name: Publish research report and immutable prospective archive only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add lab/data/self-correcting-game-lab.json lab/data/self-correcting-snapshots.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update self-correcting game Lab (research only)"
+            bash scripts/publish_with_retry.sh origin main
+          fi
