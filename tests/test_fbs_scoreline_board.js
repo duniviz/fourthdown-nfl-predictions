@@ -36,6 +36,7 @@ async function render(games,counts=close){
   return store["cf-up"].children;
 }
 const textOf=el=>[el.textContent,...el.children.flatMap(textOf)].filter(Boolean);
+const kinds=el=>[el.title,...el.children.flatMap(kinds)].filter(Boolean);
 (async()=>{
   const mismatch=withFixture({id:"2",picks:{regular:{...sample.picks.regular,spread:"away"},ml:sample.picks.ml}});
   const espn=withFixture({id:"3",display_lines:{...line,display_only:true,home_spread:12}});
@@ -46,14 +47,14 @@ const textOf=el=>[el.textContent,...el.children.flatMap(textOf)].filter(Boolean)
   const [good,bad,display,staleCard,unverifiedCard,pushCard]=await render([sample,mismatch,espn,stale,unverified,push]);
   const tiles=card=>card.children[1].children[0].children;
   const [regular,ml]=tiles(good);
-  assert.deepEqual(textOf(regular),["Our projection","Example score","Away One","20","Home One","24"]);
-  assert.deepEqual(textOf(ml),["ML projection","Example score","Away One","24","Home One","20"]);
+  assert.deepEqual(textOf(regular),["Our projection","Projected Score","Away One","20","Home One","24"]);
+  assert.deepEqual(textOf(ml),["ML projection","Projected Score","Away One","24","Home One","20"]);
   assert.ok(textOf(tiles(bad)[0]).includes("No matching whole-number score"),"inconsistent published pick does not get a plausible score");
   for(const card of [display,staleCard,unverifiedCard]){
-    assert.equal(textOf(card).filter(x=>x==="Example score").length,0);
+    assert.equal(kinds(card).filter(x=>x==="Plausible historical score pattern").length,0);
   }
   assert.ok(textOf(tiles(pushCard)[0]).includes("No matching whole-number score"),"no integer exact-push candidate does not round silently");
   const [down]=await render([sample],null);
-  assert.equal(textOf(down).filter(x=>x==="Rounded model average").length,2,"history being down does not stop the model card");
+  assert.equal(kinds(down).filter(x=>x==="Rounded model average").length,2,"history being down does not stop the model card");
   console.log("FBS examples honor winner/verified sides, and fall back without fabricating a score.");
 })().catch(e=>{console.error(e);process.exitCode=1;});

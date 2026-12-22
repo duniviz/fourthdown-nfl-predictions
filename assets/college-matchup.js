@@ -77,7 +77,9 @@
           row("Projected total",pts(projected.total)));
         return tile;
       }
-      tile.append(make("small",score?.label??"Projection unavailable","college-score-kind"));
+      const caption=make("small",score?"Projected Score":"Projection unavailable","college-score-kind");
+      if(score)caption.title=score.label==="Example score"?"Plausible historical score pattern":"Rounded model average";
+      tile.append(caption);
       for(const side of ["away","home"]){
         const row=make("div",undefined,"college-score-team");
         row.append(make("span",g[side]),make("b",score?String(score[side]):"—"));
