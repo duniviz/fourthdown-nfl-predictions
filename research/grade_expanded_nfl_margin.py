@@ -85,6 +85,13 @@ def ml_evidence(lock):
         return None
     selected = b.get("selected") or {}
     model = selected.get("model")
+    # After the user's explicit selection, continue measuring the prior
+    # weekly ML challenger rather than comparing the expanded margin to itself.
+    if model == MODEL:
+        from research.select_expanded_margin import valid_selection
+        if not valid_selection(b): return None
+        selected = b.get("prior_selected") or {}
+        model = selected.get("model", "current")
     predictions = b.get("predictions") or {}
     current = num(predictions.get("current"))
     shadow = num(((lock.get("game_ml_shadow") or {}).get("markets") or {}).get(MARKET,{}).get("candidate"))
