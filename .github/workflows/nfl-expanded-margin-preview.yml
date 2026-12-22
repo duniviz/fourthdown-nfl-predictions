@@ -1,0 +1,108 @@
+name: Expanded NFL margin research preview
+on:
+  workflow_dispatch:
+    inputs:
+      publish_preview:
+        description: Publish verified upcoming expanded margin comparison to the separate live-sidecar file
+        type: boolean
+        default: false
+  schedule:
+    - cron: '35 23 * 1,9-12 3'
+    - cron: '35 14 * 1,9-12 4,6'
+  pull_request:
+    paths:
+      - 'research/nfl_game_context_shadow.py'
+      - 'research/publish_nfl_expanded_preview.py'
+      - 'tests/test_nfl_game_context_shadow.py'
+      - 'research/grade_expanded_nfl_margin.py'
+      - 'tests/test_grade_expanded_nfl_margin.py'
+      - 'assets/fd-nfl-expanded-margin.js'
+      - 'tests/test_nfl_expanded_margin.js'
+      - 'index.html'
+      - '.github/workflows/nfl-expanded-margin-preview.yml'
+permissions:
+  contents: read
+concurrency:
+  group: nfl-expanded-margin-research-artifact
+  cancel-in-progress: false
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install research dependencies
+        run: python -m pip install numpy scikit-learn nflreadpy polars pyarrow
+      - name: Test slate, timing, feature freshness and preview validation
+        run: PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m unittest discover -s tests -p test_nfl_game_context_shadow.py -v
+      - name: Verify exact receipt grading and display guards
+        run: |
+          PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests -p test_grade_expanded_nfl_margin.py -v
+          node tests/test_nfl_expanded_margin.js
+      - name: Freeze independent prospective margins only
+        if: github.event_name != 'pull_request'
+        run: |
+          PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m research.nfl_game_context_shadow \
+            --freeze-only --margin-only \
+            --output research/game-context-results/report.json \
+            --preview-output research/game-context-results/preview.json
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request' && always()
+        with:
+          name: nfl-expanded-margin-${{ github.run_id }}-${{ github.run_attempt }}
+          path: research/game-context-results/
+          if-no-files-found: warn
+          retention-days: 60
+  publish-preview:
+    needs: research
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.publish_preview))
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: nfl-expanded-margin-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/expanded-margin/
+      - name: Validate against the newest main slate and publish only the separate preview
+        shell: bash
+        run: |
+          set -euo pipefail
+          PREVIEW="$RUNNER_TEMP/expanded-margin/preview.json"
+          if [[ ! -s "$PREVIEW" ]]; then
+            echo 'No eligible rich preview artifact; retain previous sidecar (viewer hides stale rows).'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            # Only the isolated CI checkout is reset. Revalidate the artifact
+            # against the newest slate before every fast-forward push attempt.
+            git fetch origin main
+            git reset --hard origin/main
+            PYTHONDONTWRITEBYTECODE=1 python -m research.publish_nfl_expanded_preview --preview "$PREVIEW"
+            if [[ -z "$(git status --porcelain -- data/nfl-expanded-ml-margin.json)" ]]; then
+              echo 'Preview unchanged or no longer eligible.'
+              exit 0
+            fi
+            git add -f data/nfl-expanded-ml-margin.json
+            if [[ "$(git diff --cached --name-only)" != 'data/nfl-expanded-ml-margin.json' ]]; then
+              echo 'Unexpected changed file; refusing publish.'
+              exit 1
+            fi
+            git commit -m 'Research: refresh separate expanded NFL margin preview [skip ci]'
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 5
+          done
+          echo 'Preview publish raced another main write; skip until next independent refresh.'
+          exit 1
