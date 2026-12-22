@@ -11,7 +11,7 @@ MARKETS={"passing_yards":{"player_pass_yds","player_passing_yards"},
          "receiving_yards":{"player_rec_yds","player_receiving_yards"}}
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from live.dk_identity import norm, team
+from live.dk_identity import canonical_player, norm, team
 
 def timestamp(x):
     try:
@@ -24,8 +24,8 @@ def match(players,odds,now,max_age_hours=3):
         raise ValueError("Odds must explicitly identify DraftKings")
     # Only accept abbreviated names if unique within the same matchup and market.
     def same_name(projection, quote):
-        full=norm(projection)
-        candidate=norm(quote)
+        full=canonical_player(projection)
+        candidate=canonical_player(quote)
         if full==candidate: return True
         parts=re.findall(r"[a-z]+",str(projection or "").lower())
         quoted=re.findall(r"[a-z]+",str(quote or "").lower())
@@ -56,7 +56,7 @@ def match(players,odds,now,max_age_hours=3):
             if t is None or not 0<=(now-t).total_seconds()<=max_age_hours*3600:
                 stale=True
                 continue
-            owners={(team(other.get("team")), norm(other.get("player_name")), str(other.get("player_id") or ""))
+            owners={(team(other.get("team")), canonical_player(other.get("player_name")), str(other.get("player_id") or ""))
                     for other in players if quote_could_belong_to(other,q)}
             if len(owners)>1:
                 ambiguous_owner=True
@@ -64,7 +64,7 @@ def match(players,odds,now,max_age_hours=3):
             candidates.append((line,t,q))
         unique={line for line,_,_ in candidates}
         # Never guess when an initial-and-surname match could refer to multiple names.
-        candidate_names={norm(q.get("player")) for _,_,q in candidates}
+        candidate_names={canonical_player(q.get("player")) for _,_,q in candidates}
         entry={"player_id":p.get("player_id"),"player_name":p.get("player_name"),"team":p.get("team"),"opponent":p.get("opponent"),"market":p.get("market"),"projected_yards":p.get("projected_yards"),"availability_status":p.get("availability_status","presumed_available"),"provisional_research_eligible":bool(p.get("provisional_research_eligible",False)),"recommendation_eligible":bool(p.get("eligible_for_recommendation",False))}
         if not ambiguous_owner and len(unique)==1 and len(candidate_names)==1:
             line=next(iter(unique))

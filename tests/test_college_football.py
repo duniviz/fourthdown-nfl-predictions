@@ -58,6 +58,28 @@ class CollegeForecast(unittest.TestCase):
         self.assertEqual(p.grade(forecast,{},(24,21))["total"],"unavailable")
         self.assertEqual(p.grade(p.prediction((3,48)),line,(31,21))["spread"],"no_pick")
 
+    def test_explicit_short_school_names_never_match_non_state_school(self):
+        from dataclasses import replace
+        a=replace(game(),home="Arizona State",home_id="9",away="Arizona",away_id="12")
+        b=replace(game("2"),home="Oklahoma State",home_id="197",away="Oklahoma",away_id="201")
+        c=replace(game("3"),home="Oregon State",home_id="204",away="Oregon",away_id="2483")
+        d=replace(game("4"),home="Texas State",home_id="326",away="Texas",away_id="251")
+        e=replace(game("5"),home="Ole Miss",home_id="145",away="Mississippi State",away_id="344")
+        f=replace(game("6"),home="SMU",home_id="2567",away="USC",away_id="30")
+        identify=p.resolver([a,b,c,d,e,f])
+        for label,id in (("Arizona St","9"),("Arizona","12"),("Oklahoma St","197"),
+                         ("Oregon St","204"),("Texas St","326"),("Mississippi","145"),
+                         ("Mississippi State Bulldogs","344"),("Southern Methodist University","2567"),
+                         ("Southern California","30"),("University of Mississippi","145")):
+            self.assertEqual(id,identify(label),label)
+        self.assertIsNone(identify("Arizona St Unknown"))
+        self.assertIsNone(identify("Mississippi Valley State Delta Devils"))
+        self.assertIsNone(identify("Southern California State"))
+        # A competing explicit school ID with the same exact name is rejected.
+        collision=replace(game("7"),home="Arizona St",home_id="999")
+        self.assertIsNone(p.resolver([a,collision])("Arizona St"))
+        self.assertIsNone(p.resolver([replace(a,home="Navy",home_id="2426")])("Arizona St"))
+
     def test_verified_match_is_oriented_to_schedule_home_not_provider_order(self):
         g=game()
         now=T-timedelta(minutes=30)

@@ -415,22 +415,53 @@ ALIASES = {
 }
 
 
+# Exact school identities validated against ESPN schedule fields. They must
+# not become generic prefixes: "Arizona St" is not "Arizona", and an unknown
+# "Mississippi ..." school must not be relabeled as Ole Miss.
+EXACT_SCHOOL_ALIASES = {
+    "arizonastate": ["Arizona St"], "oklahomastate": ["Oklahoma St"],
+    "oregonstate": ["Oregon St"], "texasstate": ["Texas St"], "boisestate": ["Boise St"],
+    "centralmichigan": ["C Michigan"], "floridaatlantic": ["FAU"], "fresnostate": ["Fresno St"],
+    "georgiasouthern": ["GA Southern"], "jacksonvillestate": ["Jax State"],
+    "kennesawstate": ["Kennesaw St"], "middletennessee": ["MTSU"], "northdakotastate": ["N Dakota St"],
+    "pittsburgh": ["Pitt"], "sandiegostate": ["San Diego St"], "westernmichigan": ["W Michigan"],
+    "smu": ["Southern Methodist", "Southern Methodist University"],
+    "usc": ["Southern California", "University of Southern California"],
+    "olemiss": ["Mississippi", "University of Mississippi"],
+}
+
+
 def resolver(games):
     by_school = defaultdict(set)
+    exact = defaultdict(set)
+    reserved_aliases = {norm(alias) for values in EXACT_SCHOOL_ALIASES.values() for alias in values}
     for g in games:
         for name, ident in ((g.home,g.home_id),(g.away,g.away_id)):
             for value in [name, *ALIASES.get(norm(name), [])]:
                 by_school[norm(value)].add(ident)
+            for value in EXACT_SCHOOL_ALIASES.get(norm(name), []):
+                exact[norm(value)].add(ident)
 
     def resolve(label):
         if not isinstance(label, str):
             return None
+        full = norm(label)
+        if full in reserved_aliases:
+            matches = exact.get(full,set()) | by_school.get(full, set())
+            return next(iter(matches)) if len(matches) == 1 else None
         tokens = re.findall(r"[a-z0-9]+|&", ascii_text(label))
         # School name is a complete word prefix, never an arbitrary substring.
         for i in range(len(tokens),0,-1):
-            matches = by_school.get(norm(" ".join(tokens[:i])))
+            prefix = norm(" ".join(tokens[:i]))
+            matches = by_school.get(prefix)
             if matches:
+                # An exact-only alias with a different owner makes even the
+                # otherwise-valid prefix ambiguous.
+                matches = matches | exact.get(prefix,set())
                 return next(iter(matches)) if len(matches)==1 else None
+            if prefix in reserved_aliases:
+                # Do not fall through to the shorter "Arizona", "Oregon", etc.
+                return None
         return None
     return resolve
 

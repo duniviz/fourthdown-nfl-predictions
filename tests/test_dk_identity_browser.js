@@ -18,5 +18,14 @@ require('../assets/dk-lines.js');
  assert.strictEqual(FDDraftKings.create(contract,[miltonQuote],now,[milton]).find(milton,kickoff).line,43.5);
  const wrongSuffix={...miltonQuote,player:'Joe Milton Jr.'};
  assert.strictEqual(FDDraftKings.create(contract,[wrongSuffix],now,[milton]).find(milton,kickoff),null);
- console.log('Verified III suffix matching and ambiguous same-name rejection');
+ const aliasPairs=[['Cam Skattebo','Cameron Skattebo'],['Chig Okonkwo','Chigoziem Okonkwo'],
+  ['Jacory Croskey-Merritt','Jacory Merritt'],['KC Concepcion','Kevin Concepcion']];
+ for(const [a,b] of aliasPairs){
+   const p={...player,player:a},q={...quote,player:b};
+   assert.equal(FDDraftKings.create(contract,[q],now,[p]).find(p,kickoff).line,43.5);
+   assert.equal(FDDraftKings.create(contract,[q],now,[p]).find(p,'2026-11-08T17:00:00Z'),null);
+   assert.equal(FDDraftKings.create(contract,[q],now,[p,{...rival,player:b}]).find(p,kickoff),null);
+   assert.equal(FDDraftKings.create(contract,[q,{...q,player:a,line:44.5}],now,[p]).find(p,kickoff),null);
+ }
+ console.log('Verified alias, exact game, suffix and ambiguous identity checks');
 })().catch(error=>{console.error(error);process.exitCode=1});
