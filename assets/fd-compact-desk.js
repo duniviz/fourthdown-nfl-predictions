@@ -21,7 +21,7 @@
     }catch(e){savedCount.textContent='Slip unavailable'}}
 
     // Keep the most useful picks visible, with the full slate one tap away.
-    const edges=details('fd-desk-edges','Picks & trends','Model comparisons · simulation standouts · player trends');
+    const edges=details('fd-desk-edges','Picks & trends','Our picks, ML comparisons and player trends');
     edges.classList.add('fd-desk-edges-fold');
     edges.open=false;
     home.before(edges);
@@ -30,7 +30,7 @@
     layout.id='fd-weekly-desk';
     layout.className='fd-weekly-desk';
     edges.before(layout);
-    const games=details('fd-desk-games','Games & live scores','This week’s slate · live scoreboard · final results');
+    const games=details('fd-desk-games','Games & live scores','Upcoming games, live scores and finals');
     games.classList.add('fd-desk-games-primary');
     games.open=true;
     const live=document.getElementById('fd-slate-pulse');
@@ -47,7 +47,7 @@
       if(node&&!edges.contains(node))edges.append(node);
     }
     // A prior presentation pass may have already nested these inside Top Picks.
-    const research=details('fd-desk-research','How it works','How to read picks · site details');
+    const research=details('fd-desk-research','How it works','What the numbers mean');
     for(const selector of ['#reading-guide','#markets','#props','#parlays']){
       appendIf(research,document.querySelector(selector));
     }
