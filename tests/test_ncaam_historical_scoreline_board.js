@@ -28,7 +28,7 @@ function run(countsOK){
  });
  return elements;
 }
-function examples(n){return [n,...n.children.flatMap(examples)].filter(v=>v.textContent==="Example score");}
+function examples(n){return [n,...n.children.flatMap(examples)].filter(v=>v.title==="Plausible historical score pattern");}
 const proper=run(true), missing=run(false);
 setImmediate(()=>{
  const [yes,notEspn,noMatch,staleQuote]=proper["ncaam-games"].children;
@@ -37,7 +37,7 @@ setImmediate(()=>{
  const findAll=(n,fn)=>[...(fn(n)?[n]:[]),...(n.children||[]).flatMap(x=>findAll(x,fn))];
  const tiles=findAll(yes,n=>n.className?.startsWith("college-score "));
  for(const [i,e] of out.entries()){
-  assert.equal(e.textContent,"Example score");
+  assert.equal(e.textContent,"Projected Score");
   const scores=findAll(tiles[i],n=>n.className==="college-score-team").map(n=>Number(n.children[1].textContent));
   assert.equal(scores.length,2);
   const [away,home]=scores,p=i?verified.ml:verified.regular;

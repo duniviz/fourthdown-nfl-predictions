@@ -20,7 +20,10 @@ concurrency:
   cancel-in-progress: false
 jobs:
   tests:
-    if: github.event_name != 'schedule' || vars.CFB_AUTOMATION_ENABLED == 'true'
+    # Regular scheduled refreshes default to enabled. An explicit pause is
+    # still available for maintenance; --scheduled limits actual API requests
+    # to due daily, pregame, and final-result checks.
+    if: github.event_name != 'schedule' || vars.CFB_AUTOMATION_PAUSED != 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

@@ -47,7 +47,7 @@ assert.equal(trees(unknown.children[0]).filter(x=>x.tag==="img").length,0);
 assert.notEqual(ctx.FDCollegeLogoIds.Miami,ctx.FDCollegeLogoIds["Miami (OH)"]);
 const content=texts(card.children[1]);
 assert.ok(content.includes("No matching whole-number score"),"rounding must not switch spread pick");
-assert.ok(content.includes("Rounded model average"));
+assert.ok(content.includes("Projected Score"));
 assert.ok(!content.includes("Team stats that shape the projection"));
 assert.ok(content.includes("Army -3.5")&&content.includes("Navy +3.5")&&content.includes("Over 52.5"));
 assert.ok(content.includes("Army -3.5 (-106)")&&content.includes("Over 52.5 (-105)")&&content.includes("Under 52.5 (-115)"));
@@ -81,11 +81,11 @@ const hist=require("../assets/fd-historical-scoreline.js").makeSelector(
 const mlTile=card=>trees(card).find(x=>x.className==="college-score college-score-ml");
 const example=ctx.collegeMatchup.render(displaysOnly,hist);
 const items=texts(mlTile(example));
-assert.ok(items.includes("Example score"),"ESPN rounding conflict should allow a labeled example");
+assert.ok(items.includes("Projected Score"),"ESPN rounding conflict should allow a labeled example");
 const awayPoints=Number(items[items.indexOf("Iowa")+1]),homePoints=Number(items[items.indexOf("Tennessee")+1]);
 assert.ok(homePoints>awayPoints&&homePoints-awayPoints<4&&homePoints+awayPoints>36.5);
 assert.ok(texts(example).includes("DraftKings via ESPN, not used for grading."));
-assert.ok(texts(example).includes("Rounded model average"),"preserve compatible original display");
+assert.ok(texts(example).includes("Projected Score"),"preserve compatible original display");
 for(const variant of [
   {...displaysOnly,display_lines:{...displaysOnly.display_lines,observed_at:displaysOnly.kickoff}},
   {...displaysOnly,display_lines:{...displaysOnly.display_lines,source:"unknown"}}
