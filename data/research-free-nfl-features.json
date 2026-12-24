@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-22T16:50:34.058868+00:00",
+  "generated_at_utc": "2026-12-24T20:45:44.312327+00:00",
   "research_only": true,
   "production_changed": false,
   "automatic_promotion": false,
@@ -19,7 +19,7 @@
       "eligible_rows": 537
     },
     "ngs_passing_2026": {
-      "rows": 491,
+      "rows": 489,
       "eligible_rows": 451
     },
     "ngs_rushing_2023": {
@@ -35,7 +35,7 @@
       "eligible_rows": 569
     },
     "ngs_rushing_2026": {
-      "rows": 503,
+      "rows": 502,
       "eligible_rows": 456
     },
     "ngs_receiving_2023": {
@@ -51,7 +51,7 @@
       "eligible_rows": 1213
     },
     "ngs_receiving_2026": {
-      "rows": 1156,
+      "rows": 1151,
       "eligible_rows": 1035
     },
     "weekly_2023": {
@@ -79,7 +79,7 @@
       "eligible_rows": 0
     },
     "players_2023": {
-      "rows": 26513,
+      "rows": 26514,
       "eligible_rows": 0
     },
     "pfr_pass_2023": {
@@ -187,35 +187,35 @@
       "eligible_rows": 27494
     },
     "ftn_2026": {
-      "rows": 35679,
-      "eligible_rows": 35679
+      "rows": 37857,
+      "eligible_rows": 37857
     },
     "snap_2026": {
       "rows": 20917,
       "eligible_rows": 20917
     },
     "injuries_2026": {
-      "rows": 4865,
+      "rows": 5171,
       "eligible_rows": 0
     },
     "depth_2026": {
-      "rows": 940298,
+      "rows": 952549,
       "eligible_rows": 0
     },
     "pfr_pass_2026": {
-      "rows": 498,
-      "eligible_rows": 498
+      "rows": 531,
+      "eligible_rows": 531
     },
     "pfr_rush_2026": {
-      "rows": 1688,
-      "eligible_rows": 1688
+      "rows": 1794,
+      "eligible_rows": 1794
     },
     "pfr_rec_2026": {
-      "rows": 3381,
-      "eligible_rows": 3381
+      "rows": 3580,
+      "eligible_rows": 3580
     },
     "pfr_def_2026": {
-      "rows": 5948,
+      "rows": 6337,
       "eligible_rows": 0
     }
   },
@@ -480,16 +480,16 @@
           "selection": {
             "samples": 200,
             "weeks": 8,
-            "candidate_mae": 62.95859087042583,
-            "reference_mae": 63.07168085930234,
-            "candidate_rmse": 79.20818803130919,
-            "reference_rmse": 79.31062470787258
+            "candidate_mae": 62.95859087042582,
+            "reference_mae": 63.07168085930235,
+            "candidate_rmse": 79.2081880313092,
+            "reference_rmse": 79.31062470787259
           },
           "confirmation": {
             "samples": 102,
             "weeks": 4,
             "candidate_mae": 60.883344435930454,
-            "reference_mae": 60.93073567687154,
+            "reference_mae": 60.93073567687152,
             "candidate_rmse": 77.81285384708058,
             "reference_rmse": 77.6823705215196
           }
@@ -499,16 +499,16 @@
           "selection": {
             "samples": 200,
             "weeks": 8,
-            "candidate_mae": 63.484397884854246,
-            "reference_mae": 63.07168085930234,
+            "candidate_mae": 63.484397884854225,
+            "reference_mae": 63.07168085930235,
             "candidate_rmse": 79.18295170691891,
-            "reference_rmse": 79.31062470787258
+            "reference_rmse": 79.31062470787259
           },
           "confirmation": {
             "samples": 102,
             "weeks": 4,
-            "candidate_mae": 60.67037715272634,
-            "reference_mae": 60.93073567687154,
+            "candidate_mae": 60.67037715272633,
+            "reference_mae": 60.93073567687152,
             "candidate_rmse": 78.18249464600733,
             "reference_rmse": 77.6823705215196
           }
@@ -516,216 +516,235 @@
       },
       "pfr_ftn_comparisons": {
         "pfr_fixed": {
-          "reference": "baseline_features",
+          "reference": "situational",
           "selection": {
             "samples": 200,
             "weeks": 8,
-            "candidate_mae": 63.686349422683904,
-            "reference_mae": 63.07168085930234,
-            "candidate_rmse": 79.78795679110131,
-            "reference_rmse": 79.31062470787258
+            "candidate_mae": 63.6863494226839,
+            "reference_mae": 62.5038917361814,
+            "candidate_rmse": 79.78795679110132,
+            "reference_rmse": 78.54934151706027
           },
           "confirmation": {
             "samples": 102,
             "weeks": 4,
-            "candidate_mae": 61.39870281793261,
-            "reference_mae": 60.93073567687154,
-            "candidate_rmse": 77.9607546880184,
-            "reference_rmse": 77.6823705215196
+            "candidate_mae": 61.39870281793258,
+            "reference_mae": 60.537176538844356,
+            "candidate_rmse": 77.96075468801841,
+            "reference_rmse": 77.58501428319613
           }
         },
         "ftn_player": {
-          "reference": "baseline_features",
+          "reference": "situational",
           "selection": {
             "samples": 200,
             "weeks": 8,
-            "candidate_mae": 63.12146188804919,
-            "reference_mae": 63.07168085930234,
-            "candidate_rmse": 79.5246544581495,
-            "reference_rmse": 79.31062470787258
+            "candidate_mae": 63.12146188804914,
+            "reference_mae": 62.5038917361814,
+            "candidate_rmse": 79.52465445814948,
+            "reference_rmse": 78.54934151706027
           },
           "confirmation": {
             "samples": 102,
             "weeks": 4,
-            "candidate_mae": 60.74381702668995,
-            "reference_mae": 60.93073567687154,
-            "candidate_rmse": 77.51616762572729,
-            "reference_rmse": 77.6823705215196
+            "candidate_mae": 60.74381702668994,
+            "reference_mae": 60.537176538844356,
+            "candidate_rmse": 77.5161676257273,
+            "reference_rmse": 77.58501428319613
           }
         },
         "ftn_opponent": {
-          "reference": "baseline_features",
+          "reference": "situational",
           "selection": {
             "samples": 200,
             "weeks": 8,
-            "candidate_mae": 63.310458691993,
-            "reference_mae": 63.07168085930234,
+            "candidate_mae": 63.31045869199298,
+            "reference_mae": 62.5038917361814,
             "candidate_rmse": 79.41949978329374,
-            "reference_rmse": 79.31062470787258
+            "reference_rmse": 78.54934151706027
           },
           "confirmation": {
             "samples": 102,
             "weeks": 4,
-            "candidate_mae": 60.95403909056761,
-            "reference_mae": 60.93073567687154,
+            "candidate_mae": 60.95403909056762,
+            "reference_mae": 60.537176538844356,
             "candidate_rmse": 77.68605137471197,
-            "reference_rmse": 77.6823705215196
+            "reference_rmse": 77.58501428319613
           }
         },
         "pfr_ftn": {
-          "reference": "baseline_features",
+          "reference": "situational",
           "selection": {
             "samples": 200,
             "weeks": 8,
-            "candidate_mae": 63.74495345149028,
-            "reference_mae": 63.07168085930234,
-            "candidate_rmse": 79.94704825706629,
-            "reference_rmse": 79.31062470787258
+            "candidate_mae": 63.744953451490275,
+            "reference_mae": 62.5038917361814,
+            "candidate_rmse": 79.94704825706631,
+            "reference_rmse": 78.54934151706027
           },
           "confirmation": {
             "samples": 102,
             "weeks": 4,
             "candidate_mae": 61.33001738275203,
-            "reference_mae": 60.93073567687154,
-            "candidate_rmse": 77.88379366216826,
-            "reference_rmse": 77.6823705215196
+            "reference_mae": 60.537176538844356,
+            "candidate_rmse": 77.88379366216827,
+            "reference_rmse": 77.58501428319613
           }
         },
         "pfr_plus": {
-          "reference": "baseline_features",
+          "reference": "situational",
           "selection": {
             "samples": 200,
             "weeks": 8,
-            "candidate_mae": 64.30914373245012,
-            "reference_mae": 63.07168085930234,
-            "candidate_rmse": 79.82451468166627,
-            "reference_rmse": 79.31062470787258
+            "candidate_mae": 64.30914373245011,
+            "reference_mae": 62.5038917361814,
+            "candidate_rmse": 79.8245146816663,
+            "reference_rmse": 78.54934151706027
           },
           "confirmation": {
             "samples": 102,
             "weeks": 4,
-            "candidate_mae": 61.06564147203415,
-            "reference_mae": 60.93073567687154,
-            "candidate_rmse": 78.40854952158969,
-            "reference_rmse": 77.6823705215196
+            "candidate_mae": 61.065641472034144,
+            "reference_mae": 60.537176538844356,
+            "candidate_rmse": 78.40854952158968,
+            "reference_rmse": 77.58501428319613
           }
         },
         "ftn_plus": {
-          "reference": "baseline_features",
+          "reference": "situational",
           "selection": {
             "samples": 200,
             "weeks": 8,
             "candidate_mae": 63.675540822635554,
-            "reference_mae": 63.07168085930234,
-            "candidate_rmse": 79.49268371439159,
-            "reference_rmse": 79.31062470787258
+            "reference_mae": 62.5038917361814,
+            "candidate_rmse": 79.49268371439157,
+            "reference_rmse": 78.54934151706027
           },
           "confirmation": {
             "samples": 102,
             "weeks": 4,
-            "candidate_mae": 60.602727010412316,
-            "reference_mae": 60.93073567687154,
-            "candidate_rmse": 78.0501934592662,
-            "reference_rmse": 77.6823705215196
+            "candidate_mae": 60.6027270104123,
+            "reference_mae": 60.537176538844356,
+            "candidate_rmse": 78.05019345926623,
+            "reference_rmse": 77.58501428319613
           }
         },
         "ftn_opponent_plus": {
-          "reference": "baseline_features",
+          "reference": "situational",
           "selection": {
             "samples": 200,
             "weeks": 8,
-            "candidate_mae": 63.69811333346813,
-            "reference_mae": 63.07168085930234,
-            "candidate_rmse": 79.28042585437724,
-            "reference_rmse": 79.31062470787258
+            "candidate_mae": 63.698113333468115,
+            "reference_mae": 62.5038917361814,
+            "candidate_rmse": 79.28042585437726,
+            "reference_rmse": 78.54934151706027
           },
           "confirmation": {
             "samples": 102,
             "weeks": 4,
-            "candidate_mae": 60.819388184751894,
-            "reference_mae": 60.93073567687154,
+            "candidate_mae": 60.819388184751915,
+            "reference_mae": 60.537176538844356,
             "candidate_rmse": 78.19675987030821,
-            "reference_rmse": 77.6823705215196
+            "reference_rmse": 77.58501428319613
           }
         },
         "pfr_ftn_plus": {
-          "reference": "baseline_features",
+          "reference": "situational",
           "selection": {
             "samples": 200,
             "weeks": 8,
-            "candidate_mae": 64.33640075305813,
-            "reference_mae": 63.07168085930234,
-            "candidate_rmse": 79.9742886141344,
-            "reference_rmse": 79.31062470787258
+            "candidate_mae": 64.33640075305816,
+            "reference_mae": 62.5038917361814,
+            "candidate_rmse": 79.97428861413441,
+            "reference_rmse": 78.54934151706027
           },
           "confirmation": {
             "samples": 102,
             "weeks": 4,
             "candidate_mae": 61.18680543545521,
-            "reference_mae": 60.93073567687154,
-            "candidate_rmse": 78.40562708841395,
-            "reference_rmse": 77.6823705215196
+            "reference_mae": 60.537176538844356,
+            "candidate_rmse": 78.40562708841394,
+            "reference_rmse": 77.58501428319613
           }
         },
         "all_new": {
-          "reference": "baseline_features",
+          "reference": "situational",
           "selection": {
             "samples": 200,
             "weeks": 8,
-            "candidate_mae": 64.46022803469488,
-            "reference_mae": 63.07168085930234,
-            "candidate_rmse": 79.96175240351977,
-            "reference_rmse": 79.31062470787258
+            "candidate_mae": 64.46022803469492,
+            "reference_mae": 62.5038917361814,
+            "candidate_rmse": 79.96175240351974,
+            "reference_rmse": 78.54934151706027
           },
           "confirmation": {
             "samples": 102,
             "weeks": 4,
-            "candidate_mae": 61.212150619932736,
-            "reference_mae": 60.93073567687154,
-            "candidate_rmse": 78.46947889633016,
-            "reference_rmse": 77.6823705215196
+            "candidate_mae": 61.21215061993276,
+            "reference_mae": 60.537176538844356,
+            "candidate_rmse": 78.46947889633019,
+            "reference_rmse": 77.58501428319613
           }
         },
         "situational": {
-          "reference": "baseline_features",
+          "reference": "situational",
           "selection": {
             "samples": 200,
             "weeks": 8,
-            "candidate_mae": 62.50389173618142,
-            "reference_mae": 63.07168085930234,
-            "candidate_rmse": 78.54934151706028,
-            "reference_rmse": 79.31062470787258
+            "candidate_mae": 62.5038917361814,
+            "reference_mae": 62.5038917361814,
+            "candidate_rmse": 78.54934151706027,
+            "reference_rmse": 78.54934151706027
           },
           "confirmation": {
             "samples": 102,
             "weeks": 4,
             "candidate_mae": 60.537176538844356,
-            "reference_mae": 60.93073567687154,
-            "candidate_rmse": 77.58501428319614,
-            "reference_rmse": 77.6823705215196
+            "reference_mae": 60.537176538844356,
+            "candidate_rmse": 77.58501428319613,
+            "reference_rmse": 77.58501428319613
           }
         },
         "situational_plus": {
-          "reference": "baseline_features",
+          "reference": "situational",
           "selection": {
             "samples": 200,
             "weeks": 8,
-            "candidate_mae": 63.570698807256974,
-            "reference_mae": 63.07168085930234,
+            "candidate_mae": 63.57069880725699,
+            "reference_mae": 62.5038917361814,
             "candidate_rmse": 79.03018486381981,
-            "reference_rmse": 79.31062470787258
+            "reference_rmse": 78.54934151706027
           },
           "confirmation": {
             "samples": 102,
             "weeks": 4,
-            "candidate_mae": 61.28117854019676,
-            "reference_mae": 60.93073567687154,
-            "candidate_rmse": 78.53646657381644,
-            "reference_rmse": 77.6823705215196
+            "candidate_mae": 61.28117854019679,
+            "reference_mae": 60.537176538844356,
+            "candidate_rmse": 78.53646657381645,
+            "reference_rmse": 77.58501428319613
           }
         }
       },
-      "pfr_ftn_incumbent": "baseline_features"
+      "pfr_ftn_incumbent": "situational",
+      "pfr_ftn_retention": {
+        "reference": "snap_counts",
+        "selection": {
+          "samples": 200,
+          "weeks": 8,
+          "candidate_mae": 62.5038917361814,
+          "reference_mae": 63.11146624890183,
+          "candidate_rmse": 78.54934151706027,
+          "reference_rmse": 79.33898925927222
+        },
+        "confirmation": {
+          "samples": 102,
+          "weeks": 4,
+          "candidate_mae": 60.537176538844356,
+          "reference_mae": 60.75872179417349,
+          "candidate_rmse": 77.58501428319613,
+          "reference_rmse": 77.56970891982789
+        }
+      }
     },
     "rushing_yards": {
       "holdout_weeks": 12,
@@ -1043,18 +1062,18 @@
           "selection": {
             "samples": 393,
             "weeks": 8,
-            "candidate_mae": 23.36292918008916,
-            "reference_mae": 23.311409041259388,
-            "candidate_rmse": 30.172698852121144,
-            "reference_rmse": 30.287397810364762
+            "candidate_mae": 23.362929180089157,
+            "reference_mae": 23.311409041259378,
+            "candidate_rmse": 30.172698852121147,
+            "reference_rmse": 30.28739781036475
           },
           "confirmation": {
             "samples": 228,
             "weeks": 4,
-            "candidate_mae": 24.227826534305606,
-            "reference_mae": 24.211205175722263,
-            "candidate_rmse": 32.20654268092527,
-            "reference_rmse": 32.27607482623691
+            "candidate_mae": 24.22782653430559,
+            "reference_mae": 24.211205175722267,
+            "candidate_rmse": 32.20654268092526,
+            "reference_rmse": 32.2760748262369
           }
         },
         "opponent_efficiency": {
@@ -1062,18 +1081,18 @@
           "selection": {
             "samples": 393,
             "weeks": 8,
-            "candidate_mae": 23.451867401717003,
-            "reference_mae": 23.311409041259388,
-            "candidate_rmse": 30.383661985738893,
-            "reference_rmse": 30.287397810364762
+            "candidate_mae": 23.451867401717006,
+            "reference_mae": 23.311409041259378,
+            "candidate_rmse": 30.383661985738883,
+            "reference_rmse": 30.28739781036475
           },
           "confirmation": {
             "samples": 228,
             "weeks": 4,
-            "candidate_mae": 24.31904208093995,
-            "reference_mae": 24.211205175722263,
+            "candidate_mae": 24.319042080939948,
+            "reference_mae": 24.211205175722267,
             "candidate_rmse": 32.35878765090902,
-            "reference_rmse": 32.27607482623691
+            "reference_rmse": 32.2760748262369
           }
         },
         "workload_matchup": {
@@ -1082,17 +1101,17 @@
             "samples": 393,
             "weeks": 8,
             "candidate_mae": 23.37513862502766,
-            "reference_mae": 23.311409041259388,
-            "candidate_rmse": 30.27017265755411,
-            "reference_rmse": 30.287397810364762
+            "reference_mae": 23.311409041259378,
+            "candidate_rmse": 30.270172657554124,
+            "reference_rmse": 30.28739781036475
           },
           "confirmation": {
             "samples": 228,
             "weeks": 4,
             "candidate_mae": 24.276025855182695,
-            "reference_mae": 24.211205175722263,
+            "reference_mae": 24.211205175722267,
             "candidate_rmse": 32.26622878812131,
-            "reference_rmse": 32.27607482623691
+            "reference_rmse": 32.2760748262369
           }
         },
         "advanced_workload": {
@@ -1101,17 +1120,17 @@
             "samples": 393,
             "weeks": 8,
             "candidate_mae": 23.243870935236284,
-            "reference_mae": 23.311409041259388,
-            "candidate_rmse": 30.183214929578174,
-            "reference_rmse": 30.287397810364762
+            "reference_mae": 23.311409041259378,
+            "candidate_rmse": 30.18321492957817,
+            "reference_rmse": 30.28739781036475
           },
           "confirmation": {
             "samples": 228,
             "weeks": 4,
-            "candidate_mae": 24.204849093722434,
-            "reference_mae": 24.211205175722263,
+            "candidate_mae": 24.20484909372242,
+            "reference_mae": 24.211205175722267,
             "candidate_rmse": 32.23447926713511,
-            "reference_rmse": 32.27607482623691
+            "reference_rmse": 32.2760748262369
           }
         },
         "advanced_matchup": {
@@ -1119,18 +1138,18 @@
           "selection": {
             "samples": 393,
             "weeks": 8,
-            "candidate_mae": 23.33294317876126,
-            "reference_mae": 23.311409041259388,
-            "candidate_rmse": 30.37558576547612,
-            "reference_rmse": 30.287397810364762
+            "candidate_mae": 23.33294317876127,
+            "reference_mae": 23.311409041259378,
+            "candidate_rmse": 30.375585765476107,
+            "reference_rmse": 30.28739781036475
           },
           "confirmation": {
             "samples": 228,
             "weeks": 4,
-            "candidate_mae": 24.243868347898967,
-            "reference_mae": 24.211205175722263,
-            "candidate_rmse": 32.33290691772785,
-            "reference_rmse": 32.27607482623691
+            "candidate_mae": 24.243868347898964,
+            "reference_mae": 24.211205175722267,
+            "candidate_rmse": 32.33290691772784,
+            "reference_rmse": 32.2760748262369
           }
         },
         "advanced_all": {
@@ -1138,18 +1157,18 @@
           "selection": {
             "samples": 393,
             "weeks": 8,
-            "candidate_mae": 23.255928341744504,
-            "reference_mae": 23.311409041259388,
+            "candidate_mae": 23.255928341744518,
+            "reference_mae": 23.311409041259378,
             "candidate_rmse": 30.27519092978764,
-            "reference_rmse": 30.287397810364762
+            "reference_rmse": 30.28739781036475
           },
           "confirmation": {
             "samples": 228,
             "weeks": 4,
-            "candidate_mae": 24.247418447257747,
-            "reference_mae": 24.211205175722263,
-            "candidate_rmse": 32.28988833887356,
-            "reference_rmse": 32.27607482623691
+            "candidate_mae": 24.24741844725775,
+            "reference_mae": 24.211205175722267,
+            "candidate_rmse": 32.28988833887355,
+            "reference_rmse": 32.2760748262369
           }
         }
       },
@@ -1159,18 +1178,18 @@
           "selection": {
             "samples": 393,
             "weeks": 8,
-            "candidate_mae": 23.390703857765942,
-            "reference_mae": 23.29339761183898,
-            "candidate_rmse": 30.233262261144837,
-            "reference_rmse": 30.216078161842145
+            "candidate_mae": 23.39070385776594,
+            "reference_mae": 23.293397611838994,
+            "candidate_rmse": 30.233262261144844,
+            "reference_rmse": 30.21607816184214
           },
           "confirmation": {
             "samples": 228,
             "weeks": 4,
-            "candidate_mae": 24.106478073821894,
-            "reference_mae": 23.978407542720774,
+            "candidate_mae": 24.106478073821922,
+            "reference_mae": 23.978407542720785,
             "candidate_rmse": 32.20947486578058,
-            "reference_rmse": 32.12732554514073
+            "reference_rmse": 32.127325545140735
           }
         },
         "ftn_player": {
@@ -1178,18 +1197,18 @@
           "selection": {
             "samples": 393,
             "weeks": 8,
-            "candidate_mae": 23.52206845715373,
-            "reference_mae": 23.29339761183898,
-            "candidate_rmse": 30.282884896090128,
-            "reference_rmse": 30.216078161842145
+            "candidate_mae": 23.52206845715371,
+            "reference_mae": 23.293397611838994,
+            "candidate_rmse": 30.282884896090124,
+            "reference_rmse": 30.21607816184214
           },
           "confirmation": {
             "samples": 228,
             "weeks": 4,
-            "candidate_mae": 24.249376743472443,
-            "reference_mae": 23.978407542720774,
-            "candidate_rmse": 32.22429986945217,
-            "reference_rmse": 32.12732554514073
+            "candidate_mae": 24.24937674347244,
+            "reference_mae": 23.978407542720785,
+            "candidate_rmse": 32.22429986945216,
+            "reference_rmse": 32.127325545140735
           }
         },
         "ftn_opponent": {
@@ -1197,18 +1216,18 @@
           "selection": {
             "samples": 393,
             "weeks": 8,
-            "candidate_mae": 23.34664073936158,
-            "reference_mae": 23.29339761183898,
-            "candidate_rmse": 30.22698140020407,
-            "reference_rmse": 30.216078161842145
+            "candidate_mae": 23.346640739361575,
+            "reference_mae": 23.293397611838994,
+            "candidate_rmse": 30.226981400204057,
+            "reference_rmse": 30.21607816184214
           },
           "confirmation": {
             "samples": 228,
             "weeks": 4,
-            "candidate_mae": 24.270373270593428,
-            "reference_mae": 23.978407542720774,
-            "candidate_rmse": 32.33516689576395,
-            "reference_rmse": 32.12732554514073
+            "candidate_mae": 24.270373270593435,
+            "reference_mae": 23.978407542720785,
+            "candidate_rmse": 32.33516689576393,
+            "reference_rmse": 32.127325545140735
           }
         },
         "pfr_ftn": {
@@ -1216,18 +1235,18 @@
           "selection": {
             "samples": 393,
             "weeks": 8,
-            "candidate_mae": 23.478838779817956,
-            "reference_mae": 23.29339761183898,
-            "candidate_rmse": 30.241172991419486,
-            "reference_rmse": 30.216078161842145
+            "candidate_mae": 23.478838779817963,
+            "reference_mae": 23.293397611838994,
+            "candidate_rmse": 30.241172991419504,
+            "reference_rmse": 30.21607816184214
           },
           "confirmation": {
             "samples": 228,
             "weeks": 4,
-            "candidate_mae": 24.11879246668289,
-            "reference_mae": 23.978407542720774,
+            "candidate_mae": 24.118792466682887,
+            "reference_mae": 23.978407542720785,
             "candidate_rmse": 32.15592272116513,
-            "reference_rmse": 32.12732554514073
+            "reference_rmse": 32.127325545140735
           }
         },
         "pfr_plus": {
@@ -1236,17 +1255,17 @@
             "samples": 393,
             "weeks": 8,
             "candidate_mae": 23.278986949014648,
-            "reference_mae": 23.29339761183898,
-            "candidate_rmse": 30.239181970651828,
-            "reference_rmse": 30.216078161842145
+            "reference_mae": 23.293397611838994,
+            "candidate_rmse": 30.239181970651824,
+            "reference_rmse": 30.21607816184214
           },
           "confirmation": {
             "samples": 228,
             "weeks": 4,
             "candidate_mae": 24.081656317723446,
-            "reference_mae": 23.978407542720774,
-            "candidate_rmse": 32.19279745138337,
-            "reference_rmse": 32.12732554514073
+            "reference_mae": 23.978407542720785,
+            "candidate_rmse": 32.19279745138336,
+            "reference_rmse": 32.127325545140735
           }
         },
         "ftn_plus": {
@@ -1254,18 +1273,18 @@
           "selection": {
             "samples": 393,
             "weeks": 8,
-            "candidate_mae": 23.412724479947393,
-            "reference_mae": 23.29339761183898,
-            "candidate_rmse": 30.292215914510248,
-            "reference_rmse": 30.216078161842145
+            "candidate_mae": 23.41272447994741,
+            "reference_mae": 23.293397611838994,
+            "candidate_rmse": 30.292215914510237,
+            "reference_rmse": 30.21607816184214
           },
           "confirmation": {
             "samples": 228,
             "weeks": 4,
-            "candidate_mae": 24.230831201668327,
-            "reference_mae": 23.978407542720774,
+            "candidate_mae": 24.23083120166833,
+            "reference_mae": 23.978407542720785,
             "candidate_rmse": 32.218581360107564,
-            "reference_rmse": 32.12732554514073
+            "reference_rmse": 32.127325545140735
           }
         },
         "ftn_opponent_plus": {
@@ -1273,18 +1292,18 @@
           "selection": {
             "samples": 393,
             "weeks": 8,
-            "candidate_mae": 23.2612616273235,
-            "reference_mae": 23.29339761183898,
+            "candidate_mae": 23.261261627323496,
+            "reference_mae": 23.293397611838994,
             "candidate_rmse": 30.309627705326573,
-            "reference_rmse": 30.216078161842145
+            "reference_rmse": 30.21607816184214
           },
           "confirmation": {
             "samples": 228,
             "weeks": 4,
-            "candidate_mae": 24.24952319391432,
-            "reference_mae": 23.978407542720774,
-            "candidate_rmse": 32.365974683735836,
-            "reference_rmse": 32.12732554514073
+            "candidate_mae": 24.24952319391434,
+            "reference_mae": 23.978407542720785,
+            "candidate_rmse": 32.36597468373584,
+            "reference_rmse": 32.127325545140735
           }
         },
         "pfr_ftn_plus": {
@@ -1292,18 +1311,18 @@
           "selection": {
             "samples": 393,
             "weeks": 8,
-            "candidate_mae": 23.39986725155449,
-            "reference_mae": 23.29339761183898,
+            "candidate_mae": 23.399867251554493,
+            "reference_mae": 23.293397611838994,
             "candidate_rmse": 30.24737409779398,
-            "reference_rmse": 30.216078161842145
+            "reference_rmse": 30.21607816184214
           },
           "confirmation": {
             "samples": 228,
             "weeks": 4,
-            "candidate_mae": 24.097311652054284,
-            "reference_mae": 23.978407542720774,
+            "candidate_mae": 24.09731165205429,
+            "reference_mae": 23.978407542720785,
             "candidate_rmse": 32.13343759588292,
-            "reference_rmse": 32.12732554514073
+            "reference_rmse": 32.127325545140735
           }
         },
         "all_new": {
@@ -1311,18 +1330,18 @@
           "selection": {
             "samples": 393,
             "weeks": 8,
-            "candidate_mae": 23.332580483660788,
-            "reference_mae": 23.29339761183898,
+            "candidate_mae": 23.33258048366079,
+            "reference_mae": 23.293397611838994,
             "candidate_rmse": 30.272242249517713,
-            "reference_rmse": 30.216078161842145
+            "reference_rmse": 30.21607816184214
           },
           "confirmation": {
             "samples": 228,
             "weeks": 4,
-            "candidate_mae": 24.12830134132271,
-            "reference_mae": 23.978407542720774,
-            "candidate_rmse": 32.229360339879776,
-            "reference_rmse": 32.12732554514073
+            "candidate_mae": 24.128301341322704,
+            "reference_mae": 23.978407542720785,
+            "candidate_rmse": 32.22936033987978,
+            "reference_rmse": 32.127325545140735
           }
         },
         "situational": {
@@ -1330,18 +1349,18 @@
           "selection": {
             "samples": 393,
             "weeks": 8,
-            "candidate_mae": 23.414064901618225,
-            "reference_mae": 23.29339761183898,
+            "candidate_mae": 23.41406490161824,
+            "reference_mae": 23.293397611838994,
             "candidate_rmse": 30.23523113738117,
-            "reference_rmse": 30.216078161842145
+            "reference_rmse": 30.21607816184214
           },
           "confirmation": {
             "samples": 228,
             "weeks": 4,
-            "candidate_mae": 24.109766228109095,
-            "reference_mae": 23.978407542720774,
-            "candidate_rmse": 32.20430816674258,
-            "reference_rmse": 32.12732554514073
+            "candidate_mae": 24.109766228109084,
+            "reference_mae": 23.978407542720785,
+            "candidate_rmse": 32.204308166742585,
+            "reference_rmse": 32.127325545140735
           }
         },
         "situational_plus": {
@@ -1349,18 +1368,18 @@
           "selection": {
             "samples": 393,
             "weeks": 8,
-            "candidate_mae": 23.29339761183898,
-            "reference_mae": 23.29339761183898,
-            "candidate_rmse": 30.216078161842145,
-            "reference_rmse": 30.216078161842145
+            "candidate_mae": 23.293397611838994,
+            "reference_mae": 23.293397611838994,
+            "candidate_rmse": 30.21607816184214,
+            "reference_rmse": 30.21607816184214
           },
           "confirmation": {
             "samples": 228,
             "weeks": 4,
-            "candidate_mae": 23.978407542720774,
-            "reference_mae": 23.978407542720774,
-            "candidate_rmse": 32.12732554514073,
-            "reference_rmse": 32.12732554514073
+            "candidate_mae": 23.978407542720785,
+            "reference_mae": 23.978407542720785,
+            "candidate_rmse": 32.127325545140735,
+            "reference_rmse": 32.127325545140735
           }
         }
       },
@@ -1370,17 +1389,17 @@
         "selection": {
           "samples": 393,
           "weeks": 8,
-          "candidate_mae": 23.29339761183898,
+          "candidate_mae": 23.293397611838994,
           "reference_mae": 23.243870935236284,
-          "candidate_rmse": 30.216078161842145,
-          "reference_rmse": 30.183214929578174
+          "candidate_rmse": 30.21607816184214,
+          "reference_rmse": 30.18321492957817
         },
         "confirmation": {
           "samples": 228,
           "weeks": 4,
-          "candidate_mae": 23.978407542720774,
-          "reference_mae": 24.204849093722434,
-          "candidate_rmse": 32.12732554514073,
+          "candidate_mae": 23.978407542720785,
+          "reference_mae": 24.20484909372242,
+          "candidate_rmse": 32.127325545140735,
           "reference_rmse": 32.23447926713511
         }
       }
@@ -1701,17 +1720,17 @@
           "selection": {
             "samples": 944,
             "weeks": 8,
-            "candidate_mae": 24.255747134396216,
-            "reference_mae": 24.253103282822867,
-            "candidate_rmse": 31.78035836221727,
-            "reference_rmse": 31.748942357824376
+            "candidate_mae": 24.255747134396273,
+            "reference_mae": 24.253103282822874,
+            "candidate_rmse": 31.780358362217296,
+            "reference_rmse": 31.748942357824372
           },
           "confirmation": {
             "samples": 544,
             "weeks": 4,
-            "candidate_mae": 23.04284196289483,
-            "reference_mae": 22.862170566110898,
-            "candidate_rmse": 30.90665052812566,
+            "candidate_mae": 23.04284196289484,
+            "reference_mae": 22.862170566110922,
+            "candidate_rmse": 30.906650528125677,
             "reference_rmse": 30.865222577830696
           }
         },
@@ -1720,17 +1739,17 @@
           "selection": {
             "samples": 944,
             "weeks": 8,
-            "candidate_mae": 24.368200888746813,
-            "reference_mae": 24.253103282822867,
-            "candidate_rmse": 31.879582642335677,
-            "reference_rmse": 31.748942357824376
+            "candidate_mae": 24.36820088874678,
+            "reference_mae": 24.253103282822874,
+            "candidate_rmse": 31.87958264233568,
+            "reference_rmse": 31.748942357824372
           },
           "confirmation": {
             "samples": 544,
             "weeks": 4,
-            "candidate_mae": 23.147705353192315,
-            "reference_mae": 22.862170566110898,
-            "candidate_rmse": 31.04131697274878,
+            "candidate_mae": 23.147705353192286,
+            "reference_mae": 22.862170566110922,
+            "candidate_rmse": 31.041316972748785,
             "reference_rmse": 30.865222577830696
           }
         },
@@ -1739,17 +1758,17 @@
           "selection": {
             "samples": 944,
             "weeks": 8,
-            "candidate_mae": 24.227383155223908,
-            "reference_mae": 24.253103282822867,
-            "candidate_rmse": 31.759875336763272,
-            "reference_rmse": 31.748942357824376
+            "candidate_mae": 24.227383155223915,
+            "reference_mae": 24.253103282822874,
+            "candidate_rmse": 31.75987533676327,
+            "reference_rmse": 31.748942357824372
           },
           "confirmation": {
             "samples": 544,
             "weeks": 4,
-            "candidate_mae": 23.03721634978476,
-            "reference_mae": 22.862170566110898,
-            "candidate_rmse": 30.92035898671436,
+            "candidate_mae": 23.037216349784757,
+            "reference_mae": 22.862170566110922,
+            "candidate_rmse": 30.920358986714366,
             "reference_rmse": 30.865222577830696
           }
         },
@@ -1758,17 +1777,17 @@
           "selection": {
             "samples": 944,
             "weeks": 8,
-            "candidate_mae": 24.244522997599546,
-            "reference_mae": 24.253103282822867,
-            "candidate_rmse": 31.79136999349684,
-            "reference_rmse": 31.748942357824376
+            "candidate_mae": 24.2445229975995,
+            "reference_mae": 24.253103282822874,
+            "candidate_rmse": 31.791369993496854,
+            "reference_rmse": 31.748942357824372
           },
           "confirmation": {
             "samples": 544,
             "weeks": 4,
-            "candidate_mae": 22.808433946784888,
-            "reference_mae": 22.862170566110898,
-            "candidate_rmse": 30.791020376804184,
+            "candidate_mae": 22.808433946784863,
+            "reference_mae": 22.862170566110922,
+            "candidate_rmse": 30.791020376804177,
             "reference_rmse": 30.865222577830696
           }
         },
@@ -1777,17 +1796,17 @@
           "selection": {
             "samples": 944,
             "weeks": 8,
-            "candidate_mae": 24.230845790959833,
-            "reference_mae": 24.253103282822867,
-            "candidate_rmse": 31.734053430501618,
-            "reference_rmse": 31.748942357824376
+            "candidate_mae": 24.230845790959847,
+            "reference_mae": 24.253103282822874,
+            "candidate_rmse": 31.734053430501596,
+            "reference_rmse": 31.748942357824372
           },
           "confirmation": {
             "samples": 544,
             "weeks": 4,
-            "candidate_mae": 22.864932242589244,
-            "reference_mae": 22.862170566110898,
-            "candidate_rmse": 30.896466610152086,
+            "candidate_mae": 22.864932242589262,
+            "reference_mae": 22.862170566110922,
+            "candidate_rmse": 30.896466610152082,
             "reference_rmse": 30.865222577830696
           }
         },
@@ -1796,17 +1815,17 @@
           "selection": {
             "samples": 944,
             "weeks": 8,
-            "candidate_mae": 24.218674448082005,
-            "reference_mae": 24.253103282822867,
-            "candidate_rmse": 31.77347059636159,
-            "reference_rmse": 31.748942357824376
+            "candidate_mae": 24.218674448081988,
+            "reference_mae": 24.253103282822874,
+            "candidate_rmse": 31.773470596361594,
+            "reference_rmse": 31.748942357824372
           },
           "confirmation": {
             "samples": 544,
             "weeks": 4,
-            "candidate_mae": 22.821033301978805,
-            "reference_mae": 22.862170566110898,
-            "candidate_rmse": 30.830629612942044,
+            "candidate_mae": 22.821033301978797,
+            "reference_mae": 22.862170566110922,
+            "candidate_rmse": 30.830629612942037,
             "reference_rmse": 30.865222577830696
           }
         }
@@ -1817,18 +1836,18 @@
           "selection": {
             "samples": 944,
             "weeks": 8,
-            "candidate_mae": 24.403889401754768,
-            "reference_mae": 24.218674448082005,
+            "candidate_mae": 24.403889401754757,
+            "reference_mae": 24.218674448081988,
             "candidate_rmse": 31.9074101097049,
-            "reference_rmse": 31.77347059636159
+            "reference_rmse": 31.773470596361594
           },
           "confirmation": {
             "samples": 544,
             "weeks": 4,
-            "candidate_mae": 23.142032970698857,
-            "reference_mae": 22.821033301978805,
-            "candidate_rmse": 31.03013178413555,
-            "reference_rmse": 30.830629612942044
+            "candidate_mae": 23.142032970698885,
+            "reference_mae": 22.821033301978797,
+            "candidate_rmse": 31.030131784135563,
+            "reference_rmse": 30.830629612942037
           }
         },
         "ftn_player": {
@@ -1836,18 +1855,18 @@
           "selection": {
             "samples": 944,
             "weeks": 8,
-            "candidate_mae": 24.37973012018882,
-            "reference_mae": 24.218674448082005,
-            "candidate_rmse": 31.81714547587105,
-            "reference_rmse": 31.77347059636159
+            "candidate_mae": 24.379730120188835,
+            "reference_mae": 24.218674448081988,
+            "candidate_rmse": 31.81714547587107,
+            "reference_rmse": 31.773470596361594
           },
           "confirmation": {
             "samples": 544,
             "weeks": 4,
-            "candidate_mae": 23.105305729113937,
-            "reference_mae": 22.821033301978805,
-            "candidate_rmse": 31.021852344716045,
-            "reference_rmse": 30.830629612942044
+            "candidate_mae": 23.10530572911392,
+            "reference_mae": 22.821033301978797,
+            "candidate_rmse": 31.02185234471605,
+            "reference_rmse": 30.830629612942037
           }
         },
         "ftn_opponent": {
@@ -1855,18 +1874,18 @@
           "selection": {
             "samples": 944,
             "weeks": 8,
-            "candidate_mae": 24.46219593827287,
-            "reference_mae": 24.218674448082005,
-            "candidate_rmse": 31.93874897287876,
-            "reference_rmse": 31.77347059636159
+            "candidate_mae": 24.46219593827291,
+            "reference_mae": 24.218674448081988,
+            "candidate_rmse": 31.938748972878766,
+            "reference_rmse": 31.773470596361594
           },
           "confirmation": {
             "samples": 544,
             "weeks": 4,
-            "candidate_mae": 23.134425658169988,
-            "reference_mae": 22.821033301978805,
-            "candidate_rmse": 31.029561832097617,
-            "reference_rmse": 30.830629612942044
+            "candidate_mae": 23.134425658169967,
+            "reference_mae": 22.821033301978797,
+            "candidate_rmse": 31.029561832097603,
+            "reference_rmse": 30.830629612942037
           }
         },
         "pfr_ftn": {
@@ -1875,17 +1894,17 @@
             "samples": 944,
             "weeks": 8,
             "candidate_mae": 24.353532597355,
-            "reference_mae": 24.218674448082005,
-            "candidate_rmse": 31.78781736812269,
-            "reference_rmse": 31.77347059636159
+            "reference_mae": 24.218674448081988,
+            "candidate_rmse": 31.7878173681227,
+            "reference_rmse": 31.773470596361594
           },
           "confirmation": {
             "samples": 544,
             "weeks": 4,
-            "candidate_mae": 23.13085756029555,
-            "reference_mae": 22.821033301978805,
-            "candidate_rmse": 31.05748465307901,
-            "reference_rmse": 30.830629612942044
+            "candidate_mae": 23.130857560295574,
+            "reference_mae": 22.821033301978797,
+            "candidate_rmse": 31.057484653079,
+            "reference_rmse": 30.830629612942037
           }
         },
         "pfr_plus": {
@@ -1893,18 +1912,18 @@
           "selection": {
             "samples": 944,
             "weeks": 8,
-            "candidate_mae": 24.221028518133352,
-            "reference_mae": 24.218674448082005,
-            "candidate_rmse": 31.71923502083704,
-            "reference_rmse": 31.77347059636159
+            "candidate_mae": 24.221028518133323,
+            "reference_mae": 24.218674448081988,
+            "candidate_rmse": 31.719235020837047,
+            "reference_rmse": 31.773470596361594
           },
           "confirmation": {
             "samples": 544,
             "weeks": 4,
-            "candidate_mae": 22.883314455609977,
-            "reference_mae": 22.821033301978805,
-            "candidate_rmse": 30.89115764026293,
-            "reference_rmse": 30.830629612942044
+            "candidate_mae": 22.883314455609995,
+            "reference_mae": 22.821033301978797,
+            "candidate_rmse": 30.891157640262932,
+            "reference_rmse": 30.830629612942037
           }
         },
         "ftn_plus": {
@@ -1912,18 +1931,18 @@
           "selection": {
             "samples": 944,
             "weeks": 8,
-            "candidate_mae": 24.255014643123136,
-            "reference_mae": 24.218674448082005,
-            "candidate_rmse": 31.75020909548875,
-            "reference_rmse": 31.77347059636159
+            "candidate_mae": 24.255014643123104,
+            "reference_mae": 24.218674448081988,
+            "candidate_rmse": 31.750209095488763,
+            "reference_rmse": 31.773470596361594
           },
           "confirmation": {
             "samples": 544,
             "weeks": 4,
-            "candidate_mae": 22.85875663815552,
-            "reference_mae": 22.821033301978805,
+            "candidate_mae": 22.8587566381555,
+            "reference_mae": 22.821033301978797,
             "candidate_rmse": 30.86397097729566,
-            "reference_rmse": 30.830629612942044
+            "reference_rmse": 30.830629612942037
           }
         },
         "ftn_opponent_plus": {
@@ -1931,18 +1950,18 @@
           "selection": {
             "samples": 944,
             "weeks": 8,
-            "candidate_mae": 24.31360769643535,
-            "reference_mae": 24.218674448082005,
-            "candidate_rmse": 31.77687047366259,
-            "reference_rmse": 31.77347059636159
+            "candidate_mae": 24.313607696435383,
+            "reference_mae": 24.218674448081988,
+            "candidate_rmse": 31.7768704736626,
+            "reference_rmse": 31.773470596361594
           },
           "confirmation": {
             "samples": 544,
             "weeks": 4,
-            "candidate_mae": 22.881583818909608,
-            "reference_mae": 22.821033301978805,
-            "candidate_rmse": 30.908534873142834,
-            "reference_rmse": 30.830629612942044
+            "candidate_mae": 22.881583818909604,
+            "reference_mae": 22.821033301978797,
+            "candidate_rmse": 30.90853487314283,
+            "reference_rmse": 30.830629612942037
           }
         },
         "pfr_ftn_plus": {
@@ -1951,17 +1970,17 @@
             "samples": 944,
             "weeks": 8,
             "candidate_mae": 24.217274310354235,
-            "reference_mae": 24.218674448082005,
-            "candidate_rmse": 31.6973954148896,
-            "reference_rmse": 31.77347059636159
+            "reference_mae": 24.218674448081988,
+            "candidate_rmse": 31.697395414889584,
+            "reference_rmse": 31.773470596361594
           },
           "confirmation": {
             "samples": 544,
             "weeks": 4,
-            "candidate_mae": 22.876302398982432,
-            "reference_mae": 22.821033301978805,
+            "candidate_mae": 22.876302398982382,
+            "reference_mae": 22.821033301978797,
             "candidate_rmse": 30.89728721801877,
-            "reference_rmse": 30.830629612942044
+            "reference_rmse": 30.830629612942037
           }
         },
         "all_new": {
@@ -1969,18 +1988,18 @@
           "selection": {
             "samples": 944,
             "weeks": 8,
-            "candidate_mae": 24.279775599044058,
-            "reference_mae": 24.218674448082005,
-            "candidate_rmse": 31.728420963879817,
-            "reference_rmse": 31.77347059636159
+            "candidate_mae": 24.279775599044083,
+            "reference_mae": 24.218674448081988,
+            "candidate_rmse": 31.728420963879813,
+            "reference_rmse": 31.773470596361594
           },
           "confirmation": {
             "samples": 544,
             "weeks": 4,
-            "candidate_mae": 22.879469520579114,
-            "reference_mae": 22.821033301978805,
-            "candidate_rmse": 30.93635042069067,
-            "reference_rmse": 30.830629612942044
+            "candidate_mae": 22.879469520579125,
+            "reference_mae": 22.821033301978797,
+            "candidate_rmse": 30.936350420690665,
+            "reference_rmse": 30.830629612942037
           }
         },
         "situational": {
@@ -1988,18 +2007,18 @@
           "selection": {
             "samples": 944,
             "weeks": 8,
-            "candidate_mae": 24.25929792980874,
-            "reference_mae": 24.218674448082005,
-            "candidate_rmse": 31.705224864090443,
-            "reference_rmse": 31.77347059636159
+            "candidate_mae": 24.259297929808696,
+            "reference_mae": 24.218674448081988,
+            "candidate_rmse": 31.705224864090447,
+            "reference_rmse": 31.773470596361594
           },
           "confirmation": {
             "samples": 544,
             "weeks": 4,
-            "candidate_mae": 22.941463379449075,
-            "reference_mae": 22.821033301978805,
-            "candidate_rmse": 30.931219598033707,
-            "reference_rmse": 30.830629612942044
+            "candidate_mae": 22.94146337944909,
+            "reference_mae": 22.821033301978797,
+            "candidate_rmse": 30.93121959803373,
+            "reference_rmse": 30.830629612942037
           }
         },
         "situational_plus": {
@@ -2007,18 +2026,18 @@
           "selection": {
             "samples": 944,
             "weeks": 8,
-            "candidate_mae": 24.194235124515092,
-            "reference_mae": 24.218674448082005,
-            "candidate_rmse": 31.677977825524785,
-            "reference_rmse": 31.77347059636159
+            "candidate_mae": 24.194235124515114,
+            "reference_mae": 24.218674448081988,
+            "candidate_rmse": 31.677977825524763,
+            "reference_rmse": 31.773470596361594
           },
           "confirmation": {
             "samples": 544,
             "weeks": 4,
-            "candidate_mae": 22.834579519182768,
-            "reference_mae": 22.821033301978805,
-            "candidate_rmse": 30.883171801888352,
-            "reference_rmse": 30.830629612942044
+            "candidate_mae": 22.834579519182796,
+            "reference_mae": 22.821033301978797,
+            "candidate_rmse": 30.883171801888356,
+            "reference_rmse": 30.830629612942037
           }
         }
       },

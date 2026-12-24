@@ -1,37 +1,35 @@
 {
   "family": "free-nfl-advanced-ridge-v1",
-  "generated_at_utc": "2026-12-22T16:50:40.625401+00:00",
+  "generated_at_utc": "2026-12-24T20:45:54.791432+00:00",
   "target_season": 2026,
   "target_week": 16,
   "research_only": true,
   "production_changed": false,
   "models": {
     "passing_yards": {
-      "variant": "situational",
+      "variant": "snap_counts",
       "feature_groups": [
-        "situational"
+        "snap"
       ],
       "coefficients": [
-        0.3169251681057838,
-        0.2345130137177832,
-        0.3953249376108371,
-        -0.9869121699142037,
-        0.021213210793017644,
-        -0.6793310883280931,
-        49.76664119712385,
-        -0.9758539688155876,
-        125.62217870492172,
-        -30.08447854828497,
-        -1.4212424159515096,
+        0.30522808087410475,
+        0.23225152808670457,
+        0.3991078480109432,
+        -1.6164130003449821,
+        0.035897394518676455,
+        -0.07956476442025952,
+        48.370209354453735,
+        -1.0584256780199215,
+        46.69204264944828,
         0.0
       ],
-      "intercept": 104.93469170712432,
+      "intercept": 65.86772218351177,
       "trained_season": 2026,
       "trained_week": 15,
       "training_rows": 1491,
       "holdout_rows": 302,
       "holdout_weeks": 12,
-      "holdout_improvement_pct": 4.13,
+      "holdout_improvement_pct": 3.39,
       "active": false
     },
     "rushing_yards": {

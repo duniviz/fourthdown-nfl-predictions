@@ -1,13 +1,13 @@
 {
-  "generated_at_utc": "2026-12-22T16:50:41.428334+00:00",
+  "generated_at_utc": "2026-12-24T20:45:56.087399+00:00",
   "research_only": true,
   "production_changed": false,
   "player": {
     "passing_yards": {
-      "research_winner": "situational",
-      "heldout_mae": 61.84,
+      "research_winner": "snap_counts",
+      "heldout_mae": 62.317,
       "baseline_mae": 64.5,
-      "relative_improvement_pct": 4.13,
+      "relative_improvement_pct": 3.39,
       "samples": 302,
       "weeks": 12,
       "source_coverage": {
@@ -22,25 +22,7 @@
         "situational": 1491
       },
       "card_model_changed": false,
-      "matched_new_feature_comparison": {
-        "reference": "baseline_features",
-        "selection": {
-          "samples": 200,
-          "weeks": 8,
-          "candidate_mae": 62.50389173618142,
-          "reference_mae": 63.07168085930234,
-          "candidate_rmse": 78.54934151706028,
-          "reference_rmse": 79.31062470787258
-        },
-        "confirmation": {
-          "samples": 102,
-          "weeks": 4,
-          "candidate_mae": 60.537176538844356,
-          "reference_mae": 60.93073567687154,
-          "candidate_rmse": 77.58501428319614,
-          "reference_rmse": 77.6823705215196
-        }
-      },
+      "matched_new_feature_comparison": null,
       "notes": "Retrospective weekly walk-forward result, not matched frozen live evidence"
     },
     "rushing_yards": {
@@ -67,17 +49,17 @@
         "selection": {
           "samples": 393,
           "weeks": 8,
-          "candidate_mae": 23.29339761183898,
+          "candidate_mae": 23.293397611838994,
           "reference_mae": 23.243870935236284,
-          "candidate_rmse": 30.216078161842145,
-          "reference_rmse": 30.183214929578174
+          "candidate_rmse": 30.21607816184214,
+          "reference_rmse": 30.18321492957817
         },
         "confirmation": {
           "samples": 228,
           "weeks": 4,
-          "candidate_mae": 23.978407542720774,
-          "reference_mae": 24.204849093722434,
-          "candidate_rmse": 32.12732554514073,
+          "candidate_mae": 23.978407542720785,
+          "reference_mae": 24.20484909372242,
+          "candidate_rmse": 32.127325545140735,
           "reference_rmse": 32.23447926713511
         }
       },
@@ -107,17 +89,17 @@
         "selection": {
           "samples": 944,
           "weeks": 8,
-          "candidate_mae": 24.218674448082005,
-          "reference_mae": 24.253103282822867,
-          "candidate_rmse": 31.77347059636159,
-          "reference_rmse": 31.748942357824376
+          "candidate_mae": 24.218674448081988,
+          "reference_mae": 24.253103282822874,
+          "candidate_rmse": 31.773470596361594,
+          "reference_rmse": 31.748942357824372
         },
         "confirmation": {
           "samples": 544,
           "weeks": 4,
-          "candidate_mae": 22.821033301978805,
-          "reference_mae": 22.862170566110898,
-          "candidate_rmse": 30.830629612942044,
+          "candidate_mae": 22.821033301978797,
+          "reference_mae": 22.862170566110922,
+          "candidate_rmse": 30.830629612942037,
           "reference_rmse": 30.865222577830696
         }
       },
@@ -127,39 +109,39 @@
   "game": {
     "winner": {
       "research_winner": "baseline",
-      "paired_games": 56,
-      "weeks": 4,
-      "graded_picks": 56,
-      "baseline_hits": 35,
-      "ml_hits": 33,
-      "accuracy_baseline_pct": 62.5,
-      "accuracy_ml_pct": 58.93,
+      "paired_games": 87,
+      "weeks": 6,
+      "graded_picks": 86,
+      "baseline_hits": 55,
+      "ml_hits": 51,
+      "accuracy_baseline_pct": 63.95,
+      "accuracy_ml_pct": 59.3,
       "evidence_status": "insufficient_paired_game_evidence",
       "active_in_production": false,
       "card_model_changed": false
     },
     "ats": {
       "research_winner": "baseline",
-      "paired_games": 56,
-      "weeks": 4,
-      "graded_picks": 55,
-      "baseline_hits": 24,
-      "ml_hits": 21,
-      "accuracy_baseline_pct": 43.64,
-      "accuracy_ml_pct": 38.18,
+      "paired_games": 87,
+      "weeks": 6,
+      "graded_picks": 86,
+      "baseline_hits": 41,
+      "ml_hits": 37,
+      "accuracy_baseline_pct": 47.67,
+      "accuracy_ml_pct": 43.02,
       "evidence_status": "insufficient_paired_game_evidence",
       "active_in_production": false,
       "card_model_changed": false
     },
     "ou": {
       "research_winner": "baseline",
-      "paired_games": 56,
-      "weeks": 4,
-      "graded_picks": 56,
-      "baseline_hits": 25,
-      "ml_hits": 26,
-      "accuracy_baseline_pct": 44.64,
-      "accuracy_ml_pct": 46.43,
+      "paired_games": 87,
+      "weeks": 6,
+      "graded_picks": 86,
+      "baseline_hits": 37,
+      "ml_hits": 36,
+      "accuracy_baseline_pct": 43.02,
+      "accuracy_ml_pct": 41.86,
       "evidence_status": "insufficient_paired_game_evidence",
       "active_in_production": false,
       "card_model_changed": false
