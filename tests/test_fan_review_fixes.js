@@ -55,10 +55,22 @@ assert.strictEqual(aligned.outside, 0);
 assert.strictEqual(aligned.propsNote, '');
 
 const scorePreview = {away:'JAX', home:'LAR', projected_away_score:24.9, projected_home_score:22.2};
-assert.deepStrictEqual(scoreboardProjectedPair(scorePreview,'JAC','LA'),[25,22]);
-assert.deepStrictEqual(scoreboardProjectedPair(scorePreview,'LAR','JAC'),[22,25]);
+assert.deepStrictEqual(scoreboardProjectedPair(scorePreview,'JAC','LA'),[24,21]);
+assert.deepStrictEqual(scoreboardProjectedPair(scorePreview,'LAR','JAC'),[21,24]);
 assert.strictEqual(scoreboardProjectedPair({...scorePreview,projected_away_score:null},'JAC','LA'),null);
 assert.strictEqual(scoreboardProjectedPair(scorePreview,'KC','LA'),null);
+// Regression: Christmas GB–CHI scoreboard rounded to 23–25 while the matchup
+// showed its market-consistent realistic example, 24–26.
+const christmas = {away:'GB',home:'CHI',projected_away_score:23.1,projected_home_score:24.8,projected_margin_home:1.71,projected_total:47.86};
+const quote = {home_spread:-3.5,total:47.5};
+const {build} = require('../assets/fd-nfl-matchup-picks');
+assert.deepStrictEqual(scoreboardProjectedPair(christmas,'GB','CHI',quote),[24,26]);
+for (const lines of [quote,{home_spread:-3.5,total:48.5},null]) {
+  const ex = build(christmas,lines,{}).regularExample;
+  assert.deepStrictEqual(scoreboardProjectedPair(christmas,'GB','CHI',lines),ex?[ex.away,ex.home]:null);
+}
+assert.strictEqual(scoreboardProjectedPair({...christmas,projected_margin_home:0},'GB','CHI',quote),null);
+
 
 assert.match(scoreboardStatus({live: 0, upcoming: 2, finals: 12, feed: 'ok'}), /No games in progress · Showing the next kickoffs/);
 assert.match(scoreboardStatus({live: 0, upcoming: 0, finals: 12, feed: 'ok'}), /No games in progress · Latest finals shown/);
