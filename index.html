@@ -756,6 +756,21 @@ function fdStarterPropMatch(row,starter){
  return !!who&&who===name(starter.player)&&canon(row.team)===canon(starter.team)&&
    row.stat_key===fdStarterPropMarket(starter.position);
 }
+ function fdSavedScore(g){
+  const away=canon(g.away.abbr),home=canon(g.home.abbr);
+ return fdOfficialLocks.find(lock=>{
+  const kickoff=Date.parse(lock?.kickoff_utc||''),forecast=Date.parse(lock?.forecast_at_utc||''),captured=Date.parse(lock?.captured_at_utc||''),gameKickoff=Date.parse(g.date||'');
+  return ['official','last_available','forecast_only'].includes(lock?.lock_status)&&
+   canon(lock.away)===away&&canon(lock.home)===home&&Number.isFinite(kickoff)&&Number.isFinite(gameKickoff)&&Math.abs(kickoff-gameKickoff)<=15*60000&&
+   Number.isFinite(forecast)&&Number.isFinite(captured)&&forecast<=captured&&captured<kickoff&&
+   Number.isFinite(Number(lock.projected_away_score))&&Number.isFinite(Number(lock.projected_home_score));
+ });
+ }
+ window.fdScoreboardProjection=g=>{
+  if(!fdGameOddsLoaded)return null;
+  const projection=getProjection(g)||fdSavedScore(g);
+  return projection?{projection,lines:fdLatestPregameGameLine(projection)}:null;
+ };
 async function fdOpenMatchup(g){
  const [verifiedStarterFeed,recentGameFeed]=await Promise.all([fetch('data/verified-starters.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('data/player-recent-games.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({}))]);
  const p=g.state==='post'?null:getProjection(g),away=canon(g.away.abbr),home=canon(g.home.abbr);
@@ -1179,13 +1194,7 @@ async function fdOpenMatchup(g){
    return '<div class="fd-modal-section fd-ai-insights fd2-insight-preview"><div class="fd-insight-heading"><span class="fd-insight-ai">AI INSIGHTS</span><h3>'+headline+'</h3><p>Evidence-based storylines · saved pregame data</p></div><div class="fd-insight-key-grid">'+cards.join('')+'</div>'+gap+'<details class="fd-insight-sources"><summary>Data sources and limitations</summary><p>Rankings and projections come from saved FOURTHDOWN matchup inputs. Simulation percentages are model estimates, not betting probabilities. Injury availability must be checked separately.</p><p><a href="data/live-v2.json" target="_blank" rel="noopener noreferrer">FOURTHDOWN forecast data</a> · '+official+' ESPN game information</p></details></div>';
  })():'';
  const simScore=simGame?(()=>{const valid=x=>x!==null&&x!==undefined&&x!==''&&Number.isFinite(Number(x))&&Number(x)>=0&&Number(x)<=100;const av=valid(simGame.away_win_pct)?Number(simGame.away_win_pct):null,hv=valid(simGame.home_win_pct)?Number(simGame.home_win_pct):null,tv=valid(simGame.tie_pct)?Number(simGame.tie_pct):null;const usable=av!==null&&hv!==null&&Math.abs(av+hv+(tv??0)-100)<3;const pct=x=>x===null?'—':x.toFixed(1)+'%';const bars=usable?'<div class="fd-win-viz"><div class="fd-win-labels"><strong>'+esc(away)+' '+pct(av)+'</strong><strong>'+esc(home)+' '+pct(hv)+'</strong></div><div class="fd-win-track" role="img" aria-label="Simulated outcomes: '+esc(away)+' '+pct(av)+', '+esc(home)+' '+pct(hv)+(tv===null?'':', ties '+pct(tv))+'"><span style="width:'+av+'%"></span><span style="width:'+hv+'%"></span>'+(tv!==null?'<span style="width:'+tv+'%"></span>':'')+'</div>'+(tv!==null?'<small>Ties: '+pct(tv)+'</small>':'')+'</div>':'<p class="fd-modal-muted">Simulation percentages are not available for this matchup.</p>';return '<div class="fd-modal-section fd-win-section"><h3>Simulated game outcomes</h3>'+bars+'<p>Median score: '+esc(away)+' '+num(simGame.away_score_median)+' – '+esc(home)+' '+num(simGame.home_score_median)+'</p><p class="fd-modal-muted">Exploratory simulations, not calibrated betting probabilities.</p></div>';})():'';
- const savedScore=fdOfficialLocks.find(lock=>{
-  const kickoff=Date.parse(lock?.kickoff_utc||''),forecast=Date.parse(lock?.forecast_at_utc||''),captured=Date.parse(lock?.captured_at_utc||''),gameKickoff=Date.parse(g.date||'');
-  return ['official','last_available','forecast_only'].includes(lock?.lock_status)&&
-   canon(lock.away)===away&&canon(lock.home)===home&&Number.isFinite(kickoff)&&Number.isFinite(gameKickoff)&&Math.abs(kickoff-gameKickoff)<=15*60000&&
-   Number.isFinite(forecast)&&Number.isFinite(captured)&&forecast<=captured&&captured<kickoff&&
-   Number.isFinite(Number(lock.projected_away_score))&&Number.isFinite(Number(lock.projected_home_score));
- });
+ const savedScore=fdSavedScore(g);
  const scoreProjection=p||savedScore;
  const score=isFinal?window.FDFinalGame.render(g,fdOfficialLocks):scoreProjection?(()=>{
    const av=Number(scoreProjection.projected_away_score),hv=Number(scoreProjection.projected_home_score);
@@ -1660,7 +1669,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')fdCloseMatchup();});
 
  function safeScoreWidget(fn){try{return fn()||'';}catch(e){console.warn('Optional scoreboard widget unavailable',e);return '';}}
 
- let fdGameOdds={},fdGameOddsObservedAt=null,fdOpeningGameOdds={},fdGameLineHistory={};
+ let fdGameOdds={},fdGameOddsObservedAt=null,fdOpeningGameOdds={},fdGameLineHistory={},fdGameOddsLoaded=false;
 async function fdLoadGameOdds(){try{
  const [current,opening,history]=await Promise.all([
    fetch('data/dk-game-odds.json?ts='+Date.now(),{cache:'no-store'}),
@@ -1670,7 +1679,7 @@ async function fdLoadGameOdds(){try{
  if(current.ok){const j=await current.json();fdGameOddsObservedAt=Date.parse(j.snapshot_date_utc);fdGameOdds=Object.fromEntries((j.games||[]).filter(x=>x.game_id&&x.bookmaker==='draftkings').map(x=>[x.game_id,x]));}
  if(opening.ok){const j=await opening.json();fdOpeningGameOdds=j.games&&typeof j.games==='object'?j.games:{};}
  if(history.ok){const j=await history.json();fdGameLineHistory=j.games&&typeof j.games==='object'?j.games:{};}
-}catch(e){console.warn('DK game odds unavailable',e);}}
+}catch(e){console.warn('DK game odds unavailable',e);}finally{fdGameOddsLoaded=true;}}
 function fdLatestPregameGameLine(p){
  const kickoff=Date.parse(p.kickoff_utc),now=Date.now();
  if(!Number.isFinite(kickoff))return null;
@@ -2054,11 +2063,12 @@ function fdSavedLock(g){
    // Filter by Central calendar date to avoid hard-coding a CST UTC offset.
    const inSlate=g=>window.fdScheduleWindow.contains(slate,g.date);
    const visibleGames=[...live.filter(inSlate),...upcoming.filter(inSlate),...final.filter(inSlate),...unavailable.filter(inSlate)];
-   window.fdAllGames=currentGames;window.fdScoreboardFeed='ok';window.dispatchEvent(new CustomEvent('fd-scoreboard-updated'));const sorted=visibleGames.filter(g=>(activeFilter==='all'||(activeFilter==='picks'?!!getProjection(g):g.state===activeFilter))&&(kickoffWindow==='all'||kickoffBucket(g)===kickoffWindow));syncMatchupJump(visibleGames);
+   window.fdAllGames=currentGames;window.fdScoreboardFeed='ok';const sorted=visibleGames.filter(g=>(activeFilter==='all'||(activeFilter==='picks'?!!getProjection(g):g.state===activeFilter))&&(kickoffWindow==='all'||kickoffBucket(g)===kickoffWindow));syncMatchupJump(visibleGames);
    status.textContent=(live.length?live.length+' game(s) in progress · ':'')+sorted.length+' games · Feed updated '+updated.toLocaleString('en-US',{timeZone:'America/Chicago'})+(age>45?' · DELAYED DATA':'');
    label.textContent=age<1?'Updated just now':'Updated '+age+'m ago';
    window.fdVisibleGames=sorted;
    await fdLoadGameOdds();
+   window.dispatchEvent(new CustomEvent('fd-scoreboard-updated'));
    renderGameSpotlight(sorted);
    renderConfidencePool(visibleGames);
    container.innerHTML=sorted.length?sorted.map(g=>{
@@ -2105,7 +2115,7 @@ function fdSavedLock(g){
    fdWireMetricFilters(container);
    // Weather is fetched only if a user expands a specific matchup.
    
-  }catch(e){window.fdScoreboardFeed=(window.fdAllGames&&window.fdAllGames.length)?'stale':'failed';window.dispatchEvent(new CustomEvent('fd-scoreboard-updated'));status.textContent='Scoreboard temporarily unavailable: '+e.message+'. Predictions below are separate from live scores.';const fallbackSlate=window.fdScheduleWindow.get(new Date());const fallbackGames=forecasts.filter(p=>p.home&&p.away&&window.fdScheduleWindow.contains(fallbackSlate,p.kickoff_utc)).map(p=>({id:p.game_id,date:p.kickoff_utc,home:{abbr:p.home},away:{abbr:p.away},state:'pre',status:'Published forecast · live scores unavailable'}));window.fdVisibleGames=fallbackGames;container.innerHTML=fallbackGames.length?fallbackGames.map(g=>'<article class="scorecard"><div class="score-head"><span class="score-state">PUBLISHED MATCHUP</span><span class="caption">Live scores unavailable</span></div><div class="score-teams"><div class="score-team"><span class="name">'+esc(g.away.abbr)+'</span></div><div class="score-team"><span class="name">'+esc(g.home.abbr)+'</span></div></div>'+projectionHtml(g)+'<button type="button" class="fd-modal-open" data-matchup-id="'+esc(g.id)+'">View full matchup →</button></article>').join(''):'<div class="score-placeholder">Live scores unavailable and no published matchups found. Try Refresh Scores.</div>';label.textContent='Live feed unavailable';}
+  }catch(e){if(!fdGameOddsLoaded)await fdLoadGameOdds();window.fdScoreboardFeed=(window.fdAllGames&&window.fdAllGames.length)?'stale':'failed';window.dispatchEvent(new CustomEvent('fd-scoreboard-updated'));status.textContent='Scoreboard temporarily unavailable: '+e.message+'. Predictions below are separate from live scores.';const fallbackSlate=window.fdScheduleWindow.get(new Date());const fallbackGames=forecasts.filter(p=>p.home&&p.away&&window.fdScheduleWindow.contains(fallbackSlate,p.kickoff_utc)).map(p=>({id:p.game_id,date:p.kickoff_utc,home:{abbr:p.home},away:{abbr:p.away},state:'pre',status:'Published forecast · live scores unavailable'}));window.fdVisibleGames=fallbackGames;container.innerHTML=fallbackGames.length?fallbackGames.map(g=>'<article class="scorecard"><div class="score-head"><span class="score-state">PUBLISHED MATCHUP</span><span class="caption">Live scores unavailable</span></div><div class="score-teams"><div class="score-team"><span class="name">'+esc(g.away.abbr)+'</span></div><div class="score-team"><span class="name">'+esc(g.home.abbr)+'</span></div></div>'+projectionHtml(g)+'<button type="button" class="fd-modal-open" data-matchup-id="'+esc(g.id)+'">View full matchup →</button></article>').join(''):'<div class="score-placeholder">Live scores unavailable and no published matchups found. Try Refresh Scores.</div>';label.textContent='Live feed unavailable';}
  }
  document.getElementById('refresh-scores').addEventListener('click',update);
  function fdHandleMatchupClick(e){
@@ -2431,4 +2441,4 @@ main.wrap>#fd-more{margin:12px 0}
 </style>
 <script defer src="assets/fd2-shell.js?v=public-2"></script><link rel="stylesheet" href="assets/fourthdown-visual-v1.css?v=1"><link rel="stylesheet" href="assets/fd-matchup-mockup-v2.css?v=1"><link rel="stylesheet" href="assets/fd-full-matchup-v1.css?v=1"><link rel="stylesheet" href="assets/fd-full-matchup-layout-v2.css?v=1"><link rel="stylesheet" href="assets/fd-matchup-phase2.css?v=1"><script defer src="assets/feed-freshness.js?v=1"></script><link rel="stylesheet" href="assets/fd-final-visual-consistency.css?v=1"><script>(function(){function elevate(){const board=document.getElementById('scoreboard'),hero=document.querySelector('.fd-command'),nav=document.querySelector('.fd-fan-nav');if(board&&hero&&nav&&board.parentNode===hero.parentNode){nav.insertAdjacentElement('afterend',board);}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',elevate,{once:true});else elevate();})();</script><link rel="stylesheet" href="assets/fd-fan-first.css?v=1"><link rel="stylesheet" href="assets/fd-mobile-readability.css?v=1">
 <link rel="stylesheet" href="assets/fd-premium-app.css?v=6">
-<script defer src="assets/fd-insights.js?v=2"></script><script defer src="assets/fd-fan-preferences.js?v=1"></script><script defer src="slate-pulse.js?v=fan-prefs-1"></script><script defer src="top-picks.js?v=slate-identity-1"></script><link rel="stylesheet" href="assets/fd-five-visuals.css?v=1"><script defer src="assets/fd-five-visuals.js?v=4"></script><link rel="stylesheet" href="assets/fd-mobile-first-2026.css?v=1"><link rel="stylesheet" href="assets/fd-appeal.css?v=2"><script defer src="assets/fd-team-colors.js?v=1"></script><script defer src="assets/fd-appeal.js?v=2"></script><script defer src="assets/fd-declutter.js?v=1"></script><script defer src="assets/fd-betting-board.js?v=3"></script><link rel="stylesheet" href="assets/fd-betting-board-polish.css?v=1"><link rel="stylesheet" href="assets/fd-compact-desk.css?v=fan-1"><script defer src="assets/fd-compact-desk.js?v=fan-prefs-1"></script></body></html>
+<script defer src="assets/fd-insights.js?v=2"></script><script defer src="assets/fd-fan-preferences.js?v=1"></script><script defer src="slate-pulse.js?v=score-sync-1"></script><script defer src="top-picks.js?v=slate-identity-1"></script><link rel="stylesheet" href="assets/fd-five-visuals.css?v=1"><script defer src="assets/fd-five-visuals.js?v=4"></script><link rel="stylesheet" href="assets/fd-mobile-first-2026.css?v=1"><link rel="stylesheet" href="assets/fd-appeal.css?v=2"><script defer src="assets/fd-team-colors.js?v=1"></script><script defer src="assets/fd-appeal.js?v=2"></script><script defer src="assets/fd-declutter.js?v=1"></script><script defer src="assets/fd-betting-board.js?v=3"></script><link rel="stylesheet" href="assets/fd-betting-board-polish.css?v=1"><link rel="stylesheet" href="assets/fd-compact-desk.css?v=fan-1"><script defer src="assets/fd-compact-desk.js?v=fan-prefs-1"></script></body></html>
