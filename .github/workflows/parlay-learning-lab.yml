@@ -1,0 +1,52 @@
+name: Joint props learning Lab
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 0,14,20,22 * * *'
+  push:
+    branches: [main]
+    paths: ['tools/parlay_learning_lab.py', '.github/workflows/parlay-learning-lab.yml']
+  pull_request:
+    paths: ['tools/parlay_learning_lab.py','tests/test_parlay_learning_lab.py','lab/parlay-learning.html','lab/parlay-learning.js','lab/index.html','.github/workflows/parlay-learning-lab.yml']
+permissions:
+  contents: read
+concurrency:
+  group: joint-props-research
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_parlay_learning_lab.py -v
+      - run: node --check lab/parlay-learning.js
+      - run: python -m tools.parlay_learning_lab
+  publish:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_parlay_learning_lab.py -v
+      - run: python -m tools.parlay_learning_lab
+      - name: Publish only research report and frozen picks
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add lab/data/parlay-learning.json lab/data/parlay-learning-snapshots.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh joint props research Lab"
+            bash scripts/publish_with_retry.sh origin main
+          fi
