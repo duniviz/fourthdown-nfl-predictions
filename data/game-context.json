@@ -1141,6 +1141,27 @@
         "event_id": "401873141",
         "players": [
           {
+            "detail": "out",
+            "player": "Salvon Ahmed",
+            "position": "RB",
+            "status": "Out",
+            "team": "CHI"
+          },
+          {
+            "detail": "out",
+            "player": "Case Keenum",
+            "position": "QB",
+            "status": "Out",
+            "team": "CHI"
+          },
+          {
+            "detail": "out",
+            "player": "Jordan van den Berg",
+            "position": "DT",
+            "status": "Out",
+            "team": "CHI"
+          },
+          {
             "detail": "Injured Reserve",
             "player": "Zavier Scott",
             "position": "RB",
@@ -1155,58 +1176,37 @@
             "team": "CHI"
           },
           {
-            "detail": "Injured Reserve",
-            "player": "Coby Bryant",
-            "position": "S",
-            "status": "Injured Reserve",
-            "team": "CHI"
+            "detail": "out",
+            "player": "Kaleb Johnson",
+            "position": "RB",
+            "status": "Out",
+            "team": "GB"
           },
           {
             "detail": "out",
-            "player": "Buddy Johnson",
-            "position": "LB",
+            "player": "Travis Glover",
+            "position": "OT",
             "status": "Out",
-            "team": "CHI"
+            "team": "GB"
           },
           {
             "detail": "out",
-            "player": "Clark Phillips III",
-            "position": "CB",
+            "player": "Donovan Jennings",
+            "position": "G",
             "status": "Out",
-            "team": "CHI"
+            "team": "GB"
           },
           {
-            "detail": "questionable",
-            "player": "Warren Brinson",
-            "position": "DT",
-            "status": "Questionable",
+            "detail": "out",
+            "player": "Jager Burton",
+            "position": "C",
+            "status": "Out",
             "team": "GB"
           },
           {
             "detail": "Injured Reserve",
             "player": "Collin Oliver",
             "position": "DE",
-            "status": "Injured Reserve",
-            "team": "GB"
-          },
-          {
-            "detail": "out",
-            "player": "Kamal Hadden",
-            "position": "CB",
-            "status": "Out",
-            "team": "GB"
-          },
-          {
-            "detail": "out",
-            "player": "Brandon Cisse",
-            "position": "CB",
-            "status": "Out",
-            "team": "GB"
-          },
-          {
-            "detail": "Injured Reserve",
-            "player": "Karl Brooks",
-            "position": "DT",
             "status": "Injured Reserve",
             "team": "GB"
           }
@@ -1321,7 +1321,12 @@
       },
       "quarterbacks": {
         "CHI": {
-          "confirmed_out": [],
+          "confirmed_out": [
+            {
+              "player": "Case Keenum",
+              "status": "Out"
+            }
+          ],
           "expected_starter": null,
           "source": "ESPN game summary",
           "starter_verified": false,
@@ -1357,159 +1362,6 @@
           "bye_week": false,
           "days_since_last_game": 6,
           "previous_game_utc": "2026-12-20T01:20:00Z",
-          "source": "ESPN team schedule",
-          "status": "verified"
-        }
-      }
-    },
-    "2026_16_HOU_PHI": {
-      "availability": {
-        "source": "ESPN game summary",
-        "status": "unavailable"
-      },
-      "head_to_head": {
-        "games": [],
-        "source": "ESPN team schedule",
-        "status": "unavailable"
-      },
-      "kickoff_utc": "2026-12-25T01:15:00+00:00",
-      "model_metrics": {
-        "away": {
-          "defense_epa_rating": -0.0079,
-          "defense_rank": 11,
-          "offense_epa_rating": -0.0137,
-          "offense_rank": 21,
-          "recent_form": {
-            "avg_margin": 2.8,
-            "avg_points_against": 15.4,
-            "avg_points_for": 18.2,
-            "games": 5,
-            "results": [
-              {
-                "points_against": 3,
-                "points_for": 26,
-                "result": "W",
-                "week": 11
-              },
-              {
-                "points_against": 23,
-                "points_for": 26,
-                "result": "W",
-                "week": 12
-              },
-              {
-                "points_against": 13,
-                "points_for": 10,
-                "result": "L",
-                "week": 13
-              },
-              {
-                "points_against": 22,
-                "points_for": 19,
-                "result": "L",
-                "week": 14
-              },
-              {
-                "points_against": 16,
-                "points_for": 10,
-                "result": "L",
-                "week": 15
-              }
-            ],
-            "wins": 2
-          }
-        },
-        "home": {
-          "defense_epa_rating": 0.052,
-          "defense_rank": 29,
-          "offense_epa_rating": -0.051,
-          "offense_rank": 29,
-          "recent_form": {
-            "avg_margin": -6.4,
-            "avg_points_against": 29.0,
-            "avg_points_for": 22.6,
-            "games": 5,
-            "results": [
-              {
-                "points_against": 16,
-                "points_for": 19,
-                "result": "W",
-                "week": 11
-              },
-              {
-                "points_against": 38,
-                "points_for": 39,
-                "result": "W",
-                "week": 12
-              },
-              {
-                "points_against": 39,
-                "points_for": 38,
-                "result": "L",
-                "week": 13
-              },
-              {
-                "points_against": 27,
-                "points_for": 0,
-                "result": "L",
-                "week": 14
-              },
-              {
-                "points_against": 25,
-                "points_for": 17,
-                "result": "L",
-                "week": 15
-              }
-            ],
-            "wins": 2
-          }
-        },
-        "scoring_edge_components": {
-          "away_offense_vs_home_defense": 1.72,
-          "away_qb_adjustment_points": 0.0,
-          "home_field_points": 1.5,
-          "home_offense_vs_away_defense": -2.65,
-          "home_qb_adjustment_points": 0.0
-        }
-      },
-      "quarterbacks": {
-        "HOU": {
-          "confirmed_out": [],
-          "expected_starter": null,
-          "source": "ESPN game summary",
-          "starter_verified": false,
-          "status": "unavailable"
-        },
-        "PHI": {
-          "confirmed_out": [],
-          "expected_starter": null,
-          "source": "ESPN game summary",
-          "starter_verified": false,
-          "status": "unavailable"
-        }
-      },
-      "recent": {
-        "away": {
-          "source": "ESPN team schedule",
-          "status": "unavailable"
-        },
-        "home": {
-          "source": "ESPN team schedule",
-          "status": "unavailable"
-        }
-      },
-      "rest": {
-        "away": {
-          "bye_week": false,
-          "days_since_last_game": 4,
-          "previous_game_utc": "2026-12-20T18:00:00Z",
-          "source": "ESPN team schedule",
-          "status": "verified"
-        },
-        "home": {
-          "bye_week": false,
-          "days_since_last_game": 5,
-          "previous_game_utc": "2026-12-19T22:00:00Z",
           "source": "ESPN team schedule",
           "status": "verified"
         }
@@ -2084,6 +1936,20 @@
             "team": "NYJ"
           },
           {
+            "detail": "out",
+            "player": "Drake Maye",
+            "position": "QB",
+            "status": "Out",
+            "team": "NE"
+          },
+          {
+            "detail": "questionable",
+            "player": "Tommy DeVito",
+            "position": "QB",
+            "status": "Questionable",
+            "team": "NE"
+          },
+          {
             "detail": "questionable",
             "player": "Rhamondre Stevenson",
             "position": "RB",
@@ -2099,23 +1965,9 @@
           },
           {
             "detail": "questionable",
-            "player": "Tommy DeVito",
-            "position": "QB",
-            "status": "Questionable",
-            "team": "NE"
-          },
-          {
-            "detail": "questionable",
             "player": "Morgan Moses",
             "position": "OT",
             "status": "Questionable",
-            "team": "NE"
-          },
-          {
-            "detail": "doubtful",
-            "player": "Reggie Gilliam",
-            "position": "FB",
-            "status": "Doubtful",
             "team": "NE"
           }
         ],
@@ -2229,7 +2081,12 @@
       },
       "quarterbacks": {
         "NE": {
-          "confirmed_out": [],
+          "confirmed_out": [
+            {
+              "player": "Drake Maye",
+              "status": "Out"
+            }
+          ],
           "expected_starter": null,
           "source": "ESPN game summary",
           "starter_verified": false,
@@ -3252,6 +3109,6 @@
       }
     }
   },
-  "generated_at_utc": "2026-12-25T10:24:08Z",
+  "generated_at_utc": "2026-12-25T18:41:24Z",
   "schema_version": 1
 }
