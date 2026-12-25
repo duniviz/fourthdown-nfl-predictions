@@ -1,6 +1,104 @@
 {
-  "generated_at_utc": "2026-12-25T10:33:17.140220+00:00",
+  "generated_at_utc": "2026-12-25T11:28:52.386301+00:00",
   "weeks": [
+    {
+      "season": 2026,
+      "week": 16,
+      "markets": [
+        {
+          "market": "game_margin_home",
+          "label": "Game margin",
+          "samples": 1,
+          "regular_mae": 0.78,
+          "ml_mae": 2.01,
+          "winner": "regular",
+          "regular_wins": 1,
+          "ml_wins": 0,
+          "ties": 0,
+          "regular_hits": {
+            "hits": 1,
+            "misses": 0,
+            "pushes": 0,
+            "no_picks": 0,
+            "unavailable": 0,
+            "hit_pct": 100.0
+          },
+          "ml_hits": {
+            "hits": 1,
+            "misses": 0,
+            "pushes": 0,
+            "no_picks": 0,
+            "unavailable": 0,
+            "hit_pct": 100.0
+          },
+          "details": [
+            {
+              "game_id": "2026_16_HOU_PHI",
+              "market": "game_margin_home",
+              "label": "HOU @ PHI",
+              "actual": -4.0,
+              "regular": -4.78,
+              "ml": -1.99,
+              "regular_error": 0.78,
+              "ml_error": 2.01,
+              "winner": "regular",
+              "ml_model": "Expanded efficiency ridge",
+              "dk_line": 6.5,
+              "evidence_source": "official_lock",
+              "position": null,
+              "regular_pick_result": "hit",
+              "ml_pick_result": "hit"
+            }
+          ]
+        },
+        {
+          "market": "game_total",
+          "label": "Game total",
+          "samples": 1,
+          "regular_mae": 13.08,
+          "ml_mae": 12.99,
+          "winner": "ml",
+          "regular_wins": 0,
+          "ml_wins": 1,
+          "ties": 0,
+          "regular_hits": {
+            "hits": 0,
+            "misses": 1,
+            "pushes": 0,
+            "no_picks": 0,
+            "unavailable": 0,
+            "hit_pct": 0.0
+          },
+          "ml_hits": {
+            "hits": 0,
+            "misses": 1,
+            "pushes": 0,
+            "no_picks": 0,
+            "unavailable": 0,
+            "hit_pct": 0.0
+          },
+          "details": [
+            {
+              "game_id": "2026_16_HOU_PHI",
+              "market": "game_total",
+              "label": "HOU @ PHI",
+              "actual": 30.0,
+              "regular": 43.08,
+              "ml": 42.99,
+              "regular_error": 13.08,
+              "ml_error": 12.99,
+              "winner": "ml",
+              "ml_model": "gradient boosting",
+              "dk_line": 35.5,
+              "evidence_source": "official_lock",
+              "position": null,
+              "regular_pick_result": "miss",
+              "ml_pick_result": "miss"
+            }
+          ]
+        }
+      ]
+    },
     {
       "season": 2026,
       "week": 15,
@@ -44014,6 +44112,50 @@
     }
   ],
   "game_shadow_comparisons": [
+    {
+      "season": 2026,
+      "week": 16,
+      "markets": [
+        {
+          "market": "game_margin_home",
+          "samples": 1,
+          "regular_mae": 0.78,
+          "shadow_mae": 3.57,
+          "details": [
+            {
+              "game_id": "2026_16_HOU_PHI",
+              "market": "game_margin_home",
+              "actual": -4.0,
+              "regular": -4.78,
+              "shadow": -0.43,
+              "regular_error": 0.78,
+              "shadow_error": 3.57,
+              "lock_status": "official",
+              "captured_at_utc": "2026-12-25T00:45:01.087959+00:00"
+            }
+          ]
+        },
+        {
+          "market": "game_total",
+          "samples": 1,
+          "regular_mae": 13.08,
+          "shadow_mae": 13.39,
+          "details": [
+            {
+              "game_id": "2026_16_HOU_PHI",
+              "market": "game_total",
+              "actual": 30.0,
+              "regular": 43.08,
+              "shadow": 43.39,
+              "regular_error": 13.08,
+              "shadow_error": 13.39,
+              "lock_status": "official",
+              "captured_at_utc": "2026-12-25T00:45:01.087959+00:00"
+            }
+          ]
+        }
+      ]
+    },
     {
       "season": 2026,
       "week": 15,
