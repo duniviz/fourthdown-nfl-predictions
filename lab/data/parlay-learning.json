@@ -2,15 +2,15 @@
   "schema_version": 1,
   "research_only": true,
   "production_changed": false,
-  "generated_at_utc": "2026-12-25T00:58:49.964833+00:00",
+  "generated_at_utc": "2026-12-25T19:56:14.653854+00:00",
   "method": "same-game historical outcome analogues, shrunk toward learned independent rates",
-  "training_games": 65,
+  "training_games": 66,
   "replay": {
-    "games": 44,
+    "games": 45,
     "hits": 6,
-    "joint_brier": 0.134474,
-    "independent_brier": 0.12671,
-    "average_probability": 0.246879,
+    "joint_brier": 0.132816,
+    "independent_brier": 0.124666,
+    "average_probability": 0.246831,
     "rows": [
       {
         "game_id": "2026_13_CAR_MIN",
@@ -451,93 +451,20 @@
         "outcome": 0,
         "joint": 0.221978,
         "independent": 0.120345
+      },
+      {
+        "game_id": "2026_16_HOU_PHI",
+        "week": [
+          2026,
+          16
+        ],
+        "outcome": 0,
+        "joint": 0.244707,
+        "independent": 0.186296
       }
     ]
   },
   "upcoming": [
-    {
-      "game_id": "2026_16_HOU_PHI",
-      "kickoff": "2026-12-25T01:15:00+00:00",
-      "home": "PHI",
-      "away": "HOU",
-      "eligible_legs": 9,
-      "top": {
-        "probability": 0.282445,
-        "independent": 0.146263,
-        "distribution": [
-          0.10562765328062257,
-          0.12108476897697192,
-          0.05373476281121951,
-          0.12456312989642869,
-          0.11009213806934856,
-          0.08915713925946026,
-          0.11329541871530378,
-          0.2824449889906448
-        ],
-        "training_games": 39,
-        "effective_support": 33.92,
-        "marginal": [
-          0.477797,
-          0.55305,
-          0.553511
-        ],
-        "legs": [
-          {
-            "game_id": "2026_16_HOU_PHI",
-            "player": "Elijah Moore",
-            "team": "PHI",
-            "market": "receiving_yards",
-            "side": "over",
-            "regular": 14.3,
-            "ml": 17.0,
-            "line": 8.5,
-            "edge": 0.29,
-            "player_id": "00-0036980",
-            "quote_observed_at": "2026-12-25T00:33:26.599021+00:00",
-            "quote_updated_at": "2026-12-25T00:07:38Z",
-            "price": -110
-          },
-          {
-            "game_id": "2026_16_HOU_PHI",
-            "player": "DeVonta Smith",
-            "team": "PHI",
-            "market": "receiving_yards",
-            "side": "over",
-            "regular": 65.0,
-            "ml": 67.4,
-            "line": 55.5,
-            "edge": 0.475,
-            "player_id": "00-0036912",
-            "quote_observed_at": "2026-12-25T00:33:26.599021+00:00",
-            "quote_updated_at": "2026-12-25T00:18:47Z",
-            "price": -114
-          },
-          {
-            "game_id": "2026_16_HOU_PHI",
-            "player": "Kayshon Boutte",
-            "team": "HOU",
-            "market": "receiving_yards",
-            "side": "over",
-            "regular": 26.1,
-            "ml": 24.1,
-            "line": 14.5,
-            "edge": 0.48,
-            "player_id": "00-0038608",
-            "quote_observed_at": "2026-12-25T00:33:26.599021+00:00",
-            "quote_updated_at": "2026-12-25T00:29:13Z",
-            "price": -114
-          }
-        ]
-      }
-    },
-    {
-      "game_id": "2026_16_GB_CHI",
-      "kickoff": "2026-12-25T18:00:00+00:00",
-      "home": "CHI",
-      "away": "GB",
-      "eligible_legs": 0,
-      "top": null
-    },
     {
       "game_id": "2026_16_BUF_DEN",
       "kickoff": "2026-12-25T21:30:00+00:00",
@@ -553,24 +480,24 @@
       "away": "LA",
       "eligible_legs": 10,
       "top": {
-        "probability": 0.265211,
-        "independent": 0.17058,
+        "probability": 0.222643,
+        "independent": 0.159877,
         "distribution": [
-          0.09879702333866106,
-          0.1266186366845571,
-          0.12927779387898983,
-          0.11185522346650575,
-          0.13015006749325136,
-          0.05935949963156922,
-          0.0787304582567434,
-          0.26521129724972226
+          0.06622342824683401,
+          0.10440098761259363,
+          0.1255130930469614,
+          0.1390242743589407,
+          0.18723539811329548,
+          0.07614083043078722,
+          0.07881942765214808,
+          0.22264256053843945
         ],
-        "training_games": 21,
-        "effective_support": 17.62,
+        "training_games": 22,
+        "effective_support": 18.44,
         "marginal": [
-          0.58895,
-          0.537941,
-          0.538413
+          0.569807,
+          0.530556,
+          0.528844
         ],
         "legs": [
           {
@@ -581,12 +508,12 @@
             "side": "over",
             "regular": 202.9,
             "ml": 204.1,
-            "line": 199.5,
-            "edge": 0.085,
+            "line": 197.5,
+            "edge": 0.135,
             "player_id": "00-0026498",
-            "quote_observed_at": "2026-12-25T00:33:26.599021+00:00",
-            "quote_updated_at": "2026-12-25T00:11:12Z",
-            "price": -112
+            "quote_observed_at": "2026-12-25T17:18:27.777694+00:00",
+            "quote_updated_at": "2026-12-25T17:00:03Z",
+            "price": -111
           },
           {
             "game_id": "2026_16_LA_SEA",
@@ -599,24 +526,24 @@
             "line": 9.5,
             "edge": 0.195,
             "player_id": "00-0036849",
-            "quote_observed_at": "2026-12-25T00:33:26.599021+00:00",
-            "quote_updated_at": "2026-12-25T00:33:17Z",
-            "price": -110
+            "quote_observed_at": "2026-12-25T17:18:27.777694+00:00",
+            "quote_updated_at": "2026-12-25T17:15:21Z",
+            "price": -112
           },
           {
             "game_id": "2026_16_LA_SEA",
-            "player": "Tory Horton",
+            "player": "Cooper Kupp",
             "team": "SEA",
             "market": "receiving_yards",
             "side": "over",
-            "regular": 15.0,
-            "ml": 18.8,
-            "line": 4.5,
-            "edge": 0.525,
-            "player_id": "00-0040648",
-            "quote_observed_at": "2026-12-25T00:33:26.599021+00:00",
-            "quote_updated_at": "2026-12-25T00:23:18Z",
-            "price": -112
+            "regular": 25.0,
+            "ml": 31.2,
+            "line": 20.5,
+            "edge": 0.225,
+            "player_id": "00-0033908",
+            "quote_observed_at": "2026-12-25T17:18:27.777694+00:00",
+            "quote_updated_at": "2026-12-25T17:02:05Z",
+            "price": -109
           }
         ]
       }
@@ -626,26 +553,26 @@
       "kickoff": "2026-12-26T21:30:00+00:00",
       "home": "IND",
       "away": "CIN",
-      "eligible_legs": 4,
+      "eligible_legs": 6,
       "top": {
-        "probability": 0.148255,
-        "independent": 0.120407,
+        "probability": 0.184541,
+        "independent": 0.144431,
         "distribution": [
-          0.1322585783821631,
-          0.10014741335546133,
-          0.16977011394094446,
-          0.10378820684767687,
-          0.07396014454575743,
-          0.17663449794178954,
-          0.09518577409705838,
-          0.1482552708891489
+          0.12586320577281607,
+          0.09268344277829298,
+          0.16361724257752946,
+          0.0828874149669952,
+          0.07495783438613904,
+          0.1600005329324563,
+          0.11544954152250302,
+          0.18454078506326796
         ],
-        "training_games": 45,
-        "effective_support": 40.67,
+        "training_games": 46,
+        "effective_support": 41.49,
         "marginal": [
-          0.524154,
-          0.520551,
-          0.441296
+          0.51658,
+          0.545389,
+          0.512647
         ],
         "legs": [
           {
@@ -659,9 +586,9 @@
             "line": 7.5,
             "edge": 0.08,
             "player_id": "00-0040785",
-            "quote_observed_at": "2026-12-25T00:33:26.599021+00:00",
-            "quote_updated_at": "2026-12-25T00:33:17Z",
-            "price": -110
+            "quote_observed_at": "2026-12-25T17:18:27.777694+00:00",
+            "quote_updated_at": "2026-12-25T17:11:18Z",
+            "price": -115
           },
           {
             "game_id": "2026_16_CIN_IND",
@@ -671,12 +598,12 @@
             "side": "over",
             "regular": 20.2,
             "ml": 22.9,
-            "line": 11.5,
-            "edge": 0.435,
+            "line": 10.5,
+            "edge": 0.485,
             "player_id": "00-0038619",
-            "quote_observed_at": "2026-12-25T00:33:26.599021+00:00",
-            "quote_updated_at": "2026-12-25T00:10:29Z",
-            "price": -110
+            "quote_observed_at": "2026-12-25T17:18:27.777694+00:00",
+            "quote_updated_at": "2026-12-25T17:12:59Z",
+            "price": -117
           },
           {
             "game_id": "2026_16_CIN_IND",
@@ -686,12 +613,12 @@
             "side": "under",
             "regular": 22.0,
             "ml": 27.5,
-            "line": 30.5,
-            "edge": 0.15,
+            "line": 31.5,
+            "edge": 0.2,
             "player_id": "00-0039816",
-            "quote_observed_at": "2026-12-25T00:33:26.599021+00:00",
-            "quote_updated_at": "2026-12-25T00:29:13Z",
-            "price": -110
+            "quote_observed_at": "2026-12-25T17:18:27.777694+00:00",
+            "quote_updated_at": "2026-12-25T17:02:58Z",
+            "price": -113
           }
         ]
       }
@@ -786,7 +713,7 @@
     }
   ],
   "prospective": {
-    "frozen": 1,
+    "frozen": 2,
     "graded": 0,
     "hits": 0,
     "brier": null,
