@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-25T22:55:54.688424+00:00",
+  "generated_at_utc": "2026-12-25T23:31:59.690994+00:00",
   "weeks": [
     {
       "season": 2026,
@@ -8,15 +8,15 @@
         {
           "market": "game_margin_home",
           "label": "Game margin",
-          "samples": 1,
-          "regular_mae": 0.78,
-          "ml_mae": 2.01,
+          "samples": 2,
+          "regular_mae": 0.54,
+          "ml_mae": 2.08,
           "winner": "regular",
-          "regular_wins": 1,
+          "regular_wins": 2,
           "ml_wins": 0,
           "ties": 0,
           "regular_hits": {
-            "hits": 1,
+            "hits": 2,
             "misses": 0,
             "pushes": 0,
             "no_picks": 0,
@@ -25,11 +25,11 @@
           },
           "ml_hits": {
             "hits": 1,
-            "misses": 0,
+            "misses": 1,
             "pushes": 0,
             "no_picks": 0,
             "unavailable": 0,
-            "hit_pct": 100.0
+            "hit_pct": 50.0
           },
           "details": [
             {
@@ -48,34 +48,51 @@
               "position": null,
               "regular_pick_result": "hit",
               "ml_pick_result": "hit"
+            },
+            {
+              "game_id": "2026_16_GB_CHI",
+              "market": "game_margin_home",
+              "label": "GB @ CHI",
+              "actual": 2.0,
+              "regular": 1.71,
+              "ml": 4.14,
+              "regular_error": 0.29,
+              "ml_error": 2.14,
+              "winner": "regular",
+              "ml_model": "Expanded efficiency ridge",
+              "dk_line": -3.5,
+              "evidence_source": "official_lock",
+              "position": null,
+              "regular_pick_result": "hit",
+              "ml_pick_result": "miss"
             }
           ]
         },
         {
           "market": "game_total",
           "label": "Game total",
-          "samples": 1,
-          "regular_mae": 13.08,
-          "ml_mae": 12.99,
+          "samples": 2,
+          "regular_mae": 10.47,
+          "ml_mae": 9.81,
           "winner": "ml",
           "regular_wins": 0,
-          "ml_wins": 1,
+          "ml_wins": 2,
           "ties": 0,
           "regular_hits": {
             "hits": 0,
-            "misses": 1,
+            "misses": 2,
             "pushes": 0,
             "no_picks": 0,
             "unavailable": 0,
             "hit_pct": 0.0
           },
           "ml_hits": {
-            "hits": 0,
+            "hits": 1,
             "misses": 1,
             "pushes": 0,
             "no_picks": 0,
             "unavailable": 0,
-            "hit_pct": 0.0
+            "hit_pct": 50.0
           },
           "details": [
             {
@@ -94,6 +111,23 @@
               "position": null,
               "regular_pick_result": "miss",
               "ml_pick_result": "miss"
+            },
+            {
+              "game_id": "2026_16_GB_CHI",
+              "market": "game_total",
+              "label": "GB @ CHI",
+              "actual": 40.0,
+              "regular": 47.86,
+              "ml": 46.63,
+              "regular_error": 7.86,
+              "ml_error": 6.63,
+              "winner": "ml",
+              "ml_model": "gradient boosting",
+              "dk_line": 47.5,
+              "evidence_source": "official_lock",
+              "position": null,
+              "regular_pick_result": "miss",
+              "ml_pick_result": "hit"
             }
           ]
         },
@@ -44989,9 +45023,9 @@
       "markets": [
         {
           "market": "game_margin_home",
-          "samples": 1,
-          "regular_mae": 0.78,
-          "shadow_mae": 3.57,
+          "samples": 2,
+          "regular_mae": 0.54,
+          "shadow_mae": 2.96,
           "details": [
             {
               "game_id": "2026_16_HOU_PHI",
@@ -45003,14 +45037,25 @@
               "shadow_error": 3.57,
               "lock_status": "official",
               "captured_at_utc": "2026-12-25T00:45:01.087959+00:00"
+            },
+            {
+              "game_id": "2026_16_GB_CHI",
+              "market": "game_margin_home",
+              "actual": 2.0,
+              "regular": 1.71,
+              "shadow": 4.36,
+              "regular_error": 0.29,
+              "shadow_error": 2.36,
+              "lock_status": "official",
+              "captured_at_utc": "2026-12-25T17:30:00.949586+00:00"
             }
           ]
         },
         {
           "market": "game_total",
-          "samples": 1,
-          "regular_mae": 13.08,
-          "shadow_mae": 13.39,
+          "samples": 2,
+          "regular_mae": 10.47,
+          "shadow_mae": 10.84,
           "details": [
             {
               "game_id": "2026_16_HOU_PHI",
@@ -45022,6 +45067,17 @@
               "shadow_error": 13.39,
               "lock_status": "official",
               "captured_at_utc": "2026-12-25T00:45:01.087959+00:00"
+            },
+            {
+              "game_id": "2026_16_GB_CHI",
+              "market": "game_total",
+              "actual": 40.0,
+              "regular": 47.86,
+              "shadow": 48.29,
+              "regular_error": 7.86,
+              "shadow_error": 8.29,
+              "lock_status": "official",
+              "captured_at_utc": "2026-12-25T17:30:00.949586+00:00"
             }
           ]
         }
