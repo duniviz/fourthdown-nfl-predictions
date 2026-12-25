@@ -17,8 +17,8 @@ function scoreboardStatus(state){
   if (forecastFallback) return 'No games in progress · Showing the next published kickoff.';
   return 'No live or upcoming games.';
 }
-// The scoreboard shows rounded model averages, not gradeable picks or live scores.
-function scoreboardProjectedPair(projection, away, home) {
+// Use the same historical example score as the full matchup, not independently rounded averages.
+function scoreboardProjectedPair(projection, away, home, lines) {
   if (!projection) return null;
   const normalized = code => {
     const upper = String(code || '').toUpperCase();
@@ -28,7 +28,11 @@ function scoreboardProjectedPair(projection, away, home) {
   if (!values.every(n => n !== null && n !== undefined && n !== '' && Number.isFinite(Number(n)))) return null;
   const teams = [normalized(away), normalized(home)], row = [normalized(projection.away), normalized(projection.home)];
   if (!teams.every(Boolean)) return null;
-  const pair = values.map(x => Math.max(0, Math.round(Number(x))));
+  const picks = typeof module === 'object' && module.exports
+    ? require('./assets/fd-nfl-matchup-picks') : globalThis.FDMatchupPicks;
+  const example = picks?.build(projection, lines, {}).regularExample;
+  if (!example) return null;
+  const pair = [example.away, example.home];
   if (teams[0] === row[0] && teams[1] === row[1]) return pair;
   return teams[0] === row[1] && teams[1] === row[0] ? pair.reverse() : null;
 }
@@ -64,18 +68,13 @@ function scoreboardProjectedPair(projection, away, home) {
  const ct=(x,opts)=>new Date(x).toLocaleString('en-US',{timeZone:'America/Chicago',...opts});
  let forecasts=[], lockedGames=new Map();
  const favorite=globalThis.fdFanPreferences?.mount($('fd-nfl-favorites'),'nfl',render);
- function projectionFor(g){
-  return forecasts.find(p=>{
-   const same=(canon(p.home)===canon(g.home.abbr)&&canon(p.away)===canon(g.away.abbr))||(canon(p.away)===canon(g.home.abbr)&&canon(p.home)===canon(g.away.abbr));
-   return same&&Math.abs(Date.parse(p.kickoff_utc)-Date.parse(g.date))<12*3600000;
-  });
- }
  function card(g,state){
-  const live=state==='in',final=state==='post',projection=projectionFor(g),kick=Date.parse(g.date);
+  const live=state==='in',final=state==='post',kick=Date.parse(g.date);
   const frozen=lockedGames.get(String(g.id))===kick;
   const label=live?'LIVE':final?'FINAL':(frozen?'LOCKED':'UPCOMING')+(Number.isFinite(kick)?' · '+ct(g.date,{weekday:'short',hour:'numeric',minute:'2-digit',timeZoneName:'short'}):'');
-  const actual=live||final, projected=actual?null:scoreboardProjectedPair(projection,g.away.abbr,g.home.abbr);
-  const aux=live?(g.status||'In progress'):final?'Final score':projected?'Projected score':'Score projection not available yet';
+  const actual=live||final, context=actual?null:window.fdScoreboardProjection?.(g);
+  const projected=context?scoreboardProjectedPair(context.projection,g.away.abbr,g.home.abbr,context.lines):null;
+  const aux=live?(g.status||'In progress'):final?'Final score':projected?'Projected score · Our Model':'Score projection not available yet';
   const score=actual||!!projected;
   return '<button type="button" class="fd-live-board-card '+(live?'is-live':final?'is-final':'is-upcoming')+'" data-game-id="'+esc(g.id)+'" aria-label="'+esc((live?'Open live matchup: ':final?'Open final matchup: ':'Open matchup: ')+g.away.abbr+' at '+g.home.abbr+(actual?', '+g.away.score+' to '+g.home.score:'') )+'">'+
    '<span class="fd-live-card-kicker"><span class="fd-live-state">'+esc(label)+'</span><span class="fd-live-card-number">'+(projected?'Projection':actual?'Actual':'')+'</span></span>'+
