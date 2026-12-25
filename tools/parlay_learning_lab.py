@@ -238,7 +238,7 @@ def run(root,now):
     upcoming=[]
     for gid,g in live(root,now).items():
         ranked=model.rank(g["legs"])
-        upcoming.append(dict(game_id=gid,kickoff=g["kickoff"],home=g["home"],away=g["away"],eligible_legs=len(g["legs"]),combinations=ranked))
+        upcoming.append(dict(game_id=gid,kickoff=g["kickoff"],home=g["home"],away=g["away"],eligible_legs=len(g["legs"]),top=ranked[0] if ranked else None))
         if ranked and gid not in frozen and timedelta(0)<dt(g["kickoff"])-now<=timedelta(hours=24):
             records.append(dict(game_id=gid,kickoff=g["kickoff"],captured_at=now.isoformat(),top=ranked[0]))
     grades=[]
