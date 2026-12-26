@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26T03:01:05.279166+00:00",
+  "generated_at_utc": "2026-12-26T10:56:02.886401+00:00",
   "weeks": [
     {
       "season": 2026,
@@ -8,24 +8,24 @@
         {
           "market": "game_margin_home",
           "label": "Game margin",
-          "samples": 2,
-          "regular_mae": 0.54,
-          "ml_mae": 2.08,
+          "samples": 4,
+          "regular_mae": 1.64,
+          "ml_mae": 2.38,
           "winner": "regular",
-          "regular_wins": 2,
-          "ml_wins": 0,
+          "regular_wins": 3,
+          "ml_wins": 1,
           "ties": 0,
           "regular_hits": {
-            "hits": 2,
-            "misses": 0,
+            "hits": 3,
+            "misses": 1,
             "pushes": 0,
             "no_picks": 0,
             "unavailable": 0,
-            "hit_pct": 100.0
+            "hit_pct": 75.0
           },
           "ml_hits": {
-            "hits": 1,
-            "misses": 1,
+            "hits": 2,
+            "misses": 2,
             "pushes": 0,
             "no_picks": 0,
             "unavailable": 0,
@@ -65,30 +65,64 @@
               "position": null,
               "regular_pick_result": "hit",
               "ml_pick_result": "miss"
+            },
+            {
+              "game_id": "2026_16_BUF_DEN",
+              "market": "game_margin_home",
+              "label": "BUF @ DEN",
+              "actual": -4.0,
+              "regular": -3.2,
+              "ml": 1.16,
+              "regular_error": 0.8,
+              "ml_error": 5.16,
+              "winner": "regular",
+              "ml_model": "Expanded efficiency ridge",
+              "dk_line": 3.0,
+              "evidence_source": "official_lock",
+              "position": null,
+              "regular_pick_result": "hit",
+              "ml_pick_result": "miss"
+            },
+            {
+              "game_id": "2026_16_LA_SEA",
+              "market": "game_margin_home",
+              "label": "LA @ SEA",
+              "actual": 7.0,
+              "regular": 2.32,
+              "ml": 6.78,
+              "regular_error": 4.68,
+              "ml_error": 0.22,
+              "winner": "ml",
+              "ml_model": "Expanded efficiency ridge",
+              "dk_line": -3.5,
+              "evidence_source": "official_lock",
+              "position": null,
+              "regular_pick_result": "miss",
+              "ml_pick_result": "hit"
             }
           ]
         },
         {
           "market": "game_total",
           "label": "Game total",
-          "samples": 2,
-          "regular_mae": 10.47,
-          "ml_mae": 9.81,
-          "winner": "ml",
-          "regular_wins": 0,
-          "ml_wins": 2,
+          "samples": 4,
+          "regular_mae": 9.05,
+          "ml_mae": 9.44,
+          "winner": "regular",
+          "regular_wins": 1,
+          "ml_wins": 3,
           "ties": 0,
           "regular_hits": {
-            "hits": 0,
-            "misses": 2,
+            "hits": 1,
+            "misses": 3,
             "pushes": 0,
             "no_picks": 0,
             "unavailable": 0,
-            "hit_pct": 0.0
+            "hit_pct": 25.0
           },
           "ml_hits": {
-            "hits": 1,
-            "misses": 1,
+            "hits": 2,
+            "misses": 2,
             "pushes": 0,
             "no_picks": 0,
             "unavailable": 0,
@@ -128,6 +162,40 @@
               "position": null,
               "regular_pick_result": "miss",
               "ml_pick_result": "hit"
+            },
+            {
+              "game_id": "2026_16_BUF_DEN",
+              "market": "game_total",
+              "label": "BUF @ DEN",
+              "actual": 44.0,
+              "regular": 48.07,
+              "ml": 47.95,
+              "regular_error": 4.07,
+              "ml_error": 3.95,
+              "winner": "ml",
+              "ml_model": "gradient boosting",
+              "dk_line": 53.5,
+              "evidence_source": "official_lock",
+              "position": null,
+              "regular_pick_result": "hit",
+              "ml_pick_result": "hit"
+            },
+            {
+              "game_id": "2026_16_LA_SEA",
+              "market": "game_total",
+              "label": "LA @ SEA",
+              "actual": 33.0,
+              "regular": 44.18,
+              "ml": 47.17,
+              "regular_error": 11.18,
+              "ml_error": 14.17,
+              "winner": "regular",
+              "ml_model": "gradient boosting",
+              "dk_line": 38.5,
+              "evidence_source": "official_lock",
+              "position": null,
+              "regular_pick_result": "miss",
+              "ml_pick_result": "miss"
             }
           ]
         },
@@ -45023,9 +45091,9 @@
       "markets": [
         {
           "market": "game_margin_home",
-          "samples": 2,
-          "regular_mae": 0.54,
-          "shadow_mae": 2.96,
+          "samples": 4,
+          "regular_mae": 1.64,
+          "shadow_mae": 3.25,
           "details": [
             {
               "game_id": "2026_16_HOU_PHI",
@@ -45048,14 +45116,36 @@
               "shadow_error": 2.36,
               "lock_status": "official",
               "captured_at_utc": "2026-12-25T17:30:00.949586+00:00"
+            },
+            {
+              "game_id": "2026_16_BUF_DEN",
+              "market": "game_margin_home",
+              "actual": -4.0,
+              "regular": -3.2,
+              "shadow": 2.55,
+              "regular_error": 0.8,
+              "shadow_error": 6.55,
+              "lock_status": "official",
+              "captured_at_utc": "2026-12-25T21:00:00.949419+00:00"
+            },
+            {
+              "game_id": "2026_16_LA_SEA",
+              "market": "game_margin_home",
+              "actual": 7.0,
+              "regular": 2.32,
+              "shadow": 6.48,
+              "regular_error": 4.68,
+              "shadow_error": 0.52,
+              "lock_status": "official",
+              "captured_at_utc": "2026-12-26T00:45:00.736135+00:00"
             }
           ]
         },
         {
           "market": "game_total",
-          "samples": 2,
-          "regular_mae": 10.47,
-          "shadow_mae": 10.84,
+          "samples": 4,
+          "regular_mae": 9.05,
+          "shadow_mae": 9.56,
           "details": [
             {
               "game_id": "2026_16_HOU_PHI",
@@ -45078,6 +45168,28 @@
               "shadow_error": 8.29,
               "lock_status": "official",
               "captured_at_utc": "2026-12-25T17:30:00.949586+00:00"
+            },
+            {
+              "game_id": "2026_16_BUF_DEN",
+              "market": "game_total",
+              "actual": 44.0,
+              "regular": 48.07,
+              "shadow": 48.27,
+              "regular_error": 4.07,
+              "shadow_error": 4.27,
+              "lock_status": "official",
+              "captured_at_utc": "2026-12-25T21:00:00.949419+00:00"
+            },
+            {
+              "game_id": "2026_16_LA_SEA",
+              "market": "game_total",
+              "actual": 33.0,
+              "regular": 44.18,
+              "shadow": 45.29,
+              "regular_error": 11.18,
+              "shadow_error": 12.29,
+              "lock_status": "official",
+              "captured_at_utc": "2026-12-26T00:45:00.736135+00:00"
             }
           ]
         }
