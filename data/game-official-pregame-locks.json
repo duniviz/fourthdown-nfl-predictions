@@ -7842,6 +7842,194 @@
           }
         }
       }
+    },
+    {
+      "game_id": "2026_16_LA_SEA",
+      "season": 2026,
+      "week": 16,
+      "home": "SEA",
+      "away": "LA",
+      "kickoff_utc": "2026-12-26T01:15:00+00:00",
+      "forecast_at_utc": "2026-12-25T23:21:08.778283+00:00",
+      "dk_at_utc": "2026-12-26T00:33:22.328357+00:00",
+      "captured_at_utc": "2026-12-26T00:45:00.736135+00:00",
+      "predicted_winner": "SEA",
+      "projected_margin_home": 2.32,
+      "projected_total": 44.18,
+      "dk_home_spread": -3.5,
+      "dk_total": 38.5,
+      "dk_home_spread_updated_at_utc": "2026-12-26T00:33:05+00:00",
+      "dk_total_updated_at_utc": "2026-12-26T00:33:05+00:00",
+      "dk_home_spread_observed_at_utc": "2026-12-26T00:33:22.328357+00:00",
+      "dk_total_observed_at_utc": "2026-12-26T00:33:22.328357+00:00",
+      "source": "DraftKings",
+      "projected_home_score": 23.2,
+      "projected_away_score": 20.9,
+      "game_ml_shadow": {
+        "family": "game-score-ridge-v1",
+        "markets": {
+          "game_margin_home": {
+            "baseline": 3.48,
+            "candidate": 6.48,
+            "active": false,
+            "trained_season": 2026,
+            "trained_week": 15
+          },
+          "game_total": {
+            "baseline": 44.18,
+            "candidate": 45.29,
+            "active": false,
+            "trained_season": 2026,
+            "trained_week": 15
+          }
+        }
+      },
+      "game_ml_card_evidence": {
+        "game_margin_home": {
+          "game_id": "2026_16_LA_SEA",
+          "player_id": "GAME",
+          "market": "game_margin_home",
+          "predictions": {
+            "ridge": 7.644,
+            "random_forest": 4.292,
+            "gradient_boosting": 5.878,
+            "xgboost": 3.865,
+            "current": 6.48,
+            "research_efficiency_ridge_v1": 6.7849
+          },
+          "generated_at_utc": "2026-12-25T23:30:43.725149+00:00",
+          "kickoff_utc": "2026-12-26T01:15:00+00:00",
+          "source_forecast_at_utc": "2026-12-25T23:21:08.778283+00:00",
+          "model_version": "same-refresh-v1",
+          "training_archive_sha256": null,
+          "selected": {
+            "model": "research_efficiency_ridge_v1",
+            "reason": "approved_expanded_margin",
+            "samples": 1071
+          },
+          "prior_selected": {
+            "model": "gradient_boosting",
+            "season": 2026,
+            "week": 15,
+            "samples": 16,
+            "mae": 8.761,
+            "errors": {
+              "ridge": 9.019,
+              "random_forest": 8.817,
+              "gradient_boosting": 8.761,
+              "xgboost": 9.255,
+              "current": 8.794
+            }
+          },
+          "expanded_margin_source": {
+            "game_id": "2026_16_LA_SEA",
+            "home": "SEA",
+            "away": "LA",
+            "kickoff_utc": "2026-12-26T01:15:00+00:00",
+            "projected_margin_home": 6.7849,
+            "forecast_at_utc": "2026-12-24T20:13:33.786459+00:00",
+            "pbp_prior_coverage": 1.0,
+            "training_rows": 1071,
+            "latest_pbp_game_ids": [
+              "2026_15_SEA_PHI",
+              "2026_15_DAL_LA"
+            ],
+            "source_commit": "df81b4d606de9361bdd7ac62734a95bd26c6e0b7",
+            "source_forecast_at_utc": "2026-12-24T01:23:26.864568+00:00",
+            "generated_at_utc": "2026-12-24T20:13:33.797687+00:00"
+          },
+          "source_commit": "b196e78d5eda1ef2b3037797087fc746f88a020b",
+          "published_at_utc": "2026-12-26T00:15:43Z"
+        },
+        "game_total": {
+          "game_id": "2026_16_LA_SEA",
+          "player_id": "GAME",
+          "market": "game_total",
+          "predictions": {
+            "ridge": 45.287,
+            "random_forest": 44.456,
+            "gradient_boosting": 47.168,
+            "xgboost": 47.477,
+            "current": 45.29
+          },
+          "generated_at_utc": "2026-12-25T23:30:43.725149+00:00",
+          "kickoff_utc": "2026-12-26T01:15:00+00:00",
+          "source_forecast_at_utc": "2026-12-25T23:21:08.778283+00:00",
+          "model_version": "same-refresh-v1",
+          "training_archive_sha256": null,
+          "selected": {
+            "model": "gradient_boosting",
+            "season": 2026,
+            "week": 15,
+            "samples": 16,
+            "mae": 8.48,
+            "errors": {
+              "ridge": 9.434,
+              "random_forest": 9.426,
+              "gradient_boosting": 8.48,
+              "xgboost": 8.848,
+              "current": 9.436
+            }
+          },
+          "source_commit": "b196e78d5eda1ef2b3037797087fc746f88a020b",
+          "published_at_utc": "2026-12-26T00:15:43Z"
+        }
+      },
+      "lock_cutoff_utc": "2026-12-26T00:45:00+00:00",
+      "lock_status": "official",
+      "pregame_simulation": {
+        "draws": 10000,
+        "method": "nfl-matchup-panel-v1",
+        "forecast_at": "2026-12-25T23:21:08.778283+00:00",
+        "regular_simulated_at": "2026-12-25T23:31:00.931882+00:00",
+        "saved_at": "2026-12-26T00:45:01.068131+00:00",
+        "quotes": {
+          "total": {
+            "value": 38.5,
+            "quoted": "2026-12-26T00:33:05+00:00",
+            "observed": "2026-12-26T00:33:22.328357+00:00"
+          }
+        },
+        "models": {
+          "regular": {
+            "winner": {
+              "home": 5529,
+              "away": 4199,
+              "push": 272
+            },
+            "total": {
+              "over": 6438,
+              "under": 3562,
+              "push": 0
+            }
+          },
+          "ml": {
+            "winner": {
+              "home": 6692,
+              "away": 3077,
+              "push": 231
+            },
+            "total": {
+              "over": 7183,
+              "under": 2817,
+              "push": 0
+            }
+          }
+        },
+        "total_simulated_at": "2026-12-26T00:45:00.829789+00:00",
+        "ml_inputs": {
+          "game_margin_home": {
+            "candidate": 6.7849,
+            "model": "research_efficiency_ridge_v1",
+            "source_commit": "b196e78d5eda1ef2b3037797087fc746f88a020b"
+          },
+          "game_total": {
+            "candidate": 47.168,
+            "model": "gradient_boosting",
+            "source_commit": "b196e78d5eda1ef2b3037797087fc746f88a020b"
+          }
+        }
+      }
     }
   ]
 }
