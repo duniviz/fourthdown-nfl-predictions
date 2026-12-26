@@ -2,7 +2,7 @@
   "schema_version": 1,
   "research_only": true,
   "production_changed": false,
-  "generated_at_utc": "2026-12-25T19:56:14.653854+00:00",
+  "generated_at_utc": "2026-12-26T00:10:50.601661+00:00",
   "method": "same-game historical outcome analogues, shrunk toward learned independent rates",
   "training_games": 66,
   "replay": {
@@ -466,69 +466,46 @@
   },
   "upcoming": [
     {
-      "game_id": "2026_16_BUF_DEN",
-      "kickoff": "2026-12-25T21:30:00+00:00",
-      "home": "DEN",
-      "away": "BUF",
-      "eligible_legs": 0,
-      "top": null
-    },
-    {
       "game_id": "2026_16_LA_SEA",
       "kickoff": "2026-12-26T01:15:00+00:00",
       "home": "SEA",
       "away": "LA",
-      "eligible_legs": 10,
+      "eligible_legs": 11,
       "top": {
-        "probability": 0.222643,
-        "independent": 0.159877,
+        "probability": 0.241066,
+        "independent": 0.130267,
         "distribution": [
-          0.06622342824683401,
-          0.10440098761259363,
-          0.1255130930469614,
-          0.1390242743589407,
-          0.18723539811329548,
-          0.07614083043078722,
-          0.07881942765214808,
-          0.22264256053843945
+          0.1468807405099558,
+          0.09877265553693372,
+          0.07711253740638845,
+          0.12723135524584545,
+          0.09083460040568084,
+          0.07245779592838629,
+          0.1456438688776446,
+          0.24106644608916483
         ],
-        "training_games": 22,
-        "effective_support": 18.44,
+        "training_games": 36,
+        "effective_support": 32.18,
         "marginal": [
-          0.569807,
-          0.530556,
-          0.528844
+          0.545717,
+          0.528844,
+          0.451377
         ],
         "legs": [
           {
             "game_id": "2026_16_LA_SEA",
-            "player": "Matthew Stafford",
-            "team": "LA",
-            "market": "passing_yards",
-            "side": "over",
-            "regular": 202.9,
-            "ml": 204.1,
-            "line": 197.5,
-            "edge": 0.135,
-            "player_id": "00-0026498",
-            "quote_observed_at": "2026-12-25T17:18:27.777694+00:00",
-            "quote_updated_at": "2026-12-25T17:00:03Z",
-            "price": -111
-          },
-          {
-            "game_id": "2026_16_LA_SEA",
-            "player": "Tutu Atwell",
+            "player": "Xavier Smith",
             "team": "LA",
             "market": "receiving_yards",
             "side": "over",
-            "regular": 13.4,
-            "ml": 16.8,
-            "line": 9.5,
-            "edge": 0.195,
-            "player_id": "00-0036849",
-            "quote_observed_at": "2026-12-25T17:18:27.777694+00:00",
-            "quote_updated_at": "2026-12-25T17:15:21Z",
-            "price": -112
+            "regular": 4.8,
+            "ml": 6.0,
+            "line": 2.5,
+            "edge": 0.115,
+            "player_id": "00-0038359",
+            "quote_observed_at": "2026-12-25T20:48:29.579788+00:00",
+            "quote_updated_at": "2026-12-25T20:38:06Z",
+            "price": -113
           },
           {
             "game_id": "2026_16_LA_SEA",
@@ -541,9 +518,24 @@
             "line": 20.5,
             "edge": 0.225,
             "player_id": "00-0033908",
-            "quote_observed_at": "2026-12-25T17:18:27.777694+00:00",
-            "quote_updated_at": "2026-12-25T17:02:05Z",
-            "price": -109
+            "quote_observed_at": "2026-12-25T20:48:29.579788+00:00",
+            "quote_updated_at": "2026-12-25T20:44:37Z",
+            "price": -110
+          },
+          {
+            "game_id": "2026_16_LA_SEA",
+            "player": "Max Klare",
+            "team": "LA",
+            "market": "receiving_yards",
+            "side": "under",
+            "regular": 9.0,
+            "ml": 10.2,
+            "line": 10.5,
+            "edge": 0.015,
+            "player_id": "00-0041510",
+            "quote_observed_at": "2026-12-25T20:48:29.579788+00:00",
+            "quote_updated_at": "2026-12-25T20:40:05Z",
+            "price": -108
           }
         ]
       }
@@ -553,26 +545,26 @@
       "kickoff": "2026-12-26T21:30:00+00:00",
       "home": "IND",
       "away": "CIN",
-      "eligible_legs": 6,
+      "eligible_legs": 8,
       "top": {
-        "probability": 0.184541,
-        "independent": 0.144431,
+        "probability": 0.174263,
+        "independent": 0.117763,
         "distribution": [
-          0.12586320577281607,
-          0.09268344277829298,
-          0.16361724257752946,
-          0.0828874149669952,
-          0.07495783438613904,
-          0.1600005329324563,
-          0.11544954152250302,
-          0.18454078506326796
+          0.17779643431973635,
+          0.15219602008192648,
+          0.10535882408157389,
+          0.0798010564155105,
+          0.08444207922569542,
+          0.08890023589918183,
+          0.13724254726973376,
+          0.17426280270664174
         ],
-        "training_games": 46,
-        "effective_support": 41.49,
+        "training_games": 19,
+        "effective_support": 16.99,
         "marginal": [
           0.51658,
-          0.545389,
-          0.512647
+          0.449493,
+          0.507164
         ],
         "legs": [
           {
@@ -586,24 +578,9 @@
             "line": 7.5,
             "edge": 0.08,
             "player_id": "00-0040785",
-            "quote_observed_at": "2026-12-25T17:18:27.777694+00:00",
-            "quote_updated_at": "2026-12-25T17:11:18Z",
+            "quote_observed_at": "2026-12-25T20:48:29.579788+00:00",
+            "quote_updated_at": "2026-12-25T20:43:22Z",
             "price": -115
-          },
-          {
-            "game_id": "2026_16_CIN_IND",
-            "player": "Andrei Iosivas",
-            "team": "CIN",
-            "market": "receiving_yards",
-            "side": "over",
-            "regular": 20.2,
-            "ml": 22.9,
-            "line": 10.5,
-            "edge": 0.485,
-            "player_id": "00-0038619",
-            "quote_observed_at": "2026-12-25T17:18:27.777694+00:00",
-            "quote_updated_at": "2026-12-25T17:12:59Z",
-            "price": -117
           },
           {
             "game_id": "2026_16_CIN_IND",
@@ -613,12 +590,27 @@
             "side": "under",
             "regular": 22.0,
             "ml": 27.5,
-            "line": 31.5,
-            "edge": 0.2,
+            "line": 32.5,
+            "edge": 0.25,
             "player_id": "00-0039816",
-            "quote_observed_at": "2026-12-25T17:18:27.777694+00:00",
-            "quote_updated_at": "2026-12-25T17:02:58Z",
-            "price": -113
+            "quote_observed_at": "2026-12-25T20:48:29.579788+00:00",
+            "quote_updated_at": "2026-12-25T20:32:06Z",
+            "price": -112
+          },
+          {
+            "game_id": "2026_16_CIN_IND",
+            "player": "Ja'Marr Chase",
+            "team": "CIN",
+            "market": "receiving_yards",
+            "side": "under",
+            "regular": 88.5,
+            "ml": 83.0,
+            "line": 97.5,
+            "edge": 0.45,
+            "player_id": "00-0036900",
+            "quote_observed_at": "2026-12-25T20:48:29.579788+00:00",
+            "quote_updated_at": "2026-12-25T20:45:25Z",
+            "price": -114
           }
         ]
       }
@@ -636,15 +628,82 @@
       "kickoff": "2026-12-27T18:00:00+00:00",
       "home": "ATL",
       "away": "TB",
-      "eligible_legs": 0,
-      "top": null
+      "eligible_legs": 3,
+      "top": {
+        "probability": 0.164614,
+        "independent": 0.142157,
+        "distribution": [
+          0.21402670098616566,
+          0.07571939547742311,
+          0.12379317792634949,
+          0.10389125237794218,
+          0.16388303386412983,
+          0.10672961733161637,
+          0.04734277813438517,
+          0.1646140439019882
+        ],
+        "training_games": 22,
+        "effective_support": 18.97,
+        "marginal": [
+          0.537745,
+          0.485383,
+          0.544637
+        ],
+        "legs": [
+          {
+            "game_id": "2026_16_TB_ATL",
+            "player": "Baker Mayfield",
+            "team": "TB",
+            "market": "passing_yards",
+            "side": "over",
+            "regular": 227.4,
+            "ml": 224.5,
+            "line": 214.5,
+            "edge": 0.25,
+            "player_id": "00-0034855",
+            "quote_observed_at": "2026-12-25T20:48:29.579788+00:00",
+            "quote_updated_at": "2026-12-25T20:39:48Z",
+            "price": -113
+          },
+          {
+            "game_id": "2026_16_TB_ATL",
+            "player": "Emeka Egbuka",
+            "team": "TB",
+            "market": "receiving_yards",
+            "side": "over",
+            "regular": 43.1,
+            "ml": 46.5,
+            "line": 37.5,
+            "edge": 0.28,
+            "player_id": "00-0040129",
+            "quote_observed_at": "2026-12-25T20:48:29.579788+00:00",
+            "quote_updated_at": "2026-12-25T20:41:02Z",
+            "price": -113
+          },
+          {
+            "game_id": "2026_16_TB_ATL",
+            "player": "Cade Otton",
+            "team": "TB",
+            "market": "receiving_yards",
+            "side": "over",
+            "regular": 35.0,
+            "ml": 41.9,
+            "line": 25.5,
+            "edge": 0.475,
+            "player_id": "00-0038129",
+            "quote_observed_at": "2026-12-25T20:48:29.579788+00:00",
+            "quote_updated_at": "2026-12-25T20:41:02Z",
+            "price": -109
+          }
+        ]
+      }
     },
     {
       "game_id": "2026_16_CLE_BAL",
       "kickoff": "2026-12-27T18:00:00+00:00",
       "home": "BAL",
       "away": "CLE",
-      "eligible_legs": 0,
+      "eligible_legs": 1,
       "top": null
     },
     {
@@ -713,7 +772,7 @@
     }
   ],
   "prospective": {
-    "frozen": 2,
+    "frozen": 3,
     "graded": 0,
     "hits": 0,
     "brier": null,
