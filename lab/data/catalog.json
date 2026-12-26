@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T18:30:00Z",
+  "generated_at": "2026-12-26T16:19:00Z",
   "sports": [
     {
       "id": "nfl",
@@ -7,15 +7,15 @@
         {
           "name": "Regular NFL margin",
           "status": "live",
-          "note": "EPA margin v2 applies to eligible unlocked games. It does not change the Regular model\u2019s projected total, player props, or previous game locks.",
+          "note": "EPA margin v2 applies to eligible unlocked games. It does not change the Regular model’s projected total, player props, or previous game locks.",
           "weights": [
             {
               "label": "Offensive EPA coefficient",
-              "value": "1.4\u00d7 prior"
+              "value": "1.4× prior"
             },
             {
               "label": "Defensive EPA coefficient",
-              "value": "0.8\u00d7 prior"
+              "value": "0.8× prior"
             },
             {
               "label": "Recency half-life",
@@ -26,7 +26,7 @@
         {
           "name": "NFL ML comparison",
           "status": "live",
-          "note": "Shown to fans alongside Regular. Showing a challenger is not the same as making it the model that drives production. Check each market\u2019s published active status for that distinction."
+          "note": "Shown to fans alongside Regular. Showing a challenger is not the same as making it the model that drives production. Check each market’s published active status for that distinction."
         },
         {
           "name": "DraftKings baseline and equal blend",
@@ -53,8 +53,8 @@
           "title": "DraftKings as a score benchmark",
           "status": "research",
           "date": "2026-12-12",
-          "finding": "On the same 19 games, mean final-margin error was 8.00 points for the saved line, 9.95 for Regular, and 10.37 for ML. Fixed 50/50 blends missed by 8.65\u20138.86. Neither model produced positive realized returns for winners, spreads or totals on those saved prices. This small replay is a benchmark, not proof of an edge.",
-          "sample": "19 paired pregame locks with independently verified finals, Nov 22\u2013Dec 10 CT"
+          "finding": "On the same 19 games, mean final-margin error was 8.00 points for the saved line, 9.95 for Regular, and 10.37 for ML. Fixed 50/50 blends missed by 8.65–8.86. Neither model produced positive realized returns for winners, spreads or totals on those saved prices. This small replay is a benchmark, not proof of an edge.",
+          "sample": "19 paired pregame locks with independently verified finals, Nov 22–Dec 10 CT"
         },
         {
           "title": "More signals and longer history",
@@ -70,6 +70,30 @@
           "finding": "Daily residual learner tests how earlier model errors can adjust the current margin and total. Historical replay and separately saved prospective research comparisons; no automatic promotion.",
           "sample": "85,043 retrospective out-of-sample forecasts across all three sports; exact live evidence tracked separately.",
           "source": "https://duniviz.github.io/fourthdown-nfl-predictions/lab/self-correcting.html"
+        },
+        {
+          "title": "Player stadium roof and surface",
+          "status": "not promoted",
+          "date": "2026-12-26",
+          "finding": "Ridge and tree adjustments did not provide a durable improvement across the two holdout seasons. Missing surface values were not guessed.",
+          "sample": "214,448 forecasts; 1,476 players; 2,340 games; 12 markets",
+          "source": "https://duniviz.github.io/fourthdown-nfl-predictions/lab/player-context-2026-12-26.html"
+        },
+        {
+          "title": "Players versus man and zone coverage",
+          "status": "not promoted",
+          "date": "2026-12-26",
+          "finding": "Receptions showed tiny gains in both held-out seasons (0.25% and 0.56% lower error). Passing and receiving yards were mixed. Previous-season coverage only.",
+          "sample": "143,225 joined labeled pass attempts; 20,538 holdout forecasts",
+          "source": "https://duniviz.github.io/fourthdown-nfl-predictions/lab/player-context-2026-12-26.html"
+        },
+        {
+          "title": "Blitz, extra pass rushers and crowded boxes",
+          "status": "not promoted",
+          "date": "2026-12-26",
+          "finding": "QB completions improved by less than 0.15%; rushing yards were approximately unchanged. No meaningful repeatable improvement.",
+          "sample": "214,568 matched charted plays; 30,036 holdout forecasts",
+          "source": "https://duniviz.github.io/fourthdown-nfl-predictions/lab/player-context-2026-12-26.html"
         }
       ]
     },
@@ -140,7 +164,7 @@
       "id": "ncaam",
       "models": [
         {
-          "name": "Regular men\u2019s basketball",
+          "name": "Regular men’s basketball",
           "status": "live",
           "note": "Uses opponent-adjusted form and blends dated Bart Torvik ratings when eligible. Games without an eligible snapshot fall back to the internal baseline.",
           "weights": [
@@ -155,7 +179,7 @@
           ]
         },
         {
-          "name": "Men\u2019s basketball ML",
+          "name": "Men’s basketball ML",
           "status": "live",
           "note": "Separate margin and total forecasts. These are independently shown on the matchup card.",
           "weights": [
@@ -196,7 +220,7 @@
           "status": "research",
           "date": "2026-12-12",
           "finding": "The Regular and ML margins averaged 10.24 and 7.72 points of error; totals averaged 12.48 and 12.73. Both totals were within 10 points four times. The sample cannot establish a performance edge.",
-          "sample": "9 paired completed games, Dec 8\u201310 CT"
+          "sample": "9 paired completed games, Dec 8–10 CT"
         },
         {
           "title": "Self-correcting game model",
