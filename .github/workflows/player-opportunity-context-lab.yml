@@ -1,0 +1,74 @@
+name: Expected opportunity player research
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 21 * * 2'
+  pull_request:
+    paths:
+      - 'research/player_opportunity_context/**'
+      - 'tests/test_player_expected_context_lab.py'
+      - '.github/workflows/player-opportunity-context-lab.yml'
+      - 'lab/player-opportunity-2026-12-26.html'
+      - 'lab/player-opportunity-learning.js'
+      - 'lab/data/player-opportunity-*.json'
+permissions:
+  contents: read
+concurrency:
+  group: player-opportunity-context-research
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy
+      - run: |
+          python -m compileall -q research/player_opportunity_context
+          python -m unittest discover -s tests -p test_player_expected_context_lab.py -v
+          node --check lab/player-opportunity-learning.js
+  research:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'pandas>=2.2,<3' numpy pyarrow scikit-learn
+      - name: Train and evaluate research-only prior-week challengers
+        run: |
+          set -euo pipefail
+          python -m research.player_opportunity_context.run --work-dir "$RUNNER_TEMP/player-opportunity" --output "$RUNNER_TEMP/player-opportunity-learning-latest.json" --skip-if-no-recent-finals
+      - name: Publish only aggregate Lab research
+        run: |
+          set -euo pipefail
+          report="$RUNNER_TEMP/player-opportunity-learning-latest.json"
+          if [[ ! -s "$report" ]]; then
+            echo 'No recent regular-season games; no publication needed.'
+            exit 0
+          fi
+          python - "$report" <<'PY'
+          import json,sys
+          from research.player_opportunity_context.safeguards import validate_report
+          validate_report(json.load(open(sys.argv[1])))
+          PY
+          cp "$report" lab/data/player-opportunity-learning-latest.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add lab/data/player-opportunity-learning-latest.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Research: expected opportunity and role weekly refit [skip ci]"
+            bash scripts/publish_with_retry.sh origin main
+          fi
