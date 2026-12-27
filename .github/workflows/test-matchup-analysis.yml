@@ -1,0 +1,30 @@
+name: Matchup preview tests
+on:
+  pull_request:
+    paths:
+      - 'assets/fd-matchup-analysis.*'
+      - 'assets/fd-nfl-matchup-picks.*'
+      - 'assets/fd-game-preview.js'
+      - 'assets/college-matchup.js'
+      - 'index.html'
+      - 'college-*.html'
+      - 'game-preview.html'
+      - 'tests/test_*preview*.js'
+      - 'tests/test_matchup_analysis*.js'
+      - '.github/workflows/test-matchup-analysis.yml'
+  workflow_dispatch:
+jobs:
+  matchup-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/test_matchup_analysis.js && node tests/test_game_preview.js
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python -m http.server 8123 >/tmp/score-preview-server.log 2>&1 &
+          curl --retry 5 --retry-connrefused --retry-delay 1 -sSf http://127.0.0.1:8123/game-preview.html >/dev/null
+          node tests/test_matchup_analysis_browser.js

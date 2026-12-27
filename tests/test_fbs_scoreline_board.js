@@ -46,7 +46,7 @@ const kinds=el=>[el.title,...el.children.flatMap(kinds)].filter(Boolean);
   const push=withFixture({id:"6",lines:{...line,home_spread:-4.25},
     picks:{regular:{...sample.picks.regular,spread:null},ml:sample.picks.ml}});
   const [good,bad,display,staleCard,unverifiedCard,pushCard]=await render([sample,mismatch,espn,stale,unverified,push]);
-  const tiles=card=>card.children[1].children[0].children;
+  const tiles=card=>card.children[1].children.find(e=>e.className==="college-score-grid").children;
   const [regular,ml]=tiles(good);
   assert.deepEqual(textOf(regular),["Our projection","Projected Score","Away One","20","Home One","24"]);
   assert.deepEqual(textOf(ml),["ML projection","Projected Score","Away One","24","Home One","20"]);

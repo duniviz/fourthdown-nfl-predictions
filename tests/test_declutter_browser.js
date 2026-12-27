@@ -25,6 +25,8 @@ const assert = require('node:assert/strict');
   assert.equal(await page.locator('#fd-betting-board').isVisible(),true);
   assert.equal(await page.locator('#fd-mini-coverage').count(), 0);
   await page.locator('#fd-desk-games').evaluate(node => { node.open = true; });
+  // Let the initial ESPN scoreboard request finish before injecting the deterministic test slate.
+  await page.waitForFunction(() => window.fdScoreboardFeed && window.fdScoreboardFeed !== 'loading');
   await page.evaluate(() => {
     window.__openedMatchup = null;
     window.addEventListener('fd-open-matchup', event => { window.__openedMatchup = event.detail; }, {once:true});
@@ -40,7 +42,7 @@ const assert = require('node:assert/strict');
   assert.equal(await page.locator('#fd-slate-pulse .fd-live-board-head>a').getAttribute('aria-expanded'), 'true');
   assert.equal(await page.locator('#scoreboard').isHidden(), true, 'All games expands compact cards without restoring the duplicate lower list');
   assert.ok(await page.locator('#fd-live-board-cards [data-game-id]').count() > 4, 'All games shows the full slate in the top scoreboard');
-  await page.locator('#fd-live-board-cards [data-game-id]').first().click();
+  await page.locator('#fd-live-board-cards [data-game-id="browser-fixture-0"]').click();
   await page.waitForFunction(() => !!window.__openedMatchup?.id, null, {timeout:10000});
   await page.locator('#fd-modal.open').waitFor({state:'visible',timeout:10000});
   assert.ok(await page.evaluate(() => window.__openedMatchup.id), 'A scoreboard card opens its complete matchup');

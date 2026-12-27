@@ -1,8 +1,8 @@
 /* Display-only NFL matchup comparison. No forecasts or lines are rewritten. */
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory(require('./fd-nfl-plausible-score'));
-  else root.FDMatchupPicks = factory(root.FDNFLPlausibleScore);
-})(typeof globalThis !== 'undefined' ? globalThis : this, function (score) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./fd-nfl-plausible-score'),require('./fd-matchup-analysis'));
+  else root.FDMatchupPicks = factory(root.FDNFLPlausibleScore,root.FDMatchupAnalysis);
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (score,analysis) {
   'use strict';
   const escape = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const number = v => typeof v === 'number' || (typeof v === 'string' && v.trim() !== '')
@@ -48,7 +48,7 @@
     const regularExample=score.choose({margin,total,spread,line});
     const mlExample=score.choose({margin:mlMargin,total:mlTotal,spread,line});
     return {
-      regularExample, mlExample,
+      regularExample, mlExample, regularTotal:total, mlTotal,
       regular:marketPicks(forecast,margin,total,spread,line,'Regular'),
       ml:marketPicks(forecast,mlMargin,mlTotal,spread,line,'ML'),
       regularScore:displayScores(forecast,regularExample),
@@ -89,6 +89,7 @@
   function render(forecast, lines, ml = {}, simulation=null, now=Date.now()) {
     if (!forecast) return '';
     const data = build(forecast, lines, ml);
+    const scoreBand=analysis?.scoreBand(forecast,{regular:data.regularExample,ml:data.mlExample},simulation,{totals:{regular:data.regularTotal,ml:data.mlTotal}})||'';
     const labels = ['Winner','Spread','Over/Under'];
     const kick=Date.parse(forecast.kickoff_utc||'');
     const timeBase=Number.isFinite(kick)?Math.min(now,kick):now;
@@ -112,13 +113,13 @@
     }).join('');
     const notesText = (data.active ? 'ML active for both markets.' : 'ML is a separate research comparison.') + ' Model leans use point projections; simulated chances count outcomes in 10,000 runs. Example scores are historical score combinations that fit the picks; they are not exact-score predictions.';
     return '<section class="fd-game-market fd-ml-game-card fd-matchup-picks" aria-label="NFL model picks">' +
-      '<div class="fd-matchup-picks-heading"><small>FOURTHDOWN · MODEL COMPARISON</small><h3>Game picks</h3></div>' +
+      scoreBand+'<div class="fd-matchup-picks-heading"><small>FOURTHDOWN · MODEL COMPARISON</small><h3>Game picks</h3></div>' +
       '<table class="fd-matchup-picks-table"><thead><tr><th scope="col">Market</th>' +
       '<th scope="col" class="fd-matchup-picks-regular">Our model<small>Model lean</small></th>' +
       '<th scope="col" class="fd-matchup-picks-ml">ML model<small>Model lean</small></th></tr></thead>' +
-      '<tbody><tr class="fd-matchup-picks-scores"><th scope="row">Example score</th><td><strong>' +
+      '<tbody>' + (scoreBand?'':'<tr class="fd-matchup-picks-scores"><th scope="row">Example score</th><td><strong>' +
       escape(data.regularScore || 'Unavailable') + '</strong></td><td><strong>' + escape(data.mlScore || 'Unavailable') +
-      '</strong></td></tr>' + rows + '</tbody></table>' +
+      '</strong></td></tr>') + rows + '</tbody></table>' +
       '<p class="fd-ml-note"><a href="https://www.actionnetwork.com/nfl/public-betting" target="_blank" rel="noopener noreferrer">Public Lean: NFL betting splits</a> · Action Network’s multi-book sample; game availability varies.</p>' +
       '<p class="fd-ml-note">'+notesText+'</p></section>';
   }

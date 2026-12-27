@@ -82,6 +82,7 @@
       const tile=make("div",undefined,"college-score college-score-"+key);
       tile.append(make("strong",label,"college-score-label"));
       const score=byModel[key], projected=g[key];
+      const win=globalThis.FDMatchupAnalysis?.winnerChance(g.simulation,key);
       if(!score&&Number.isFinite(projected?.home_margin)&&Number.isFinite(projected?.total)){
         const m=projected.home_margin, lead=m>0?g.home:m<0?g.away:null;
         const row=(label,val)=>{
@@ -92,6 +93,8 @@
         tile.append(make("small","No whole-number score fits the forecast","college-score-kind"),
           row("Projected margin",isClose(g,key)?"Too close to call":lead?lead+" by "+pts(Math.abs(m)):"Even"),
           row("Projected total",pts(projected.total)));
+        if(win)for(const side of ["away","home"])tile.append(make("small",g[side]+" · "+win[side]+" win","fd-college-score-chance"));
+        if(win?.tie)tile.append(make("small",win.tie+" tie","fd-college-score-chance"));
         return tile;
       }
       const caption=make("small",score?"Projected Score":"Projection unavailable","college-score-kind");
@@ -100,8 +103,10 @@
       for(const side of ["away","home"]){
         const row=make("div",undefined,"college-score-team");
         row.append(make("span",g[side]),make("b",score?String(score[side]):"—"));
+        if(win)row.append(make("small",win[side]+" win","fd-college-score-chance"));
         tile.append(row);
       }
+      if(win?.tie)tile.append(make("small",win.tie+" tie","fd-college-score-chance"));
       return tile;
     });
     grid.replaceChildren(...tiles);
@@ -222,7 +227,7 @@
     const scores=make("div",undefined,"college-score-grid");
     scoreGrids.set(card,scores);
     updateScores(card,g,selector);
-    panel.append(scores);
+    panel.append(make("h3","Score Prediction","fd-college-score-heading"),scores);
     panel.append(make("h3","What the models predict"));
     panel.append(make("p","The models can favor a side even if DraftKings hasn’t posted that market. Simulation percentages show how often each pick hit.","college-source-note"));
     const l=book(g), now=Date.now();
@@ -288,6 +293,9 @@
       (Number.isFinite(l.total)&&l.total>0&&![l.over_price,l.under_price].some(validOdds));
     if(missingPrice)panel.append(make("p","Some DraftKings lines don’t include a price.","college-source-note"));
     const simulation=globalThis.collegeSim?.(g,{summary:"See all 10,000 simulation results",historySport:sport});
+    if(globalThis.FDMatchupAnalysis){
+      const host=make("div");host.innerHTML=globalThis.FDMatchupAnalysis.analysisHtml(globalThis.FDMatchupAnalysis.collegeFacts(g,String(sport||"").toLowerCase()));panel.append(host);
+    }
     if(simulation)panel.append(simulation);
     else{
       const empty=make("div",undefined,"college-matchup-empty");
