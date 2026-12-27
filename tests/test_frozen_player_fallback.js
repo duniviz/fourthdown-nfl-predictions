@@ -24,6 +24,7 @@ function run(feedTimestamp, history = []) {
     playerFeed: { generated_at_utc: feedTimestamp },
     playerResearch: [player],
     canon: value => String(value || "").toUpperCase(),
+    fdSavedScore: () => null,
     getProjection: () => ({ game_id: "2026_09_CIN_ATL" }),
     FDDraftKings: { name: value => String(value).toLowerCase() },
     dkIndex: { market: value => value },
@@ -50,4 +51,8 @@ const locked = { ...player, kickoff_utc: kickoff, forecast_captured_at_utc: "202
 const preferred = run(feedStamp, [locked]);
 assert.equal(preferred.length, 1);
 assert.equal(preferred[0].projection, 219.1, "the archived lock must take precedence over the fallback feed");
-console.log("Pregame player fallback preserves only timestamped pre-kick forecasts.");
+const wrongGame = { ...locked, game_id: "2026_08_CIN_ATL", projection: 999 };
+const isolated = run(feedStamp,[wrongGame,locked]);
+assert.equal(isolated.length,1,"same teams and kickoff with another game id must not contaminate archived rows");
+assert.equal(isolated[0].projection,219.1);
+console.log("Pregame player fallback preserves only timestamped pre-kick forecasts and matching game identity.");
