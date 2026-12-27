@@ -25,6 +25,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: pip install numpy pandas scikit-learn==1.8.0
       - name: Verify Regular QBR, band, team context and freeze
         run: |
           python -m py_compile live/qbr_total_inference.py live/publish_regular_qbr.py live/generate.py
