@@ -78,7 +78,7 @@
           "date": "2026-12-26",
           "finding": "Ridge and tree adjustments did not provide a durable improvement across the two holdout seasons. Missing surface values were not guessed.",
           "sample": "214,448 forecasts; 1,476 players; 2,340 games; 12 markets",
-          "source": "https://duniviz.github.io/fourthdown-nfl-predictions/lab/player-context-2026-12-26.html",
+          "source": "./player-context-2026-12-26.html",
           "stage": "archive",
           "cadence": "manual",
           "evidence_type": "historical"
@@ -89,7 +89,7 @@
           "date": "2026-12-26",
           "finding": "Receptions showed tiny gains in both held-out seasons (0.25% and 0.56% lower error). Passing and receiving yards were mixed. Previous-season coverage only.",
           "sample": "143,225 joined labeled pass attempts; 20,538 holdout forecasts",
-          "source": "https://duniviz.github.io/fourthdown-nfl-predictions/lab/player-context-2026-12-26.html",
+          "source": "./player-context-2026-12-26.html",
           "stage": "archive",
           "cadence": "manual",
           "evidence_type": "historical"
@@ -100,7 +100,7 @@
           "date": "2026-12-26",
           "finding": "QB completions improved by less than 0.15%; rushing yards were approximately unchanged. No meaningful repeatable improvement.",
           "sample": "214,568 matched charted plays; 30,036 holdout forecasts",
-          "source": "https://duniviz.github.io/fourthdown-nfl-predictions/lab/player-context-2026-12-26.html",
+          "source": "./player-context-2026-12-26.html",
           "stage": "archive",
           "cadence": "manual",
           "evidence_type": "historical"
@@ -111,7 +111,7 @@
           "date": "2026-12-26",
           "finding": "Rushing attempts and receiving yards improved in held-out replay. Weekly refit is configured; first scheduled main run is due Dec 29. No public switch.",
           "sample": "118,991 forecasts; 36,922 holdout forecasts; 987 players; 12 markets",
-          "source": "https://duniviz.github.io/fourthdown-nfl-predictions/lab/player-opportunity-2026-12-26.html",
+          "source": "./player-opportunity-2026-12-26.html",
           "stage": "active",
           "cadence": "weekly",
           "evidence_type": "historical replay; prospective pending",
@@ -134,7 +134,7 @@
           "date": "2026-12-27",
           "finding": "Joint outcomes refresh and freeze before games, but the latest report has no official grades yet. Historical replay 6/48; not ready for promotion.",
           "sample": "0/8 frozen grades at audited report",
-          "source": "https://duniviz.github.io/fourthdown-nfl-predictions/lab/parlay-learning.html",
+          "source": "./parlay-learning.html",
           "stage": "active",
           "cadence": "daily",
           "evidence_type": "reconstructed and prospective",
@@ -146,7 +146,7 @@
           "date": "2026-12-22",
           "finding": "Last verified Week 15 evaluation covered 16 games and 1,069 matched player markets. A later green skipped run is not newer evaluation evidence.",
           "sample": "196 paired challenger comparisons",
-          "source": "https://duniviz.github.io/fourthdown-nfl-predictions/lab/nfl-detail.html",
+          "source": "./nfl-detail.html",
           "stage": "active",
           "cadence": "weekly",
           "evidence_type": "verified weekly evaluation",
@@ -158,7 +158,7 @@
           "date": "2026-12-27",
           "finding": "Direct logistic model 501/771 winners vs 498/771 score-derived; Brier 0.21809 vs 0.21831. Historical market 525/771, Brier 0.20776. No replacement.",
           "sample": "2024–26 chronological holdout, not frozen live picks",
-          "source": "https://duniviz.github.io/fourthdown-nfl-predictions/lab/win-probability-research.html",
+          "source": "./win-probability-research.html",
           "stage": "awaiting-validation",
           "cadence": "manual",
           "evidence_type": "historical replay"
@@ -169,7 +169,7 @@
           "date": "2026-12-27",
           "finding": "Regular Brier 0.18176 → 0.17552; ML 0.22937 → 0.23420. Small holdout; wait for repeatable results. Weekly research review configured; new evidence only from qualifying frozen games.",
           "sample": "6 frozen held-out decisions; 20 exact graded decisions overall",
-          "source": "https://duniviz.github.io/fourthdown-nfl-predictions/lab/win-probability-research.html",
+          "source": "./win-probability-research.html",
           "stage": "active",
           "cadence": "weekly",
           "evidence_type": "verified frozen replay",
@@ -181,7 +181,7 @@
           "date": "2026-12-27",
           "finding": "Adding team metrics to market probability gained six winners but worsened Brier; validation favored market alone. On 33 actual saved-line holdout games a blend helped ML but not Regular.",
           "sample": "749 historical holdout games and separate 33 saved-line games",
-          "source": "https://duniviz.github.io/fourthdown-nfl-predictions/lab/win-probability-research.html",
+          "source": "./win-probability-research.html",
           "stage": "archive",
           "cadence": "manual",
           "evidence_type": "historical and saved-line replay"
@@ -192,7 +192,7 @@
           "date": "2026-12-27",
           "finding": "Baseline 154/224 → 157/224 winners; Brier 0.20802 → 0.20478. Injury-heavy games 19/38 → 21/38. 2025–26 injury archives lack timestamps; a new prospective capture is needed.",
           "sample": "2024 holdout; 2019–23 earlier timestamped reports",
-          "source": "https://duniviz.github.io/fourthdown-nfl-predictions/lab/win-probability-research.html",
+          "source": "./win-probability-research.html",
           "stage": "awaiting-validation",
           "cadence": "manual",
           "evidence_type": "timestamped retrospective replay"
@@ -293,6 +293,17 @@
           "stage": "archive",
           "cadence": "manual",
           "evidence_type": "historical replay"
+        },
+        {
+          "title": "College football earlier-line blend",
+          "status": "research",
+          "date": "2026-12-27",
+          "finding": "The paired all-model winner trial has just three games: Our 2/3, ML 2/3, earlier-line blend 1/3, DK 1/3. This is not the full verified results archive.",
+          "sample": "3 games with all four model picks",
+          "source": "./results.html?sport=ncaaf",
+          "stage": "active",
+          "cadence": "each refresh",
+          "evidence_type": "earlier-line paired trial"
         }
       ]
     },
@@ -382,9 +393,9 @@
           "title": "Torvik ML challenger",
           "status": "research",
           "date": "2026-12-27",
-          "finding": "Same verified locks: tied ML winners 51/69; spread 36/74 vs ML 41/74; total 39/75 vs ML 40/75. Continue research, not production.",
+          "finding": "Every eligible refresh updates the challenger comparison; the matched results are shown in the separate expandable report above. It remains research-only.",
           "sample": "226 saved records; paired denominators by market",
-          "source": "https://duniviz.github.io/fourthdown-nfl-predictions/lab/",
+          "source": "./",
           "stage": "active",
           "cadence": "each refresh",
           "evidence_type": "verified prospective"
@@ -399,6 +410,17 @@
           "stage": "awaiting-validation",
           "cadence": "manual",
           "evidence_type": "historical replay"
+        },
+        {
+          "title": "Men’s basketball earlier-line blend",
+          "status": "research",
+          "date": "2026-12-27",
+          "finding": "Paired all-model winner trial: Our 215/288, ML 213/288, earlier-line blend 221/288, DK 222/288. These are not every eligible verified result; retain separate comparison.",
+          "sample": "288 games with all four model picks",
+          "source": "./results.html?sport=ncaam",
+          "stage": "active",
+          "cadence": "each refresh",
+          "evidence_type": "earlier-line paired trial"
         }
       ]
     }
@@ -411,7 +433,7 @@
       "date": "2026-12-27",
       "finding": "Daily research learns from earlier forecast errors. Actual prospective sample remains small: NFL 4 games; basketball 68; football not enough holdout. See the shared report for per-sport comparisons.",
       "sample": "85,043 reconstructed historical forecasts across all sports, distinct from prospective evidence",
-      "source": "https://duniviz.github.io/fourthdown-nfl-predictions/lab/self-correcting.html",
+      "source": "./self-correcting.html",
       "stage": "active",
       "cadence": "daily",
       "evidence_type": "historical and prospective",
