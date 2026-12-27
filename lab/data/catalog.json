@@ -328,6 +328,72 @@
           "sample": "630 held-out games; 67 Regular and 48 ML official scoring centers",
           "source": "./nfl-player-to-team-score-study.html",
           "evidence_type": "prior-week independent player aggregate and saved-point-center retrospective replay"
+        },
+        {
+          "title": "NFL pace, weather and injury context",
+          "status": "research",
+          "date": "2026-12-27",
+          "finding": "Pace and injury adjustments mixed; timestamped weather overlay gained one hit per model in a small reconstructed replay. Keep in Lab.",
+          "sample": "2025–26 holdouts and exact archived weather/line receipts",
+          "source": "./nfl-contextual-totals-2026-12-27.html",
+          "stage": "archive",
+          "cadence": "manual",
+          "evidence_type": "chronological held-out and retrospective archived-line study"
+        },
+        {
+          "title": "NFL fourth-down decisions",
+          "status": "research",
+          "date": "2026-12-27",
+          "finding": "A fixed quarter-strength adjustment recovered 12 of 627 total picks versus the richer comparator, but failed the 2023 tune and lost to simpler scores-only. No promotion.",
+          "sample": "36,950 prior-season evaluated decisions; 630 held-out games",
+          "source": "./nfl-fourth-down-total-study.html",
+          "stage": "archive",
+          "cadence": "manual",
+          "evidence_type": "chronological held-out and retrospective archived-line study"
+        },
+        {
+          "title": "NFL field-goal opportunities and kicker range",
+          "status": "research",
+          "date": "2026-12-27",
+          "finding": "Modern kicker context improved 361→376/771 reconstructed O/U picks, but recency variant was explored after holdouts and did not beat QBR on combined exact lines. Prospective research only.",
+          "sample": "2,357 games; 9,081 distance-coded attempts; exact Regular 67 and ML 48 locks",
+          "source": "./nfl-field-goal-context-2026-12-27.html",
+          "stage": "archive",
+          "cadence": "manual",
+          "evidence_type": "chronological held-out and retrospective archived-line study"
+        },
+        {
+          "title": "NFL officiating and penalties",
+          "status": "research",
+          "date": "2026-12-27",
+          "finding": "No repeatable gain. Exact prior-issued head-referee capsules gained one hit per model on a small sample; not enough to change model.",
+          "sample": "2,357 games; 58 Regular and 42 ML exact archived pregame assignments",
+          "source": "./nfl-referee-penalty-totals-2026-12-27.html",
+          "stage": "archive",
+          "cadence": "manual",
+          "evidence_type": "chronological held-out and retrospective archived-line study"
+        },
+        {
+          "title": "NFL QB efficiency and expected dropbacks",
+          "status": "research",
+          "date": "2026-12-27",
+          "finding": "QBR improved held-out totals 291→304/590 across 2024–26; archived Regular 23→26/60, ML 17/43 unchanged. Expected-pass features mixed. Regular production integration separately tested.",
+          "sample": "1,830 eligible historical games; 4,729 stable-ID qualifying QB rows; 60 Regular and 43 ML saved locks",
+          "source": "./qbr-xpass-totals-2026-12-27.html",
+          "stage": "archive",
+          "cadence": "manual",
+          "evidence_type": "chronological held-out and retrospective archived-line study"
+        },
+        {
+          "title": "NFL combined new total signals",
+          "status": "research",
+          "date": "2026-12-27",
+          "finding": "Prespecified 2023 tune did not validate a combined FG/QBR/pace/penalties/fourth-down blend. QBR standalone better supported by separate earlier tuning and exact Regular replay.",
+          "sample": "216 tuning games, 587 common held-out games (584 non-push decisions)",
+          "source": "./nfl-combined-total-signals-2026-12-27.html",
+          "stage": "archive",
+          "cadence": "manual",
+          "evidence_type": "chronological held-out and retrospective archived-line study"
         }
       ]
     },
