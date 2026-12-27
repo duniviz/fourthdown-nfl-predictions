@@ -135,7 +135,8 @@
    if(!result||!root.collegeSim)return null;
    const notes=[result.locked?"Saved before kickoff. These chances do not change during the game.":"Regular uses the saved NFL simulation. ML uses the same scoring variability around its own forecast."];
    if(!result.hasMl)notes.push(result.locked?"No verified ML simulation was saved for this game.":"A complete ML score projection is not available for this panel.");
-   if(result.missingLine)notes.push(result.locked?"Only chances saved against the locked DraftKings lines are shown; other markets were not saved.":"Spread and total chances appear only when the simulation matches the saved DraftKings line.");
+   if(result.simulation?.line?.home_spread===undefined)notes.push(result.locked?"Spread simulation was not saved before kickoff for this DraftKings line.":"No spread simulation currently matches the DraftKings line.");
+   if(result.simulation?.line?.total===undefined)notes.push(result.locked?"Total simulation was not saved before kickoff for this DraftKings line.":"No total simulation currently matches the DraftKings line.");
    return root.collegeSim(result,{allowPartial:true,winnerPushLabel:"Game tie",notes});
  }
  root.FDNFLGameSimulation={build,render,selected};
