@@ -199,6 +199,7 @@
   ]);
   function render(g,selector,publicLeanUrl){
     const card=make("details",undefined,"college-matchup");
+    if(g.id!==undefined)card.setAttribute?.("data-game-id",String(g.id));
     setTeamAccent(card,g);
     const header=make("summary");
     const title=make("span",undefined,"college-matchup-heading");

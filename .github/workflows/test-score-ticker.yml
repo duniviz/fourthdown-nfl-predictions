@@ -1,0 +1,22 @@
+name: Test public score ticker
+on:
+  pull_request:
+    paths:
+      - 'assets/fd-score-ticker.*'
+      - 'assets/college-matchup.js'
+      - 'index.html'
+      - 'college-football.html'
+      - 'college-basketball.html'
+      - 'tests/test_score_ticker.js'
+      - '.github/workflows/test-score-ticker.yml'
+permissions:
+  contents: read
+jobs:
+  ticker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node tests/test_score_ticker.js
