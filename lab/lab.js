@@ -190,49 +190,54 @@
   }
   function catalogPanel(catalog){
     const data=Array.isArray(catalog?.sports)?catalog.sports:[];
+    const labels={daily:"Daily schedule",weekly:"Weekly schedule","each refresh":"On eligible refresh",manual:"Manual / historical","cross-sport":"Shared report"};
+    const stages=[["active","Scheduled / recurring research"],["awaiting-validation","Candidates awaiting more evidence"],["archive","Past tests and decisions"]];
+    const tile=x=>{
+      const t=el("div",undefined,"tile"),status=x.status??"research";
+      const tag=el("span",status,"tag");tag.dataset.status=status;
+      t.append(tag,el("h4",x.title),el("p",x.finding));
+      const meta=[labels[x.cadence]??"Schedule unverified",x.evidence_type,x.date,x.sample].filter(Boolean).join(" · ");
+      if(meta)t.append(el("p",meta,"muted"));
+      for(const [name,linkValue] of [["Evidence",x.source],["Run / schedule",x.workflow]]){
+        const href=linkValue&&url(linkValue);if(href){const link=el("a",name);link.href=href;t.append(link);}
+      }
+      return t;
+    };
+    function renderExperiments(root,experiments){
+      if(!Array.isArray(experiments)||!experiments.length)return;
+      for(const [stage,title] of stages){
+        const selection=experiments.filter(x=>stage==="archive"?!["active","awaiting-validation"].includes(x.stage):x.stage===stage);
+        if(!selection.length)continue;
+        const grid=el("div",undefined,"grid");selection.forEach(x=>grid.append(tile(x)));
+        if(stage==="active"){root.append(el("h3",title),grid);}
+        else root.append(detail(title+" ("+selection.length+")",grid));
+      }
+    }
     get("catalog-status").textContent=data.length?
-      "Model and experiment notes updated "+stamp(catalog.generated_at)+".":"The model and experiment notes are not available. Published snapshots below are separate.";
+      "Research catalog reviewed "+stamp(catalog.generated_at)+". A schedule does not prove a new evaluation; check the evidence timestamp and sample.":
+      "Experiment catalog unavailable. Published data snapshots are separate.";
+    const shared=get("shared-catalog");
+    if(shared)renderExperiments(shared,catalog?.shared_experiments);
     for(const {id,models:cards,experiments} of data){
       if(!Object.hasOwn(sports,id))continue;
       const root=get(id+"-catalog");
       if(Array.isArray(cards)&&cards.length){
-        root.append(el("h3","Model inventory"));
         const grid=el("div",undefined,"grid");
         for(const card of cards){
           const t=el("div",undefined,"tile"),status=card.status??"unavailable";
           const tag=el("span",status,"tag");tag.dataset.status=status;
           t.append(tag,el("h4",card.name),el("p",card.note,"muted"));
           const w=Array.isArray(card.weights)?card.weights:[];
-          if(w.length) {
+          if(w.length){
             const list=el("ul");
             for(const x of w)list.append(el("li",String(x.label)+": "+String(x.value)));
             t.append(list);
-          }else t.append(el("p","No separate weight values listed.","muted"));
+          }
           grid.append(t);
         }
-        root.append(grid);
+        root.append(detail("Model inventory ("+cards.length+")",grid));
       }
-      if(Array.isArray(experiments)&&experiments.length){
-        root.append(el("h3","What we learned"));
-        const grid=el("div",undefined,"grid");
-        const archiveGrid=el("div",undefined,"grid");
-        let archived=0;
-        for(const x of experiments){
-          const t=el("div",undefined,"tile"),status=x.status??"research";
-          const tag=el("span",status,"tag");tag.dataset.status=status;
-          t.append(tag,el("h4",x.title),el("p",x.finding));
-          const meta=[x.date,x.sample].filter(Boolean).join(" · ");
-          if(meta)t.append(el("p",meta,"muted"));
-          const href=x.source&&url(x.source);
-          if(href){const link=el("a","Evidence");link.href=href;t.append(link);}
-          if(status==="not promoted"){
-            archiveGrid.append(t);
-            archived++;
-          }else grid.append(t);
-        }
-        if(grid.childElementCount)root.append(grid);
-        if(archived)root.append(detail("Archived experiments ("+archived+")",archiveGrid));
-      }
+      renderExperiments(root,experiments);
     }
   }
   for(const [id,info] of Object.entries(sports)){
