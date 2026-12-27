@@ -1,5 +1,5 @@
 import unittest
-from scripts.refresh_starters import collect_depth_rows
+from scripts.refresh_starters import collect_depth_rows, collect_depth_entries
 from live.projection_audit import audit
 
 class ReplacementSafeguardTests(unittest.TestCase):
@@ -10,6 +10,12 @@ class ReplacementSafeguardTests(unittest.TestCase):
     def test_nested_espn_position(self):
         payload={"position":{"abbreviation":"WR"},"athletes":[{"rank":1,"athlete":{"displayName":"Test Receiver"}}]}
         self.assertEqual(collect_depth_rows(payload)["WR"], ["Test Receiver"])
+
+    def test_rank_one_espn_id_is_retained(self):
+        payload={'name':'Quarterback','athletes':[{'rank':1,'athlete':{'displayName':'Rookie QB','id':'4429955'}},{'rank':2,'athlete':{'displayName':'Backup','id':'123'}}]}
+        self.assertEqual(collect_depth_entries(payload)['QB'], [{'depth_rank':1,'player':'Rookie QB','espn_athlete_id':'4429955'}])
+        payload['athletes'].append({'rank':1,'athlete':{'displayName':'Rookie QB','id':'444'}})
+        self.assertIsNone(collect_depth_entries(payload)['QB'][0]['espn_athlete_id'])
 
     def test_limited_starter_is_flagged_without_changing_projection(self):
         player={'game_id':'g','player_id':'p','player':'QB','position':'QB','stat_key':'passing_yards','projection':130,'games_used':2,'starter_status':'confirmed_starter','expected_opportunities':19}

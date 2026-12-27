@@ -79,7 +79,7 @@ def position_code(node, inherited=""):
     return inherited
 
 
-def collect_depth_rows(payload):
+def collect_depth_entries(payload):
     found = {key: [] for key in POSITIONS}
 
     def walk(node, current=""):
@@ -98,7 +98,8 @@ def collect_depth_rows(payload):
                     except (TypeError, ValueError):
                         rank = chart_order
                     if name:
-                        found[pos].append((rank, name))
+                        athlete_id = str(athlete.get('id') or '').strip()
+                        found[pos].append((rank, name, athlete_id if athlete_id.isdigit() else ''))
             for key, value in node.items():
                 if key == "athletes":
                     continue
@@ -112,9 +113,20 @@ def collect_depth_rows(payload):
     walk(payload)
     result = {}
     for pos, limit in POSITIONS.items():
-        ordered = sorted(set(found[pos]), key=lambda row: (row[0], row[1].casefold()))
-        result[pos] = [name for rank, name in ordered if rank <= limit]
+        grouped = {}
+        for rank, name, athlete_id in found[pos]:
+            key = (rank, name)
+            if key not in grouped: grouped[key] = set()
+            if athlete_id: grouped[key].add(athlete_id)
+        ordered = sorted(grouped, key=lambda row: (row[0], row[1].casefold()))
+        result[pos] = [{"depth_rank": rank, "player": name, "espn_athlete_id": next(iter(grouped[(rank, name)])) if len(grouped[(rank, name)]) == 1 else None}
+                       for rank, name in ordered if 1 <= rank <= limit]
     return result
+
+
+def collect_depth_rows(payload):
+    """Legacy name-only consumer retained; source athlete IDs remain in entries."""
+    return {pos: [entry['player'] for entry in rows] for pos, rows in collect_depth_entries(payload).items()}
 
 
 def main():
@@ -153,7 +165,12 @@ def main():
                 continue
             try:
                 chart, source_url = fetch_depth_chart(team_id)
-                positions = collect_depth_rows(chart)
+                positions = collect_depth_entries(chart)
+                observed = datetime.now(timezone.utc)
+                kickoff = datetime.fromisoformat(str(game['kickoff_utc']).replace('Z', '+00:00'))
+                if kickoff <= observed + timedelta(minutes=15):
+                    print(f'Pregame freeze reached for {team}; retaining previous roles')
+                    continue
             except Exception as exc:
                 print(f"Depth chart unavailable for {team}: {exc}")
                 continue
@@ -175,14 +192,18 @@ def main():
                             and row.get("team") == team
                             and row.get("position") == position)
                 ]
-                for rank, player in enumerate(names, 1):
+                for entry in names:
+                    rank, player = entry['depth_rank'], entry['player']
                     records.append({
                         "season": season, "week": week, "game_id": game["game_id"],
                         "team": team, "player": player, "position": position,
                         "status": "projected", "depth_rank": rank,
                         "source": "ESPN depth chart",
                         "source_url": source_url,
-                        "observed_at_utc": now.isoformat(),
+                        "observed_at_utc": observed.isoformat(),
+                        "kickoff_utc": game["kickoff_utc"],
+                        "espn_athlete_id": entry["espn_athlete_id"],
+                        "espn_team_id": str(team_id),
                     })
                     added += 1
             print(f"Read {team} depth chart: " + ", ".join(
