@@ -229,6 +229,50 @@
           "stage": "archive",
           "cadence": "manual",
           "evidence_type": "historical conditional starter cohort and timestamp-matched saved-line replay; second study revisits same holdouts"
+        },
+        {
+          "date": "2026-12-27",
+          "stage": "archive",
+          "cadence": "manual",
+          "title": "NFL total scoring context and joint scores",
+          "status": "not promoted",
+          "finding": "Recent exact-line replay: joint-score correction increased Regular total hits 25→29/67, ML 19→20/48; errors fell slightly. In 2025–26 historical holdouts the joint model hit fewer totals than the EPA proxy (224 vs 248/502). No live change.",
+          "sample": "67 Regular and 48 ML official saved-line games; 502 held-out historical games",
+          "source": "./nfl-total-scoring-context-2026-12-27.html",
+          "evidence_type": "chronological historical and timestamp-matched saved-line replay"
+        },
+        {
+          "date": "2026-12-27",
+          "stage": "archive",
+          "cadence": "manual",
+          "title": "NFL drive-by-drive scoring, overtime and blends",
+          "status": "not promoted",
+          "finding": "2023-tuned event distribution worsened total probability Brier in all three held-out seasons. OT-only reduced unrealistic ties and slightly improved broad Brier, but five fewer spread hits, no archive hit gain and worse archived winner Brier. No live change.",
+          "sample": "1,554 games; 33,521 drives; 756 heldout; 54 Regular/37 ML saved-center comparisons",
+          "source": "./nfl-drive-event-study.html",
+          "evidence_type": "chronological held-out drive replay and timestamp-matched saved forecast comparisons"
+        },
+        {
+          "date": "2026-12-27",
+          "stage": "archive",
+          "cadence": "manual",
+          "title": "NFL touchdown scoring opportunities",
+          "status": "research",
+          "finding": "2+ passing-TD Brier and separate offensive team TD counts improved in 2025–26 holdouts; receiving/rushing/anytime TD probability gains came with worse count error. Exact archived TD forecast/quote pairs remain insufficient for live promotion.",
+          "sample": "75,728 reconstructed forecasts across 1,216 players; 757 passing-TD holdout estimates",
+          "source": "./nfl-td-scoring-opportunity-2026-12-27.html",
+          "evidence_type": "chronological prior-week play-by-play research; no saved DK TD hit test"
+        },
+        {
+          "date": "2026-12-27",
+          "stage": "archive",
+          "cadence": "manual",
+          "title": "NFL field position and drive finishing",
+          "status": "not promoted",
+          "finding": "25% finishing overlay worsened 2025 error and lost a hit; improved 2026 error slightly and gained four hits. On exact-line replay, Regular remained 23/61, ML 17→18/44, but both MAE worsened. No live change.",
+          "sample": "544 tuning games (2023–24), 502 held-out games (2025–26)",
+          "source": "./nfl-drive-finishing-2026-12-27.html",
+          "evidence_type": "chronological prior-week play-by-play comparison and retrospective saved-line overlay"
         }
       ]
     },
@@ -326,6 +370,17 @@
           "stage": "active",
           "cadence": "each refresh",
           "evidence_type": "earlier-line paired trial"
+        },
+        {
+          "date": "2026-12-27",
+          "stage": "archive",
+          "cadence": "manual",
+          "title": "College football scoring opportunity and drive finishing",
+          "status": "not promoted",
+          "finding": "Prior points per drive and scoring-profile features gave inconsistent historical improvements. Eight verified archived total comparisons stayed at 8/8, spread hits fell from 6 to 4. No live change.",
+          "sample": "8 verified archived totals plus chronological historical holdouts",
+          "source": "./ncaa-scoring-context-2026-12-27.html",
+          "evidence_type": "historical season-forward and exact archived-line replay"
         }
       ]
     },
@@ -443,6 +498,17 @@
           "stage": "active",
           "cadence": "each refresh",
           "evidence_type": "earlier-line paired trial"
+        },
+        {
+          "date": "2026-12-27",
+          "stage": "active",
+          "cadence": "each refresh",
+          "title": "Basketball ML scoring context (totals only)",
+          "status": "promoted",
+          "finding": "Across four holdout seasons, ML total and team-score errors improved. On 322 exact archived DK comparisons point O/U hit 173→183 and reconstructed 10k simulation majority hit 173→185. ML margin, winners, ATS, Regular forecasts and historical locks remain unchanged.",
+          "sample": "16,210 chronological holdout games; 322 verified archived-line replay games",
+          "source": "./ncaa-scoring-context-2026-12-27.html",
+          "evidence_type": "chronological prior-game replay and exact archived-line comparisons; live totals-only selection"
         }
       ]
     }
