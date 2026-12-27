@@ -87,7 +87,7 @@ def build(s,data):
                 common=[gmean,week,int(g.div_game==1),dome,float(g.home_rest-g.away_rest)]
                 def join(z):return z[0]+common+[1 if z is hs else 0]
                 # Score predictions separately; summed total. Matched same baseline and candidates.
-                e=dict(id=g.game_id,season=year,week=week,actual=g.home_score+g.away_score,line=g.total_line,hs=g.home_score,as_=g.away_score)
+                e=dict(id=g.game_id,season=year,week=week,actual=g.home_score+g.away_score,line=g.total_line,hs=g.home_score,as_=g.away_score,prior_kicker_home=last_kicker.get(h),prior_kicker_away=last_kicker.get(a))
                 for label,parts in {'base':(0,),'opportunity':(0,1),'range':(0,1,2),'kicker':(0,1,2,3),'recent_range':(0,1,4),'recent_kicker':(0,1,4,5)}.items():
                     e[label+'_h']=sum((hs[i] for i in parts),[])+common+[1]
                     e[label+'_a']=sum((as_[i] for i in parts),[])+common+[0]
