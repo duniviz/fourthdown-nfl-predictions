@@ -1,0 +1,55 @@
+name: Refresh NFL similar matchups
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '43 11 * 9-12,1-2 *'
+  pull_request:
+    paths:
+      - 'scripts/build_similar_matchups.py'
+      - 'tests/test_similar_matchups.py'
+      - 'tests/test_similar_matchups.js'
+      - 'assets/fd-similar-matchups.*'
+      - 'data/nfl-similar-matchups.json'
+      - 'index.html'
+      - '.github/workflows/nfl-similar-matchups.yml'
+permissions:
+  contents: read
+concurrency:
+  group: similar-matchups-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m unittest discover -s tests -p test_similar_matchups.py
+          node --test tests/test_similar_matchups.js
+  refresh:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/build_similar_matchups.py
+      - name: Publish historical context only
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/nfl-similar-matchups.json
+          if ! git diff --cached --quiet; then
+            git commit -m "data: refresh NFL similar matchup context"
+            bash scripts/publish_with_retry.sh origin main
+          fi
