@@ -1,6 +1,7 @@
 import unittest
 from datetime import datetime, timedelta, timezone
 from unittest.mock import patch
+from urllib.error import HTTPError, URLError
 
 from college import project as p
 
@@ -23,6 +24,29 @@ def event(at, swapped=False):
 
 
 class CollegeForecast(unittest.TestCase):
+    def test_schedule_retry_recovers_transient_503(self):
+        error = HTTPError("https://example.invalid",503,"Backend.max_conn reached",{},None)
+        with patch.object(p,"get",side_effect=[error,"fresh schedule"]) as fetch, patch.object(p.time,"sleep") as wait:
+            self.assertEqual(p.schedule_text(2026),"fresh schedule")
+            self.assertEqual(fetch.call_count,2)
+            wait.assert_called_once_with(2)
+
+    def test_schedule_retries_are_bounded_and_do_not_hide_failure(self):
+        with patch.object(p,"get",side_effect=URLError("unavailable")) as fetch, patch.object(p.time,"sleep") as wait:
+            with self.assertRaises(URLError):
+                p.schedule_text(2026)
+            self.assertEqual(fetch.call_count,3)
+            self.assertEqual([c.args for c in wait.call_args_list],[(2,),(5,)])
+
+    def test_schedule_respects_permanent_errors_and_long_retry_after(self):
+        for code,headers in [(404,{}),(429,{}),(503,{"Retry-After":"120"})]:
+            err=HTTPError("https://example.invalid",code,"Unavailable",headers,None)
+            with self.subTest(code=code,headers=headers), patch.object(p,"get",side_effect=err) as fetch, patch.object(p.time,"sleep") as wait:
+                with self.assertRaises(HTTPError):
+                    p.schedule_text(2026)
+                fetch.assert_called_once()
+                wait.assert_not_called()
+
     def test_schedule_strips_padded_ids_without_accepting_malformed_ids(self):
         raw = ("game_id,home_id,away_id,home_division,away_division,start_date,"
                "start_time_tbd,completed,home_points,away_points,week,season_type,"

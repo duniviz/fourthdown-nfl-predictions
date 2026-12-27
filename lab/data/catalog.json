@@ -284,6 +284,28 @@
           "stage": "archive",
           "cadence": "manual",
           "evidence_type": "chronological exact official saved-line overlay; not independent confirmation"
+        },
+        {
+          "date": "2026-12-27",
+          "stage": "active",
+          "cadence": "each refresh",
+          "title": "NFL touchdown forecast receipts",
+          "status": "research",
+          "finding": "Prospective exact quote and candidate receipts for anytime scorers and touchdown counts. No historical backfill, no new projection formula. Grades require verified player participation and final scoring evidence.",
+          "sample": "First new qualifying locks pending; dry-run 100 records, not actual captured predictions",
+          "source": "./nfl-td-receipts.html",
+          "evidence_type": "prospective exact pregame TD metrics and final grades"
+        },
+        {
+          "date": "2026-12-27",
+          "stage": "archive",
+          "cadence": "manual",
+          "title": "NFL overtime-adjusted winner estimates",
+          "status": "promoted",
+          "finding": "Final tie estimate 2.77% to 0.39% against 0.39% actual across 774 proxy holdouts. Three-way Brier improved each year; 21-game frozen sample worsened. Winner sides and raw 10K counts unchanged; an estimate only, not a proven betting-confidence rating.",
+          "sample": "1,839 training games; 774 reconstructed holdouts; 21 exact archived pairs",
+          "source": "./nfl-drive-event-study.html",
+          "evidence_type": "chronological reconstructed score centers and exact-count retrospective validation"
         }
       ]
     },

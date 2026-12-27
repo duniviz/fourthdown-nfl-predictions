@@ -26,6 +26,10 @@ on:
       - 'tests/test_schedule_window.js'
   pull_request:
     paths:
+      - 'assets/**'
+      - '**/*.py'
+      - 'requirements-backtest.txt'
+      - '.github/workflows/**'
       - '*.html'
       - '*.js'
       - '*.css'
@@ -51,7 +55,7 @@ jobs:
         run: python -m compileall -q backtest live research scripts tests tools
       - name: Check JavaScript syntax
         run: |
-          for file in ./*.js; do
+          for file in ./*.js assets/*.js; do
             [ -f "$file" ] || continue
             node --check "$file"
           done
@@ -118,3 +122,21 @@ jobs:
           test -s accuracy-summary.js
           test -s opportunities.js
           test -s prop-desk.css
+  forecast-test-contract:
+    # Avoid heavyweight test jobs for automated data-only pushes; every PR
+    # affecting publication or presentation must pass the same suite that
+    # protects the live forecast workflow before a successful merge.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements-backtest.txt
+      - name: Install production forecast dependencies
+        run: python -m pip install -r requirements-backtest.txt
+      - name: Run identical production forecast validation
+        run: python -m unittest discover -s tests -p 'test_*.py' -v
