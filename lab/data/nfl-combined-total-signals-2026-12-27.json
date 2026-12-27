@@ -1,0 +1,550 @@
+{
+  "study": "Combined NFL totals residual replay (research only)",
+  "inputs_sha256": {
+    "qbr": "55d8e66b2d146f1bdfaac99f6e374cfa85da544b09d5e101579fde34edaf053c",
+    "fg": "bfbd90fe5b0e3cb1906dd6bda2728715ad808968622d41ad84fd024633428316",
+    "context": "c0a59fa69041cf94651d40f6a01122edb5f6a75f04666f7949e92abd8eba35d6",
+    "officials": "d352da1da039cedd6bf4c73267f7ee15e065a13becbb581be44676519eb9c691",
+    "fourth": "01ff19a8abacf7a2b209c2e3c4dcdee322ab0886cf54b4ca97845c9f287703e1"
+  },
+  "signals": [
+    "qbr",
+    "fg_opportunity",
+    "fg_recent_kicker",
+    "pace",
+    "team_penalties",
+    "fourth_down"
+  ],
+  "sample": {
+    "2023": 216,
+    "2024": 203,
+    "2025": 211,
+    "2026": 173
+  },
+  "tune": 2023,
+  "holdouts": [
+    2024,
+    2025,
+    2026
+  ],
+  "grid_size": 145,
+  "primary": "maximum O/U hits in 2023; tie-break MAE, fewer signals, smaller total weight",
+  "results": {
+    "qbr_only": {
+      "weights": {
+        "qbr": 1
+      },
+      "seasons": {
+        "2023": {
+          "n": 216,
+          "mae": 10.759705,
+          "bias": 1.616818,
+          "hits": 109,
+          "misses": 105,
+          "pushes": 2,
+          "no_pick": 0
+        },
+        "2024": {
+          "n": 203,
+          "mae": 10.108411,
+          "bias": -1.191389,
+          "hits": 113,
+          "misses": 87,
+          "pushes": 3,
+          "no_pick": 0
+        },
+        "2025": {
+          "n": 211,
+          "mae": 10.434767,
+          "bias": -0.278354,
+          "hits": 106,
+          "misses": 105,
+          "pushes": 0,
+          "no_pick": 0
+        },
+        "2026": {
+          "n": 173,
+          "mae": 10.884575,
+          "bias": -1.024872,
+          "hits": 83,
+          "misses": 90,
+          "pushes": 0,
+          "no_pick": 0
+        }
+      },
+      "holdout": {
+        "n": 587,
+        "mae": 10.454471,
+        "bias": -0.814118,
+        "hits": 302,
+        "misses": 282,
+        "pushes": 3,
+        "no_pick": 0
+      }
+    },
+    "fg_recent_only": {
+      "weights": {
+        "fg_recent_kicker": 1
+      },
+      "seasons": {
+        "2023": {
+          "n": 216,
+          "mae": 10.773205,
+          "bias": 1.093042,
+          "hits": 111,
+          "misses": 103,
+          "pushes": 2,
+          "no_pick": 0
+        },
+        "2024": {
+          "n": 203,
+          "mae": 10.218824,
+          "bias": -1.028377,
+          "hits": 103,
+          "misses": 97,
+          "pushes": 3,
+          "no_pick": 0
+        },
+        "2025": {
+          "n": 211,
+          "mae": 10.817114,
+          "bias": 0.011218,
+          "hits": 101,
+          "misses": 110,
+          "pushes": 0,
+          "no_pick": 0
+        },
+        "2026": {
+          "n": 173,
+          "mae": 11.129781,
+          "bias": -0.257005,
+          "hits": 79,
+          "misses": 94,
+          "pushes": 0,
+          "no_pick": 0
+        }
+      },
+      "holdout": {
+        "n": 587,
+        "mae": 10.702358,
+        "bias": -0.427352,
+        "hits": 283,
+        "misses": 301,
+        "pushes": 3,
+        "no_pick": 0
+      }
+    },
+    "equal_qbr_fg": {
+      "weights": {
+        "qbr": 0.5,
+        "fg_recent_kicker": 0.5
+      },
+      "seasons": {
+        "2023": {
+          "n": 216,
+          "mae": 10.733396,
+          "bias": 1.35493,
+          "hits": 114,
+          "misses": 100,
+          "pushes": 2,
+          "no_pick": 0
+        },
+        "2024": {
+          "n": 203,
+          "mae": 10.130503,
+          "bias": -1.109883,
+          "hits": 105,
+          "misses": 95,
+          "pushes": 3,
+          "no_pick": 0
+        },
+        "2025": {
+          "n": 211,
+          "mae": 10.591142,
+          "bias": -0.133568,
+          "hits": 98,
+          "misses": 113,
+          "pushes": 0,
+          "no_pick": 0
+        },
+        "2026": {
+          "n": 173,
+          "mae": 10.985705,
+          "bias": -0.640939,
+          "hits": 83,
+          "misses": 90,
+          "pushes": 0,
+          "no_pick": 0
+        }
+      },
+      "holdout": {
+        "n": 587,
+        "mae": 10.548126,
+        "bias": -0.620735,
+        "hits": 286,
+        "misses": 298,
+        "pushes": 3,
+        "no_pick": 0
+      }
+    },
+    "full_qbr_fg": {
+      "weights": {
+        "qbr": 1,
+        "fg_recent_kicker": 1
+      },
+      "seasons": {
+        "2023": {
+          "n": 216,
+          "mae": 10.690766,
+          "bias": 1.037276,
+          "hits": 116,
+          "misses": 98,
+          "pushes": 2,
+          "no_pick": 0
+        },
+        "2024": {
+          "n": 203,
+          "mae": 10.126339,
+          "bias": -1.1341,
+          "hits": 115,
+          "misses": 85,
+          "pushes": 3,
+          "no_pick": 0
+        },
+        "2025": {
+          "n": 211,
+          "mae": 10.608178,
+          "bias": -0.188825,
+          "hits": 105,
+          "misses": 106,
+          "pushes": 0,
+          "no_pick": 0
+        },
+        "2026": {
+          "n": 173,
+          "mae": 10.817286,
+          "bias": -0.832889,
+          "hits": 84,
+          "misses": 89,
+          "pushes": 0,
+          "no_pick": 0
+        }
+      },
+      "holdout": {
+        "n": 587,
+        "mae": 10.503174,
+        "bias": -0.705544,
+        "hits": 304,
+        "misses": 280,
+        "pushes": 3,
+        "no_pick": 0
+      }
+    },
+    "selected": {
+      "weights": {
+        "fg_recent_kicker": 0.25,
+        "pace": 0.5
+      },
+      "seasons": {
+        "2023": {
+          "n": 216,
+          "mae": 10.835589,
+          "bias": 1.578556,
+          "hits": 121,
+          "misses": 93,
+          "pushes": 2,
+          "no_pick": 0
+        },
+        "2024": {
+          "n": 203,
+          "mae": 10.186901,
+          "bias": -0.787391,
+          "hits": 102,
+          "misses": 98,
+          "pushes": 3,
+          "no_pick": 0
+        },
+        "2025": {
+          "n": 211,
+          "mae": 10.801037,
+          "bias": 0.393948,
+          "hits": 102,
+          "misses": 109,
+          "pushes": 0,
+          "no_pick": 0
+        },
+        "2026": {
+          "n": 173,
+          "mae": 11.178365,
+          "bias": -0.08962,
+          "hits": 85,
+          "misses": 88,
+          "pushes": 0,
+          "no_pick": 0
+        }
+      },
+      "holdout": {
+        "n": 587,
+        "mae": 10.699858,
+        "bias": -0.157107,
+        "hits": 289,
+        "misses": 295,
+        "pushes": 3,
+        "no_pick": 0
+      }
+    },
+    "selected_qbr_fg": {
+      "weights": {
+        "qbr": 0.25,
+        "fg_recent_kicker": 0.25
+      },
+      "seasons": {
+        "2023": {
+          "n": 216,
+          "mae": 10.769987,
+          "bias": 1.513757,
+          "hits": 120,
+          "misses": 94,
+          "pushes": 2,
+          "no_pick": 0
+        },
+        "2024": {
+          "n": 203,
+          "mae": 10.156959,
+          "bias": -1.097774,
+          "hits": 105,
+          "misses": 95,
+          "pushes": 3,
+          "no_pick": 0
+        },
+        "2025": {
+          "n": 211,
+          "mae": 10.615332,
+          "bias": -0.105939,
+          "hits": 98,
+          "misses": 113,
+          "pushes": 0,
+          "no_pick": 0
+        },
+        "2026": {
+          "n": 173,
+          "mae": 11.069914,
+          "bias": -0.544963,
+          "hits": 81,
+          "misses": 92,
+          "pushes": 0,
+          "no_pick": 0
+        }
+      },
+      "holdout": {
+        "n": 587,
+        "mae": 10.590789,
+        "bias": -0.57833,
+        "hits": 284,
+        "misses": 300,
+        "pushes": 3,
+        "no_pick": 0
+      }
+    },
+    "base": {
+      "weights": {},
+      "seasons": {
+        "2023": {
+          "n": 216,
+          "mae": 10.820691,
+          "bias": 1.672584,
+          "hits": 115,
+          "misses": 99,
+          "pushes": 2,
+          "no_pick": 0
+        },
+        "2024": {
+          "n": 203,
+          "mae": 10.205016,
+          "bias": -1.085665,
+          "hits": 104,
+          "misses": 96,
+          "pushes": 3,
+          "no_pick": 0
+        },
+        "2025": {
+          "n": 211,
+          "mae": 10.664647,
+          "bias": -0.078311,
+          "hits": 103,
+          "misses": 108,
+          "pushes": 0,
+          "no_pick": 0
+        },
+        "2026": {
+          "n": 173,
+          "mae": 11.166202,
+          "bias": -0.448988,
+          "hits": 82,
+          "misses": 91,
+          "pushes": 0,
+          "no_pick": 0
+        }
+      },
+      "holdout": {
+        "n": 587,
+        "mae": 10.653512,
+        "bias": -0.535926,
+        "hits": 289,
+        "misses": 295,
+        "pushes": 3,
+        "no_pick": 0
+      }
+    }
+  },
+  "official": {
+    "qbr_only": {
+      "regular": {
+        "n": 60,
+        "mae": 11.798234,
+        "bias": -2.848975,
+        "hits": 26,
+        "misses": 34,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "ml": {
+        "n": 43,
+        "mae": 11.327175,
+        "bias": -1.650004,
+        "hits": 17,
+        "misses": 26,
+        "pushes": 0,
+        "no_pick": 0
+      }
+    },
+    "fg_recent_only": {
+      "regular": {
+        "n": 60,
+        "mae": 12.158963,
+        "bias": -1.900566,
+        "hits": 26,
+        "misses": 34,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "ml": {
+        "n": 43,
+        "mae": 11.845083,
+        "bias": -0.529989,
+        "hits": 18,
+        "misses": 25,
+        "pushes": 0,
+        "no_pick": 0
+      }
+    },
+    "equal_qbr_fg": {
+      "regular": {
+        "n": 60,
+        "mae": 11.964827,
+        "bias": -2.374771,
+        "hits": 25,
+        "misses": 35,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "ml": {
+        "n": 43,
+        "mae": 11.548007,
+        "bias": -1.089996,
+        "hits": 18,
+        "misses": 25,
+        "pushes": 0,
+        "no_pick": 0
+      }
+    },
+    "full_qbr_fg": {
+      "regular": {
+        "n": 60,
+        "mae": 11.792653,
+        "bias": -2.651208,
+        "hits": 26,
+        "misses": 34,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "ml": {
+        "n": 43,
+        "mae": 11.344805,
+        "bias": -1.477899,
+        "hits": 17,
+        "misses": 26,
+        "pushes": 0,
+        "no_pick": 0
+      }
+    },
+    "selected": {
+      "regular": {
+        "n": 60,
+        "mae": 12.195943,
+        "bias": -1.71734,
+        "hits": 23,
+        "misses": 37,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "ml": {
+        "n": 43,
+        "mae": 11.927206,
+        "bias": -0.323022,
+        "hits": 18,
+        "misses": 25,
+        "pushes": 0,
+        "no_pick": 0
+      }
+    },
+    "selected_qbr_fg": {
+      "regular": {
+        "n": 60,
+        "mae": 12.050913,
+        "bias": -2.236552,
+        "hits": 25,
+        "misses": 35,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "ml": {
+        "n": 43,
+        "mae": 11.679795,
+        "bias": -0.896045,
+        "hits": 17,
+        "misses": 26,
+        "pushes": 0,
+        "no_pick": 0
+      }
+    },
+    "base": {
+      "regular": {
+        "n": 60,
+        "mae": 12.173667,
+        "bias": -2.098333,
+        "hits": 23,
+        "misses": 37,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "ml": {
+        "n": 43,
+        "mae": 11.833302,
+        "bias": -0.702093,
+        "hits": 17,
+        "misses": 26,
+        "pushes": 0,
+        "no_pick": 0
+      }
+    }
+  },
+  "caveats": [
+    "Strict priors independently constructed before targets by each source; baseline is QBR research Ridge, not production",
+    "This joint selection does not use 2024–26 results; earlier standalone explorations had already inspected these years",
+    "Schedule market lines used solely to grade, not verified DK; exact archive separate",
+    "Archive overlays are retrospective forecasts, not frozen candidate snapshots",
+    "Current game observed weather, untimestamped injuries and actual official assignments excluded; no future data in team-penalty or pace inputs",
+    "Promote only after independently frozen prospective evidence; no production changes."
+  ]
+}
