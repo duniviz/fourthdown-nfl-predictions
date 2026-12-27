@@ -101,6 +101,72 @@ class Receipts(unittest.TestCase):
             self.assertNotIn("total",row["quotes"])
         self.assertIsNone(receipt(new_lock,self.feed,START))
 
+    def test_nfl_newer_spread_quote_matches_exact_lock_even_when_price_unchanged(self):
+        original = receipt(self.lock,self.feed,NOW)
+        untouched = copy.deepcopy(self.feed)
+        # As in TB–ATL, the number is unchanged but the lock-time observation
+        # differs. Preserve the original forecast and draw distribution.
+        for spread in (-3.5, 3.0, 0.0):
+            with self.subTest(spread=spread):
+                new = {**self.lock,"dk_home_spread":spread,
+                       "dk_home_spread_updated_at_utc":ago(33),
+                       "dk_home_spread_observed_at_utc":ago(32)}
+                q = {"bookmaker":"draftkings","home":"JAC","away":"PIT","commence_time":ago(0),
+                     "home_spread":spread,"total":42.5,
+                     "home_spread_last_verified_at_utc":ago(33),
+                     "home_spread_observed_at_utc":ago(32),
+                     "total_last_verified_at_utc":ago(58),
+                     "total_observed_at_utc":ago(57)}
+                expected_feed = {"generated_at_utc":ago(31),"forecast_generated_at_utc":ago(60),
+                                 "games":simulate_games([self.lock],[q])}
+                expected = receipt(new,expected_feed,NOW)
+                actual = receipt(new,self.feed,NOW)
+                self.assertEqual({"value":spread,"quoted":ago(33),"observed":ago(32)},actual["quotes"]["spread"])
+                self.assertEqual(NOW.isoformat(),actual["spread_simulated_at"])
+                self.assertNotIn("total_simulated_at",actual)
+                for model in ("regular","ml"):
+                    self.assertEqual(expected["models"][model]["spread"],actual["models"][model]["spread"])
+                    self.assertEqual(10000,sum(actual["models"][model]["spread"].values()))
+                    self.assertEqual(original["models"][model]["winner"],actual["models"][model]["winner"])
+                    self.assertEqual(original["models"][model]["total"],actual["models"][model]["total"])
+                if spread == 0:
+                    self.assertEqual(actual["models"]["regular"]["winner"],actual["models"]["regular"]["spread"])
+                    self.assertEqual(actual["models"]["ml"]["winner"],actual["models"]["ml"]["spread"])
+        self.assertEqual(self.feed,untouched)
+
+    def test_nfl_refreshes_both_exact_quotes_and_rejects_bad_spread_evidence(self):
+        new = {**self.lock,"dk_home_spread":2.5,"dk_total":46.5,
+               "dk_home_spread_updated_at_utc":ago(33),"dk_home_spread_observed_at_utc":ago(32),
+               "dk_total_updated_at_utc":ago(34),"dk_total_observed_at_utc":ago(31)}
+        actual = receipt(new,self.feed,NOW)
+        for market in ("spread","total"):
+            self.assertEqual(NOW.isoformat(),actual[market+"_simulated_at"])
+            for model in ("regular","ml"):
+                self.assertEqual(10000,sum(actual["models"][model][market].values()))
+        for invalid in ({"source":"unverified"},{"dk_home_spread_updated_at_utc":None},
+                        {"dk_home_spread_observed_at_utc":ago(61)},{"dk_home_spread_observed_at_utc":ago(29)},
+                        {"dk_home_spread_updated_at_utc":ago(31)},{"dk_home_spread_updated_at_utc":ago(200)},
+                        {"dk_home_spread":None}):
+            row=receipt({**new,**invalid},self.feed,NOW)
+            self.assertNotIn("spread",row["quotes"])
+            for model in row["models"]:
+                self.assertNotIn("spread",row["models"][model])
+        self.assertIsNone(receipt(new,self.feed,START))
+        prior=copy.deepcopy(new)
+        nfl_preserve([new],[prior],self.feed,lambda:NOW)
+        self.assertNotIn("pregame_simulation",new)
+
+    def test_nfl_refuses_to_attach_recomputed_spread_to_different_draw_distribution(self):
+        new = {**self.lock,"dk_home_spread":2.5,"dk_home_spread_updated_at_utc":ago(33),
+               "dk_home_spread_observed_at_utc":ago(32)}
+        feed=copy.deepcopy(self.feed)
+        win=feed["games"][0]["raw_counts"]["winner"]
+        win["home"] += 1
+        win["away"] -= 1
+        row=receipt(new,feed,NOW)
+        self.assertNotIn("spread",row["quotes"])
+        self.assertNotIn("spread",row["models"]["regular"])
+
     def test_nfl_no_backfill_and_missing_ml_does_not_erase_regular(self):
         row=copy.deepcopy(self.lock)
         row["game_ml_card_evidence"]["game_total"]["published_at_utc"]=ago(29)

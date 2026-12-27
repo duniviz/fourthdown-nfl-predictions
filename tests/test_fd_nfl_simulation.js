@@ -57,10 +57,67 @@ const locked=api.build(lockedInput);
 assert.equal(locked.simulation.models.regular.winner.home,4427);assert.equal(locked.simulation.models.ml.total.over,6233);
 assert.equal(locked.simulation.line.total,40.5);assert.equal(locked.simulation.models.ml.spread,undefined);
 assert.match(JSON.stringify(api.render(lockedInput)),/Saved before kickoff/);
+assert.match(JSON.stringify(api.render(lockedInput)),/Spread simulation was not saved before kickoff/);
+assert.match(JSON.stringify(api.render({...input,line:{home_spread:99.5,total:99.5}})),/No spread simulation currently matches/);
+const spreadCounts={home:5284,away:4430,push:286};
+const mlSpreadCounts={home:5840,away:3900,push:260};
+const spreadLock={...lock,dk_home_spread:3,dk_home_spread_updated_at_utc:qAt,dk_home_spread_observed_at_utc:qAt,
+ pregame_simulation:{...lock.pregame_simulation,spread_simulated_at:sAt,
+ quotes:{...lock.pregame_simulation.quotes,spread:{value:3,quoted:qAt,observed:qAt}},models:{
+ regular:{...lock.pregame_simulation.models.regular,spread:spreadCounts},
+ ml:{...lock.pregame_simulation.models.ml,spread:mlSpreadCounts}}}};
+const withSpread=api.build({...lockedInput,lock:spreadLock});
+assert.equal(withSpread.simulation.models.regular.spread.home,5284);
+assert.equal(withSpread.simulation.models.regular.spread.push,286);
+assert.equal(withSpread.simulation.models.ml.spread.away,3900);
+const spreadShown=JSON.stringify(api.render({...lockedInput,lock:spreadLock}));
+assert.match(spreadShown,/covers/);assert.match(spreadShown,/Spread push/);
+assert.doesNotMatch(spreadShown,/Spread simulation was not saved/);
+assert.equal(api.build({...lockedInput,lock:{...spreadLock,dk_home_spread_observed_at_utc:stamp(-39)}}).simulation.models.regular.spread,undefined);
 assert.equal(api.build({...lockedInput,lock:{...lock,kickoff_utc:stamp(-1)}}),null);
 assert.equal(api.build({...lockedInput,lock:{...lock,pregame_simulation:{...lock.pregame_simulation,saved_at:stamp(1)}}}),null);
 assert.equal(api.build({...lockedInput,lock:{...lock,dk_total:41.5}}).simulation.models.regular.total,undefined);
 assert.equal(api.build({...lockedInput,lock:{...lock,game_ml_card_evidence:{}}}).simulation.models.ml,undefined);
+
+// Only exact pregame summaries from the same lock/model are shown after kickoff.
+assert.equal(locked.simulation.models.regular.score_draw_summary,undefined);
+assert.equal(withSpread.simulation.models.ml.score_draw_summary,undefined);
+const exactRegularSummary={median:{home:20,away:22.5,margin:-2,total:42.5},
+ mode:{home:20,away:21,margin:null,total:41},score_pair_mode:[20,21]};
+const exactMlSummary={median:{home:23,away:22,margin:1,total:45},
+ mode:{home:23,away:22,margin:1,total:null},score_pair_mode:null};
+const summaryLock={...spreadLock,pregame_simulation:{...spreadLock.pregame_simulation,
+ score_draw_summaries:{regular:exactRegularSummary,ml:exactMlSummary}}};
+const summaryInput={...lockedInput,lock:summaryLock};
+const summaryResult=api.build(summaryInput);
+assert.equal(JSON.stringify(summaryResult.simulation.models.regular.score_draw_summary),JSON.stringify(exactRegularSummary));
+assert.equal(JSON.stringify(summaryResult.simulation.models.ml.score_draw_summary),JSON.stringify(exactMlSummary));
+assert.equal(summaryResult.simulation.models.regular.spread.push,286);
+assert.equal(summaryResult.simulation.models.ml.spread.home,5840);
+const summaryShown=JSON.stringify(api.render(summaryInput));
+assert.match(summaryShown,/Typical simulated total/);assert.match(summaryShown,/Typical points by team/);
+assert.match(summaryShown,/42\.5/);assert.match(summaryShown,/Most common simulated total/);
+for(const invalid of [
+ null,{...exactRegularSummary,median:{...exactRegularSummary.median,total:'42.5'}},
+ {...exactRegularSummary,median:{...exactRegularSummary.median,home:-1}},
+ {...exactRegularSummary,median:{...exactRegularSummary.median,away:21.3}},
+ {...exactRegularSummary,mode:{...exactRegularSummary.mode,total:41.5}},
+ {...exactRegularSummary,score_pair_mode:[20,-1]},
+ {...exactRegularSummary,score_pair_mode:[20]},
+ {...exactRegularSummary,mode:{home:20}}
+]){
+ const corrupt={...summaryLock,pregame_simulation:{...summaryLock.pregame_simulation,
+  score_draw_summaries:{regular:invalid,ml:exactMlSummary}}};
+ const rendered=api.build({...summaryInput,lock:corrupt});
+ assert.equal(rendered.simulation.models.regular.score_draw_summary,undefined);
+ assert.equal(rendered.simulation.models.regular.spread.push,286);
+ assert.equal(JSON.stringify(rendered.simulation.models.ml.score_draw_summary),JSON.stringify(exactMlSummary));
+}
+const noMlEvidence=api.build({...summaryInput,lock:{...summaryLock,game_ml_card_evidence:{}}});
+assert.equal(noMlEvidence.simulation.models.ml,undefined);
+assert.equal(JSON.stringify(noMlEvidence.simulation.models.regular.score_draw_summary),JSON.stringify(exactRegularSummary));
+const oldMedianRow={...row,score_draw_summary:null,home_score_median:20,away_score_median:22,total_median:42};
+assert.equal(api.build({...input,row:oldMedianRow}).simulation.models.regular.score_draw_summary,undefined);
 const front=asset("index.html");
 assert.match(front,/fd-detail-simulation[^\n]*simPanel/);
 assert.ok(front.indexOf("assets/college-sim.js")<front.indexOf("assets/fd-nfl-simulation.js"));

@@ -12,6 +12,20 @@
    if(!keys||!raw||keys.some(k=>!Number.isInteger(raw[k])||raw[k]<0)||keys.reduce((sum,k)=>sum+raw[k],0)!==DRAWS)return null;
    return Object.fromEntries(keys.map(k=>[k,raw[k]]));
  }
+ function exactSummary(raw){
+   if(!raw||typeof raw!=="object"||!raw.median||!raw.mode)return null;
+   const dimensions=["home","away","margin","total"];
+   const valid=(x,key,median)=>typeof x==="number"&&Number.isFinite(x)&&(key==="margin"||x>=0)&&Number.isSafeInteger(median?x*2:x);
+   const median={},mode={};
+   for(const key of dimensions){
+     const med=raw.median[key],most=raw.mode[key];
+     if(!valid(med,key,true)||!(most===null||valid(most,key,false)))return null;
+     median[key]=med;mode[key]=most;
+   }
+   const pair=raw.score_pair_mode;
+   if(!(pair===null||(Array.isArray(pair)&&pair.length===2&&valid(pair[0],"home",false)&&valid(pair[1],"away",false))))return null;
+   return {median,mode,score_pair_mode:pair===null?null:[...pair]};
+ }
  function sameGame(lock,game,canonical){
    return !!lock?.game_id&&stamp(lock.kickoff_utc)===stamp(game?.date)&&canonical(lock.home)===canonical(game?.home?.abbr)&&canonical(lock.away)===canonical(game?.away?.abbr);
  }
@@ -41,6 +55,8 @@
      const v=ev.models?.[name], winner=exactCounts(v?.winner,"winner");
      if(!winner)continue;
      const m={winner};
+     const summary=exactSummary(ev.score_draw_summaries?.[name]);
+     if(summary)m.score_draw_summary=summary;
      for(const [market,field,target] of [["spread","dk_home_spread","home_spread"],["total","dk_total","total"]]){
        const c=exactCounts(v?.[market],market);
        if(c&&validQuote(market,field)){m[market]=c;line[target]=Number(lock[field]);}
@@ -120,7 +136,8 @@
      const total=exactCounts(row.raw_counts?.total,"total")||counts(row.over_cover_pct,row.under_cover_pct,row.total_push_pct,["over","under","push"]);
      if(total){regular.total=total;market.total=Number(line.total);}
    }
-   if(row.score_draw_summary)regular.score_draw_summary=row.score_draw_summary;
+   const summary=exactSummary(row.score_draw_summary);
+   if(summary)regular.score_draw_summary=summary;
    const models={regular};
    const m=value(candidates?.game_margin_home?.candidate),t=value(candidates?.game_total?.candidate);
    const pregame=now<k&&!["in","post"].includes(game.state);
@@ -135,7 +152,8 @@
    if(!result||!root.collegeSim)return null;
    const notes=[result.locked?"Saved before kickoff. These chances do not change during the game.":"Regular uses the saved NFL simulation. ML uses the same scoring variability around its own forecast."];
    if(!result.hasMl)notes.push(result.locked?"No verified ML simulation was saved for this game.":"A complete ML score projection is not available for this panel.");
-   if(result.missingLine)notes.push(result.locked?"Only chances saved against the locked DraftKings lines are shown; other markets were not saved.":"Spread and total chances appear only when the simulation matches the saved DraftKings line.");
+   if(result.simulation?.line?.home_spread===undefined)notes.push(result.locked?"Spread simulation was not saved before kickoff for this DraftKings line.":"No spread simulation currently matches the DraftKings line.");
+   if(result.simulation?.line?.total===undefined)notes.push(result.locked?"Total simulation was not saved before kickoff for this DraftKings line.":"No total simulation currently matches the DraftKings line.");
    return root.collegeSim(result,{allowPartial:true,winnerPushLabel:"Game tie",notes});
  }
  root.FDNFLGameSimulation={build,render,selected};
