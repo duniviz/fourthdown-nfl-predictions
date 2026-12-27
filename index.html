@@ -449,7 +449,7 @@ html[data-fd-view="desktop"] .wrap{box-sizing:border-box;width:min(1600px,calc(1
 .fd-prop-pick-copy{display:flex;flex-direction:column;min-width:0;line-height:1.2;gap:3px}.fd-prop-pick-copy small{font-size:10px;letter-spacing:.13em;color:#b7c9d7;font-weight:800}.fd-prop-pick-copy strong{font-size:22px;font-weight:950;letter-spacing:.06em}.fd-prop-pick-copy em{font-style:normal;font-size:11px;color:#c6d5df}
 .fd-prop-pick-stale{margin-left:auto;align-self:center;flex-shrink:0;border:1px solid #a1a947;border-radius:7px;padding:4px 6px;color:#d8e76b;font-size:9px;font-weight:900}
 @media(max-width:400px){.fd-prop-pick{gap:9px;padding:10px}.fd-prop-pick-stale{font-size:8px;padding:3px 4px}.fd-prop-pick-icon{flex-basis:39px;height:39px}.fd-prop-pick-copy strong{font-size:19px}}
-</style><link rel="stylesheet" href="assets/fd-visual-polish.css"><link rel="stylesheet" href="assets/fd-live-stat-card.css?v=compact-4"><link rel="stylesheet" href="assets/fd-final-game.css?v=2"><script src="assets/fd-final-game.js?v=4"></script><link rel="stylesheet" href="assets/college-sim.css?v=1"><script src="assets/college-sim.js?v=nfl"></script><script src="assets/fd-nfl-simulation.js?v=fan-1"></script><script src="assets/fd-ml-rotation.js?v=2"></script><script src="assets/fd-historical-scoreline.js?v=1"></script><script src="assets/fd-nfl-scoreline-counts.js?v=1"></script><script src="assets/fd-nfl-plausible-score.js?v=1"></script><script src="assets/fd-nfl-matchup-picks.js?v=public-lean-1"></script><link rel="stylesheet" href="assets/fd-nfl-matchup-picks.css?v=fan-1"><script src="assets/dk-lines.js?v=player-alias-1"></script><style>.fd-changes{margin:10px 0;padding:9px 11px;border:1px solid #355c65;border-radius:9px;background:#0a2530;color:#cce8e6;font-size:12px;line-height:1.5}.fd-changes summary{cursor:pointer;color:#baff25;font-weight:750;overflow-wrap:anywhere}.fd-changes-body{padding-top:8px}.fd-changes-body p{color:#a9c0ce;margin:8px 0 0}</style><script src="assets/projection-changes.js?v=1"></script><link rel="stylesheet" href="assets/fd-gameday-visuals.css?v=1"><link rel="stylesheet" href="assets/fd-insights.css?v=3"><style id="fd-ml-player-card">.fd-unified-ml-projection{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:8px 0 2px;padding:8px 10px;border:1px solid #315268;border-radius:9px;background:#0b1c27;color:#bfd2d9;font-size:12px}.fd-unified-ml-projection span{font-weight:800;color:#8bd7fb}.fd-unified-ml-projection strong{font-size:15px;color:#eaf8fc}.fd-unified-ml-projection small{color:#91a9b2;margin-left:auto}@media(max-width:480px){.fd-unified-ml-projection{gap:6px}.fd-unified-ml-projection small{margin-left:0;width:100%}}</style><style id="fd-ml-matchup-cards">
+</style><link rel="stylesheet" href="assets/fd-visual-polish.css"><link rel="stylesheet" href="assets/fd-live-stat-card.css?v=compact-4"><link rel="stylesheet" href="assets/fd-final-game.css?v=2"><script src="assets/fd-final-game.js?v=4"></script><link rel="stylesheet" href="assets/college-sim.css?v=1"><script src="assets/college-sim.js?v=nfl"></script><script src="assets/fd-nfl-simulation.js?v=locked-2"></script><script src="assets/fd-ml-rotation.js?v=2"></script><script src="assets/fd-historical-scoreline.js?v=1"></script><script src="assets/fd-nfl-scoreline-counts.js?v=1"></script><script src="assets/fd-nfl-plausible-score.js?v=1"></script><script src="assets/fd-nfl-matchup-picks.js?v=public-lean-1"></script><link rel="stylesheet" href="assets/fd-nfl-matchup-picks.css?v=fan-1"><script src="assets/dk-lines.js?v=player-alias-1"></script><style>.fd-changes{margin:10px 0;padding:9px 11px;border:1px solid #355c65;border-radius:9px;background:#0a2530;color:#cce8e6;font-size:12px;line-height:1.5}.fd-changes summary{cursor:pointer;color:#baff25;font-weight:750;overflow-wrap:anywhere}.fd-changes-body{padding-top:8px}.fd-changes-body p{color:#a9c0ce;margin:8px 0 0}</style><script src="assets/projection-changes.js?v=1"></script><link rel="stylesheet" href="assets/fd-gameday-visuals.css?v=1"><link rel="stylesheet" href="assets/fd-insights.css?v=3"><style id="fd-ml-player-card">.fd-unified-ml-projection{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:8px 0 2px;padding:8px 10px;border:1px solid #315268;border-radius:9px;background:#0b1c27;color:#bfd2d9;font-size:12px}.fd-unified-ml-projection span{font-weight:800;color:#8bd7fb}.fd-unified-ml-projection strong{font-size:15px;color:#eaf8fc}.fd-unified-ml-projection small{color:#91a9b2;margin-left:auto}@media(max-width:480px){.fd-unified-ml-projection{gap:6px}.fd-unified-ml-projection small{margin-left:0;width:100%}}</style><style id="fd-ml-matchup-cards">
 .fd-ml-game-card{margin:12px 0;padding:12px;border:1px solid #35576b;border-radius:12px;background:linear-gradient(140deg,#0e1f2b,#102a3a);color:#e8f2f7}
 .fd-ml-game-heading{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:9px}
 .fd-ml-game-heading>b{font-size:12px;letter-spacing:.04em;color:#9cebd8}.fd-ml-game-heading>small{color:#9db3c2}
@@ -680,9 +680,9 @@ renderParlays();
  }
  function getProjection(g){
   const kickoff=new Date(g.date).getTime();
-  const matches=p=>canon(p.home)===canon(g.home.abbr)&&canon(p.away)===canon(g.away.abbr)&&Math.abs(new Date(p.kickoff_utc).getTime()-kickoff)<12*3600000;
+  const matches=p=>canon(p.home)===canon(g.home.abbr)&&canon(p.away)===canon(g.away.abbr)&&new Date(p.kickoff_utc).getTime()===kickoff;
   const current=forecasts.find(matches);
-  if(current)return current;
+  if(current&&(kickoff>Date.now()||Date.parse(simulationMeta?.forecastAt)<kickoff))return current;
   // Active forecast files drop games after kickoff. Restore only a history
   // entry that was published before kickoff so the pregame score remains
   // visible without using information learned during or after the game.
@@ -716,20 +716,23 @@ renderParlays();
  };
  const hybridBars=x=>{const p=Number(x.projection),l=Number(x.dk_line);if(x.projection==null||x.projection===''||x.dk_line==null||x.dk_line===''||!Number.isFinite(p)||!Number.isFinite(l))return '';const max=Math.max(1,p,l)*1.08;return '<div class="hybrid-bars"><div class="hybrid-label"><span>DraftKings</span><b>'+esc(x.dk_line)+'</b></div><div class="hybrid-track"><span style="width:'+Math.max(0,Math.min(100,l/max*100))+'%"></span></div><div class="hybrid-label"><span>Model</span><b>'+esc(x.projection)+'</b></div><div class="hybrid-track model"><span style="width:'+Math.max(0,Math.min(100,p/max*100))+'%"></span></div></div>';};
 // Show published simulation percentages against the exact saved DK line.
+function fdSimulationStatKey(key){return ({player_pass_completions:'completions',player_rush_attempts:'carries',player_receptions:'receptions'})[key]||key;}
 function fdPlayerSideRates(sim,line){
- const stored=Number(sim?.dk_line);
- let over=null,under=null,push=0;
- if(Number.isFinite(stored)&&Math.abs(stored-line)<0.0001&&Number.isFinite(Number(sim?.over_pct))&&Number.isFinite(Number(sim?.under_pct))){
+ const finite=v=>v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v));
+ const stored=finite(sim?.dk_line)?Number(sim.dk_line):NaN;
+ let over=null,under=null,push=0,approximate=false;
+ if(Number.isFinite(stored)&&Math.abs(stored-line)<0.0001&&finite(sim?.over_pct)&&finite(sim?.under_pct)){
   over=Number(sim.over_pct);under=Number(sim.under_pct);push=Number(sim.push_pct)||0;
  }else{
-  const draws=Array.isArray(sim?.sorted_draws)?sim.sorted_draws.map(Number).filter(Number.isFinite):[];
+  approximate=true;
+  const draws=Array.isArray(sim?.sorted_draws)?sim.sorted_draws.filter(finite).map(Number):[];
   if(!draws.length)return null;
   over=draws.filter(v=>v>line).length*100/draws.length;
   under=draws.filter(v=>v<line).length*100/draws.length;
   push=draws.filter(v=>v===line).length*100/draws.length;
  }
  const resolved=over+under;
- return resolved>0?{over:100*over/resolved,under:100*under/resolved,push}:null;
+ return resolved>0&&over>=0&&under>=0&&push>=0&&Math.abs(resolved+push-100)<0.2?{over:100*over/resolved,under:100*under/resolved,push,approximate}:null;
 }
 // Research display only: neither a projected average nor a raw simulation is
 // a calibrated betting probability. Require two matching estimates and
@@ -749,13 +752,15 @@ function fdCompactPropModelTile(label,projection,median,rates){
  const display=v=>Number.isFinite(v)?v.toFixed(1):'—';
  const over=Number.isFinite(rates?.over)?rates.over:null,under=Number.isFinite(rates?.under)?rates.under:null;
  const side=over===null||under===null?'unknown':over>under?'over':under>over?'under':'even';
- const chance=side==='unknown'?'—':side.toUpperCase()+' '+Math.max(over,under).toFixed(1)+'%';
- return '<div class="fd-compact-model-tile '+(label==='ML Model'?'fd-model-ml':'fd-model-our')+'"><strong class="fd-compact-model-title">'+label+'</strong><div><small>Projection</small><b>'+display(projection)+'</b></div><div><small title="Typical result: median of 10,000 simulations">10K median</small><b>'+display(median)+'</b></div><strong class="fd-compact-lean fd-compact-lean-'+side+'">'+chance+'</strong></div>';
+ const chance=side==='unknown'?'—':side.toUpperCase()+' '+(rates.approximate?'≈':'')+Math.max(over,under).toFixed(rates.approximate?0:1)+'%';
+ const chanceNote=side==='unknown'?'Simulation not available':(rates.approximate?'Estimated from simulation summary':'Simulated chance')+(rates.push>0?' · '+rates.push.toFixed(rates.approximate?0:1)+'% push; chance excludes pushes':'');
+ return '<div class="fd-compact-model-tile '+(label==='ML Model'?'fd-model-ml':'fd-model-our')+'"><strong class="fd-compact-model-title">'+label+'</strong><div><small>Projection</small><b>'+display(projection)+'</b></div><div><small title="Typical result: median of 10,000 simulations">10K median</small><b>'+display(median)+'</b></div><strong class="fd-compact-lean fd-compact-lean-'+side+'" title="'+chanceNote+'">'+chance+'</strong><small>'+chanceNote+'</small></div>';
 }
 function fdSimulationInput(p,g,line){
- if(!p||!window.FDNFLGameSimulation)return null;
- return {projection:p,game:g,row:simulationGames.find(x=>x.game_id===p.game_id),...simulationMeta,line,
-  candidates:window.FDNFLGameSimulation.selected(p,fdRotatedML),canonical:canon};
+ const lock=fdSavedScore(g);
+ if((!p&&!lock)||!window.FDNFLGameSimulation)return null;
+ return {projection:p,game:g,lock,row:simulationGames.find(x=>x.game_id===p?.game_id),...simulationMeta,line,
+  candidates:p?window.FDNFLGameSimulation.selected(p,fdRotatedML):null,canonical:canon};
 }
 function fdAdvantagesPanel(p,g){
  const rows=p?.analysis?.matchup_metrics;
@@ -792,13 +797,14 @@ document.addEventListener('change',event=>{
 });
  function fdSavedScore(g){
   const away=canon(g.away.abbr),home=canon(g.home.abbr);
- return fdOfficialLocks.find(lock=>{
+ const found=fdOfficialLocks.filter(lock=>{
   const kickoff=Date.parse(lock?.kickoff_utc||''),forecast=Date.parse(lock?.forecast_at_utc||''),captured=Date.parse(lock?.captured_at_utc||''),gameKickoff=Date.parse(g.date||'');
   return ['official','last_available','forecast_only'].includes(lock?.lock_status)&&
-   canon(lock.away)===away&&canon(lock.home)===home&&Number.isFinite(kickoff)&&Number.isFinite(gameKickoff)&&Math.abs(kickoff-gameKickoff)<=15*60000&&
+   canon(lock.away)===away&&canon(lock.home)===home&&Number.isFinite(kickoff)&&Number.isFinite(gameKickoff)&&kickoff===gameKickoff&&
    Number.isFinite(forecast)&&Number.isFinite(captured)&&forecast<=captured&&captured<kickoff&&
-   Number.isFinite(Number(lock.projected_away_score))&&Number.isFinite(Number(lock.projected_home_score));
+   lock.projected_away_score!=null&&lock.projected_home_score!=null&&Number.isFinite(Number(lock.projected_away_score))&&Number.isFinite(Number(lock.projected_home_score));
  });
+ return found.length===1?found[0]:null;
  }
  window.fdScoreboardProjection=g=>{
   if(!fdGameOddsLoaded)return null;
@@ -963,7 +969,7 @@ async function fdOpenMatchup(g){
      const projection=Number(x.projection),line=Number(x.dk_line);
      const validProjection=x.projection!==null&&x.projection!==undefined&&x.projection!==''&&Number.isFinite(projection);
      const validLine=x.dk_line!==null&&x.dk_line!==undefined&&x.dk_line!==''&&Number.isFinite(line);
-     const sim=simulationPlayers.find(s=>s.game_id===x.game_id&&s.player_id===x.player_id&&s.stat_key===x.stat_key);
+     const sim=simulationPlayers.find(s=>s.game_id===x.game_id&&s.player_id===x.player_id&&s.stat_key===fdSimulationStatKey(x.stat_key));
      const shadow=x.player_ml_shadow||null,mlCandidate=shadow&&shadow.candidate!==null&&shadow.candidate!==undefined&&Number.isFinite(Number(shadow.candidate))?Number(shadow.candidate):null;
      const simCenter=sim?.mean_projection;
      const simTime=Date.parse(simulationMeta?.simulationAt),kickoff=Date.parse(g.date);
@@ -1214,23 +1220,24 @@ async function fdOpenMatchup(g){
  })():'';
  const simScore=simGame?(()=>{const valid=x=>x!==null&&x!==undefined&&x!==''&&Number.isFinite(Number(x))&&Number(x)>=0&&Number(x)<=100;const av=valid(simGame.away_win_pct)?Number(simGame.away_win_pct):null,hv=valid(simGame.home_win_pct)?Number(simGame.home_win_pct):null,tv=valid(simGame.tie_pct)?Number(simGame.tie_pct):null;const usable=av!==null&&hv!==null&&Math.abs(av+hv+(tv??0)-100)<3;const pct=x=>x===null?'—':x.toFixed(1)+'%';const bars=usable?'<div class="fd-win-viz"><div class="fd-win-labels"><strong>'+esc(away)+' '+pct(av)+'</strong><strong>'+esc(home)+' '+pct(hv)+'</strong></div><div class="fd-win-track" role="img" aria-label="Simulated outcomes: '+esc(away)+' '+pct(av)+', '+esc(home)+' '+pct(hv)+(tv===null?'':', ties '+pct(tv))+'"><span style="width:'+av+'%"></span><span style="width:'+hv+'%"></span>'+(tv!==null?'<span style="width:'+tv+'%"></span>':'')+'</div>'+(tv!==null?'<small>Ties: '+pct(tv)+'</small>':'')+'</div>':'<p class="fd-modal-muted">Simulation percentages are not available for this matchup.</p>';return '<div class="fd-modal-section fd-win-section"><h3>Simulated game outcomes</h3>'+bars+'<p>Median score: '+esc(away)+' '+num(simGame.away_score_median)+' – '+esc(home)+' '+num(simGame.home_score_median)+'</p><p class="fd-modal-muted">Exploratory simulations, not calibrated betting probabilities.</p></div>';})():'';
  const savedScore=fdSavedScore(g);
- const scoreProjection=p||savedScore;
- const score=isFinal?window.FDFinalGame.render(g,fdOfficialLocks):scoreProjection?(()=>{
+ const scoreProjection=started?(savedScore||p):(p||savedScore);
+ const score=isFinal?window.FDFinalGame.render(g,savedScore?[savedScore]:[]):scoreProjection?(()=>{
    const av=Number(scoreProjection.projected_away_score),hv=Number(scoreProjection.projected_home_score);
    const exact=n=>n!==null&&n!==undefined&&n!==''&&Number.isFinite(Number(n));
    const total=exact(scoreProjection.projected_total)?Number(scoreProjection.projected_total):av+hv;
    const margin=exact(scoreProjection.projected_margin_home)?Number(scoreProjection.projected_margin_home):hv-av;
-   const quote=fdLatestPregameGameLine(scoreProjection);
+   const quote=started&&savedScore?window.FDFinalGame.savedLines(savedScore):fdLatestPregameGameLine(scoreProjection);
    const example=window.FDMatchupPicks.build(scoreProjection,quote,{}).regularExample;
    const chartTotal=av+hv, ap=Number.isFinite(chartTotal)&&chartTotal>0?Math.max(0,Math.min(100,av/chartTotal*100)):50,hp=100-ap;
    const winner=canon(scoreProjection.predicted_winner), edge=Math.abs(margin);
    const scoreline=example?'<div class="fd-hero-scoreline"><div><span>'+esc(away)+'</span><strong>'+example.away+'</strong></div><small>VS</small><div><span>'+esc(home)+'</span><strong>'+example.home+'</strong></div></div>':
      '<p class="fd-modal-muted">No nearby historical score fits the available picks.</p>';
-   return '<div class="fd-modal-pick fd-score-hero"><div class="fd-hero-kicker">FOURTHDOWN · PLAUSIBLE SCORE</div>'+scoreline+
+   return '<div class="fd-modal-pick fd-score-hero"><div class="fd-hero-kicker">'+(started?'PREGAME · PLAUSIBLE SCORE':'FOURTHDOWN · PLAUSIBLE SCORE')+'</div>'+scoreline+
      '<div class="fd-hero-chart" role="img" aria-label="Expected scoring share: '+esc(away)+' '+ap.toFixed(1)+'%, '+esc(home)+' '+hp.toFixed(1)+'%"><span style="width:'+ap.toFixed(2)+'%"></span><span style="width:'+hp.toFixed(2)+'%"></span></div>'+
      '<div class="fd-hero-footer"><span>Projected total <b>'+num(total)+'</b></span><strong>'+(edge<.000001?'Even':esc(winner)+' by '+num(edge))+'</strong></div></div>';
  })():'<div class="fd-modal-pick">No published model score for this matchup.</div>';
- const completedRows=isFinal?playerResults.filter(x=>x.game_id&&x.game_id.endsWith('_'+away+'_'+home)):[];
+ const completedGameId=scoreProjection?.game_id;
+ const completedRows=isFinal&&completedGameId?playerResults.filter(x=>x.game_id===completedGameId):[];
  const completedGroups=['Passing yards','Rushing yards','Receiving yards'].map(m=>{const rows=completedRows.filter(x=>x.market===m);return rows.length?'<h4>'+esc(m)+'</h4><div style="overflow-x:auto"><table style="width:100%;font-size:13px;text-align:left"><thead><tr><th>Player</th><th>Projection</th><th>DK line</th><th>Actual</th><th>Difference</th><th>Over/Under pick</th></tr></thead><tbody>'+rows.map(x=>'<tr><td>'+esc(x.player)+'</td><td>'+num(x.projection)+'</td><td>'+(hasDkLine(x)?num(x.dk_line):'—')+'</td><td>'+num(x.actual)+'</td><td>'+num(x.error)+'</td><td>'+(x.recommendation_result==='hit'?'✓ HIT':x.recommendation_result==='miss'?'✕ MISS':x.recommendation_result==='push'?'PUSH':'Not recorded')+'</td></tr>').join('')+'</tbody></table></div>':''}).join('');
  const completedBox='<div class="fd-modal-section"><h3>Player box scores · projection vs actual</h3>'+(completedRows.length?completedGroups:'<p class="fd-modal-muted">No archived pregame player forecasts with verified final stats available for this matchup.</p>')+'<p class="fd-modal-muted">Over/under results are graded only when a pregame DK line and explicit recommendation were archived. Missing picks are never counted as wins or losses.</p></div>';
  const historicalInjury='<div class="fd-modal-section"><h3>Pregame injuries</h3><p class="fd-modal-muted">We didn\'t save the injury report from before this game, so we won\'t show today\'s report as if it were from then.</p></div>';
@@ -1239,16 +1246,17 @@ async function fdOpenMatchup(g){
  const topProps=props.replace('</h3>','</h3>'+liveStats);
  const headline='<div class="fd-detail-hero"><div class="fd-detail-teams"><div class="fd-detail-team"><span class="fd-detail-team-label">AWAY</span><strong>'+esc(away)+'</strong></div><span class="fd-detail-versus">AT</span><div class="fd-detail-team"><span class="fd-detail-team-label">HOME</span><strong>'+esc(home)+'</strong></div></div><p class="fd-detail-status">'+esc(g.score_unavailable?'Score feed unavailable':isFinal?'Final result · archived predictions':g.state==='in'?'Game in progress':'Pregame forecast')+'</p></div>';
  const previewLink=!isFinal&&g.state!=='in'&&p?.game_id?'<p style="margin:12px 0"><a href="game-preview.html?game='+encodeURIComponent(p.game_id)+'" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;padding:12px;border:1px solid #6b8d50;border-radius:12px;color:#c1f66b;font-weight:800;text-decoration:none">Open full game preview ↗</a></p>':'';
- const quote=p?fdLatestPregameGameLine(p):null;
- const simInput=fdSimulationInput(p,g,quote);
+ const quote=started&&savedScore?window.FDFinalGame.savedLines(savedScore):p?fdLatestPregameGameLine(p):null;
+ const simInput=fdSimulationInput(scoreProjection,g,quote);
  const sim=simInput?window.FDNFLGameSimulation.build(simInput):null;
- const simPanel=sim?window.FDNFLGameSimulation.render(simInput,sim)?.outerHTML||'':'';
+ const simPanel=sim?window.FDNFLGameSimulation.render(simInput,sim)?.outerHTML||'':started?'<p class="fd-modal-muted">No verified pregame simulations were saved for this matchup.</p>':'';
  const propsFold='<details class="fd-detail-props fd-detail-more"><summary>Player props <span>Projections &amp; actuals</span></summary>'+topProps+(isFinal?completedBox:'')+'</details>';
- const lockedMl=g.state==='in'?window.FDFinalGame.selectedMl(savedScore):null;
- const livePicks=lockedMl
-   ? window.FDMatchupPicks.render(savedScore,window.FDFinalGame.savedLines(savedScore),lockedMl,null)
-   : p?fdGameLineComparison(p,quote,sim?.simulation):'';
- const detailHtml=header+(!p||isFinal||g.state==='in'?headline:'')+'<div class="fd-detail-primary">'+score+(!isFinal?livePicks:'')+previewLink+(p?window.FDProjectionChanges.game(p):'')+'<div class="fd-detail-market">'+market+'</div></div>'
+ const lockedMl=started?window.FDFinalGame.selectedMl(savedScore):null;
+ const livePicks=started&&savedScore
+   ? window.FDMatchupPicks.render(savedScore,window.FDFinalGame.savedLines(savedScore),lockedMl||{},sim?.simulation)
+   : !started&&p?fdGameLineComparison(p,quote,sim?.simulation):'';
+ const liveScore=g.state==='in'?'<div class="fd-modal-pick fd-final-result"><h3>Live score</h3><div class="fd-modal-scores"><div><small>'+esc(away)+'</small>'+esc(g.away.score??'—')+'</div><small>'+esc(g.status||'In progress')+'</small><div><small>'+esc(home)+'</small>'+esc(g.home.score??'—')+'</div></div></div>':'';
+ const detailHtml=header+(!p||isFinal||g.state==='in'?headline:'')+liveScore+'<div class="fd-detail-primary">'+score+(!isFinal?livePicks:'')+previewLink+(p?window.FDProjectionChanges.game(p):'')+'<div class="fd-detail-market">'+market+'</div></div>'
    +'<div class="fd-detail-simulation">'+simPanel+'</div>'
    +propsFold
    +'<details class="fd-detail-more"><summary>AI matchup breakdown, team stats &amp; injuries <span>Expand analysis</span></summary><div class="fd-detail-more-body">'+insight+fdSpotlightPanel(p,g)+stats+(isFinal?historicalInjury:injury)+'</div></details>';
@@ -1560,7 +1568,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')fdCloseMatchup();});
  function withSavedLine(row,kickoff){
   const q=dkIndex?.find(row,kickoff);
   const old=Date.parse(row.dk_quote_time),kick=Date.parse(kickoff);
-  if(hasDkLine(row)&&old<kick&&old<=Date.now()&&(!q||old>=q.last_update))return row;
+  if(hasDkLine(row)&&old<kick&&old<=Date.now()&&(!q||old>=q.last_update))return {...row,dk_quote_stale:Date.now()<kick&&Date.now()-old>3*3600000};
   if(!q)return {...row,dk_line:null,dk_quote_time:null};
   return {...row,dk_line:q.line,dk_quote_time:new Date(q.last_update).toISOString(),dk_source:q.source_provider||'DraftKings',
    dk_quote_stale:Date.now()<kick&&Date.now()-q.last_update>3*3600000,dk_over_price:q.over_price,dk_under_price:q.under_price};
@@ -1568,10 +1576,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')fdCloseMatchup();});
  function frozenPlayers(g){
   const kickoff=Date.parse(g.date),teams=[canon(g.away.abbr),canon(g.home.abbr)];
   const selected=new Map();
+  const gameKey=String(fdSavedScore(g)?.game_id||getProjection(g)?.game_id||'');
   const keyFor=row=>[row.game_id,row.player_id||FDDraftKings.name(row.player),dkIndex?.market(row.market_key||row.stat_key)].join('|');
   // Prefer the immutable lock/archive when present.
   for(const row of playerHistory){
-   if(Date.parse(row.kickoff_utc)!==kickoff||!teams.includes(canon(row.team))||!teams.includes(canon(row.opponent))||
+   if((gameKey&&String(row.game_id)!==gameKey)||Date.parse(row.kickoff_utc)!==kickoff||!teams.includes(canon(row.team))||!teams.includes(canon(row.opponent))||
       !(Date.parse(row.forecast_captured_at_utc)<kickoff)||row.team===row.opponent)continue;
    const key=keyFor(row),old=selected.get(key),time=Date.parse(row.forecast_captured_at_utc);
    if(!old||time>Date.parse(old.forecast_captured_at_utc)||(time===Date.parse(old.forecast_captured_at_utc)&&Date.parse(row.dk_quote_time)>(Date.parse(old.dk_quote_time)||0)))selected.set(key,row);
@@ -1579,7 +1588,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')fdCloseMatchup();});
   // A missed archive must not erase a valid forecast already published before kickoff.
   // Use only the feed's own generation timestamp and pre-kick quotes; never reconstruct from live or final data.
   const feedCaptured=Date.parse(playerFeed?.generated_at_utc||'');
-  const gameKey=String(getProjection(g)?.game_id||'');
   if(Number.isFinite(feedCaptured)&&feedCaptured<kickoff&&gameKey){
    const supported=new Set(['passing_yards','rushing_yards','receiving_yards','player_pass_completions','player_rush_attempts','player_receptions']);
    for(const row of playerResearch){
@@ -1817,9 +1825,10 @@ function fdTopModelSignals(p){
 function fdCountPropRows(g){
  const away=canon(g.away.abbr),home=canon(g.home.abbr);
  const markets={player_pass_completions:'Completions',player_rush_attempts:'Rush attempts',player_receptions:'Receptions'};
- const rows=countProps.filter(p=>markets[p.market_key]&&[away,home].includes(canon(p.team))&&[away,home].includes(canon(p.opponent)))
+ const gameKey=getProjection(g)?.game_id;
+ const rows=countProps.filter(p=>gameKey&&p.game_id===gameKey&&markets[p.market_key]&&((canon(p.team)===away&&canon(p.opponent)===home)||(canon(p.team)===home&&canon(p.opponent)===away)))
    .map(p=>({p,q:dkIndex?.find(p,g.date)})).filter(x=>x.q);
- return rows.map(({p,q})=>({player_id:p.player_id,game_id:p.game_id,player:p.player,team:p.team,opponent:p.opponent,market_key:p.market_key,market:markets[p.market_key],projection:Number(p.projection),line:Number(q.line),last5:p.last_5_avg??p.last5_avg??null,player_ml_shadow:fdRotatedML(p.game_id,p.player_id,p.market_key)}));
+ return rows.map(({p,q})=>({player_id:p.player_id,game_id:p.game_id,player:p.player,team:p.team,opponent:p.opponent,market_key:p.market_key,market:markets[p.market_key],projection:Number(p.projection),line:Number(q.line),dk_quote_time:Number.isFinite(q.last_update)?new Date(q.last_update).toISOString():null,dk_quote_stale:!Number.isFinite(q.last_update)||q.last_update>Date.now()||Date.now()-q.last_update>3*3600000,last5:p.last_5_avg??p.last5_avg??p.recent_5_avg??null,player_ml_shadow:fdRotatedML(p.game_id,p.player_id,p.market_key)}));
 }
 function fdMarketFilterControl(g,scope){
  const id='fd-market-'+scope+'-'+String(g.id).replace(/[^a-zA-Z0-9_-]/g,'');
