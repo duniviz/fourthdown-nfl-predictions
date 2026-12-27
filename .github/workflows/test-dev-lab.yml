@@ -13,6 +13,10 @@ on:
       - 'assets/fd2-shell.js'
       - 'tests/test_lab_split.js'
       - 'tests/test_fd_dev_lab.js'
+      - 'tests/test_lab_archived_experiments.js'
+      - 'scripts/review_win_probability_lab.py'
+      - 'tests/test_win_probability_lab.py'
+      - '.github/workflows/nfl-win-probability-review.yml'
       - '.github/workflows/test-dev-lab.yml'
 permissions:
   contents: read
@@ -24,4 +28,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - run: node tests/test_lab_split.js && node tests/test_fd_dev_lab.js && node tests/test_fd_fan_results.js
+      - run: python3 tests/test_win_probability_lab.py
+      - run: node tests/test_lab_split.js && node tests/test_fd_dev_lab.js && node tests/test_lab_archived_experiments.js && node tests/test_fd_fan_results.js
