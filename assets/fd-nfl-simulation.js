@@ -154,7 +154,19 @@
    if(!result.hasMl)notes.push(result.locked?"No verified ML simulation was saved for this game.":"A complete ML score projection is not available for this panel.");
    if(result.simulation?.line?.home_spread===undefined)notes.push(result.locked?"Spread simulation was not saved before kickoff for this DraftKings line.":"No spread simulation currently matches the DraftKings line.");
    if(result.simulation?.line?.total===undefined)notes.push(result.locked?"Total simulation was not saved before kickoff for this DraftKings line.":"No total simulation currently matches the DraftKings line.");
-   return root.collegeSim(result,{allowPartial:true,winnerPushLabel:"Game tie",notes});
+   const historyMarkets={regular:[],ml:[]};
+   // Rounded-percent fallbacks cannot establish exact 10K bucket membership.
+   // For current spread/total require the same numerical and verified quote
+   // timestamp as the simulation source, not just a stale matching number.
+   for(const market of ["winner","spread","total"]){
+     const field=market==="spread"?"home_spread":market==="total"?"total":null;
+     const matched=market==="winner"||(stamp(input.row?.dk_quote_kickoff_utc)===stamp(input.game?.date)&&
+       Number.isFinite(stamp(input.line?.[field+"_verified_at"]))&&
+       stamp(input.row?.[field+"_verified_at_utc"])===stamp(input.line[field+"_verified_at"]));
+     if(matched&&exactCounts(input.row?.raw_counts?.[market],market)&&result.simulation.models.regular?.[market])historyMarkets.regular.push(market);
+     if(matched&&exactCounts(result.simulation.models.ml?.[market],market))historyMarkets.ml.push(market);
+   }
+   return root.collegeSim(result,{allowPartial:true,winnerPushLabel:"Game tie",notes,historySport:"NFL",historyKickoff:input.game?.date,historyLocked:result.locked,historyMarkets});
  }
  root.FDNFLGameSimulation={build,render,selected};
  if(typeof module!=="undefined")module.exports=root.FDNFLGameSimulation;

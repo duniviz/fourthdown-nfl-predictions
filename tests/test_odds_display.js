@@ -31,15 +31,31 @@ const helpers=html.slice(html.indexOf('const fdStarterPropMarket='),html.indexOf
 const setup=html.slice(html.indexOf(' const playerKey=x=>',html.indexOf('async function fdOpenMatchup(g){')),html.indexOf(' const confirmedQbTeams='));
 const starter={game_id:'2026_13_DAL_SEA',player:'Dak Prescott',team:'DAL',position:'QB',status:'confirmed'};
 const archive={player_id:'00-0033077',player:'Dak Prescott',team:'DAL',stat_key:'passing_yards',projection:278.1,dk_line:255.5};
-const execute=(basePlayers,gameStarters=[starter])=>vm.runInNewContext(helpers+setup+'\nrawPlayers;',
-  {basePlayers,gameStarters,canon:x=>String(x||'').toUpperCase(),away:'DAL',home:'SEA'});
-const deduped=execute([archive,{...archive,stat_key:'rushing_yards',dk_line:9.5}]);
-assert.equal(deduped.length,2);
-assert.equal(deduped.filter(row=>row.stat_key==='passing_yards').length,1);
-assert.equal(deduped[0].dk_line,255.5);
-assert.equal(deduped[0].projection,278.1);
-assert.equal(deduped[0].starter_status,'confirmed_starter');
-assert.equal(execute([{...archive,stat_key:'rushing_yards'}])[1].verified_starter_only,true);
-assert.equal(execute([{...archive,team:'SEA'}])[1].verified_starter_only,true);
-assert.equal(execute([])[0].dk_line,null);
-console.log('Saved player market is not repeated by the starter-only fallback.');
+async function execute(basePlayers,gameStarters=[starter],allowQuote=true){
+ const gameId=starter.game_id,date='2026-12-08T01:15:00Z',before='2026-12-08T00:20:00Z';
+ const starters=gameStarters.map(s=>({...s,season:2026,week:13,confirmed_at_utc:before,source_url:'https://www.dallascowboys.com/confirmed',espn_athlete_id:'1234'}));
+ const roster=basePlayers.map(r=>({...r,game_id:gameId,opponent:r.team==='DAL'?'SEA':'DAL'}));
+ const g={date,state:'pre',home:{abbr:'SEA'},away:{abbr:'DAL'}},p={game_id:gameId};
+ const dkIndex={market:x=>x==='passing_yards'?'player_pass_yds':x,team:x=>x,find:()=>allowQuote?{player:'Dak Prescott',market_key:'player_pass_yds',home_team:'SEA',away_team:'DAL',commence_time:date,line:255.5,observed_at_utc:before,last_update:Date.parse(before),provider_last_update:Date.parse(before)}:null};
+ const window={FDStarterFallback:require('../assets/fd-starter-fallback.js')};
+ // Match the explicitly pregame fixture clock rather than wall-clock date.
+ const fakeDate=class extends Date{static now(){return Date.parse('2026-12-08T00:30:00Z');}};
+ // The helper runs in this process and also needs an explicit deterministic now.
+ const api=window.FDStarterFallback;window.FDStarterFallback={build:args=>api.build({...args,now:fakeDate.now()})};
+ return vm.runInNewContext('(async()=>{'+helpers+setup+'\nreturn rawPlayers;})()',
+  {basePlayers:roster,gameStarters:starters,verifiedStarterFeed:{starters},started:false,window,dkIndex,canon:x=>String(x||'').toUpperCase(),away:'DAL',home:'SEA',g,p,fdSavedScore:()=>null,getProjection:()=>p,archivedPlayers:[],playerResearch:roster,Date:fakeDate});
+}
+(async()=>{
+ const deduped=await execute([archive,{...archive,stat_key:'rushing_yards',dk_line:9.5}]);
+ assert.equal(deduped.length,2);
+ assert.equal(deduped.filter(row=>row.stat_key==='passing_yards').length,1);
+ assert.equal(deduped[0].dk_line,255.5);
+ assert.equal(deduped[0].projection,278.1);
+ assert.equal(deduped[0].starter_status,'confirmed_starter');
+ const missing=await execute([{...archive,stat_key:'rushing_yards'}]);
+ assert.equal(missing[1].verified_starter_only,true);assert.equal(missing[1].projection,null);
+ assert.equal((await execute([{...archive,team:'SEA'}]))[1].verified_starter_only,true);
+ assert.equal((await execute([], [starter], false)).length,0,'No fallback card from a name alone without a verified quote');
+ const quoted=await execute([]);assert.equal(quoted[0].dk_line,255.5);assert.equal(quoted[0].projection,null);
+ console.log('Saved player market is not repeated by the verified quoted starter-only fallback.');
+})().catch(e=>{console.error(e);process.exit(1)});
