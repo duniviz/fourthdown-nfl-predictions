@@ -1,0 +1,25 @@
+name: Test QBR and xpass totals research
+on:
+  pull_request:
+    paths:
+      - 'research/nfl/qbr-xpass-totals/**'
+      - '.github/workflows/qbr-xpass-totals-tests.yml'
+  push:
+    branches: [main]
+    paths: ['research/nfl/qbr-xpass-totals/**', '.github/workflows/qbr-xpass-totals-tests.yml']
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas pyarrow scikit-learn==1.8.0
+      - name: Verify research inference and no target-week input
+        working-directory: research/nfl/qbr-xpass-totals
+        run: |
+          python -m py_compile qbr_xpass_totals.py inference.py artifact_check.py
+          python -m unittest -v test_qbr_xpass_totals test_inference
