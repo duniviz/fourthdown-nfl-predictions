@@ -66,3 +66,17 @@ assert.equal(pick({over:61,under:39},{over:61,under:39},true,true,true).label,'P
 assert.equal(pick({over:61,under:39},{over:61,under:39},true,false,false).label,'PASS');
 assert.equal(pick(null,null,false,false,true).label,'NO LINE');
 console.log('Player card simulated consensus checks passed');
+const tile=ctx.fdCompactPropModelTile;
+const tileHtml=tile('Our Model',225.9,220.7,{over:46.7,under:53.3});
+assert.match(tileHtml,/Projection<\/small><b>225\.9/);
+assert.match(tileHtml,/Typical result<\/small><b>220\.7/);
+assert.match(tileHtml,/UNDER 53\.3%/);
+const missing=tile('ML Model',230.2,null,null);
+assert.match(missing,/Projection<\/small><b>230\.2/);
+assert.match(missing,/Typical result<\/small><b>—/);
+assert.doesNotMatch(missing,/OVER|UNDER/);
+assert.match(tile('ML Model',230.2,223.3,{over:48.5,under:51.5}),/UNDER 51\.5%/);
+const tracker=asset('live-player-tracker.js');
+assert.match(tracker,/if\(card\.classList\.contains\('fd-compact-player-card'\)\)\{list\.appendChild\(card\);continue;\}/);
+assert.match(tracker,/const raw=compact\?visibleLine:/);
+console.log('Compact player model tiles: projection, median, lean and missing-data checks passed');
