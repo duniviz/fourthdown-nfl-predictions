@@ -36,6 +36,15 @@ def unique(rows):
     for r in rows:out[r.get("game_id")].append(r)
     return {k:v[0] for k,v in out.items() if k and len(v)==1}
 
+def with_majority(s,model,market):
+    result=dict(s.get("score_draw_summaries",{}).get(model,{}))
+    counts=s["models"][model]
+    if market in counts:counts=counts[market]
+    pos,neg=("over","under") if market=="total" else ("home","away")
+    result["majority"]=sign(counts[pos]-counts[neg])
+    return result
+
+
 def nfl(root):
     finals=unique(read(root/"data/game-official-results.json")["rows"])
     for gid,l in unique(read(root/"data/game-official-pregame-locks.json")["records"]).items():
@@ -66,7 +75,7 @@ def nfl(root):
                     if not (number(m) and number(t)):continue
                     h,b=(t+m)/2,(t-m)/2
                 if not all(map(number,(m,t,h,b))):continue
-                yield gid,model,market,ref,(h,b,m,t),s.get("score_draw_summaries",{}).get(model,{}),actual
+                yield gid,model,market,ref,(h,b,m,t),with_majority(s,model,market),actual
 
 def college(root,league):
     folder=root/"research/ncaa/live"/league
@@ -86,11 +95,26 @@ def college(root,league):
                 for model in MODELS:
                     p=l.get("models",{}).get(model,[])
                     if not exact_counts(s,model,market) or len(p)!=2 or not all(map(number,p)):continue
-                    m,t=p;yield path.stem+":"+gid,model,market,ref,((t+m)/2,(t-m)/2,m,t),s.get("score_draw_summaries",{}).get(model,{}),actual
+                    m,t=p;yield path.stem+":"+gid,model,market,ref,((t+m)/2,(t-m)/2,m,t),with_majority(s,model,market),actual
 
 def aggregate(rows):
     result=defaultdict(lambda:{"eligible":0,"pending":0,"missing":0,"paired":0,"projection_abs_error":0,"simulation_abs_error":0,"projection":defaultdict(int),"simulation":defaultdict(int)})
     for gid,model,market,ref,p,s,actual in rows:
+        # Historical majority test uses counts directly, never infers a numeric median.
+        b=result[(model,market,"majority")]
+        b["eligible"]+=1
+        m=s.get("majority")
+        if m not in (-1,0,1):b["missing"]+=1
+        elif actual is None:b["pending"]+=1
+        else:
+            h,a=actual;target=h+a if market=="total" else h-a;orig=p[3] if market=="total" else p[2]
+            b["paired"]+=1
+            op=outcome(orig,target,ref);mp=outcome(ref+m,target,ref)
+            b["projection"][op]+=1;b["simulation"][mp]+=1
+            if sign(orig-ref)!=m:
+                b["disagreements"]=b.get("disagreements",0)+1
+                for typ,grade in (("projection",op),("simulation",mp)):
+                    key="disagreement_"+typ+"_"+grade;b[key]=b.get(key,0)+1
         for method in ("median","mode"):
             bucket=result[(model,market,method)];bucket["eligible"]+=1
             dim="total" if market=="total" else "margin"
@@ -112,7 +136,8 @@ def aggregate(rows):
     for (model,market,method),b in sorted(result.items()):
         n=b.pop("paired");record={"model":model,"market":market,"method":method,**b,"paired":n}
         for typ in ("projection","simulation"):
-            record[typ+"_mae"]=round(record.pop(typ+"_abs_error")/n,3) if n else None
+            error=record.pop(typ+"_abs_error")
+            record[typ+"_mae"]=round(error/n,3) if n and method!="majority" else None
             if market!="team_scores":
                 picks=b[typ];decided=picks["hit"]+picks["miss"];record[typ+"_hit_rate"]=round(100*picks["hit"]/decided,2) if decided else None
         out.append(record)
