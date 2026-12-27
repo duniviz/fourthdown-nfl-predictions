@@ -22,7 +22,7 @@ globalThis.collegeSim = (game, options={}) => {
     const section=el("section");
     section.append(el("h4",name));
     const list=el("dl");
-    function add(label,value,explanation){const term=el("dt",label);if(explanation)term.title=explanation;list.append(term,el("dd",value));}
+    function add(label,value,explanation,wide=false){const term=el("dt",label),detail=el("dd",value);if(explanation)term.title=explanation;if(wide){term.className="college-sim-wide-label";detail.className="college-sim-wide-value";}list.append(term,detail);}
     if(x.winner){
       add(game.away+" wins",pct(x.winner.away));
       add(game.home+" wins",pct(x.winner.home));
@@ -39,7 +39,7 @@ globalThis.collegeSim = (game, options={}) => {
     }
     const med=x.score_draw_summary?.median;
     if(Number.isFinite(med?.total))add("Typical simulated total",String(med.total),"The midpoint (median) of all simulated game totals.");
-    if(Number.isFinite(med?.home)&&Number.isFinite(med?.away))add("Typical points by team",game.away+" "+med.away+" · "+game.home+" "+med.home,"Calculated separately for each team. These two scores may not add up to the typical game total.");
+    if(Number.isFinite(med?.home)&&Number.isFinite(med?.away))add("Typical points by team",game.away+" "+med.away+" · "+game.home+" "+med.home,"Calculated separately for each team. These two scores may not add up to the typical game total.",true);
     const mode=x.score_draw_summary?.mode;
     if(Number.isFinite(mode?.total))add("Most common simulated total",String(mode.total),"The unique total that occurred most often. Tied most-common totals are not shown.");
     section.append(list);wrap.append(section);

@@ -101,3 +101,19 @@
     font-size: 15px !important;
   }
 }
+
+/* Keep scrolling card content from bleeding through the pinned header. */
+@media(max-width:760px){
+ #fd-modal .fd-modal-top{position:sticky;top:0;z-index:12;background:#0d151f!important;isolation:isolate;padding:7px 8px!important}
+ #fd-modal .fd-modal-top h2{font-size:21px!important;line-height:1.15}
+ #fd-modal .fd-modal-top small{font-size:11px;line-height:1.25}
+ #fd-modal .fd-modal-top>div{min-width:0}
+ #fd-modal .fd-modal-close{flex:0 0 44px;min-height:44px!important;width:44px!important;padding:0!important}
+}
+@media(max-width:360px){
+ body.fd-props-board .fd-compact-prop{padding:10px!important}
+ body.fd-props-board .fd-compact-model{padding:7px}
+ body.fd-props-board .fd-compact-model>strong{font-size:clamp(21px,7vw,26px)}
+ body.fd-props-board .fd-compact-recent>div{gap:3px}
+ body.fd-props-board .fd-compact-recent b{font-size:11px;padding-inline:1px}
+}

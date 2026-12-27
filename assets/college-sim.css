@@ -4,10 +4,14 @@
 .college-sim-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .college-sim-grid section{min-width:0;padding:8px 9px;border:1px solid var(--line,#405971);border-radius:8px;margin:0}
 .college-sim-grid h4{margin:0 0 5px;font-size:.94rem}
-.college-sim-grid dl{display:grid;grid-template-columns:minmax(0,1fr) max-content;column-gap:7px;row-gap:4px;margin:0;font-size:.82rem}
-.college-sim-grid dt{min-width:0;overflow-wrap:anywhere}
-.college-sim-grid dd{margin:0;font-weight:750;text-align:right;font-variant-numeric:tabular-nums}
-@media(max-width:540px){.college-sim-grid{grid-template-columns:1fr}}
+.college-sim-grid dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,5.2rem);column-gap:10px;row-gap:7px;margin:0;font-size:.82rem}
+.college-sim-grid dt{min-width:0;overflow-wrap:break-word;word-break:normal;line-height:1.35}
+.college-sim-grid dd{min-width:0;margin:0;font-weight:750;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:break-word;word-break:normal;line-height:1.35}
+/* A two-team value is a whole row, not a competing max-content column. */
+.college-sim-grid .college-sim-wide-label,.college-sim-grid .college-sim-wide-value{grid-column:1/-1;text-align:left}
+.college-sim-grid .college-sim-wide-label{padding-top:6px;border-top:1px solid var(--line,#405971)}
+.college-sim-grid .college-sim-wide-value{padding:5px 0 7px;border-bottom:1px solid var(--line,#405971)}
+@media(max-width:540px){.college-sim-grid{grid-template-columns:minmax(0,1fr)}.college-sim-grid dl{grid-template-columns:minmax(0,1fr) minmax(0,4.6rem);font-size:.88rem}.college-sim-grid section{padding:10px}.college-sim-grid h4{font-size:1rem;margin-bottom:9px}}
 
 .fd-historical-hit-rate{border-top:1px solid var(--line,#405971);margin-top:12px;padding-top:8px}
 .fd-historical-hit-rate summary{color:var(--ink,#eaf3fa)}

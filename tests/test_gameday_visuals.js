@@ -2,11 +2,11 @@ const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 (async()=>{
  const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome',args:['--no-sandbox']});
- for(const width of [390,1440]){
+ for(const width of [320,360,390,430,1440]){
   const page=await browser.newPage({viewport:{width,height:900}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.clock.install({time:new Date('2026-11-13T01:01:00Z')});
   const kickoff='2026-11-13T01:15:00Z',game='2026_10_WAS_NYG';
-  await page.route('https://site.api.espn.com/**',r=>r.fulfill({json:{events:[{id:'game1',date:kickoff,competitions:[{competitors:[{homeAway:'home',team:{abbreviation:'NYG'},score:'0'},{homeAway:'away',team:{abbreviation:'WAS'},score:'0'}],status:{type:{state:'pre'}}}]}]}}));
+  await page.route('https://site.api.espn.com/**',r=>r.fulfill({json:{events:[{id:'game1',date:kickoff,competitions:[{competitors:[{homeAway:'home',team:{abbreviation:'NYG',displayName:'New York Giants'},score:'0'},{homeAway:'away',team:{abbreviation:'WAS',displayName:'Washington Commanders'},score:'0'}],status:{type:{state:'pre'}}}]}]}}));
   await page.route('**/data/**',r=>{const u=r.request().url();let d={};
    if(u.includes('live-v2.json'))d={season:2026,week:10,generated_at_utc:'2026-11-13T00:30:00Z',games:[{game_id:game,home:'NYG',away:'WAS',kickoff_utc:kickoff,projected_home_score:22,projected_away_score:20,projected_total:42,predicted_winner:'NYG',game_ml_shadow:{markets:{game_margin_home:{candidate:-5},game_total:{candidate:45.2}}},analysis:{matchup_metrics:[{label:'EPA / pass',away_offense:{rank:21},home_defense:{rank:8},home_offense:{rank:15},away_defense:{rank:15}},{label:'EPA / rush',away_offense:{rank:16},home_defense:{rank:23},home_offense:{rank:22},away_defense:{rank:30}}]}}]};
    if(u.includes('game-official-pregame-locks'))d={records:[{game_id:game,home:'NYG',away:'WAS',kickoff_utc:kickoff,forecast_at_utc:'2026-11-13T00:30:00Z',captured_at_utc:'2026-11-13T01:00:01Z',lock_status:'last_available'}]};
@@ -16,7 +16,7 @@ const assert=require('node:assert/strict');
    if(u.includes('player-research.json'))d={season:2026,week:10,generated_at_utc:'2026-11-13T00:30:00Z',players:[{game_id:game,player_id:'fixture-qb',espn_athlete_id:'4240391',player:'Fixture Quarterback',team:'NYG',opponent:'WAS',position:'QB',market:'Passing yards',stat_key:'passing_yards',projection:225.9,last_5:[180,200,230,260,240],last_5_avg:222,expected_opportunities:35,opportunity_type:'attempts',expected_yards_per_opportunity:6.4,opponent_position_context:{position:'QB',stat_key:'passing_yards',season_allowed_per_game:240,last_5_allowed_per_game:245,games:9,last_5_games:5,rank:20,ranked_teams:32},availability_status:'active',dk_line:225.5,dk_quote_time:'2026-11-13T00:51:00Z',player_ml_shadow:{candidate:230.2}}]};
    if(u.includes('verified-starters.json'))d={starters:[{game_id:game,season:2026,week:10,team:'WAS',player:'Fixture Debut QB',position:'QB',status:'projected',depth_rank:1,source:'ESPN depth chart',source_url:'https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/28/depthcharts',observed_at_utc:'2026-11-13T00:30:00Z',kickoff_utc:kickoff,espn_athlete_id:'4444444',espn_team_id:'28'}]};
    if(u.includes('dk-odds.json'))d={bookmaker:'draftkings',generated_at_utc:'2026-11-13T00:55:00Z',rows:[{player:'Fixture Debut QB',market_key:'player_passing_yards',line:177.5,home_team:'New York Giants',away_team:'Washington Commanders',commence_time:kickoff,bookmaker:'draftkings',last_update:'2026-11-13T00:54:00Z',observed_at_utc:'2026-11-13T00:55:00Z'}]};
-   if(u.includes('simulations.json'))d={generated_at_utc:'2026-11-13T00:45:00Z',forecast_generated_at_utc:'2026-11-13T00:30:00Z',games:[{game_id:game}],players:[{game_id:game,player_id:'fixture-qb',player:'Fixture Quarterback',stat_key:'passing_yards',mean_projection:225.9,median:220.7,dk_line:225.5,over_pct:35,under_pct:65,push_pct:0,ml_candidate_projection:230.2,ml_median:223.3,ml_sorted_draws:[150,190,210,223.3,224,291,320]}]};
+   if(u.includes('simulations.json'))d={generated_at_utc:'2026-11-13T00:45:00Z',forecast_generated_at_utc:'2026-11-13T00:30:00Z',games:[{game_id:game,home:'NYG',away:'WAS',kickoff_utc:kickoff,simulations:10000,raw_counts:{winner:{home:5400,away:4300,push:300}},score_draw_summary:{median:{home:22,away:20,margin:2,total:42},mode:{home:22,away:20,margin:2,total:42},score_pair_mode:[22,20]}}],players:[{game_id:game,player_id:'fixture-qb',player:'Fixture Quarterback',stat_key:'passing_yards',mean_projection:225.9,median:220.7,dk_line:225.5,over_pct:35,under_pct:65,push_pct:0,ml_candidate_projection:230.2,ml_median:223.3,ml_sorted_draws:[150,190,210,223.3,224,291,320]}]};
    if(u.includes('player-ml-runtime'))d={decisions:{passing_yards:{active:true,paired:120,weeks:5,baseline_mae:60,candidate_mae:55}}};
    if(u.includes('game-ml-runtime'))d={decisions:{game_total:{active:false,paired:110,weeks:6,baseline_mae:11,candidate_mae:12}}};
    return r.fulfill({json:d});});
@@ -64,6 +64,25 @@ const assert=require('node:assert/strict');
   assert.match(await picks.locator('[data-market="winner"]').innerText(),/\(\+118\)[\s\S]*\(-136\)/);
   assert.match(await picks.locator('[data-market="spread"]').innerText(),/DK checked[\s\S]*\(-112\)[\s\S]*\(-108\)/i);
   assert.doesNotMatch(await picks.locator('[data-market="total"]').innerText(),/\(-115\)|\(-105\)/,'must not mix prices from a different DK total');
+  const simulation=page.locator('#fd-modal .college-sim');
+  await simulation.locator(':scope > summary').click();
+  assert.equal(await simulation.locator('.college-sim-grid section').count(),2);
+  const geometry=await simulation.evaluate(root=>[...root.querySelectorAll('dl')].map(dl=>{
+    const w=dl.getBoundingClientRect().width;
+    const first=dl.querySelector('dt').getBoundingClientRect();
+    const label=dl.querySelector('.college-sim-wide-label').getBoundingClientRect();
+    const val=dl.querySelector('.college-sim-wide-value').getBoundingClientRect();
+    return {w,first:first.width,label:label.width,val:val.width,over:dl.scrollWidth>dl.clientWidth+2};
+  }));
+  for(const g of geometry){assert.ok(g.first>=g.w*.48, 'Long score values must not squeeze all labels: '+JSON.stringify(g));assert.ok(g.label>=g.w-2&&g.val>=g.w-2&&!g.over,'Score-pair row spans the full width: '+JSON.stringify(g));}
+  if(width<=480){
+    assert.equal(await page.locator('#fd-modal .fd-modal-top').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(13, 21, 31)','Pinned header must be opaque');
+    const row=picks.locator('[data-market="total"]');
+    assert.ok(await row.evaluate(e=>e.querySelector('th').getBoundingClientRect().width>=e.getBoundingClientRect().width-2),'Market header gets a full-width row on phones');
+    const close=await page.locator('#fd-modal [data-close-matchup]').boundingBox();
+    assert.ok(close.width>=44&&close.height>=44,'Close control remains touch sized');
+  }
+  await simulation.locator(':scope > summary').click();
   const props=page.locator('#fd-modal details.fd-detail-props');
   assert.equal(await props.evaluate(x=>x.open),false);
   assert.equal(await props.locator('.fd-merged-player-props').isVisible(),false);
@@ -101,6 +120,18 @@ const assert=require('node:assert/strict');
   assert.equal(await props.evaluate(x=>x.open),false);
   const overflowInfo=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+2).slice(0,12).map(e=>({tag:e.tagName,cls:e.className?.baseVal||e.className,id:e.id,right:Math.round(e.getBoundingClientRect().right)}))}));
   assert.equal(overflowInfo.scroll<=overflowInfo.width,true,`overflow ${width}: ${JSON.stringify(overflowInfo)}`);
+  if(width<=480){
+    await page.goto('http://127.0.0.1:8123/bets.html',{waitUntil:'domcontentloaded'});
+    const prop=page.locator('#bet-cards .fd-compact-prop').first();
+    await prop.waitFor({state:'visible',timeout:20000});
+    assert.ok(await prop.evaluate(e=>e.scrollWidth<=e.clientWidth+2),'Props card stays within phone width');
+    assert.ok(await prop.locator('.fd-compact-models').evaluate(e=>[...e.children].every(c=>c.scrollWidth<=c.clientWidth+2)),'Both model tiles fit');
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Props board has no horizontal overflow');
+    const search=await page.locator('#bet-player-search').boundingBox(); assert.ok(search.width>=width*.7,'Search has a practical width on phones');
+    await page.locator('#fd-tab-completions').click();
+    assert.ok(await page.locator('#fd-extra-type').isHidden(),'No duplicate count-market selector');
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Count tab fits');
+  }
   await page.goto('http://127.0.0.1:8123/lab/nfl-detail.html',{waitUntil:'domcontentloaded'});
   await page.waitForSelector('#player-ml-live-status .fd-ml-compare');
   assert.match(await page.locator('#player-ml-live-status').innerText(),/60.00 yards/);

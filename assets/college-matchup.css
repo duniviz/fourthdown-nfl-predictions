@@ -64,3 +64,20 @@
 .college-slate-day:first-child{margin-top:2px}
 .college-slate-empty{padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--muted)}
 .college-slate-empty button{margin:6px 0;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:#132336;color:var(--ink);font:inherit;cursor:pointer}
+
+/* Keep the book quote with its market, and compare models in two roomy phone columns. */
+@media(max-width:480px){
+ .college-matchup-panel .college-matchup-picks,.college-matchup-picks thead,.college-matchup-picks tbody{display:block;width:100%;min-width:0}
+ .college-matchup-picks tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px}
+ .college-matchup-picks thead tr>th:nth-child(-n+2){position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);border:0}
+ .college-matchup-picks thead th{width:auto;padding:6px 7px}
+ .college-matchup-picks tbody tr{margin-top:8px}
+ .college-matchup-picks tbody th:first-child{grid-column:1/-1;width:auto;padding:8px 7px 3px;border:0;background:#142b3d;border-radius:8px 8px 0 0}
+ .college-matchup-picks tbody td.college-quote{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 10px;padding:5px 7px;border:0;color:#bdd1dd;background:#142b3d}
+ .college-matchup-picks tbody td.college-quote .college-quote-time{flex-basis:100%}
+ .college-matchup-picks tbody td.college-quote::before{content:"DK";font-size:.73rem;font-weight:750;color:#99d6c9}
+ .college-matchup-picks tbody td:not(.college-quote){min-width:0;padding:8px 7px}
+ .college-matchup-picks th,.college-matchup-picks td,.college-matchup-heading strong,.college-score-team span{overflow-wrap:break-word;word-break:normal}
+ .college-lean-chance,.college-lean-disagrees{font-size:.75rem}
+}
+@media(max-width:355px){.college-score-grid{grid-template-columns:minmax(0,1fr)}}
