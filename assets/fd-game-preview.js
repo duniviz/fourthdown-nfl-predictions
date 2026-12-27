@@ -55,7 +55,7 @@ function render(id,data,now=Date.now()){
  const ml=simulation?.selected(p,rotated)||p.game_ml_shadow?.markets||{};
  const sim=simulation?.build({projection:p,game:{date:p.kickoff_utc,state:"pre",away:{abbr:p.away},home:{abbr:p.home}},row:data.simulations?.games?.find(x=>x.game_id===id),simulationAt:data.simulations?.generated_at_utc,forecastAt:data.live?.generated_at_utc,line,candidates:ml,now,canonical:canon});
  html+=picks.render(p,line,ml,sim?.simulation,now);
- const facts=lib.nflFacts(p);
+ const facts=lib.nflFacts(p,{line,ml,injuries:data.injuries,starters:data.starters,now});
  html+=lib.analysisHtml(facts,{open:true});
  const external=editor?.external_context, extKick=Date.parse(external?.kickoff_utc||'');
  if(Number.isFinite(extKick)&&Math.abs(extKick-kick)<=900000){
@@ -77,7 +77,7 @@ function render(id,data,now=Date.now()){
  if(safeEditor){let stories=/free evidence-based model commentary/i.test(editor.source||'')?[]:(editor.stories||[]).filter(s=>s&&typeof s.body==='string'&&Array.isArray(s.evidence_keys)&&s.evidence_keys.length);let news=(editor.news||[]).filter(n=>{try{const u=new URL(n.url);const published=Date.parse(n.published_at_utc);return u.protocol==='https:'&&['www.espn.com','news.google.com'].includes(u.hostname)&&Number.isFinite(published)&&published<=now&&now-published<=7*86400000}catch(e){return false}});if(stories.length||news.length){html+='<section class="card"><h2>More on this game</h2>'+(stories.length?'<p class="muted">'+esc(editor.source||'FOURTHDOWN preview')+' · written '+esc(time(editor.generated_at_utc))+'; numbers may have changed since then.</p>':'')+stories.map(s=>'<article class="story"><h3>'+esc(s.title)+'</h3><p>'+esc(s.body)+'</p></article>').join('')+(news.length?'<h3>Matchup headlines</h3><ul>'+news.slice(0,4).map(n=>'<li><a href="'+esc(n.url)+'" target="_blank" rel="noopener noreferrer">'+esc(n.title)+'</a> <small class="muted"> · '+esc(n.publisher||'News')+' · '+esc(time(n.published_at_utc))+'</small></li>').join('')+'</ul>':'')+'</section>';}}
  return html+'<footer>Preview uses available FOURTHDOWN feeds. Injuries and lines can change; missing information is left out. <a href="index.html">Back to games</a></footer>';
 }
-async function start(){const id=new URLSearchParams(location.search).get('game')||'';const paths=['live-v2','ai-game-previews','dk-game-odds','injuries','dk-game-line-history','ml-card-rotation','simulations'];const values=await Promise.all(paths.map(p=>fetch('data/'+p+'.json?ts='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)));document.getElementById('preview').innerHTML=render(id,{live:values[0],editorial:values[1],odds:values[2],injuries:values[3],history:values[4],rotation:values[5],simulations:values[6]});}
+async function start(){const id=new URLSearchParams(location.search).get('game')||'';const paths=['live-v2','ai-game-previews','dk-game-odds','injuries','dk-game-line-history','ml-card-rotation','simulations','verified-starters'];const values=await Promise.all(paths.map(p=>fetch('data/'+p+'.json?ts='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)));document.getElementById('preview').innerHTML=render(id,{live:values[0],editorial:values[1],odds:values[2],injuries:values[3],history:values[4],rotation:values[5],simulations:values[6],starters:values[7]});}
 return {render,start,overview};
 });
 
