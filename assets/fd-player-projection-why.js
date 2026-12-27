@@ -42,7 +42,7 @@
        otherAt<=captured&&otherAt<kickoff&&Math.abs((number(other.projection)??Infinity)-projection)<0.05){
       // Only fill omitted model inputs from a compatible, earlier pregame version.
       // Never replace the archived projection, market, or selected ML candidate.
-      for(const f of ["position","last_5","last_5_avg","last_3_avg","last_5_opportunities_avg","opportunity_type","expected_opportunities","expected_yards_per_opportunity","role_share","opponent_adjustment","opponent_adjustment_basis","game_script_adjustment","opponent_position_context","games_used","base_projection","defense_factor","workload_factor","recent_5_avg","last_week_used","method","qb_replacement_trial","calibration_bias_yards"]){
+      for(const f of ["position","last_5","last_5_avg","last_3_avg","last_5_opportunities_avg","opportunity_type","expected_opportunities","expected_yards_per_opportunity","role_share","opponent_adjustment","opponent_adjustment_basis","game_script_adjustment","opponent_position_context","games_used","base_projection","defense_factor","workload_factor","recent_5_avg","last_week_used","method","qb_replacement_trial","calibration_bias_yards","team_scoring_context"]){
         if(data[f]===null||data[f]===undefined)data[f]=other[f];
       }
     }
@@ -88,6 +88,12 @@
       const trial=data.qb_replacement_trial;
       if(trial&&number(trial.history_games)!==null)out.model.push("A replacement-quarterback estimate uses "+fmt(Number(trial.history_games))+" earlier full-game appearances.");
       else if(typeof data.method==="string"&&data.method.includes("recency-weighted player efficiency"))out.model.push("The model weighs recent games more heavily, but also uses season-long performance, so the projection is not simply the last-five average.");
+    }
+    const scoreContext=data.team_scoring_context;
+    if(scoreContext?.version==="team-score-link-v1"&&stamp(scoreContext.source_forecast_at_utc)<kickoff&&stamp(scoreContext.source_forecast_at_utc)<=captured&&stamp(scoreContext.source_forecast_at_utc)<=now&&stamp(scoreContext.kickoff_utc)===kickoff){
+      const base=number(scoreContext.base_projection),updated=number(scoreContext.adjusted_projection),points=number(scoreContext.team_projected_points);
+      if(base!==null&&updated!==null&&points!==null&&Math.abs(updated-projection)<.05&&Math.abs(updated-base)>=.05)
+        out.model.push("The team's projected "+fmt(points)+" points and expected volume shift this estimate from "+fmt(base)+" to "+fmt(updated)+" "+unit+".");
     }
     const role=number(data.role_share);
     if(isYard&&role!==null&&role>0&&role<=1&&["targets","carries"].includes(type))

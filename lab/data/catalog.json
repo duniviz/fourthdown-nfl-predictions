@@ -306,6 +306,28 @@
           "sample": "1,839 training games; 774 reconstructed holdouts; 21 exact archived pairs",
           "source": "./nfl-drive-event-study.html",
           "evidence_type": "chronological reconstructed score centers and exact-count retrospective validation"
+        },
+        {
+          "date": "2026-12-27",
+          "stage": "active",
+          "cadence": "weekly",
+          "title": "NFL team scoring and player production",
+          "status": "research",
+          "finding": "Score/volume context improved passing yards, attempts, completions and receptions across three holdout seasons. User-approved bounded Regular player overlay; saved-line evidence mixed, independent ML unchanged. Prospective evidence tracked; coefficients are not auto-promoted.",
+          "sample": "57,720 reconstructed held-out player forecasts; 630 games; saved-line replay for 67 exact team locks",
+          "source": "./team-scoring-player.html",
+          "evidence_type": "chronological reconstructed prior-week score/opportunity forecasts and retrospective exact saved lines"
+        },
+        {
+          "date": "2026-12-27",
+          "stage": "archive",
+          "cadence": "manual",
+          "title": "NFL player production to team scores",
+          "status": "research",
+          "finding": "25% independent player aggregate total blend improved 297→304/627 O/U hits against richer team baseline; simpler points-history model 310/627. Archived Regular one additional matched hit, ML unchanged. No promotion.",
+          "sample": "630 held-out games; 67 Regular and 48 ML official scoring centers",
+          "source": "./nfl-player-to-team-score-study.html",
+          "evidence_type": "prior-week independent player aggregate and saved-point-center retrospective replay"
         }
       ]
     },

@@ -11,6 +11,9 @@ on:
       - 'lab/player-opportunity-2026-12-26.html'
       - 'lab/player-opportunity-learning.js'
       - 'lab/data/player-opportunity-*.json'
+      - 'lab/team-scoring-player*'
+      - 'lab/data/team-scoring-player-latest.json'
+      - 'tests/test_team_score_context.py'
 permissions:
   contents: read
 concurrency:
@@ -51,6 +54,13 @@ jobs:
         run: |
           set -euo pipefail
           python -m research.player_opportunity_context.run --work-dir "$RUNNER_TEMP/player-opportunity" --output "$RUNNER_TEMP/player-opportunity-learning-latest.json" --skip-if-no-recent-finals
+      - name: Evaluate team-score linkage on the same cached prior-week replay
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          if [[ -s "$RUNNER_TEMP/player-opportunity-learning-latest.json" ]]; then
+            python -m research.player_opportunity_context.team_score_link --work-dir "$RUNNER_TEMP/player-opportunity"
+          fi
       - name: Publish only aggregate Lab research
         run: |
           set -euo pipefail
@@ -68,6 +78,17 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add lab/data/player-opportunity-learning-latest.json
+          team_report="$RUNNER_TEMP/player-opportunity/team-player-report.json"
+          if [[ -s "$team_report" ]]; then
+            python - "$team_report" <<'PY2'
+          import json,sys
+          from research.player_opportunity_context.team_score_link import validate_report
+          validate_report(json.load(open(sys.argv[1])))
+          PY2
+            cp "$team_report" lab/data/team-scoring-player-latest.json
+            git add lab/data/team-scoring-player-latest.json
+          fi
+
           if ! git diff --cached --quiet; then
             git commit -m "Research: expected opportunity and role weekly refit [skip ci]"
             bash scripts/publish_with_retry.sh origin main

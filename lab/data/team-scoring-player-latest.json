@@ -1,0 +1,705 @@
+{
+  "schema_version": 1,
+  "research_only": true,
+  "production_changed": false,
+  "automatic_promotion": false,
+  "cutoff": "2026-12-27",
+  "scope": "Research only: reconstructed prior-week team/player baseline and retrospective exact saved-line overlay; neither candidate was actually locked pregame.",
+  "team_games": 2263,
+  "team_rows": 4526,
+  "training_years": "2016\u20132022",
+  "tune_year": 2023,
+  "holdout_years": [
+    2024,
+    2025,
+    2026
+  ],
+  "holdout_player_rows": 57720,
+  "holdout_players": 680,
+  "holdout_games": 630,
+  "metrics": {
+    "passing_yards": {
+      "choice": {
+        "variant": "context",
+        "strength": 1.0
+      },
+      "holdout": {
+        "n": 1168,
+        "baseline": 66.67518693910381,
+        "selected": 64.95919443850762,
+        "score_only_half": 66.5210849693364,
+        "context_half": 65.27533357827467,
+        "no_score_half": 65.53719412587307
+      },
+      "seasons": {
+        "2024": {
+          "n": 423,
+          "baseline": 67.34122360062405,
+          "selected": 66.05802831435139,
+          "score_only_half": 67.20987595523718,
+          "context_half": 66.19403233585899,
+          "no_score_half": 66.31638655011771
+        },
+        "2025": {
+          "n": 422,
+          "baseline": 66.59797003771502,
+          "selected": 64.24815531644833,
+          "score_only_half": 66.46537819355383,
+          "context_half": 64.97018853661558,
+          "no_score_half": 65.49315867278837
+        },
+        "2026": {
+          "n": 323,
+          "baseline": 65.90383097799852,
+          "selected": 64.44913802992278,
+          "score_only_half": 65.69182698897792,
+          "context_half": 64.47088043004541,
+          "no_score_half": 64.57429804459223
+        }
+      },
+      "primary_roles": {
+        "n": 1128,
+        "baseline": 66.28509279310568,
+        "selected": 64.55121195939984,
+        "score_only_half": 66.12420601830885,
+        "context_half": 64.85708047456811,
+        "no_score_half": 65.1273894757437
+      }
+    },
+    "attempts": {
+      "choice": {
+        "variant": "context",
+        "strength": 1.0
+      },
+      "holdout": {
+        "n": 1168,
+        "baseline": 7.957057970740074,
+        "selected": 7.645716303853764,
+        "score_only_half": 7.9419339493043335,
+        "context_half": 7.746895459817338,
+        "no_score_half": 7.75929868714059
+      },
+      "seasons": {
+        "2024": {
+          "n": 423,
+          "baseline": 8.16320802462753,
+          "selected": 7.876203594667301,
+          "score_only_half": 8.148064454382338,
+          "context_half": 7.971844793537994,
+          "no_score_half": 7.983374690680362
+        },
+        "2025": {
+          "n": 422,
+          "baseline": 7.972860520958854,
+          "selected": 7.675867518881918,
+          "score_only_half": 7.946638536799273,
+          "context_half": 7.762527097464154,
+          "no_score_half": 7.790287558547055
+        },
+        "2026": {
+          "n": 323,
+          "baseline": 7.666438314434446,
+          "selected": 7.304478109562719,
+          "score_only_half": 7.6658393995493475,
+          "context_half": 7.431879610743674,
+          "no_score_half": 7.425362299428978
+        }
+      },
+      "primary_roles": {
+        "n": 1128,
+        "baseline": 7.8435289577213805,
+        "selected": 7.524661232964008,
+        "score_only_half": 7.827432782221965,
+        "context_half": 7.627671088874475,
+        "no_score_half": 7.640810742179306
+      }
+    },
+    "completions": {
+      "choice": {
+        "variant": "context",
+        "strength": 1.0
+      },
+      "holdout": {
+        "n": 1168,
+        "baseline": 5.375128718341349,
+        "selected": 5.190463063617304,
+        "score_only_half": 5.358321619354791,
+        "context_half": 5.238871769977947,
+        "no_score_half": 5.258203653754155
+      },
+      "seasons": {
+        "2024": {
+          "n": 423,
+          "baseline": 5.325279568096232,
+          "selected": 5.251512837947118,
+          "score_only_half": 5.325771993136928,
+          "context_half": 5.248832696023061,
+          "no_score_half": 5.261302540296193
+        },
+        "2025": {
+          "n": 422,
+          "baseline": 5.538164674799515,
+          "selected": 5.2925263929192425,
+          "score_only_half": 5.5058588314788155,
+          "context_half": 5.3706388647687175,
+          "no_score_half": 5.4072410153112225
+        },
+        "2026": {
+          "n": 323,
+          "baseline": 5.2274043125467315,
+          "selected": 4.977166532636092,
+          "score_only_half": 5.2081909332056195,
+          "context_half": 5.053673052582314,
+          "no_score_half": 5.059427816031665
+        }
+      },
+      "primary_roles": {
+        "n": 1128,
+        "baseline": 5.312074191130699,
+        "selected": 5.1240166115809656,
+        "score_only_half": 5.2944207000590575,
+        "context_half": 5.172563687411142,
+        "no_score_half": 5.1926424188022375
+      }
+    },
+    "passing_tds": {
+      "choice": {
+        "variant": "score",
+        "strength": 0.25
+      },
+      "holdout": {
+        "n": 1168,
+        "baseline": 0.9473163936594576,
+        "selected": 0.9458731857504769,
+        "score_only_half": 0.9457970157288291,
+        "context_half": 0.9392534957291809,
+        "no_score_half": 0.9426818488345522
+      },
+      "seasons": {
+        "2024": {
+          "n": 423,
+          "baseline": 0.9359322614141597,
+          "selected": 0.9365746123166155,
+          "score_only_half": 0.9385606127235051,
+          "context_half": 0.9411729755746933,
+          "no_score_half": 0.9444110365905601
+        },
+        "2025": {
+          "n": 422,
+          "baseline": 0.9515191729169801,
+          "selected": 0.950120910210896,
+          "score_only_half": 0.9490564170203694,
+          "context_half": 0.9362737797967619,
+          "no_score_half": 0.9392717773961079
+        },
+        "2026": {
+          "n": 323,
+          "baseline": 0.9567340874461038,
+          "selected": 0.9525009159059761,
+          "score_only_half": 0.9510153783487116,
+          "context_half": 0.9406327531558959,
+          "no_score_half": 0.9448725724451786
+        }
+      },
+      "primary_roles": {
+        "n": 1128,
+        "baseline": 0.959559373834027,
+        "selected": 0.9579932544910573,
+        "score_only_half": 0.9578426495562484,
+        "context_half": 0.9512969905856682,
+        "no_score_half": 0.9547946600497635
+      }
+    },
+    "interceptions": {
+      "choice": {
+        "variant": "no_score",
+        "strength": 1.0
+      },
+      "holdout": {
+        "n": 1168,
+        "baseline": 0.6762784919639063,
+        "selected": 0.6766234129689354,
+        "score_only_half": 0.6772753433269068,
+        "context_half": 0.6735359549018002,
+        "no_score_half": 0.6741127167381651
+      },
+      "seasons": {
+        "2024": {
+          "n": 423,
+          "baseline": 0.6943796371456048,
+          "selected": 0.6971752573430575,
+          "score_only_half": 0.6984771930788288,
+          "context_half": 0.6922876055300761,
+          "no_score_half": 0.6928567877287343
+        },
+        "2025": {
+          "n": 422,
+          "baseline": 0.6495247613092385,
+          "selected": 0.6485057602601803,
+          "score_only_half": 0.6483480370197471,
+          "context_half": 0.6469825432877158,
+          "no_score_half": 0.6478597856977935
+        },
+        "2026": {
+          "n": 323,
+          "baseline": 0.6875270675812791,
+          "selected": 0.6864445252687529,
+          "score_only_half": 0.687303023873527,
+          "context_half": 0.6836709130608806,
+          "no_score_half": 0.6838650228373166
+        }
+      },
+      "primary_roles": {
+        "n": 1128,
+        "baseline": 0.6874213453670489,
+        "selected": 0.6881622466065697,
+        "score_only_half": 0.688502607782139,
+        "context_half": 0.6847864786067286,
+        "no_score_half": 0.685370644097977
+      }
+    },
+    "rushing_yards": {
+      "choice": {
+        "variant": "no_score",
+        "strength": 1.0
+      },
+      "holdout": {
+        "n": 4592,
+        "baseline": 16.800085717842254,
+        "selected": 16.827542066289364,
+        "score_only_half": 16.885884814288012,
+        "context_half": 16.750162206667852,
+        "no_score_half": 16.746240028188744
+      },
+      "seasons": {
+        "2024": {
+          "n": 1660,
+          "baseline": 17.089061582760944,
+          "selected": 17.13236179632277,
+          "score_only_half": 17.167570824304118,
+          "context_half": 17.029081440438834,
+          "no_score_half": 17.02596918807019
+        },
+        "2025": {
+          "n": 1673,
+          "baseline": 16.598884529650437,
+          "selected": 16.66476321061464,
+          "score_only_half": 16.683045394548348,
+          "context_half": 16.57884931671295,
+          "no_score_half": 16.574543009125165
+        },
+        "2026": {
+          "n": 1259,
+          "baseline": 16.686431748088395,
+          "selected": 16.64194101282499,
+          "score_only_half": 16.784019502610263,
+          "context_half": 16.610051433701,
+          "no_score_half": 16.60557180538507
+        }
+      },
+      "primary_roles": {
+        "n": 2894,
+        "baseline": 22.294878753430478,
+        "selected": 22.2897410220027,
+        "score_only_half": 22.409379916763882,
+        "context_half": 22.191837124835722,
+        "no_score_half": 22.187500114386904
+      }
+    },
+    "carries": {
+      "choice": {
+        "variant": "no_score",
+        "strength": 1.0
+      },
+      "holdout": {
+        "n": 4592,
+        "baseline": 2.838672893918105,
+        "selected": 2.8296158657148354,
+        "score_only_half": 2.84471502907922,
+        "context_half": 2.8217657212413276,
+        "no_score_half": 2.821783220743036
+      },
+      "seasons": {
+        "2024": {
+          "n": 1660,
+          "baseline": 2.8592125575730036,
+          "selected": 2.8571499130800864,
+          "score_only_half": 2.8665324316398233,
+          "context_half": 2.8436222196925245,
+          "no_score_half": 2.843109341774134
+        },
+        "2025": {
+          "n": 1673,
+          "baseline": 2.7372216830822973,
+          "selected": 2.741013718286158,
+          "score_only_half": 2.7410552849754377,
+          "context_half": 2.727589021778888,
+          "no_score_half": 2.728199914310065
+        },
+        "2026": {
+          "n": 1259,
+          "baseline": 2.946402865372572,
+          "selected": 2.9110494431746146,
+          "score_only_half": 2.953695063737699,
+          "context_half": 2.918092830670773,
+          "no_score_half": 2.9180211164942165
+        }
+      },
+      "primary_roles": {
+        "n": 2894,
+        "baseline": 3.678027534698229,
+        "selected": 3.6631778263943193,
+        "score_only_half": 3.6869339729169064,
+        "context_half": 3.6517693228267087,
+        "no_score_half": 3.651771761329801
+      }
+    },
+    "rushing_tds": {
+      "choice": {
+        "variant": "none",
+        "strength": 0.0
+      },
+      "holdout": {
+        "n": 4592,
+        "baseline": 0.3055440366018499,
+        "selected": 0.3055440366018499,
+        "score_only_half": 0.3074041650130302,
+        "context_half": 0.306494470649687,
+        "no_score_half": 0.306675953820498
+      },
+      "seasons": {
+        "2024": {
+          "n": 1660,
+          "baseline": 0.2904376234818494,
+          "selected": 0.2904376234818494,
+          "score_only_half": 0.2932166542193181,
+          "context_half": 0.2929852966396259,
+          "no_score_half": 0.2930618408751521
+        },
+        "2025": {
+          "n": 1673,
+          "baseline": 0.31686008134726257,
+          "selected": 0.31686008134726257,
+          "score_only_half": 0.3181892439653694,
+          "context_half": 0.31580952511847477,
+          "no_score_half": 0.3159848618214933
+        },
+        "2026": {
+          "n": 1259,
+          "baseline": 0.31042481731680266,
+          "selected": 0.31042481731680266,
+          "score_only_half": 0.31177893135957396,
+          "context_half": 0.31192826153961484,
+          "no_score_half": 0.31225627503067205
+        }
+      },
+      "primary_roles": {
+        "n": 2894,
+        "baseline": 0.43137533370824693,
+        "selected": 0.43137533370824693,
+        "score_only_half": 0.4336847184951777,
+        "context_half": 0.43275644163029964,
+        "no_score_half": 0.4330607989561045
+      }
+    },
+    "anytime_td": {
+      "choice": {
+        "variant": "score",
+        "strength": 0.25
+      },
+      "holdout": {
+        "n": 10738,
+        "baseline": 0.1556677816710733,
+        "selected": 0.15564474037773626,
+        "score_only_half": 0.15574973204083606,
+        "context_half": 0.15586702625827376,
+        "no_score_half": 0.1559510016076565
+      },
+      "seasons": {
+        "2024": {
+          "n": 3814,
+          "baseline": 0.15760009784095422,
+          "selected": 0.15774758937729252,
+          "score_only_half": 0.15804317533843834,
+          "context_half": 0.15803397448805775,
+          "no_score_half": 0.1581420309056616
+        },
+        "2025": {
+          "n": 3836,
+          "baseline": 0.15489533344172512,
+          "selected": 0.1547874230655696,
+          "score_only_half": 0.15479237646529964,
+          "context_half": 0.15502512221672937,
+          "no_score_half": 0.15509667014751677
+        },
+        "2026": {
+          "n": 3088,
+          "baseline": 0.15424072776429024,
+          "selected": 0.1541124875037609,
+          "score_only_half": 0.1541063457878252,
+          "context_half": 0.15423645739654057,
+          "no_score_half": 0.15430612781831207
+        }
+      },
+      "primary_roles": {
+        "n": 8832,
+        "baseline": 0.17478889979377554,
+        "selected": 0.17475904535906914,
+        "score_only_half": 0.17488216041554527,
+        "context_half": 0.17502837590279852,
+        "no_score_half": 0.17512122960783175
+      }
+    },
+    "receiving_yards": {
+      "choice": {
+        "variant": "context",
+        "strength": 1.0
+      },
+      "holdout": {
+        "n": 9122,
+        "baseline": 18.396349656462903,
+        "selected": 18.31361556327316,
+        "score_only_half": 18.361971837453908,
+        "context_half": 18.32912191118044,
+        "no_score_half": 18.342205894269856
+      },
+      "seasons": {
+        "2024": {
+          "n": 3232,
+          "baseline": 18.448626363283765,
+          "selected": 18.309713106910962,
+          "score_only_half": 18.40960308953672,
+          "context_half": 18.354909329084848,
+          "no_score_half": 18.3799855266165
+        },
+        "2025": {
+          "n": 3265,
+          "baseline": 17.935925471382465,
+          "selected": 17.961033629730004,
+          "score_only_half": 17.903598060152344,
+          "context_half": 17.92424007572828,
+          "no_score_half": 17.932323842140846
+        },
+        "2026": {
+          "n": 2625,
+          "baseline": 18.90466456992675,
+          "selected": 18.75696518307546,
+          "score_only_half": 18.873456095037895,
+          "context_half": 18.800967342831576,
+          "no_score_half": 18.805505371777237
+        }
+      },
+      "primary_roles": {
+        "n": 6603,
+        "baseline": 21.66857773501656,
+        "selected": 21.54799614324961,
+        "score_only_half": 21.624134427754214,
+        "context_half": 21.574002649542123,
+        "no_score_half": 21.59157186180303
+      }
+    },
+    "receptions": {
+      "choice": {
+        "variant": "context",
+        "strength": 1.0
+      },
+      "holdout": {
+        "n": 9122,
+        "baseline": 1.3882640837230122,
+        "selected": 1.3787747154121883,
+        "score_only_half": 1.3867532771969324,
+        "context_half": 1.3808987744184515,
+        "no_score_half": 1.3821905096120553
+      },
+      "seasons": {
+        "2024": {
+          "n": 3232,
+          "baseline": 1.4191421603491525,
+          "selected": 1.4084565462486671,
+          "score_only_half": 1.4176063643147476,
+          "context_half": 1.4104839068435726,
+          "no_score_half": 1.411761577296307
+        },
+        "2025": {
+          "n": 3265,
+          "baseline": 1.3587471728262421,
+          "selected": 1.3517755646021026,
+          "score_only_half": 1.3574013071884556,
+          "context_half": 1.353442314543884,
+          "no_score_half": 1.3556173207342233
+        },
+        "2026": {
+          "n": 2625,
+          "baseline": 1.3869592343600663,
+          "selected": 1.375811115462257,
+          "score_only_half": 1.3852740408208932,
+          "context_half": 1.3786230386060596,
+          "no_score_half": 1.3788334699665776
+        }
+      },
+      "primary_roles": {
+        "n": 6603,
+        "baseline": 1.5892266798796848,
+        "selected": 1.576085467770998,
+        "score_only_half": 1.5870913545462821,
+        "context_half": 1.5791815216965794,
+        "no_score_half": 1.5808492444257745
+      }
+    },
+    "receiving_tds": {
+      "choice": {
+        "variant": "none",
+        "strength": 0.0
+      },
+      "holdout": {
+        "n": 9122,
+        "baseline": 0.27365741539312616,
+        "selected": 0.27365741539312616,
+        "score_only_half": 0.2761120930996682,
+        "context_half": 0.27559176059020907,
+        "no_score_half": 0.2755383269088822
+      },
+      "seasons": {
+        "2024": {
+          "n": 3232,
+          "baseline": 0.27559891310222007,
+          "selected": 0.27559891310222007,
+          "score_only_half": 0.2782821963354445,
+          "context_half": 0.2782192343249457,
+          "no_score_half": 0.2781654581206598
+        },
+        "2025": {
+          "n": 3265,
+          "baseline": 0.27335124603253363,
+          "selected": 0.27335124603253363,
+          "score_only_half": 0.2756064743972352,
+          "context_half": 0.2749191331738819,
+          "no_score_half": 0.27479637545251195
+        },
+        "2026": {
+          "n": 2625,
+          "baseline": 0.271647785818476,
+          "selected": 0.271647785818476,
+          "score_only_half": 0.2740690726826836,
+          "context_half": 0.2731933352201669,
+          "no_score_half": 0.2732265491673903
+        }
+      },
+      "primary_roles": {
+        "n": 6603,
+        "baseline": 0.33774502992116173,
+        "selected": 0.33774502992116173,
+        "score_only_half": 0.3407057474153602,
+        "context_half": 0.33997871498601834,
+        "no_score_half": 0.3399500573197111
+      }
+    }
+  },
+  "saved_line_replay": {
+    "regular:receiving_yards": {
+      "n": 848,
+      "baseline_mae": 19.895872641509435,
+      "candidate_mae": 19.698656438325354,
+      "paired_nonpush": 844,
+      "baseline_hits": 433,
+      "candidate_hits": 434
+    },
+    "regular:receptions": {
+      "n": 781,
+      "baseline_mae": 1.490909090909091,
+      "candidate_mae": 1.4873743071481202,
+      "paired_nonpush": 729,
+      "baseline_hits": 398,
+      "candidate_hits": 401
+    },
+    "regular:attempts": {
+      "n": 121,
+      "baseline_mae": 7.035537190082644,
+      "candidate_mae": 7.144182930623869,
+      "paired_nonpush": 120,
+      "baseline_hits": 68,
+      "candidate_hits": 61
+    },
+    "regular:completions": {
+      "n": 125,
+      "baseline_mae": 5.704,
+      "candidate_mae": 5.538380994150271,
+      "paired_nonpush": 124,
+      "baseline_hits": 68,
+      "candidate_hits": 67
+    },
+    "regular:passing_yards": {
+      "n": 121,
+      "baseline_mae": 60.20413223140496,
+      "candidate_mae": 61.15301804422889,
+      "paired_nonpush": 121,
+      "baseline_hits": 57,
+      "candidate_hits": 61
+    },
+    "regular:rushing_yards": {
+      "n": 383,
+      "baseline_mae": 19.43916449086162,
+      "candidate_mae": 19.256603318146578,
+      "paired_nonpush": 379,
+      "baseline_hits": 186,
+      "candidate_hits": 185
+    },
+    "regular:carries": {
+      "n": 239,
+      "baseline_mae": 4.144769874476987,
+      "candidate_mae": 3.989166859922924,
+      "paired_nonpush": 234,
+      "baseline_hits": 107,
+      "candidate_hits": 96
+    },
+    "ml:receiving_yards": {
+      "n": 484,
+      "baseline_mae": 20.844214876033053,
+      "candidate_mae": 20.79837659952596,
+      "paired_nonpush": 480,
+      "baseline_hits": 261,
+      "candidate_hits": 263
+    },
+    "ml:receptions": {
+      "n": 276,
+      "baseline_mae": 1.6322826086956521,
+      "candidate_mae": 1.6308229835626067,
+      "paired_nonpush": 275,
+      "baseline_hits": 153,
+      "candidate_hits": 153
+    },
+    "ml:completions": {
+      "n": 87,
+      "baseline_mae": 5.651149425287356,
+      "candidate_mae": 5.661279833123426,
+      "paired_nonpush": 87,
+      "baseline_hits": 38,
+      "candidate_hits": 39
+    },
+    "ml:carries": {
+      "n": 128,
+      "baseline_mae": 4.723125,
+      "candidate_mae": 4.46194040658555,
+      "paired_nonpush": 128,
+      "baseline_hits": 55,
+      "candidate_hits": 66
+    },
+    "ml:rushing_yards": {
+      "n": 199,
+      "baseline_mae": 21.94371859296482,
+      "candidate_mae": 21.43622450873907,
+      "paired_nonpush": 197,
+      "baseline_hits": 98,
+      "candidate_hits": 102
+    },
+    "ml:passing_yards": {
+      "n": 78,
+      "baseline_mae": 58.806410256410274,
+      "candidate_mae": 61.44845442966219,
+      "paired_nonpush": 77,
+      "baseline_hits": 41,
+      "candidate_hits": 43
+    }
+  },
+  "official_team_score_centers": 67
+}

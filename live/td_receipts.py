@@ -107,6 +107,12 @@ def capture(existing,feed,odds,schedule,now):
              "kickoff":k.isoformat(),"forecast_at":ftime.isoformat(),"quote_updated_at":updated.isoformat(),
              "quote_observed_at":obs.isoformat(),"saved_at":now.isoformat(),"source":"DraftKings","projection_hash":digest,
              "availability_at_forecast":p.get("availability_status"),**values}
+        score_context=p.get("team_scoring_context")
+        if (isinstance(score_context,dict) and score_context.get("version")=="team-score-link-v1"
+            and score_context.get("adjusted_projection")==p.get("projection")
+            and dt(score_context.get("kickoff_utc"))==k
+            and dt(score_context.get("source_forecast_at_utc")) and dt(score_context["source_forecast_at_utc"])<=ftime):
+            row["team_scoring_context"]=score_context
         if not receipt_valid(row):continue
         ident=identity(row);prev=old.get(ident)
         if prev:
