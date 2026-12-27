@@ -1,0 +1,840 @@
+{
+  "schema_version": 1,
+  "research_only": true,
+  "production_changed": false,
+  "automatic_promotion": false,
+  "as_of": "2026-12-27",
+  "forecast_rows": 70725,
+  "players": 1055,
+  "games": 1899,
+  "coverage": {
+    "2018": {
+      "player_game_rows": 15631,
+      "games": 240
+    },
+    "2019": {
+      "player_game_rows": 15590,
+      "games": 240
+    },
+    "2020": {
+      "player_game_rows": 16757,
+      "games": 256
+    },
+    "2021": {
+      "player_game_rows": 18110,
+      "games": 272
+    },
+    "2022": {
+      "player_game_rows": 17963,
+      "games": 271
+    },
+    "2023": {
+      "player_game_rows": 17788,
+      "games": 272
+    },
+    "2024": {
+      "player_game_rows": 18112,
+      "games": 272
+    },
+    "2025": {
+      "player_game_rows": 18522,
+      "games": 272
+    },
+    "2026": {
+      "player_game_rows": 15916,
+      "games": 230
+    }
+  },
+  "sources": [
+    {
+      "name": "nflverse weekly player statistics / schedules",
+      "url": "https://github.com/nflverse/nflverse-data"
+    }
+  ],
+  "method": "Prior completed regular-season weeks; 2018–23 train, 2024 select fixed multiplier, untouched 2025/26. Reconstructed observed-player core uses prior workload, production-style positional yardage adjustments and v4 usage interaction (not exact live injury/game-script/calibration). ML-style comparison trains same Ridge controls with/without new features; actual archived line comparison separate. No target game statistics in features.",
+  "coverage_limitation": "Weekly player stats identify offensive position groups and opportunity counts, not man/zone tracking or actual assignment; prior Lab studies found sparse/absent 2026 man-zone coverage. No invented coverage labels.",
+  "markets": {
+    "attempts": {
+      "selected_2024": {
+        "feature": "season_workload",
+        "weight": 0.75,
+        "validation_mae": 7.9829
+      },
+      "blocks": {
+        "2024": {
+          "regular": {
+            "n": 411,
+            "games": 223,
+            "baseline_mae": 8.045,
+            "candidate_mae": 7.9829,
+            "improvement_pct": 0.772
+          },
+          "ml_style": {
+            "n": 411,
+            "games": 223,
+            "baseline_mae": 7.488,
+            "candidate_mae": 7.5054,
+            "improvement_pct": -0.231
+          },
+          "position_context_n": 411
+        },
+        "2025": {
+          "regular": {
+            "n": 408,
+            "games": 222,
+            "baseline_mae": 7.7807,
+            "candidate_mae": 7.7372,
+            "improvement_pct": 0.559
+          },
+          "ml_style": {
+            "n": 408,
+            "games": 222,
+            "baseline_mae": 7.4603,
+            "candidate_mae": 7.4385,
+            "improvement_pct": 0.293
+          },
+          "position_context_n": 408
+        },
+        "2026": {
+          "regular": {
+            "n": 318,
+            "games": 179,
+            "baseline_mae": 7.6354,
+            "candidate_mae": 7.5447,
+            "improvement_pct": 1.188
+          },
+          "ml_style": {
+            "n": 318,
+            "games": 179,
+            "baseline_mae": 7.3633,
+            "candidate_mae": 7.3383,
+            "improvement_pct": 0.339
+          },
+          "position_context_n": 318
+        }
+      },
+      "by_position_holdout": {
+        "QB": {
+          "n": 726,
+          "games": 401,
+          "baseline_mae": 7.717,
+          "candidate_mae": 7.6529,
+          "improvement_pct": 0.831
+        }
+      },
+      "tested_variants": 15,
+      "holdout_regular_paired_delta_ci95": [
+        -0.1674,
+        0.0194
+      ],
+      "holdout_ml_paired_delta_ci95": [
+        -0.0502,
+        0.0044
+      ]
+    },
+    "carries": {
+      "selected_2024": {
+        "feature": "position_per_game",
+        "weight": 1,
+        "validation_mae": 3.4004
+      },
+      "blocks": {
+        "2024": {
+          "regular": {
+            "n": 1240,
+            "games": 224,
+            "baseline_mae": 3.4203,
+            "candidate_mae": 3.4004,
+            "improvement_pct": 0.584
+          },
+          "ml_style": {
+            "n": 1240,
+            "games": 224,
+            "baseline_mae": 3.43,
+            "candidate_mae": 3.4177,
+            "improvement_pct": 0.358
+          },
+          "position_context_n": 1240
+        },
+        "2025": {
+          "regular": {
+            "n": 1194,
+            "games": 224,
+            "baseline_mae": 3.3587,
+            "candidate_mae": 3.3711,
+            "improvement_pct": -0.37
+          },
+          "ml_style": {
+            "n": 1194,
+            "games": 224,
+            "baseline_mae": 3.3351,
+            "candidate_mae": 3.3412,
+            "improvement_pct": -0.185
+          },
+          "position_context_n": 1194
+        },
+        "2026": {
+          "regular": {
+            "n": 935,
+            "games": 182,
+            "baseline_mae": 3.5643,
+            "candidate_mae": 3.5551,
+            "improvement_pct": 0.26
+          },
+          "ml_style": {
+            "n": 935,
+            "games": 182,
+            "baseline_mae": 3.5492,
+            "candidate_mae": 3.5394,
+            "improvement_pct": 0.276
+          },
+          "position_context_n": 935
+        }
+      },
+      "by_position_holdout": {
+        "QB": {
+          "n": 588,
+          "games": 369,
+          "baseline_mae": 2.0502,
+          "candidate_mae": 2.0659,
+          "improvement_pct": -0.766
+        },
+        "RB": {
+          "n": 1532,
+          "games": 406,
+          "baseline_mae": 3.9973,
+          "candidate_mae": 3.995,
+          "improvement_pct": 0.058
+        }
+      },
+      "tested_variants": 15,
+      "holdout_regular_paired_delta_ci95": [
+        -0.0193,
+        0.0258
+      ],
+      "holdout_ml_paired_delta_ci95": [
+        -0.0084,
+        0.0065
+      ]
+    },
+    "completions": {
+      "selected_2024": {
+        "feature": "season_workload",
+        "weight": 0.5,
+        "validation_mae": 5.2373
+      },
+      "blocks": {
+        "2024": {
+          "regular": {
+            "n": 411,
+            "games": 223,
+            "baseline_mae": 5.2606,
+            "candidate_mae": 5.2373,
+            "improvement_pct": 0.442
+          },
+          "ml_style": {
+            "n": 411,
+            "games": 223,
+            "baseline_mae": 5.0683,
+            "candidate_mae": 5.1111,
+            "improvement_pct": -0.845
+          },
+          "position_context_n": 411
+        },
+        "2025": {
+          "regular": {
+            "n": 408,
+            "games": 222,
+            "baseline_mae": 5.4007,
+            "candidate_mae": 5.3591,
+            "improvement_pct": 0.769
+          },
+          "ml_style": {
+            "n": 408,
+            "games": 222,
+            "baseline_mae": 5.1835,
+            "candidate_mae": 5.2073,
+            "improvement_pct": -0.458
+          },
+          "position_context_n": 408
+        },
+        "2026": {
+          "regular": {
+            "n": 318,
+            "games": 179,
+            "baseline_mae": 5.1765,
+            "candidate_mae": 5.1689,
+            "improvement_pct": 0.146
+          },
+          "ml_style": {
+            "n": 318,
+            "games": 179,
+            "baseline_mae": 4.9694,
+            "candidate_mae": 4.9561,
+            "improvement_pct": 0.268
+          },
+          "position_context_n": 318
+        }
+      },
+      "by_position_holdout": {
+        "QB": {
+          "n": 726,
+          "games": 401,
+          "baseline_mae": 5.3025,
+          "candidate_mae": 5.2758,
+          "improvement_pct": 0.502
+        }
+      },
+      "tested_variants": 35,
+      "holdout_regular_paired_delta_ci95": [
+        -0.0701,
+        0.0152
+      ],
+      "holdout_ml_paired_delta_ci95": [
+        -0.021,
+        0.0347
+      ]
+    },
+    "passing_yards": {
+      "selected_2024": {
+        "feature": "efficiency_workload",
+        "weight": 0,
+        "validation_mae": 66.8925
+      },
+      "blocks": {
+        "2024": {
+          "regular": {
+            "n": 411,
+            "games": 223,
+            "baseline_mae": 66.8925,
+            "candidate_mae": 66.8925,
+            "improvement_pct": 0
+          },
+          "ml_style": {
+            "n": 411,
+            "games": 223,
+            "baseline_mae": 64.1972,
+            "candidate_mae": 64.2815,
+            "improvement_pct": -0.131
+          },
+          "position_context_n": 411
+        },
+        "2025": {
+          "regular": {
+            "n": 408,
+            "games": 222,
+            "baseline_mae": 64.6662,
+            "candidate_mae": 64.6662,
+            "improvement_pct": 0
+          },
+          "ml_style": {
+            "n": 408,
+            "games": 222,
+            "baseline_mae": 62.0848,
+            "candidate_mae": 62.1288,
+            "improvement_pct": -0.071
+          },
+          "position_context_n": 408
+        },
+        "2026": {
+          "regular": {
+            "n": 318,
+            "games": 179,
+            "baseline_mae": 66.0597,
+            "candidate_mae": 66.0597,
+            "improvement_pct": 0
+          },
+          "ml_style": {
+            "n": 318,
+            "games": 179,
+            "baseline_mae": 63.1149,
+            "candidate_mae": 63.1483,
+            "improvement_pct": -0.053
+          },
+          "position_context_n": 318
+        }
+      },
+      "by_position_holdout": {
+        "QB": {
+          "n": 726,
+          "games": 401,
+          "baseline_mae": 65.2766,
+          "candidate_mae": 65.2766,
+          "improvement_pct": 0
+        }
+      },
+      "tested_variants": 35,
+      "holdout_regular_paired_delta_ci95": [
+        0,
+        0
+      ],
+      "holdout_ml_paired_delta_ci95": [
+        -0.0969,
+        0.18
+      ]
+    },
+    "receiving_yards": {
+      "selected_2024": {
+        "feature": "efficiency_workload",
+        "weight": 0.25,
+        "validation_mae": 21.4955
+      },
+      "blocks": {
+        "2024": {
+          "regular": {
+            "n": 2371,
+            "games": 224,
+            "baseline_mae": 21.4972,
+            "candidate_mae": 21.4955,
+            "improvement_pct": 0.008
+          },
+          "ml_style": {
+            "n": 2371,
+            "games": 224,
+            "baseline_mae": 21.4289,
+            "candidate_mae": 21.4258,
+            "improvement_pct": 0.014
+          },
+          "position_context_n": 2365
+        },
+        "2025": {
+          "regular": {
+            "n": 2309,
+            "games": 224,
+            "baseline_mae": 20.8034,
+            "candidate_mae": 20.798,
+            "improvement_pct": 0.026
+          },
+          "ml_style": {
+            "n": 2309,
+            "games": 224,
+            "baseline_mae": 20.9162,
+            "candidate_mae": 20.9375,
+            "improvement_pct": -0.102
+          },
+          "position_context_n": 2303
+        },
+        "2026": {
+          "regular": {
+            "n": 1919,
+            "games": 182,
+            "baseline_mae": 22.1322,
+            "candidate_mae": 22.1274,
+            "improvement_pct": 0.022
+          },
+          "ml_style": {
+            "n": 1919,
+            "games": 182,
+            "baseline_mae": 22.1142,
+            "candidate_mae": 22.1016,
+            "improvement_pct": 0.057
+          },
+          "position_context_n": 1916
+        }
+      },
+      "by_position_holdout": {
+        "RB": {
+          "n": 893,
+          "games": 400,
+          "baseline_mae": 15.1633,
+          "candidate_mae": 15.174,
+          "improvement_pct": -0.071
+        },
+        "WR": {
+          "n": 2262,
+          "games": 406,
+          "baseline_mae": 25.0942,
+          "candidate_mae": 25.0959,
+          "improvement_pct": -0.007
+        },
+        "TE": {
+          "n": 1065,
+          "games": 400,
+          "baseline_mae": 18.9211,
+          "candidate_mae": 18.888,
+          "improvement_pct": 0.175
+        }
+      },
+      "tested_variants": 40,
+      "holdout_regular_paired_delta_ci95": [
+        -0.0194,
+        0.0104
+      ],
+      "holdout_ml_paired_delta_ci95": [
+        -0.0123,
+        0.0264
+      ]
+    },
+    "receptions": {
+      "selected_2024": {
+        "feature": "season_workload",
+        "weight": 0.25,
+        "validation_mae": 1.6223
+      },
+      "blocks": {
+        "2024": {
+          "regular": {
+            "n": 2371,
+            "games": 224,
+            "baseline_mae": 1.6226,
+            "candidate_mae": 1.6223,
+            "improvement_pct": 0.021
+          },
+          "ml_style": {
+            "n": 2371,
+            "games": 224,
+            "baseline_mae": 1.6188,
+            "candidate_mae": 1.6191,
+            "improvement_pct": -0.018
+          },
+          "position_context_n": 2365
+        },
+        "2025": {
+          "regular": {
+            "n": 2309,
+            "games": 224,
+            "baseline_mae": 1.5518,
+            "candidate_mae": 1.5518,
+            "improvement_pct": 0
+          },
+          "ml_style": {
+            "n": 2309,
+            "games": 224,
+            "baseline_mae": 1.5454,
+            "candidate_mae": 1.548,
+            "improvement_pct": -0.167
+          },
+          "position_context_n": 2303
+        },
+        "2026": {
+          "regular": {
+            "n": 1919,
+            "games": 182,
+            "baseline_mae": 1.5816,
+            "candidate_mae": 1.58,
+            "improvement_pct": 0.101
+          },
+          "ml_style": {
+            "n": 1919,
+            "games": 182,
+            "baseline_mae": 1.569,
+            "candidate_mae": 1.5687,
+            "improvement_pct": 0.019
+          },
+          "position_context_n": 1916
+        }
+      },
+      "by_position_holdout": {
+        "RB": {
+          "n": 893,
+          "games": 400,
+          "baseline_mae": 1.4639,
+          "candidate_mae": 1.4594,
+          "improvement_pct": 0.311
+        },
+        "WR": {
+          "n": 2262,
+          "games": 406,
+          "baseline_mae": 1.6178,
+          "candidate_mae": 1.6196,
+          "improvement_pct": -0.108
+        },
+        "TE": {
+          "n": 1065,
+          "games": 400,
+          "baseline_mae": 1.5445,
+          "candidate_mae": 1.5418,
+          "improvement_pct": 0.179
+        }
+      },
+      "tested_variants": 35,
+      "holdout_regular_paired_delta_ci95": [
+        -0.0027,
+        0.001
+      ],
+      "holdout_ml_paired_delta_ci95": [
+        -0.0011,
+        0.0035
+      ]
+    },
+    "rushing_yards": {
+      "selected_2024": {
+        "feature": "recent_workload",
+        "weight": 0.25,
+        "validation_mae": 20.4212
+      },
+      "blocks": {
+        "2024": {
+          "regular": {
+            "n": 1240,
+            "games": 224,
+            "baseline_mae": 20.4268,
+            "candidate_mae": 20.4212,
+            "improvement_pct": 0.028
+          },
+          "ml_style": {
+            "n": 1240,
+            "games": 224,
+            "baseline_mae": 20.729,
+            "candidate_mae": 20.734,
+            "improvement_pct": -0.024
+          },
+          "position_context_n": 1240
+        },
+        "2025": {
+          "regular": {
+            "n": 1194,
+            "games": 224,
+            "baseline_mae": 20.7758,
+            "candidate_mae": 20.8051,
+            "improvement_pct": -0.141
+          },
+          "ml_style": {
+            "n": 1194,
+            "games": 224,
+            "baseline_mae": 20.7587,
+            "candidate_mae": 20.7916,
+            "improvement_pct": -0.158
+          },
+          "position_context_n": 1194
+        },
+        "2026": {
+          "regular": {
+            "n": 935,
+            "games": 182,
+            "baseline_mae": 20.5811,
+            "candidate_mae": 20.6004,
+            "improvement_pct": -0.094
+          },
+          "ml_style": {
+            "n": 935,
+            "games": 182,
+            "baseline_mae": 20.8285,
+            "candidate_mae": 20.756,
+            "improvement_pct": 0.348
+          },
+          "position_context_n": 935
+        }
+      },
+      "by_position_holdout": {
+        "QB": {
+          "n": 588,
+          "games": 369,
+          "baseline_mae": 13.4269,
+          "candidate_mae": 13.456,
+          "improvement_pct": -0.217
+        },
+        "RB": {
+          "n": 1532,
+          "games": 406,
+          "baseline_mae": 23.5484,
+          "candidate_mae": 23.5713,
+          "improvement_pct": -0.098
+        }
+      },
+      "tested_variants": 35,
+      "holdout_regular_paired_delta_ci95": [
+        -0.0059,
+        0.0564
+      ],
+      "holdout_ml_paired_delta_ci95": [
+        -0.0585,
+        0.0359
+      ]
+    }
+  },
+  "paired_saved_lines": {
+    "timestamp_verified_grade_rows": 3771,
+    "matched_replay_rows": 3193,
+    "no_timestamp_match_excluded": 293,
+    "markets": {
+      "attempts": {
+        "regular": {
+          "n": 158,
+          "games": 94,
+          "pushes": 0,
+          "paired_nonpush": 158,
+          "baseline_hits": 83,
+          "candidate_hits": 84,
+          "baseline_no_pick": 0,
+          "candidate_no_pick": 0,
+          "baseline_mae": 7.0614,
+          "candidate_mae": 7.0126
+        },
+        "archived_ml_candidate": null
+      },
+      "carries": {
+        "regular": {
+          "n": 326,
+          "games": 99,
+          "pushes": 0,
+          "paired_nonpush": 326,
+          "baseline_hits": 148,
+          "candidate_hits": 151,
+          "baseline_no_pick": 0,
+          "candidate_no_pick": 0,
+          "baseline_mae": 4.1586,
+          "candidate_mae": 4.134
+        },
+        "archived_ml_candidate": {
+          "n": 130,
+          "games": 50,
+          "pushes": 0,
+          "paired_nonpush": 130,
+          "baseline_hits": 58,
+          "candidate_hits": 59,
+          "baseline_no_pick": 0,
+          "candidate_no_pick": 0,
+          "baseline_mae": 4.5838,
+          "candidate_mae": 4.4934
+        }
+      },
+      "completions": {
+        "regular": {
+          "n": 163,
+          "games": 96,
+          "pushes": 0,
+          "paired_nonpush": 163,
+          "baseline_hits": 87,
+          "candidate_hits": 82,
+          "baseline_no_pick": 0,
+          "candidate_no_pick": 0,
+          "baseline_mae": 5.2822,
+          "candidate_mae": 5.2758
+        },
+        "archived_ml_candidate": {
+          "n": 89,
+          "games": 50,
+          "pushes": 0,
+          "paired_nonpush": 89,
+          "baseline_hits": 39,
+          "candidate_hits": 40,
+          "baseline_no_pick": 0,
+          "candidate_no_pick": 0,
+          "baseline_mae": 5.543,
+          "candidate_mae": 5.4826
+        }
+      },
+      "passing_yards": {
+        "regular": {
+          "n": 162,
+          "games": 96,
+          "pushes": 0,
+          "paired_nonpush": 162,
+          "baseline_hits": 75,
+          "candidate_hits": 75,
+          "baseline_no_pick": 0,
+          "candidate_no_pick": 0,
+          "baseline_mae": 61.6914,
+          "candidate_mae": 61.6914
+        },
+        "archived_ml_candidate": {
+          "n": 115,
+          "games": 70,
+          "pushes": 0,
+          "paired_nonpush": 114,
+          "baseline_hits": 52,
+          "candidate_hits": 52,
+          "baseline_no_pick": 1,
+          "candidate_no_pick": 1,
+          "baseline_mae": 59.5617,
+          "candidate_mae": 59.5617
+        }
+      },
+      "receiving_yards": {
+        "regular": {
+          "n": 1023,
+          "games": 99,
+          "pushes": 0,
+          "paired_nonpush": 1023,
+          "baseline_hits": 519,
+          "candidate_hits": 522,
+          "baseline_no_pick": 0,
+          "candidate_no_pick": 0,
+          "baseline_mae": 21.7681,
+          "candidate_mae": 21.7631
+        },
+        "archived_ml_candidate": {
+          "n": 665,
+          "games": 72,
+          "pushes": 0,
+          "paired_nonpush": 661,
+          "baseline_hits": 344,
+          "candidate_hits": 344,
+          "baseline_no_pick": 4,
+          "candidate_no_pick": 0,
+          "baseline_mae": 21.4538,
+          "candidate_mae": 21.4645
+        }
+      },
+      "receptions": {
+        "regular": {
+          "n": 895,
+          "games": 98,
+          "pushes": 0,
+          "paired_nonpush": 895,
+          "baseline_hits": 483,
+          "candidate_hits": 485,
+          "baseline_no_pick": 0,
+          "candidate_no_pick": 0,
+          "baseline_mae": 1.5639,
+          "candidate_mae": 1.5605
+        },
+        "archived_ml_candidate": {
+          "n": 250,
+          "games": 49,
+          "pushes": 0,
+          "paired_nonpush": 249,
+          "baseline_hits": 139,
+          "candidate_hits": 139,
+          "baseline_no_pick": 1,
+          "candidate_no_pick": 0,
+          "baseline_mae": 1.7198,
+          "candidate_mae": 1.7171
+        }
+      },
+      "rushing_yards": {
+        "regular": {
+          "n": 466,
+          "games": 99,
+          "pushes": 0,
+          "paired_nonpush": 466,
+          "baseline_hits": 234,
+          "candidate_hits": 233,
+          "baseline_no_pick": 0,
+          "candidate_no_pick": 0,
+          "baseline_mae": 20.7524,
+          "candidate_mae": 20.7765
+        },
+        "archived_ml_candidate": {
+          "n": 297,
+          "games": 72,
+          "pushes": 0,
+          "paired_nonpush": 295,
+          "baseline_hits": 145,
+          "candidate_hits": 147,
+          "baseline_no_pick": 2,
+          "candidate_no_pick": 0,
+          "baseline_mae": 22.6,
+          "candidate_mae": 22.5859
+        }
+      }
+    },
+    "note": "Retrospective fixed multiplier on saved, timestamp-matched quotes and forecast rows; not prospectively frozen challenger predictions. ML candidates are archived research pairs or independently saved count card evidence, not assumed to be current live selected cards. Actual pushes and any forecast no-pick excluded from paired hit rates."
+  },
+  "input_sha256": {
+    "game-official-results.json": "f6e6a3a97f751622f116ce4bb01876bb3ac4e48668042c163bf50c8562355d01",
+    "player-2018.parquet": "be670231105e534df87651b8011b167a0a1c5dcf0c00d008ae771abc3f48dc11",
+    "player-2019.parquet": "0fd27d9259da11a9469d278ad28b19ca30752986ccd955898f1cd72fd8d59e32",
+    "player-2020.parquet": "8080b8f3ae9448efe9bdd2eb4d68cfedaf8603882d6823edce84ab5a8b52ef4c",
+    "player-2021.parquet": "e271f6c83b2721412fd652616df17c71f3f2f0201339307f812e852c3dc57eb8",
+    "player-2022.parquet": "b31f6543a42684aa7f83d45ca95a251b155fcf7866fbb1b3c82809cac32c7069",
+    "player-2023.parquet": "634301a0b960bce2f4f3b182fdc798c81f2ec1d1e1143fc8f5febf7248808821",
+    "player-2024.parquet": "72747f9277abd2cd3d4b3a172ba389d5eebcdc74727159ba7c16bd220767cf6a",
+    "player-2025.parquet": "dc8496041f45d10b929686e09d294426a682071aca674492c4aa8985d8773be3",
+    "player-2026.parquet": "7b6e1f9166cae8e78f55513520cb5b3279975ed61cf2f6911f9bca6225a0e485",
+    "player-results.json": "1d687994a10ce06f7389a2e148b796b4c772efde934b4b423653198fba630c90",
+    "pregame-snapshots.json": "3f6d0cbb5aacc3f5a42ae62069b10367a1d2342a8237d186b2843bfa876b2471",
+    "schedule.parquet": "ce6c8c5aa235f181110b4759a227e6ab25f92e18a8584ba3d7879cb9b84434e0"
+  }
+}
