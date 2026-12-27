@@ -1,0 +1,83 @@
+{
+  "target_season": 2026,
+  "as_of": "2026-12-27T22:30:00+00:00",
+  "training_rows": 1651,
+  "historical_current_season_vectors_checked": 179,
+  "max_abs_feature_difference": 1.4210854715202004e-14,
+  "max_abs_prediction_difference": 7.105427357601002e-15,
+  "future_week": 16,
+  "future_rows": [
+    {
+      "game_id": "2026_16_JAX_DAL",
+      "kickoff": "2026-12-28T01:20:00+00:00",
+      "status": "research_preview",
+      "prior_week_receipt": {
+        "DAL": {
+          "prior_game_ids": [
+            "2026_10_SF_DAL",
+            "2026_11_TEN_DAL",
+            "2026_12_PHI_DAL",
+            "2026_13_DAL_SEA",
+            "2026_15_DAL_LA"
+          ],
+          "latest_game_id": "2026_15_DAL_LA"
+        },
+        "JAX": {
+          "prior_game_ids": [
+            "2026_11_JAX_NYG",
+            "2026_12_TEN_JAX",
+            "2026_13_JAX_CHI",
+            "2026_14_PIT_JAX",
+            "2026_15_JAX_HOU"
+          ],
+          "latest_game_id": "2026_15_JAX_HOU"
+        }
+      },
+      "base": 49.29517902394829,
+      "qbr": 47.67452624262044,
+      "delta": -1.6206527813278555,
+      "saved_live_regular_total": 46.29,
+      "existing_band_calibration": null,
+      "illustrative_extra_qbr_total": 44.669347218672144
+    },
+    {
+      "game_id": "2026_16_NYG_DET",
+      "kickoff": "2026-12-29T01:15:00+00:00",
+      "status": "research_preview",
+      "prior_week_receipt": {
+        "DET": {
+          "prior_game_ids": [
+            "2026_11_TB_DET",
+            "2026_12_CHI_DET",
+            "2026_13_DET_ATL",
+            "2026_14_TEN_DET",
+            "2026_15_DET_MIN"
+          ],
+          "latest_game_id": "2026_15_DET_MIN"
+        },
+        "NYG": {
+          "prior_game_ids": [
+            "2026_11_JAX_NYG",
+            "2026_12_NYG_IND",
+            "2026_13_SF_NYG",
+            "2026_14_NYG_SEA",
+            "2026_15_CLE_NYG"
+          ],
+          "latest_game_id": "2026_15_CLE_NYG"
+        }
+      },
+      "base": 48.26046153671575,
+      "qbr": 50.25142258426817,
+      "delta": 1.9909610475524175,
+      "saved_live_regular_total": 48.73,
+      "existing_band_calibration": null,
+      "illustrative_extra_qbr_total": 50.720961047552414
+    }
+  ],
+  "source_provenance": {
+    "qbr_release_updated": "2026-12-27T12:01:10Z",
+    "pbp_current_release_updated": "2026-12-27T22:01:44Z",
+    "current_pbp_sha256": "7ce6a14cd612d2f351dbf9d6d72f87c3f7a8eccb4833feb4d03ece5d781747a6"
+  },
+  "note": "Prospective research preview, not frozen prediction; no lock or production writes. Any extra delta applies on top of existing center once, never reruns existing band calibration."
+}

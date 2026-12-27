@@ -1,0 +1,1192 @@
+{
+  "method": "Strict season-forward model fits; all features built from completed score-reconciled prior weeks, recent 5 games with >=3 finite rows per metric. No target QB identity or target xpass. Same paired sample for all variants. Schedule lines are market reference only; exact DK archive replay applies candidate delta to genuinely frozen score centers, not frozen challenger predictions.",
+  "qbr_counts": {
+    "2018": {
+      "raw": 670,
+      "qualified": 518,
+      "nonqualified": 152,
+      "matched": 518,
+      "reason_mismatch": 0
+    },
+    "2019": {
+      "raw": 648,
+      "qualified": 514,
+      "nonqualified": 134,
+      "matched": 514,
+      "reason_mismatch": 0
+    },
+    "2020": {
+      "raw": 708,
+      "qualified": 517,
+      "nonqualified": 191,
+      "matched": 517,
+      "reason_mismatch": 0
+    },
+    "2021": {
+      "raw": 764,
+      "qualified": 546,
+      "nonqualified": 218,
+      "matched": 546,
+      "reason_mismatch": 0
+    },
+    "2022": {
+      "raw": 749,
+      "qualified": 540,
+      "nonqualified": 209,
+      "matched": 540,
+      "reason_mismatch": 0
+    },
+    "2023": {
+      "raw": 777,
+      "qualified": 547,
+      "nonqualified": 230,
+      "matched": 547,
+      "reason_mismatch": 0
+    },
+    "2024": {
+      "raw": 732,
+      "qualified": 547,
+      "nonqualified": 185,
+      "matched": 547,
+      "reason_mismatch": 0
+    },
+    "2025": {
+      "raw": 777,
+      "qualified": 540,
+      "nonqualified": 237,
+      "matched": 540,
+      "reason_mismatch": 0
+    },
+    "2026": {
+      "raw": 619,
+      "qualified": 460,
+      "nonqualified": 159,
+      "matched": 460,
+      "reason_mismatch": 0
+    }
+  },
+  "pbp_counts": {
+    "2018": {
+      "schedule_completed": 256,
+      "score_reconciled_pbp_games": 256,
+      "eligible_pass_run_plays": 31881,
+      "xpass_eligible_plays": 31751,
+      "pass_oe_consistent_sample": 1.0
+    },
+    "2019": {
+      "schedule_completed": 256,
+      "score_reconciled_pbp_games": 256,
+      "eligible_pass_run_plays": 32157,
+      "xpass_eligible_plays": 32044,
+      "pass_oe_consistent_sample": 0.999968792909749
+    },
+    "2020": {
+      "schedule_completed": 256,
+      "score_reconciled_pbp_games": 256,
+      "eligible_pass_run_plays": 32575,
+      "xpass_eligible_plays": 32444,
+      "pass_oe_consistent_sample": 0.9999075329799039
+    },
+    "2021": {
+      "schedule_completed": 272,
+      "score_reconciled_pbp_games": 272,
+      "eligible_pass_run_plays": 34139,
+      "xpass_eligible_plays": 33985,
+      "pass_oe_consistent_sample": 0.9998823010151537
+    },
+    "2022": {
+      "schedule_completed": 271,
+      "score_reconciled_pbp_games": 271,
+      "eligible_pass_run_plays": 33768,
+      "xpass_eligible_plays": 33649,
+      "pass_oe_consistent_sample": 1.0
+    },
+    "2023": {
+      "schedule_completed": 272,
+      "score_reconciled_pbp_games": 272,
+      "eligible_pass_run_plays": 33963,
+      "xpass_eligible_plays": 33836,
+      "pass_oe_consistent_sample": 0.9999408913583165
+    },
+    "2024": {
+      "schedule_completed": 272,
+      "score_reconciled_pbp_games": 272,
+      "eligible_pass_run_plays": 33470,
+      "xpass_eligible_plays": 33335,
+      "pass_oe_consistent_sample": 0.999970001499925
+    },
+    "2025": {
+      "schedule_completed": 272,
+      "score_reconciled_pbp_games": 272,
+      "eligible_pass_run_plays": 32941,
+      "xpass_eligible_plays": 32813,
+      "pass_oe_consistent_sample": 0.9999390485478317
+    },
+    "2026": {
+      "schedule_completed": 236,
+      "score_reconciled_pbp_games": 236,
+      "eligible_pass_run_plays": 28972,
+      "xpass_eligible_plays": 28873,
+      "pass_oe_consistent_sample": 0.9998614622657847
+    }
+  },
+  "eligible_rows": 1830,
+  "tune_selected": {
+    "ridge": "ridge_qbr",
+    "blend": "blend_combined"
+  },
+  "holdout": {
+    "2022": {
+      "train": 805,
+      "test": 216,
+      "models": {
+        "ridge_base": {
+          "games": 216,
+          "mae": 11.06778346214174,
+          "bias": 1.7540842876917884,
+          "ou_decisions": 214,
+          "ou_hits": 94,
+          "market_push": 2,
+          "no_pick": 0,
+          "same_decisive_markets": 214,
+          "base_hits": 94,
+          "new_hits": 94,
+          "base_only": 0,
+          "new_only": 0
+        },
+        "blend_base": {
+          "games": 216,
+          "mae": 11.35782598057768,
+          "bias": 1.989973866721142,
+          "ou_decisions": 214,
+          "ou_hits": 93,
+          "market_push": 2,
+          "no_pick": 0,
+          "same_decisive_markets": 214,
+          "base_hits": 93,
+          "new_hits": 93,
+          "base_only": 0,
+          "new_only": 0
+        },
+        "ridge_xpass": {
+          "games": 216,
+          "mae": 11.153581523133814,
+          "bias": 2.2870226975008996,
+          "ou_decisions": 214,
+          "ou_hits": 103,
+          "market_push": 2,
+          "no_pick": 0,
+          "same_decisive_markets": 214,
+          "base_hits": 94,
+          "new_hits": 103,
+          "base_only": 17,
+          "new_only": 26
+        },
+        "blend_xpass": {
+          "games": 216,
+          "mae": 11.382966589898924,
+          "bias": 2.238126453562494,
+          "ou_decisions": 214,
+          "ou_hits": 94,
+          "market_push": 2,
+          "no_pick": 0,
+          "same_decisive_markets": 214,
+          "base_hits": 93,
+          "new_hits": 94,
+          "base_only": 14,
+          "new_only": 15
+        },
+        "ridge_qbr": {
+          "games": 216,
+          "mae": 11.02280555402457,
+          "bias": 1.5920848523761548,
+          "ou_decisions": 214,
+          "ou_hits": 98,
+          "market_push": 2,
+          "no_pick": 0,
+          "same_decisive_markets": 214,
+          "base_hits": 94,
+          "new_hits": 98,
+          "base_only": 16,
+          "new_only": 20
+        },
+        "blend_qbr": {
+          "games": 216,
+          "mae": 11.304709313845857,
+          "bias": 1.769570578527035,
+          "ou_decisions": 214,
+          "ou_hits": 89,
+          "market_push": 2,
+          "no_pick": 0,
+          "same_decisive_markets": 214,
+          "base_hits": 93,
+          "new_hits": 89,
+          "base_only": 16,
+          "new_only": 12
+        },
+        "ridge_combined": {
+          "games": 216,
+          "mae": 11.162804335773616,
+          "bias": 2.35175357766721,
+          "ou_decisions": 214,
+          "ou_hits": 112,
+          "market_push": 2,
+          "no_pick": 0,
+          "same_decisive_markets": 214,
+          "base_hits": 94,
+          "new_hits": 112,
+          "base_only": 15,
+          "new_only": 33
+        },
+        "blend_combined": {
+          "games": 216,
+          "mae": 11.318816241360375,
+          "bias": 2.200786368055992,
+          "ou_decisions": 214,
+          "ou_hits": 101,
+          "market_push": 2,
+          "no_pick": 0,
+          "same_decisive_markets": 214,
+          "base_hits": 93,
+          "new_hits": 101,
+          "base_only": 15,
+          "new_only": 23
+        }
+      }
+    },
+    "2023": {
+      "train": 1021,
+      "test": 216,
+      "models": {
+        "ridge_base": {
+          "games": 216,
+          "mae": 10.820690973127167,
+          "bias": 1.6725844826949599,
+          "ou_decisions": 214,
+          "ou_hits": 115,
+          "market_push": 2,
+          "no_pick": 0,
+          "same_decisive_markets": 214,
+          "base_hits": 115,
+          "new_hits": 115,
+          "base_only": 0,
+          "new_only": 0
+        },
+        "blend_base": {
+          "games": 216,
+          "mae": 10.783554845273123,
+          "bias": 1.5482129141401868,
+          "ou_decisions": 214,
+          "ou_hits": 116,
+          "market_push": 2,
+          "no_pick": 0,
+          "same_decisive_markets": 214,
+          "base_hits": 116,
+          "new_hits": 116,
+          "base_only": 0,
+          "new_only": 0
+        },
+        "ridge_xpass": {
+          "games": 216,
+          "mae": 10.831787142266931,
+          "bias": 1.6710973216707177,
+          "ou_decisions": 214,
+          "ou_hits": 119,
+          "market_push": 2,
+          "no_pick": 0,
+          "same_decisive_markets": 214,
+          "base_hits": 115,
+          "new_hits": 119,
+          "base_only": 11,
+          "new_only": 15
+        },
+        "blend_xpass": {
+          "games": 216,
+          "mae": 10.704669636694238,
+          "bias": 1.4955747788709455,
+          "ou_decisions": 214,
+          "ou_hits": 118,
+          "market_push": 2,
+          "no_pick": 0,
+          "same_decisive_markets": 214,
+          "base_hits": 116,
+          "new_hits": 118,
+          "base_only": 14,
+          "new_only": 16
+        },
+        "ridge_qbr": {
+          "games": 216,
+          "mae": 10.759705301787953,
+          "bias": 1.6168183740086046,
+          "ou_decisions": 214,
+          "ou_hits": 109,
+          "market_push": 2,
+          "no_pick": 0,
+          "same_decisive_markets": 214,
+          "base_hits": 115,
+          "new_hits": 109,
+          "base_only": 18,
+          "new_only": 12
+        },
+        "blend_qbr": {
+          "games": 216,
+          "mae": 10.677982791839167,
+          "bias": 1.437696825696382,
+          "ou_decisions": 214,
+          "ou_hits": 113,
+          "market_push": 2,
+          "no_pick": 0,
+          "same_decisive_markets": 214,
+          "base_hits": 116,
+          "new_hits": 113,
+          "base_only": 17,
+          "new_only": 14
+        },
+        "ridge_combined": {
+          "games": 216,
+          "mae": 10.740088137644383,
+          "bias": 1.4926078780605583,
+          "ou_decisions": 214,
+          "ou_hits": 114,
+          "market_push": 2,
+          "no_pick": 0,
+          "same_decisive_markets": 214,
+          "base_hits": 115,
+          "new_hits": 114,
+          "base_only": 20,
+          "new_only": 19
+        },
+        "blend_combined": {
+          "games": 216,
+          "mae": 10.659619159434305,
+          "bias": 1.5845885778397804,
+          "ou_decisions": 214,
+          "ou_hits": 115,
+          "market_push": 2,
+          "no_pick": 0,
+          "same_decisive_markets": 214,
+          "base_hits": 116,
+          "new_hits": 115,
+          "base_only": 19,
+          "new_only": 18
+        }
+      }
+    },
+    "2024": {
+      "train": 1237,
+      "test": 203,
+      "models": {
+        "ridge_base": {
+          "games": 203,
+          "mae": 10.205015518334967,
+          "bias": -1.0856651439348985,
+          "ou_decisions": 200,
+          "ou_hits": 104,
+          "market_push": 3,
+          "no_pick": 0,
+          "same_decisive_markets": 200,
+          "base_hits": 104,
+          "new_hits": 104,
+          "base_only": 0,
+          "new_only": 0
+        },
+        "blend_base": {
+          "games": 203,
+          "mae": 10.410517407631968,
+          "bias": -1.0979348596625598,
+          "ou_decisions": 200,
+          "ou_hits": 103,
+          "market_push": 3,
+          "no_pick": 0,
+          "same_decisive_markets": 200,
+          "base_hits": 103,
+          "new_hits": 103,
+          "base_only": 0,
+          "new_only": 0
+        },
+        "ridge_xpass": {
+          "games": 203,
+          "mae": 10.238617660551673,
+          "bias": -1.5792498734995175,
+          "ou_decisions": 200,
+          "ou_hits": 103,
+          "market_push": 3,
+          "no_pick": 0,
+          "same_decisive_markets": 200,
+          "base_hits": 104,
+          "new_hits": 103,
+          "base_only": 16,
+          "new_only": 15
+        },
+        "blend_xpass": {
+          "games": 203,
+          "mae": 10.45637633818068,
+          "bias": -1.4311861105784895,
+          "ou_decisions": 200,
+          "ou_hits": 97,
+          "market_push": 3,
+          "no_pick": 0,
+          "same_decisive_markets": 200,
+          "base_hits": 103,
+          "new_hits": 97,
+          "base_only": 23,
+          "new_only": 17
+        },
+        "ridge_qbr": {
+          "games": 203,
+          "mae": 10.108410617559711,
+          "bias": -1.191388672383993,
+          "ou_decisions": 200,
+          "ou_hits": 113,
+          "market_push": 3,
+          "no_pick": 0,
+          "same_decisive_markets": 200,
+          "base_hits": 104,
+          "new_hits": 113,
+          "base_only": 6,
+          "new_only": 15
+        },
+        "blend_qbr": {
+          "games": 203,
+          "mae": 10.149861052749774,
+          "bias": -1.3724231231191248,
+          "ou_decisions": 200,
+          "ou_hits": 108,
+          "market_push": 3,
+          "no_pick": 0,
+          "same_decisive_markets": 200,
+          "base_hits": 103,
+          "new_hits": 108,
+          "base_only": 12,
+          "new_only": 17
+        },
+        "ridge_combined": {
+          "games": 203,
+          "mae": 10.17805109138725,
+          "bias": -1.4872742779563308,
+          "ou_decisions": 200,
+          "ou_hits": 115,
+          "market_push": 3,
+          "no_pick": 0,
+          "same_decisive_markets": 200,
+          "base_hits": 104,
+          "new_hits": 115,
+          "base_only": 14,
+          "new_only": 25
+        },
+        "blend_combined": {
+          "games": 203,
+          "mae": 10.296887276243094,
+          "bias": -1.4424589205454528,
+          "ou_decisions": 200,
+          "ou_hits": 109,
+          "market_push": 3,
+          "no_pick": 0,
+          "same_decisive_markets": 200,
+          "base_hits": 103,
+          "new_hits": 109,
+          "base_only": 21,
+          "new_only": 27
+        }
+      }
+    },
+    "2025": {
+      "train": 1440,
+      "test": 211,
+      "models": {
+        "ridge_base": {
+          "games": 211,
+          "mae": 10.664647370393192,
+          "bias": -0.07831054431987305,
+          "ou_decisions": 211,
+          "ou_hits": 103,
+          "market_push": 0,
+          "no_pick": 0,
+          "same_decisive_markets": 211,
+          "base_hits": 103,
+          "new_hits": 103,
+          "base_only": 0,
+          "new_only": 0
+        },
+        "blend_base": {
+          "games": 211,
+          "mae": 10.913921853899652,
+          "bias": -0.2800785135120942,
+          "ou_decisions": 211,
+          "ou_hits": 95,
+          "market_push": 0,
+          "no_pick": 0,
+          "same_decisive_markets": 211,
+          "base_hits": 95,
+          "new_hits": 95,
+          "base_only": 0,
+          "new_only": 0
+        },
+        "ridge_xpass": {
+          "games": 211,
+          "mae": 10.783793850096737,
+          "bias": -1.127391465791713,
+          "ou_decisions": 211,
+          "ou_hits": 100,
+          "market_push": 0,
+          "no_pick": 0,
+          "same_decisive_markets": 211,
+          "base_hits": 103,
+          "new_hits": 100,
+          "base_only": 19,
+          "new_only": 16
+        },
+        "blend_xpass": {
+          "games": 211,
+          "mae": 10.821808117313404,
+          "bias": -1.1054612600061513,
+          "ou_decisions": 211,
+          "ou_hits": 96,
+          "market_push": 0,
+          "no_pick": 0,
+          "same_decisive_markets": 211,
+          "base_hits": 95,
+          "new_hits": 96,
+          "base_only": 20,
+          "new_only": 21
+        },
+        "ridge_qbr": {
+          "games": 211,
+          "mae": 10.434767117362922,
+          "bias": -0.27835358398168075,
+          "ou_decisions": 211,
+          "ou_hits": 106,
+          "market_push": 0,
+          "no_pick": 0,
+          "same_decisive_markets": 211,
+          "base_hits": 103,
+          "new_hits": 106,
+          "base_only": 13,
+          "new_only": 16
+        },
+        "blend_qbr": {
+          "games": 211,
+          "mae": 10.658149737576988,
+          "bias": -0.2510385639006693,
+          "ou_decisions": 211,
+          "ou_hits": 103,
+          "market_push": 0,
+          "no_pick": 0,
+          "same_decisive_markets": 211,
+          "base_hits": 95,
+          "new_hits": 103,
+          "base_only": 11,
+          "new_only": 19
+        },
+        "ridge_combined": {
+          "games": 211,
+          "mae": 10.658486706948526,
+          "bias": -1.180270968336332,
+          "ou_decisions": 211,
+          "ou_hits": 106,
+          "market_push": 0,
+          "no_pick": 0,
+          "same_decisive_markets": 211,
+          "base_hits": 103,
+          "new_hits": 106,
+          "base_only": 20,
+          "new_only": 23
+        },
+        "blend_combined": {
+          "games": 211,
+          "mae": 10.748079606972125,
+          "bias": -0.9671451084214813,
+          "ou_decisions": 211,
+          "ou_hits": 103,
+          "market_push": 0,
+          "no_pick": 0,
+          "same_decisive_markets": 211,
+          "base_hits": 95,
+          "new_hits": 103,
+          "base_only": 14,
+          "new_only": 22
+        }
+      }
+    },
+    "2026": {
+      "train": 1651,
+      "test": 179,
+      "models": {
+        "ridge_base": {
+          "games": 179,
+          "mae": 11.142747278963304,
+          "bias": -0.2601392788974537,
+          "ou_decisions": 179,
+          "ou_hits": 84,
+          "market_push": 0,
+          "no_pick": 0,
+          "same_decisive_markets": 179,
+          "base_hits": 84,
+          "new_hits": 84,
+          "base_only": 0,
+          "new_only": 0
+        },
+        "blend_base": {
+          "games": 179,
+          "mae": 11.061603625076996,
+          "bias": -0.2311659608841122,
+          "ou_decisions": 179,
+          "ou_hits": 90,
+          "market_push": 0,
+          "no_pick": 0,
+          "same_decisive_markets": 179,
+          "base_hits": 90,
+          "new_hits": 90,
+          "base_only": 0,
+          "new_only": 0
+        },
+        "ridge_xpass": {
+          "games": 179,
+          "mae": 11.271306534040004,
+          "bias": -0.4987318027257844,
+          "ou_decisions": 179,
+          "ou_hits": 77,
+          "market_push": 0,
+          "no_pick": 0,
+          "same_decisive_markets": 179,
+          "base_hits": 84,
+          "new_hits": 77,
+          "base_only": 15,
+          "new_only": 8
+        },
+        "blend_xpass": {
+          "games": 179,
+          "mae": 11.311102070581608,
+          "bias": -0.45127689167571816,
+          "ou_decisions": 179,
+          "ou_hits": 79,
+          "market_push": 0,
+          "no_pick": 0,
+          "same_decisive_markets": 179,
+          "base_hits": 90,
+          "new_hits": 79,
+          "base_only": 20,
+          "new_only": 9
+        },
+        "ridge_qbr": {
+          "games": 179,
+          "mae": 10.859519266064861,
+          "bias": -0.8525530251433641,
+          "ou_decisions": 179,
+          "ou_hits": 85,
+          "market_push": 0,
+          "no_pick": 0,
+          "same_decisive_markets": 179,
+          "base_hits": 84,
+          "new_hits": 85,
+          "base_only": 15,
+          "new_only": 16
+        },
+        "blend_qbr": {
+          "games": 179,
+          "mae": 10.884510927237365,
+          "bias": -0.7570700510006683,
+          "ou_decisions": 179,
+          "ou_hits": 86,
+          "market_push": 0,
+          "no_pick": 0,
+          "same_decisive_markets": 179,
+          "base_hits": 90,
+          "new_hits": 86,
+          "base_only": 17,
+          "new_only": 13
+        },
+        "ridge_combined": {
+          "games": 179,
+          "mae": 10.961313841367238,
+          "bias": -0.7790960106660706,
+          "ou_decisions": 179,
+          "ou_hits": 77,
+          "market_push": 0,
+          "no_pick": 0,
+          "same_decisive_markets": 179,
+          "base_hits": 84,
+          "new_hits": 77,
+          "base_only": 21,
+          "new_only": 14
+        },
+        "blend_combined": {
+          "games": 179,
+          "mae": 10.963947953060593,
+          "bias": -0.6642575076701425,
+          "ou_decisions": 179,
+          "ou_hits": 79,
+          "market_push": 0,
+          "no_pick": 0,
+          "same_decisive_markets": 179,
+          "base_hits": 90,
+          "new_hits": 79,
+          "base_only": 24,
+          "new_only": 13
+        }
+      }
+    }
+  },
+  "archived_quote_replay": {
+    "ridge_xpass": {
+      "regular": {
+        "base": {
+          "games": 60,
+          "mae": 12.173666666666668,
+          "bias": -2.0983333333333336,
+          "ou_decisions": 60,
+          "ou_hits": 23,
+          "market_push": 0,
+          "no_pick": 0
+        },
+        "challenger": {
+          "games": 60,
+          "mae": 12.250054966692591,
+          "bias": -2.302064937599691,
+          "ou_decisions": 60,
+          "ou_hits": 21,
+          "market_push": 0,
+          "no_pick": 0
+        },
+        "same_decisive_markets": 60,
+        "base_hits": 23,
+        "new_hits": 21,
+        "base_only": 4,
+        "new_only": 2
+      },
+      "ml": {
+        "base": {
+          "games": 43,
+          "mae": 11.833302325581396,
+          "bias": -0.702093023255814,
+          "ou_decisions": 43,
+          "ou_hits": 17,
+          "market_push": 0,
+          "no_pick": 0
+        },
+        "challenger": {
+          "games": 43,
+          "mae": 12.010204509489924,
+          "bias": -0.825458588970838,
+          "ou_decisions": 43,
+          "ou_hits": 17,
+          "market_push": 0,
+          "no_pick": 0
+        },
+        "same_decisive_markets": 43,
+        "base_hits": 17,
+        "new_hits": 17,
+        "base_only": 2,
+        "new_only": 2
+      },
+      "direct_rich_model": {
+        "base": {
+          "games": 60,
+          "mae": 12.18596135671223,
+          "bias": -1.3026642315243833,
+          "ou_decisions": 60,
+          "ou_hits": 23,
+          "market_push": 0,
+          "no_pick": 0
+        },
+        "challenger": {
+          "games": 60,
+          "mae": 12.296999878214814,
+          "bias": -1.5063958357907412,
+          "ou_decisions": 60,
+          "ou_hits": 22,
+          "market_push": 0,
+          "no_pick": 0
+        }
+      }
+    },
+    "ridge_qbr": {
+      "regular": {
+        "base": {
+          "games": 60,
+          "mae": 12.173666666666668,
+          "bias": -2.0983333333333336,
+          "ou_decisions": 60,
+          "ou_hits": 23,
+          "market_push": 0,
+          "no_pick": 0
+        },
+        "challenger": {
+          "games": 60,
+          "mae": 11.798234435381753,
+          "bias": -2.848975496054796,
+          "ou_decisions": 60,
+          "ou_hits": 26,
+          "market_push": 0,
+          "no_pick": 0
+        },
+        "same_decisive_markets": 60,
+        "base_hits": 23,
+        "new_hits": 26,
+        "base_only": 3,
+        "new_only": 6
+      },
+      "ml": {
+        "base": {
+          "games": 43,
+          "mae": 11.833302325581396,
+          "bias": -0.702093023255814,
+          "ou_decisions": 43,
+          "ou_hits": 17,
+          "market_push": 0,
+          "no_pick": 0
+        },
+        "challenger": {
+          "games": 43,
+          "mae": 11.327174755247924,
+          "bias": -1.6500035501422081,
+          "ou_decisions": 43,
+          "ou_hits": 17,
+          "market_push": 0,
+          "no_pick": 0
+        },
+        "same_decisive_markets": 43,
+        "base_hits": 17,
+        "new_hits": 17,
+        "base_only": 2,
+        "new_only": 2
+      },
+      "direct_rich_model": {
+        "base": {
+          "games": 60,
+          "mae": 12.18596135671223,
+          "bias": -1.3026642315243833,
+          "ou_decisions": 60,
+          "ou_hits": 23,
+          "market_push": 0,
+          "no_pick": 0
+        },
+        "challenger": {
+          "games": 60,
+          "mae": 11.766751189743438,
+          "bias": -2.0533063942458463,
+          "ou_decisions": 60,
+          "ou_hits": 24,
+          "market_push": 0,
+          "no_pick": 0
+        }
+      }
+    },
+    "ridge_combined": {
+      "regular": {
+        "base": {
+          "games": 60,
+          "mae": 12.173666666666668,
+          "bias": -2.0983333333333336,
+          "ou_decisions": 60,
+          "ou_hits": 23,
+          "market_push": 0,
+          "no_pick": 0
+        },
+        "challenger": {
+          "games": 60,
+          "mae": 11.862684791388501,
+          "bias": -2.69829084657318,
+          "ou_decisions": 60,
+          "ou_hits": 26,
+          "market_push": 0,
+          "no_pick": 0
+        },
+        "same_decisive_markets": 60,
+        "base_hits": 23,
+        "new_hits": 26,
+        "base_only": 3,
+        "new_only": 6
+      },
+      "ml": {
+        "base": {
+          "games": 43,
+          "mae": 11.833302325581396,
+          "bias": -0.702093023255814,
+          "ou_decisions": 43,
+          "ou_hits": 17,
+          "market_push": 0,
+          "no_pick": 0
+        },
+        "challenger": {
+          "games": 43,
+          "mae": 11.572138743939147,
+          "bias": -1.4394066497486953,
+          "ou_decisions": 43,
+          "ou_hits": 18,
+          "market_push": 0,
+          "no_pick": 0
+        },
+        "same_decisive_markets": 43,
+        "base_hits": 17,
+        "new_hits": 18,
+        "base_only": 2,
+        "new_only": 3
+      },
+      "direct_rich_model": {
+        "base": {
+          "games": 60,
+          "mae": 12.18596135671223,
+          "bias": -1.3026642315243833,
+          "ou_decisions": 60,
+          "ou_hits": 23,
+          "market_push": 0,
+          "no_pick": 0
+        },
+        "challenger": {
+          "games": 60,
+          "mae": 11.868935952043842,
+          "bias": -1.90262174476423,
+          "ou_decisions": 60,
+          "ou_hits": 25,
+          "market_push": 0,
+          "no_pick": 0
+        }
+      }
+    },
+    "blend_xpass": {
+      "regular": {
+        "base": {
+          "games": 60,
+          "mae": 12.173666666666668,
+          "bias": -2.0983333333333336,
+          "ou_decisions": 60,
+          "ou_hits": 23,
+          "market_push": 0,
+          "no_pick": 0
+        },
+        "challenger": {
+          "games": 60,
+          "mae": 12.229004444016716,
+          "bias": -2.3488016607183795,
+          "ou_decisions": 60,
+          "ou_hits": 25,
+          "market_push": 0,
+          "no_pick": 0
+        },
+        "same_decisive_markets": 60,
+        "base_hits": 23,
+        "new_hits": 25,
+        "base_only": 2,
+        "new_only": 4
+      },
+      "ml": {
+        "base": {
+          "games": 43,
+          "mae": 11.833302325581396,
+          "bias": -0.702093023255814,
+          "ou_decisions": 43,
+          "ou_hits": 17,
+          "market_push": 0,
+          "no_pick": 0
+        },
+        "challenger": {
+          "games": 43,
+          "mae": 11.765481338613965,
+          "bias": -0.5892958836280773,
+          "ou_decisions": 43,
+          "ou_hits": 18,
+          "market_push": 0,
+          "no_pick": 0
+        },
+        "same_decisive_markets": 43,
+        "base_hits": 17,
+        "new_hits": 18,
+        "base_only": 2,
+        "new_only": 3
+      },
+      "direct_rich_model": {
+        "base": {
+          "games": 60,
+          "mae": 12.022914286567591,
+          "bias": -1.1886525893674191,
+          "ou_decisions": 60,
+          "ou_hits": 24,
+          "market_push": 0,
+          "no_pick": 0
+        },
+        "challenger": {
+          "games": 60,
+          "mae": 12.073455542041161,
+          "bias": -1.4391209167524663,
+          "ou_decisions": 60,
+          "ou_hits": 22,
+          "market_push": 0,
+          "no_pick": 0
+        }
+      }
+    },
+    "blend_qbr": {
+      "regular": {
+        "base": {
+          "games": 60,
+          "mae": 12.173666666666668,
+          "bias": -2.0983333333333336,
+          "ou_decisions": 60,
+          "ou_hits": 23,
+          "market_push": 0,
+          "no_pick": 0
+        },
+        "challenger": {
+          "games": 60,
+          "mae": 12.070481084331993,
+          "bias": -2.721481020776709,
+          "ou_decisions": 60,
+          "ou_hits": 27,
+          "market_push": 0,
+          "no_pick": 0
+        },
+        "same_decisive_markets": 60,
+        "base_hits": 23,
+        "new_hits": 27,
+        "base_only": 2,
+        "new_only": 6
+      },
+      "ml": {
+        "base": {
+          "games": 43,
+          "mae": 11.833302325581396,
+          "bias": -0.702093023255814,
+          "ou_decisions": 43,
+          "ou_hits": 17,
+          "market_push": 0,
+          "no_pick": 0
+        },
+        "challenger": {
+          "games": 43,
+          "mae": 11.36068543006651,
+          "bias": -1.4005968125744164,
+          "ou_decisions": 43,
+          "ou_hits": 19,
+          "market_push": 0,
+          "no_pick": 0
+        },
+        "same_decisive_markets": 43,
+        "base_hits": 17,
+        "new_hits": 19,
+        "base_only": 1,
+        "new_only": 3
+      },
+      "direct_rich_model": {
+        "base": {
+          "games": 60,
+          "mae": 12.022914286567591,
+          "bias": -1.1886525893674191,
+          "ou_decisions": 60,
+          "ou_hits": 24,
+          "market_push": 0,
+          "no_pick": 0
+        },
+        "challenger": {
+          "games": 60,
+          "mae": 11.877252151338945,
+          "bias": -1.8118002768107933,
+          "ou_decisions": 60,
+          "ou_hits": 23,
+          "market_push": 0,
+          "no_pick": 0
+        }
+      }
+    },
+    "blend_combined": {
+      "regular": {
+        "base": {
+          "games": 60,
+          "mae": 12.173666666666668,
+          "bias": -2.0983333333333336,
+          "ou_decisions": 60,
+          "ou_hits": 23,
+          "market_push": 0,
+          "no_pick": 0
+        },
+        "challenger": {
+          "games": 60,
+          "mae": 11.958204049134082,
+          "bias": -2.4166677536973444,
+          "ou_decisions": 60,
+          "ou_hits": 27,
+          "market_push": 0,
+          "no_pick": 0
+        },
+        "same_decisive_markets": 60,
+        "base_hits": 23,
+        "new_hits": 27,
+        "base_only": 2,
+        "new_only": 6
+      },
+      "ml": {
+        "base": {
+          "games": 43,
+          "mae": 11.833302325581396,
+          "bias": -0.702093023255814,
+          "ou_decisions": 43,
+          "ou_hits": 17,
+          "market_push": 0,
+          "no_pick": 0
+        },
+        "challenger": {
+          "games": 43,
+          "mae": 11.428043430355853,
+          "bias": -0.8742297897779483,
+          "ou_decisions": 43,
+          "ou_hits": 17,
+          "market_push": 0,
+          "no_pick": 0
+        },
+        "same_decisive_markets": 43,
+        "base_hits": 17,
+        "new_hits": 17,
+        "base_only": 1,
+        "new_only": 1
+      },
+      "direct_rich_model": {
+        "base": {
+          "games": 60,
+          "mae": 12.022914286567591,
+          "bias": -1.1886525893674191,
+          "ou_decisions": 60,
+          "ou_hits": 24,
+          "market_push": 0,
+          "no_pick": 0
+        },
+        "challenger": {
+          "games": 60,
+          "mae": 11.757922974304583,
+          "bias": -1.5069870097314293,
+          "ou_decisions": 60,
+          "ou_hits": 24,
+          "market_push": 0,
+          "no_pick": 0
+        }
+      }
+    }
+  },
+  "archive_rows": 60,
+  "input_sha256": {
+    "qbr_week.parquet": "cff505c65f7869447fe7dd7cf0dabe9dac4eff4a6b9873bedcb3a505b731dd62",
+    "pbp-2025.parquet": "2630195f81ef6ddbcc163fd9167eff2ea7a6a0a2bfc38fefbaaa59e7f5897321",
+    "pbp-2026.parquet": "7ce6a14cd612d2f351dbf9d6d72f87c3f7a8eccb4833feb4d03ece5d781747a6",
+    "pbp-2024.parquet": "21965d501d33380e2f20a0b3330be18317c0111eb22e0b58e06f58c8dbc628d9",
+    "pbp-2022.parquet": "0016adff5a7aa07463042cabea026fd2e002d2fa013f54ee7a4650b90181e59f",
+    "pbp-2023.parquet": "9e829a9dc15d240de5254e4c1dc965507a980bc30db59ec80293505c09c0005f",
+    "pbp-2020.parquet": "05542194fdf3eed4b99d52847bba784bea3bea77448efa3b3acd6b640b5ab554",
+    "pbp-2021.parquet": "4fa691f7e5db3c4ddb61b244f221e993779380166ed6cd20da7673a5bf3cc176",
+    "pbp-2019.parquet": "c336c366cdbc64eed18ada671a8dbe916051ea975f87ca2c454827633ed5353d",
+    "pbp-2018.parquet": "f7094b6b7e823a7fbd77702200a96596ca8ae838764eb43237df2b4f2f3006dc",
+    "schedule.parquet": "731605ec80450437ca42a4ef91e88b3e362a6ca5e45601ec212264651cccaa95",
+    "game-official-pregame-locks.json": "dafe27293d4b4f8ffc54cacca4777be14826928e195b7086ff80bac34753a66f",
+    "game-official-results.json": "f6e6a3a97f751622f116ce4bb01876bb3ac4e48668042c163bf50c8562355d01"
+  },
+  "source_audit": {
+    "pbp_assets_2021_2025": "2026-12-17 UTC",
+    "pbp_current": "2026-12-27T22:01:44Z",
+    "qbr_weekly": "2026-12-27T12:01:10Z",
+    "ngs_passing": "2026-12-27T07:00:59Z",
+    "ngs_receiving": "2026-12-27T07:01:07Z",
+    "ngs_rushing": "2026-12-27T07:01:03Z",
+    "regular_forecast_generated": "2026-12-27T16:06:06.700343+00:00",
+    "game_ml_runtime_generated": "2026-12-22T18:46:16.191753+00:00",
+    "game_ml_runtime_trained_week": 15,
+    "notes": "PBP and schedules read fresh by current v2 job; QBR and xpass not used in score production. No existing source byte hash in old forecasts. Historical OAK schedule vs LV PBP explicitly normalized using exact IDs and finals."
+  }
+}
