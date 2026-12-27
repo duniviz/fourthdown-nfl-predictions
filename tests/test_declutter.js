@@ -56,7 +56,7 @@ assert.match(bets, /id="fd-prop-help-tip"/);
 assert.match(bets, /About this data/);
 assert.match(bets, /id="fd-compare-panel" hidden/);
 assert.match(bets, /Upcoming games/);
-assert.match(bets, /Largest edge/);
+assert.match(bets, /Largest projection gap/);
 assert.match(bets, /fdGameVisible/);
 
 const history = fs.readFileSync('lab/nfl-history.html', 'utf8');
