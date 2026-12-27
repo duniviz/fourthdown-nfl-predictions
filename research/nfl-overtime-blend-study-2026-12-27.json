@@ -1,0 +1,3143 @@
+{
+  "method": "Exact seeded current regulation draws, empirical prior-rule-era symmetric overtime correction only; 10,000 each",
+  "games_loaded": 1554,
+  "drives_loaded": 33521,
+  "excluded": 29,
+  "holdout": {
+    "n": 756,
+    "baseline": {
+      "games": 756,
+      "mae_margin": 10.36091,
+      "mae_total": 10.47375,
+      "mae_team": 7.52895,
+      "crps_margin": 7.45548,
+      "crps_total": 7.52668,
+      "interval_80": 0.87566,
+      "interval_width": 38.95635,
+      "mean_total": 44.98199,
+      "actual_total": 45.85979,
+      "predicted_tie": 0.0267,
+      "actual_tie": 0.00397,
+      "winner_brier": 0.45924,
+      "spread_brier": 0.55179,
+      "total_brier": 0.5188,
+      "winner_pick": 0.63612,
+      "spread_pick": 0.46846,
+      "total_pick": 0.49137,
+      "spread_push_prob": 0.00919,
+      "spread_push_actual": 0.01455,
+      "total_push_prob": 0.0039,
+      "total_push_actual": 0.00397,
+      "winner_n": 753,
+      "winner_hits": 479,
+      "winner_ece_10bins": 0.03213,
+      "spread_n": 745,
+      "spread_hits": 349,
+      "spread_ece_10bins": 0.10852,
+      "total_n": 753,
+      "total_hits": 370,
+      "total_ece_10bins": 0.07478
+    },
+    "overtime": {
+      "games": 756,
+      "mae_margin": 10.36098,
+      "mae_total": 10.47165,
+      "mae_team": 7.52699,
+      "crps_margin": 7.45613,
+      "crps_total": 7.52485,
+      "interval_80": 0.87566,
+      "interval_width": 39.02963,
+      "mean_total": 45.11142,
+      "actual_total": 45.85979,
+      "predicted_tie": 0.00179,
+      "actual_tie": 0.00397,
+      "winner_brier": 0.45844,
+      "spread_brier": 0.55051,
+      "total_brier": 0.51848,
+      "winner_pick": 0.63564,
+      "spread_pick": 0.46174,
+      "total_pick": 0.5,
+      "spread_push_prob": 0.01047,
+      "spread_push_actual": 0.01455,
+      "total_push_prob": 0.00389,
+      "total_push_actual": 0.00397,
+      "winner_n": 752,
+      "winner_hits": 478,
+      "winner_ece_10bins": 0.035,
+      "spread_n": 745,
+      "spread_hits": 344,
+      "spread_ece_10bins": 0.10957,
+      "total_n": 752,
+      "total_hits": 376,
+      "total_ece_10bins": 0.06876
+    },
+    "paired": {
+      "winner": {
+        "n": 752,
+        "baseline_hits": 478,
+        "ot_hits": 478,
+        "changed_to_hit": 0,
+        "changed_to_miss": 0,
+        "delta_brier": -0.0007969441798941842,
+        "week_block_95pct_ci": [
+          -0.001103,
+          -0.000408
+        ],
+        "conditional_paired_hit_difference_95pct_ci_pp": null,
+        "conditional_paired_sign_p": null
+      },
+      "spread": {
+        "n": 745,
+        "baseline_hits": 349,
+        "ot_hits": 344,
+        "changed_to_hit": 6,
+        "changed_to_miss": 11,
+        "delta_brier": -0.001274022645502647,
+        "week_block_95pct_ci": [
+          -0.002472,
+          -0.000151
+        ],
+        "conditional_paired_hit_difference_95pct_ci_pp": [
+          -1.633,
+          0.533
+        ],
+        "conditional_paired_sign_p": 0.3323
+      },
+      "total": {
+        "n": 752,
+        "baseline_hits": 370,
+        "ot_hits": 376,
+        "changed_to_hit": 8,
+        "changed_to_miss": 2,
+        "delta_brier": -0.00031831788359788527,
+        "week_block_95pct_ci": [
+          -0.000718,
+          0.000078
+        ],
+        "conditional_paired_hit_difference_95pct_ci_pp": [
+          -0.149,
+          1.263
+        ],
+        "conditional_paired_sign_p": 0.1094
+      }
+    }
+  },
+  "by_season": {
+    "2024": {
+      "n": 264,
+      "baseline": {
+        "games": 264,
+        "mae_margin": 10.74811,
+        "mae_total": 9.97032,
+        "mae_team": 7.49962,
+        "crps_margin": 7.75193,
+        "crps_total": 7.25089,
+        "interval_80": 0.89015,
+        "interval_width": 38.90985,
+        "mean_total": 44.28895,
+        "actual_total": 45.51894,
+        "predicted_tie": 0.02679,
+        "actual_tie": 0,
+        "winner_brier": 0.45444,
+        "spread_brier": 0.55664,
+        "total_brier": 0.52932,
+        "winner_pick": 0.65152,
+        "spread_pick": 0.45594,
+        "total_pick": 0.47126,
+        "spread_push_prob": 0.01321,
+        "spread_push_actual": 0.01136,
+        "total_push_prob": 0.01116,
+        "total_push_actual": 0.01136,
+        "winner_n": 264,
+        "winner_hits": 172,
+        "winner_ece_10bins": 0.06233,
+        "spread_n": 261,
+        "spread_hits": 119,
+        "spread_ece_10bins": 0.12415,
+        "total_n": 261,
+        "total_hits": 123,
+        "total_ece_10bins": 0.08584
+      },
+      "overtime": {
+        "games": 264,
+        "mae_margin": 10.74844,
+        "mae_total": 9.96212,
+        "mae_team": 7.49754,
+        "crps_margin": 7.75176,
+        "crps_total": 7.24738,
+        "interval_80": 0.89015,
+        "interval_width": 38.96818,
+        "mean_total": 44.40378,
+        "actual_total": 45.51894,
+        "predicted_tie": 0.00143,
+        "actual_tie": 0,
+        "winner_brier": 0.45339,
+        "spread_brier": 0.55444,
+        "total_brier": 0.52884,
+        "winner_pick": 0.65152,
+        "spread_pick": 0.45977,
+        "total_pick": 0.48659,
+        "spread_push_prob": 0.01481,
+        "spread_push_actual": 0.01136,
+        "total_push_prob": 0.01113,
+        "total_push_actual": 0.01136,
+        "winner_n": 264,
+        "winner_hits": 172,
+        "winner_ece_10bins": 0.05369,
+        "spread_n": 261,
+        "spread_hits": 120,
+        "spread_ece_10bins": 0.12218,
+        "total_n": 261,
+        "total_hits": 127,
+        "total_ece_10bins": 0.0779
+      },
+      "paired": {
+        "winner": {
+          "n": 264,
+          "baseline_hits": 172,
+          "ot_hits": 172,
+          "changed_to_hit": 0,
+          "changed_to_miss": 0,
+          "delta_brier": -0.0010525090909090837,
+          "week_block_95pct_ci": [
+            -0.001214,
+            -0.000886
+          ],
+          "conditional_paired_hit_difference_95pct_ci_pp": null,
+          "conditional_paired_sign_p": null
+        },
+        "spread": {
+          "n": 261,
+          "baseline_hits": 119,
+          "ot_hits": 120,
+          "changed_to_hit": 2,
+          "changed_to_miss": 1,
+          "delta_brier": -0.0022001561363636404,
+          "week_block_95pct_ci": [
+            -0.004779,
+            0.000282
+          ],
+          "conditional_paired_hit_difference_95pct_ci_pp": [
+            -0.933,
+            1.13
+          ],
+          "conditional_paired_sign_p": 1
+        },
+        "total": {
+          "n": 261,
+          "baseline_hits": 123,
+          "ot_hits": 127,
+          "changed_to_hit": 4,
+          "changed_to_miss": 0,
+          "delta_brier": -0.0004789684090909122,
+          "week_block_95pct_ci": [
+            -0.001166,
+            0.00021
+          ],
+          "conditional_paired_hit_difference_95pct_ci_pp": [
+            -0.314,
+            1.533
+          ],
+          "conditional_paired_sign_p": 0.125
+        }
+      }
+    },
+    "2025": {
+      "n": 269,
+      "baseline": {
+        "games": 269,
+        "mae_margin": 10.37966,
+        "mae_total": 10.52534,
+        "mae_team": 7.4734,
+        "crps_margin": 7.42888,
+        "crps_total": 7.5895,
+        "interval_80": 0.86989,
+        "interval_width": 38.99071,
+        "mean_total": 45.29807,
+        "actual_total": 45.9368,
+        "predicted_tie": 0.02646,
+        "actual_tie": 0.00372,
+        "winner_brier": 0.46021,
+        "spread_brier": 0.53921,
+        "total_brier": 0.50315,
+        "winner_pick": 0.6194,
+        "spread_pick": 0.47015,
+        "total_pick": 0.53532,
+        "spread_push_prob": 0.00672,
+        "spread_push_actual": 0.00372,
+        "total_push_prob": 0,
+        "total_push_actual": 0,
+        "winner_n": 268,
+        "winner_hits": 166,
+        "winner_ece_10bins": 0.0488,
+        "spread_n": 268,
+        "spread_hits": 126,
+        "spread_ece_10bins": 0.10132,
+        "total_n": 269,
+        "total_hits": 144,
+        "total_ece_10bins": 0.058
+      },
+      "overtime": {
+        "games": 269,
+        "mae_margin": 10.3797,
+        "mae_total": 10.52589,
+        "mae_team": 7.47255,
+        "crps_margin": 7.43084,
+        "crps_total": 7.58852,
+        "interval_80": 0.86989,
+        "interval_width": 39.06394,
+        "mean_total": 45.4225,
+        "actual_total": 45.9368,
+        "predicted_tie": 0.00217,
+        "actual_tie": 0.00372,
+        "winner_brier": 0.45942,
+        "spread_brier": 0.53913,
+        "total_brier": 0.50302,
+        "winner_pick": 0.6194,
+        "spread_pick": 0.45149,
+        "total_pick": 0.54275,
+        "spread_push_prob": 0.00767,
+        "spread_push_actual": 0.00372,
+        "total_push_prob": 0,
+        "total_push_actual": 0,
+        "winner_n": 268,
+        "winner_hits": 166,
+        "winner_ece_10bins": 0.05537,
+        "spread_n": 268,
+        "spread_hits": 121,
+        "spread_ece_10bins": 0.11126,
+        "total_n": 269,
+        "total_hits": 146,
+        "total_ece_10bins": 0.06505
+      },
+      "paired": {
+        "winner": {
+          "n": 268,
+          "baseline_hits": 166,
+          "ot_hits": 166,
+          "changed_to_hit": 0,
+          "changed_to_miss": 0,
+          "delta_brier": -0.0007841655018587458,
+          "week_block_95pct_ci": [
+            -0.001212,
+            -0.000095
+          ],
+          "conditional_paired_hit_difference_95pct_ci_pp": null,
+          "conditional_paired_sign_p": null
+        },
+        "spread": {
+          "n": 268,
+          "baseline_hits": 126,
+          "ot_hits": 121,
+          "changed_to_hit": 1,
+          "changed_to_miss": 6,
+          "delta_brier": -0.0000867805947955365,
+          "week_block_95pct_ci": [
+            -0.001643,
+            0.00138
+          ],
+          "conditional_paired_hit_difference_95pct_ci_pp": [
+            -2.593,
+            0.411
+          ],
+          "conditional_paired_sign_p": 0.125
+        },
+        "total": {
+          "n": 269,
+          "baseline_hits": 144,
+          "ot_hits": 146,
+          "changed_to_hit": 3,
+          "changed_to_miss": 1,
+          "delta_brier": -0.00012145851301114909,
+          "week_block_95pct_ci": [
+            -0.000851,
+            0.000596
+          ],
+          "conditional_paired_hit_difference_95pct_ci_pp": [
+            -0.91,
+            1.468
+          ],
+          "conditional_paired_sign_p": 0.625
+        }
+      }
+    },
+    "2026": {
+      "n": 223,
+      "baseline": {
+        "games": 223,
+        "mae_margin": 9.87991,
+        "mae_total": 11.00752,
+        "mae_team": 7.63069,
+        "crps_margin": 7.13661,
+        "crps_total": 7.7774,
+        "interval_80": 0.86547,
+        "interval_width": 38.96996,
+        "mean_total": 45.42118,
+        "actual_total": 46.1704,
+        "predicted_tie": 0.0269,
+        "actual_tie": 0.00897,
+        "winner_brier": 0.46375,
+        "spread_brier": 0.56121,
+        "total_brier": 0.52522,
+        "winner_pick": 0.63801,
+        "spread_pick": 0.48148,
+        "total_pick": 0.46188,
+        "spread_push_prob": 0.00742,
+        "spread_push_actual": 0.03139,
+        "total_push_prob": 0,
+        "total_push_actual": 0,
+        "winner_n": 221,
+        "winner_hits": 141,
+        "winner_ece_10bins": 0.04281,
+        "spread_n": 216,
+        "spread_hits": 104,
+        "spread_ece_10bins": 0.09993,
+        "total_n": 223,
+        "total_hits": 103,
+        "total_ece_10bins": 0.12518
+      },
+      "overtime": {
+        "games": 223,
+        "mae_margin": 9.87972,
+        "mae_total": 11.00944,
+        "mae_team": 7.62753,
+        "crps_margin": 7.13664,
+        "crps_total": 7.77652,
+        "interval_80": 0.86547,
+        "interval_width": 39.06099,
+        "mean_total": 45.57392,
+        "actual_total": 46.1704,
+        "predicted_tie": 0.00176,
+        "actual_tie": 0.00897,
+        "winner_brier": 0.46324,
+        "spread_brier": 0.5596,
+        "total_brier": 0.52486,
+        "winner_pick": 0.63636,
+        "spread_pick": 0.47685,
+        "total_pick": 0.46396,
+        "spread_push_prob": 0.00871,
+        "spread_push_actual": 0.03139,
+        "total_push_prob": 0,
+        "total_push_actual": 0,
+        "winner_n": 220,
+        "winner_hits": 140,
+        "winner_ece_10bins": 0.04174,
+        "spread_n": 216,
+        "spread_hits": 103,
+        "spread_ece_10bins": 0.09382,
+        "total_n": 222,
+        "total_hits": 103,
+        "total_ece_10bins": 0.12065
+      },
+      "paired": {
+        "winner": {
+          "n": 220,
+          "baseline_hits": 140,
+          "ot_hits": 140,
+          "changed_to_hit": 0,
+          "changed_to_miss": 0,
+          "delta_brier": -0.0005098066367713115,
+          "week_block_95pct_ci": [
+            -0.001265,
+            0.000509
+          ],
+          "conditional_paired_hit_difference_95pct_ci_pp": null,
+          "conditional_paired_sign_p": null
+        },
+        "spread": {
+          "n": 216,
+          "baseline_hits": 104,
+          "ot_hits": 103,
+          "changed_to_hit": 3,
+          "changed_to_miss": 4,
+          "delta_brier": -0.0016097574887892411,
+          "week_block_95pct_ci": [
+            -0.002994,
+            -0.000098
+          ],
+          "conditional_paired_hit_difference_95pct_ci_pp": [
+            -2.599,
+            2.048
+          ],
+          "conditional_paired_sign_p": 1
+        },
+        "total": {
+          "n": 222,
+          "baseline_hits": 103,
+          "ot_hits": 103,
+          "changed_to_hit": 1,
+          "changed_to_miss": 1,
+          "delta_brier": -0.0003655978475336384,
+          "week_block_95pct_ci": [
+            -0.001048,
+            0.000317
+          ],
+          "conditional_paired_hit_difference_95pct_ci_pp": [
+            -0.878,
+            0.878
+          ],
+          "conditional_paired_sign_p": 1
+        }
+      }
+    }
+  },
+  "archived_regular": {
+    "n": 54,
+    "baseline": {
+      "games": 54,
+      "mae_margin": 9.18736,
+      "mae_total": 12.30736,
+      "mae_team": 8.10448,
+      "crps_margin": 6.7986,
+      "crps_total": 8.78188,
+      "interval_80": 0.81481,
+      "interval_width": 39.05926,
+      "mean_total": 44.42638,
+      "actual_total": 46.55556,
+      "predicted_tie": 0.02646,
+      "actual_tie": 0.01852,
+      "winner_brier": 0.43238,
+      "spread_brier": 0.52655,
+      "total_brier": 0.5897,
+      "winner_pick": 0.66038,
+      "spread_pick": 0.55556,
+      "total_pick": 0.35185,
+      "spread_push_prob": 0.00613,
+      "spread_push_actual": 0,
+      "total_push_prob": 0,
+      "total_push_actual": 0,
+      "winner_n": 53,
+      "winner_hits": 35,
+      "winner_ece_10bins": 0.081,
+      "spread_n": 54,
+      "spread_hits": 30,
+      "spread_ece_10bins": 0.09669,
+      "total_n": 54,
+      "total_hits": 19,
+      "total_ece_10bins": 0.24361
+    },
+    "overtime": {
+      "games": 54,
+      "mae_margin": 9.18829,
+      "mae_total": 12.30354,
+      "mae_team": 8.0993,
+      "crps_margin": 6.8022,
+      "crps_total": 8.77515,
+      "interval_80": 0.81481,
+      "interval_width": 39.22222,
+      "mean_total": 44.57664,
+      "actual_total": 46.55556,
+      "predicted_tie": 0.00176,
+      "actual_tie": 0.01852,
+      "winner_brier": 0.433,
+      "spread_brier": 0.5264,
+      "total_brier": 0.58825,
+      "winner_pick": 0.66038,
+      "spread_pick": 0.55556,
+      "total_pick": 0.35185,
+      "spread_push_prob": 0.00723,
+      "spread_push_actual": 0,
+      "total_push_prob": 0,
+      "total_push_actual": 0,
+      "winner_n": 53,
+      "winner_hits": 35,
+      "winner_ece_10bins": 0.08606,
+      "spread_n": 54,
+      "spread_hits": 30,
+      "spread_ece_10bins": 0.09069,
+      "total_n": 54,
+      "total_hits": 19,
+      "total_ece_10bins": 0.24331
+    },
+    "paired": {
+      "winner": {
+        "n": 53,
+        "baseline_hits": 35,
+        "ot_hits": 35,
+        "changed_to_hit": 0,
+        "changed_to_miss": 0,
+        "delta_brier": 0.0006143844444444455,
+        "week_block_95pct_ci": [
+          -0.001148,
+          0.00347
+        ],
+        "conditional_paired_hit_difference_95pct_ci_pp": null,
+        "conditional_paired_sign_p": null
+      },
+      "spread": {
+        "n": 54,
+        "baseline_hits": 30,
+        "ot_hits": 30,
+        "changed_to_hit": 1,
+        "changed_to_miss": 1,
+        "delta_brier": -0.00015052592592593173,
+        "week_block_95pct_ci": [
+          -0.002245,
+          0.00297
+        ],
+        "conditional_paired_hit_difference_95pct_ci_pp": [
+          -3.611,
+          3.611
+        ],
+        "conditional_paired_sign_p": 1
+      },
+      "total": {
+        "n": 54,
+        "baseline_hits": 19,
+        "ot_hits": 19,
+        "changed_to_hit": 0,
+        "changed_to_miss": 0,
+        "delta_brier": -0.00145074740740741,
+        "week_block_95pct_ci": [
+          -0.002598,
+          -0.0004
+        ],
+        "conditional_paired_hit_difference_95pct_ci_pp": null,
+        "conditional_paired_sign_p": null
+      }
+    }
+  },
+  "archived_ml": {
+    "n": 37,
+    "baseline": {
+      "games": 37,
+      "mae_margin": 9.51306,
+      "mae_total": 11.84281,
+      "mae_team": 7.92487,
+      "crps_margin": 7.00504,
+      "crps_total": 8.5543,
+      "interval_80": 0.83784,
+      "interval_width": 38.94865,
+      "mean_total": 44.97036,
+      "actual_total": 45.67568,
+      "predicted_tie": 0.02685,
+      "actual_tie": 0.02703,
+      "winner_brier": 0.51047,
+      "spread_brier": 0.54262,
+      "total_brier": 0.55642,
+      "winner_pick": 0.52778,
+      "spread_pick": 0.51351,
+      "total_pick": 0.40541,
+      "spread_push_prob": 0.00821,
+      "spread_push_actual": 0,
+      "total_push_prob": 0,
+      "total_push_actual": 0,
+      "winner_n": 36,
+      "winner_hits": 19,
+      "winner_ece_10bins": 0.12951,
+      "spread_n": 37,
+      "spread_hits": 19,
+      "spread_ece_10bins": 0.1849,
+      "total_n": 37,
+      "total_hits": 15,
+      "total_ece_10bins": 0.23621
+    },
+    "overtime": {
+      "games": 37,
+      "mae_margin": 9.51497,
+      "mae_total": 11.83679,
+      "mae_team": 7.92676,
+      "crps_margin": 7.0101,
+      "crps_total": 8.55385,
+      "interval_80": 0.83784,
+      "interval_width": 39.02703,
+      "mean_total": 45.12153,
+      "actual_total": 45.67568,
+      "predicted_tie": 0.00174,
+      "actual_tie": 0.02703,
+      "winner_brier": 0.51163,
+      "spread_brier": 0.54216,
+      "total_brier": 0.55542,
+      "winner_pick": 0.52778,
+      "spread_pick": 0.51351,
+      "total_pick": 0.40541,
+      "spread_push_prob": 0.00971,
+      "spread_push_actual": 0,
+      "total_push_prob": 0,
+      "total_push_actual": 0,
+      "winner_n": 36,
+      "winner_hits": 19,
+      "winner_ece_10bins": 0.11722,
+      "spread_n": 37,
+      "spread_hits": 19,
+      "spread_ece_10bins": 0.18441,
+      "total_n": 37,
+      "total_hits": 15,
+      "total_ece_10bins": 0.21626
+    },
+    "paired": {
+      "winner": {
+        "n": 36,
+        "baseline_hits": 19,
+        "ot_hits": 19,
+        "changed_to_hit": 0,
+        "changed_to_miss": 0,
+        "delta_brier": 0.0011685086486486165,
+        "week_block_95pct_ci": [
+          -0.001528,
+          0.005482
+        ],
+        "conditional_paired_hit_difference_95pct_ci_pp": null,
+        "conditional_paired_sign_p": null
+      },
+      "spread": {
+        "n": 37,
+        "baseline_hits": 19,
+        "ot_hits": 19,
+        "changed_to_hit": 0,
+        "changed_to_miss": 0,
+        "delta_brier": -0.0004547929729729849,
+        "week_block_95pct_ci": [
+          -0.003779,
+          0.00438
+        ],
+        "conditional_paired_hit_difference_95pct_ci_pp": null,
+        "conditional_paired_sign_p": null
+      },
+      "total": {
+        "n": 37,
+        "baseline_hits": 15,
+        "ot_hits": 15,
+        "changed_to_hit": 0,
+        "changed_to_miss": 0,
+        "delta_brier": -0.0010072081081081007,
+        "week_block_95pct_ci": [
+          -0.00238,
+          0.000519
+        ],
+        "conditional_paired_hit_difference_95pct_ci_pp": null,
+        "conditional_paired_sign_p": null
+      }
+    }
+  },
+  "frozen_exact_counts_reproduced": {
+    "regular_winner": [
+      15,
+      15
+    ],
+    "ml_winner": [
+      15,
+      15
+    ],
+    "regular_total": [
+      1,
+      1
+    ],
+    "ml_total": [
+      1,
+      1
+    ]
+  },
+  "era_sample_examples_same_prior": {
+    "2023_week1": [
+      39,
+      0
+    ],
+    "2023_week10": [
+      46,
+      0
+    ],
+    "2023_week15": [
+      50,
+      0
+    ],
+    "2023_week18": [
+      52,
+      0
+    ],
+    "2024_week1": [
+      52,
+      0
+    ],
+    "2024_week10": [
+      59,
+      0
+    ],
+    "2024_week15": [
+      62,
+      0
+    ],
+    "2024_week18": [
+      65,
+      0
+    ],
+    "2025_week1": [
+      0,
+      67
+    ],
+    "2025_week10": [
+      4,
+      67
+    ],
+    "2025_week15": [
+      12,
+      67
+    ],
+    "2025_week18": [
+      14,
+      67
+    ],
+    "2026_week1": [
+      14,
+      67
+    ],
+    "2026_week10": [
+      26,
+      67
+    ],
+    "2026_week15": [
+      28,
+      67
+    ]
+  },
+  "blend_tune_year": 2023,
+  "blend_tune_selected_event_weight": 1,
+  "blend_tune": {
+    "0": {
+      "games": 270,
+      "mae_margin": 10.31794,
+      "mae_total": 10.79152,
+      "mae_team": 7.63508,
+      "crps_margin": 7.45123,
+      "crps_total": 7.76096,
+      "interval_80": 0.85926,
+      "interval_width": 38.8837,
+      "mean_total": 44.38415,
+      "actual_total": 43.58148,
+      "predicted_tie": 0.00168,
+      "actual_tie": 0,
+      "winner_brier": 0.45881,
+      "spread_brier": 0.56114,
+      "total_brier": 0.53145,
+      "winner_pick": 0.6,
+      "spread_pick": 0.49609,
+      "total_pick": 0.48507,
+      "spread_push_prob": 0.01527,
+      "spread_push_actual": 0.05185,
+      "total_push_prob": 0.01147,
+      "total_push_actual": 0.00741,
+      "winner_n": 270,
+      "winner_hits": 162,
+      "winner_ece_10bins": 0.03555,
+      "spread_n": 256,
+      "spread_hits": 127,
+      "spread_ece_10bins": 0.09769,
+      "total_n": 268,
+      "total_hits": 130,
+      "total_ece_10bins": 0.0759
+    },
+    "1": {
+      "games": 270,
+      "mae_margin": 10.32495,
+      "mae_total": 10.76014,
+      "mae_team": 7.64506,
+      "crps_margin": 7.46685,
+      "crps_total": 7.70842,
+      "interval_80": 0.84815,
+      "interval_width": 37.1637,
+      "mean_total": 44.22134,
+      "actual_total": 43.58148,
+      "predicted_tie": 0.00221,
+      "actual_tie": 0,
+      "winner_brier": 0.46057,
+      "spread_brier": 0.55918,
+      "total_brier": 0.5269,
+      "winner_pick": 0.5963,
+      "spread_pick": 0.5,
+      "total_pick": 0.53358,
+      "spread_push_prob": 0.01681,
+      "spread_push_actual": 0.05185,
+      "total_push_prob": 0.01202,
+      "total_push_actual": 0.00741,
+      "winner_n": 270,
+      "winner_hits": 161,
+      "winner_ece_10bins": 0.03404,
+      "spread_n": 256,
+      "spread_hits": 128,
+      "spread_ece_10bins": 0.09752,
+      "total_n": 268,
+      "total_hits": 143,
+      "total_ece_10bins": 0.0625
+    },
+    "0.25": {
+      "games": 270,
+      "mae_margin": 10.32881,
+      "mae_total": 10.77266,
+      "mae_team": 7.64054,
+      "crps_margin": 7.46043,
+      "crps_total": 7.74148,
+      "interval_80": 0.85556,
+      "interval_width": 38.47296,
+      "mean_total": 44.33396,
+      "actual_total": 43.58148,
+      "predicted_tie": 0.00181,
+      "actual_tie": 0,
+      "winner_brier": 0.45978,
+      "spread_brier": 0.56123,
+      "total_brier": 0.52925,
+      "winner_pick": 0.59259,
+      "spread_pick": 0.49609,
+      "total_pick": 0.51119,
+      "spread_push_prob": 0.01568,
+      "spread_push_actual": 0.05185,
+      "total_push_prob": 0.01161,
+      "total_push_actual": 0.00741,
+      "winner_n": 270,
+      "winner_hits": 160,
+      "winner_ece_10bins": 0.04796,
+      "spread_n": 256,
+      "spread_hits": 127,
+      "spread_ece_10bins": 0.10525,
+      "total_n": 268,
+      "total_hits": 137,
+      "total_ece_10bins": 0.06267
+    },
+    "0.5": {
+      "games": 270,
+      "mae_margin": 10.31951,
+      "mae_total": 10.78076,
+      "mae_team": 7.64248,
+      "crps_margin": 7.45826,
+      "crps_total": 7.72978,
+      "interval_80": 0.85926,
+      "interval_width": 38.04593,
+      "mean_total": 44.3014,
+      "actual_total": 43.58148,
+      "predicted_tie": 0.00196,
+      "actual_tie": 0,
+      "winner_brier": 0.4595,
+      "spread_brier": 0.55996,
+      "total_brier": 0.52906,
+      "winner_pick": 0.6,
+      "spread_pick": 0.50391,
+      "total_pick": 0.51119,
+      "spread_push_prob": 0.01608,
+      "spread_push_actual": 0.05185,
+      "total_push_prob": 0.01176,
+      "total_push_actual": 0.00741,
+      "winner_n": 270,
+      "winner_hits": 162,
+      "winner_ece_10bins": 0.04364,
+      "spread_n": 256,
+      "spread_hits": 129,
+      "spread_ece_10bins": 0.09404,
+      "total_n": 268,
+      "total_hits": 137,
+      "total_ece_10bins": 0.06346
+    },
+    "0.75": {
+      "games": 270,
+      "mae_margin": 10.32283,
+      "mae_total": 10.77262,
+      "mae_team": 7.6442,
+      "crps_margin": 7.46126,
+      "crps_total": 7.72395,
+      "interval_80": 0.85185,
+      "interval_width": 37.56815,
+      "mean_total": 44.2704,
+      "actual_total": 43.58148,
+      "predicted_tie": 0.00207,
+      "actual_tie": 0,
+      "winner_brier": 0.45996,
+      "spread_brier": 0.55979,
+      "total_brier": 0.52838,
+      "winner_pick": 0.5963,
+      "spread_pick": 0.49609,
+      "total_pick": 0.51866,
+      "spread_push_prob": 0.01646,
+      "spread_push_actual": 0.05185,
+      "total_push_prob": 0.01191,
+      "total_push_actual": 0.00741,
+      "winner_n": 270,
+      "winner_hits": 161,
+      "winner_ece_10bins": 0.04087,
+      "spread_n": 256,
+      "spread_hits": 127,
+      "spread_ece_10bins": 0.10518,
+      "total_n": 268,
+      "total_hits": 139,
+      "total_ece_10bins": 0.05901
+    }
+  },
+  "blend_holdout": {
+    "0": {
+      "n": 756,
+      "baseline": {
+        "games": 756,
+        "mae_margin": 10.36091,
+        "mae_total": 10.47375,
+        "mae_team": 7.52895,
+        "crps_margin": 7.45548,
+        "crps_total": 7.52668,
+        "interval_80": 0.87566,
+        "interval_width": 38.95635,
+        "mean_total": 44.98199,
+        "actual_total": 45.85979,
+        "predicted_tie": 0.0267,
+        "actual_tie": 0.00397,
+        "winner_brier": 0.45924,
+        "spread_brier": 0.55179,
+        "total_brier": 0.5188,
+        "winner_pick": 0.63612,
+        "spread_pick": 0.46846,
+        "total_pick": 0.49137,
+        "spread_push_prob": 0.00919,
+        "spread_push_actual": 0.01455,
+        "total_push_prob": 0.0039,
+        "total_push_actual": 0.00397,
+        "winner_n": 753,
+        "winner_hits": 479,
+        "winner_ece_10bins": 0.03213,
+        "spread_n": 745,
+        "spread_hits": 349,
+        "spread_ece_10bins": 0.10852,
+        "total_n": 753,
+        "total_hits": 370,
+        "total_ece_10bins": 0.07478
+      },
+      "overtime": {
+        "games": 756,
+        "mae_margin": 10.36098,
+        "mae_total": 10.47165,
+        "mae_team": 7.52699,
+        "crps_margin": 7.45613,
+        "crps_total": 7.52485,
+        "interval_80": 0.87566,
+        "interval_width": 39.02963,
+        "mean_total": 45.11142,
+        "actual_total": 45.85979,
+        "predicted_tie": 0.00179,
+        "actual_tie": 0.00397,
+        "winner_brier": 0.45844,
+        "spread_brier": 0.55051,
+        "total_brier": 0.51848,
+        "winner_pick": 0.63564,
+        "spread_pick": 0.46174,
+        "total_pick": 0.5,
+        "spread_push_prob": 0.01047,
+        "spread_push_actual": 0.01455,
+        "total_push_prob": 0.00389,
+        "total_push_actual": 0.00397,
+        "winner_n": 752,
+        "winner_hits": 478,
+        "winner_ece_10bins": 0.035,
+        "spread_n": 745,
+        "spread_hits": 344,
+        "spread_ece_10bins": 0.10957,
+        "total_n": 752,
+        "total_hits": 376,
+        "total_ece_10bins": 0.06876
+      },
+      "paired": {
+        "winner": {
+          "n": 752,
+          "baseline_hits": 478,
+          "ot_hits": 478,
+          "changed_to_hit": 0,
+          "changed_to_miss": 0,
+          "delta_brier": -0.0007969441798941842,
+          "week_block_95pct_ci": [
+            -0.001103,
+            -0.000408
+          ],
+          "conditional_paired_hit_difference_95pct_ci_pp": null,
+          "conditional_paired_sign_p": null
+        },
+        "spread": {
+          "n": 745,
+          "baseline_hits": 349,
+          "ot_hits": 344,
+          "changed_to_hit": 6,
+          "changed_to_miss": 11,
+          "delta_brier": -0.001274022645502647,
+          "week_block_95pct_ci": [
+            -0.002472,
+            -0.000151
+          ],
+          "conditional_paired_hit_difference_95pct_ci_pp": [
+            -1.633,
+            0.533
+          ],
+          "conditional_paired_sign_p": 0.3323
+        },
+        "total": {
+          "n": 752,
+          "baseline_hits": 370,
+          "ot_hits": 376,
+          "changed_to_hit": 8,
+          "changed_to_miss": 2,
+          "delta_brier": -0.00031831788359788527,
+          "week_block_95pct_ci": [
+            -0.000718,
+            0.000078
+          ],
+          "conditional_paired_hit_difference_95pct_ci_pp": [
+            -0.149,
+            1.263
+          ],
+          "conditional_paired_sign_p": 0.1094
+        }
+      }
+    },
+    "1": {
+      "n": 756,
+      "baseline": {
+        "games": 756,
+        "mae_margin": 10.36091,
+        "mae_total": 10.47375,
+        "mae_team": 7.52895,
+        "crps_margin": 7.45548,
+        "crps_total": 7.52668,
+        "interval_80": 0.87566,
+        "interval_width": 38.95635,
+        "mean_total": 44.98199,
+        "actual_total": 45.85979,
+        "predicted_tie": 0.0267,
+        "actual_tie": 0.00397,
+        "winner_brier": 0.45924,
+        "spread_brier": 0.55179,
+        "total_brier": 0.5188,
+        "winner_pick": 0.63612,
+        "spread_pick": 0.46846,
+        "total_pick": 0.49137,
+        "spread_push_prob": 0.00919,
+        "spread_push_actual": 0.01455,
+        "total_push_prob": 0.0039,
+        "total_push_actual": 0.00397,
+        "winner_n": 753,
+        "winner_hits": 479,
+        "winner_ece_10bins": 0.03213,
+        "spread_n": 745,
+        "spread_hits": 349,
+        "spread_ece_10bins": 0.10852,
+        "total_n": 753,
+        "total_hits": 370,
+        "total_ece_10bins": 0.07478
+      },
+      "overtime": {
+        "games": 756,
+        "mae_margin": 10.35941,
+        "mae_total": 10.49548,
+        "mae_team": 7.53032,
+        "crps_margin": 7.44769,
+        "crps_total": 7.52029,
+        "interval_80": 0.86772,
+        "interval_width": 37.82169,
+        "mean_total": 44.97119,
+        "actual_total": 45.85979,
+        "predicted_tie": 0.00227,
+        "actual_tie": 0.00397,
+        "winner_brier": 0.45774,
+        "spread_brier": 0.5493,
+        "total_brier": 0.5231,
+        "winner_pick": 0.63878,
+        "spread_pick": 0.4664,
+        "total_pick": 0.49801,
+        "spread_push_prob": 0.01199,
+        "spread_push_actual": 0.01455,
+        "total_push_prob": 0.00403,
+        "total_push_actual": 0.00397,
+        "winner_n": 753,
+        "winner_hits": 481,
+        "winner_ece_10bins": 0.04108,
+        "spread_n": 744,
+        "spread_hits": 347,
+        "spread_ece_10bins": 0.10668,
+        "total_n": 753,
+        "total_hits": 375,
+        "total_ece_10bins": 0.07888
+      },
+      "paired": {
+        "winner": {
+          "n": 753,
+          "baseline_hits": 479,
+          "ot_hits": 481,
+          "changed_to_hit": 6,
+          "changed_to_miss": 4,
+          "delta_brier": -0.0015045141798941833,
+          "week_block_95pct_ci": [
+            -0.002757,
+            -0.000299
+          ],
+          "conditional_paired_hit_difference_95pct_ci_pp": [
+            -0.631,
+            1.005
+          ],
+          "conditional_paired_sign_p": 0.7539
+        },
+        "spread": {
+          "n": 744,
+          "baseline_hits": 349,
+          "ot_hits": 347,
+          "changed_to_hit": 20,
+          "changed_to_miss": 22,
+          "delta_brier": -0.002490049523809522,
+          "week_block_95pct_ci": [
+            -0.004504,
+            -0.000629
+          ],
+          "conditional_paired_hit_difference_95pct_ci_pp": [
+            -2.032,
+            1.533
+          ],
+          "conditional_paired_sign_p": 0.8776
+        },
+        "total": {
+          "n": 753,
+          "baseline_hits": 370,
+          "ot_hits": 375,
+          "changed_to_hit": 37,
+          "changed_to_miss": 32,
+          "delta_brier": 0.004305172962962963,
+          "week_block_95pct_ci": [
+            0.001505,
+            0.007072
+          ],
+          "conditional_paired_hit_difference_95pct_ci_pp": [
+            -1.612,
+            2.881
+          ],
+          "conditional_paired_sign_p": 0.6305
+        }
+      }
+    },
+    "0.25": {
+      "n": 756,
+      "baseline": {
+        "games": 756,
+        "mae_margin": 10.36091,
+        "mae_total": 10.47375,
+        "mae_team": 7.52895,
+        "crps_margin": 7.45548,
+        "crps_total": 7.52668,
+        "interval_80": 0.87566,
+        "interval_width": 38.95635,
+        "mean_total": 44.98199,
+        "actual_total": 45.85979,
+        "predicted_tie": 0.0267,
+        "actual_tie": 0.00397,
+        "winner_brier": 0.45924,
+        "spread_brier": 0.55179,
+        "total_brier": 0.5188,
+        "winner_pick": 0.63612,
+        "spread_pick": 0.46846,
+        "total_pick": 0.49137,
+        "spread_push_prob": 0.00919,
+        "spread_push_actual": 0.01455,
+        "total_push_prob": 0.0039,
+        "total_push_actual": 0.00397,
+        "winner_n": 753,
+        "winner_hits": 479,
+        "winner_ece_10bins": 0.03213,
+        "spread_n": 745,
+        "spread_hits": 349,
+        "spread_ece_10bins": 0.10852,
+        "total_n": 753,
+        "total_hits": 370,
+        "total_ece_10bins": 0.07478
+      },
+      "overtime": {
+        "games": 756,
+        "mae_margin": 10.36112,
+        "mae_total": 10.47528,
+        "mae_team": 7.52711,
+        "crps_margin": 7.45382,
+        "crps_total": 7.52017,
+        "interval_80": 0.87566,
+        "interval_width": 38.72712,
+        "mean_total": 45.07394,
+        "actual_total": 45.85979,
+        "predicted_tie": 0.00191,
+        "actual_tie": 0.00397,
+        "winner_brier": 0.45851,
+        "spread_brier": 0.55014,
+        "total_brier": 0.51944,
+        "winner_pick": 0.64143,
+        "spread_pick": 0.46371,
+        "total_pick": 0.49402,
+        "spread_push_prob": 0.01083,
+        "spread_push_actual": 0.01455,
+        "total_push_prob": 0.00394,
+        "total_push_actual": 0.00397,
+        "winner_n": 753,
+        "winner_hits": 483,
+        "winner_ece_10bins": 0.03032,
+        "spread_n": 744,
+        "spread_hits": 345,
+        "spread_ece_10bins": 0.10813,
+        "total_n": 753,
+        "total_hits": 372,
+        "total_ece_10bins": 0.07539
+      },
+      "paired": {
+        "winner": {
+          "n": 753,
+          "baseline_hits": 479,
+          "ot_hits": 483,
+          "changed_to_hit": 4,
+          "changed_to_miss": 0,
+          "delta_brier": -0.0007263887301587291,
+          "week_block_95pct_ci": [
+            -0.001342,
+            -0.000069
+          ],
+          "conditional_paired_hit_difference_95pct_ci_pp": [
+            -0.109,
+            0.531
+          ],
+          "conditional_paired_sign_p": 0.125
+        },
+        "spread": {
+          "n": 744,
+          "baseline_hits": 349,
+          "ot_hits": 345,
+          "changed_to_hit": 13,
+          "changed_to_miss": 17,
+          "delta_brier": -0.0016499489417989436,
+          "week_block_95pct_ci": [
+            -0.003039,
+            -0.000371
+          ],
+          "conditional_paired_hit_difference_95pct_ci_pp": [
+            -1.979,
+            1.014
+          ],
+          "conditional_paired_sign_p": 0.5847
+        },
+        "total": {
+          "n": 753,
+          "baseline_hits": 370,
+          "ot_hits": 372,
+          "changed_to_hit": 4,
+          "changed_to_miss": 2,
+          "delta_brier": 0.000648070767195766,
+          "week_block_95pct_ci": [
+            0.000071,
+            0.001213
+          ],
+          "conditional_paired_hit_difference_95pct_ci_pp": [
+            -0.442,
+            0.728
+          ],
+          "conditional_paired_sign_p": 0.6875
+        }
+      }
+    },
+    "0.5": {
+      "n": 756,
+      "baseline": {
+        "games": 756,
+        "mae_margin": 10.36091,
+        "mae_total": 10.47375,
+        "mae_team": 7.52895,
+        "crps_margin": 7.45548,
+        "crps_total": 7.52668,
+        "interval_80": 0.87566,
+        "interval_width": 38.95635,
+        "mean_total": 44.98199,
+        "actual_total": 45.85979,
+        "predicted_tie": 0.0267,
+        "actual_tie": 0.00397,
+        "winner_brier": 0.45924,
+        "spread_brier": 0.55179,
+        "total_brier": 0.5188,
+        "winner_pick": 0.63612,
+        "spread_pick": 0.46846,
+        "total_pick": 0.49137,
+        "spread_push_prob": 0.00919,
+        "spread_push_actual": 0.01455,
+        "total_push_prob": 0.0039,
+        "total_push_actual": 0.00397,
+        "winner_n": 753,
+        "winner_hits": 479,
+        "winner_ece_10bins": 0.03213,
+        "spread_n": 745,
+        "spread_hits": 349,
+        "spread_ece_10bins": 0.10852,
+        "total_n": 753,
+        "total_hits": 370,
+        "total_ece_10bins": 0.07478
+      },
+      "overtime": {
+        "games": 756,
+        "mae_margin": 10.36065,
+        "mae_total": 10.49082,
+        "mae_team": 7.53317,
+        "crps_margin": 7.45284,
+        "crps_total": 7.52386,
+        "interval_80": 0.87434,
+        "interval_width": 38.44127,
+        "mean_total": 45.0419,
+        "actual_total": 45.85979,
+        "predicted_tie": 0.00204,
+        "actual_tie": 0.00397,
+        "winner_brier": 0.45795,
+        "spread_brier": 0.54979,
+        "total_brier": 0.52082,
+        "winner_pick": 0.64011,
+        "spread_pick": 0.46711,
+        "total_pick": 0.49402,
+        "spread_push_prob": 0.01121,
+        "spread_push_actual": 0.01455,
+        "total_push_prob": 0.00396,
+        "total_push_actual": 0.00397,
+        "winner_n": 753,
+        "winner_hits": 482,
+        "winner_ece_10bins": 0.04055,
+        "spread_n": 745,
+        "spread_hits": 348,
+        "spread_ece_10bins": 0.10794,
+        "total_n": 753,
+        "total_hits": 372,
+        "total_ece_10bins": 0.07735
+      },
+      "paired": {
+        "winner": {
+          "n": 753,
+          "baseline_hits": 479,
+          "ot_hits": 482,
+          "changed_to_hit": 5,
+          "changed_to_miss": 2,
+          "delta_brier": -0.0012895360052910046,
+          "week_block_95pct_ci": [
+            -0.002071,
+            -0.000493
+          ],
+          "conditional_paired_hit_difference_95pct_ci_pp": [
+            -0.39,
+            0.861
+          ],
+          "conditional_paired_sign_p": 0.4531
+        },
+        "spread": {
+          "n": 745,
+          "baseline_hits": 349,
+          "ot_hits": 348,
+          "changed_to_hit": 16,
+          "changed_to_miss": 17,
+          "delta_brier": -0.0019953814814814824,
+          "week_block_95pct_ci": [
+            -0.003572,
+            -0.000488
+          ],
+          "conditional_paired_hit_difference_95pct_ci_pp": [
+            -1.701,
+            1.458
+          ],
+          "conditional_paired_sign_p": 1
+        },
+        "total": {
+          "n": 753,
+          "baseline_hits": 370,
+          "ot_hits": 372,
+          "changed_to_hit": 17,
+          "changed_to_miss": 15,
+          "delta_brier": 0.0020267335978835944,
+          "week_block_95pct_ci": [
+            0.000706,
+            0.003323
+          ],
+          "conditional_paired_hit_difference_95pct_ci_pp": [
+            -1.297,
+            1.777
+          ],
+          "conditional_paired_sign_p": 0.8601
+        }
+      }
+    },
+    "0.75": {
+      "n": 756,
+      "baseline": {
+        "games": 756,
+        "mae_margin": 10.36091,
+        "mae_total": 10.47375,
+        "mae_team": 7.52895,
+        "crps_margin": 7.45548,
+        "crps_total": 7.52668,
+        "interval_80": 0.87566,
+        "interval_width": 38.95635,
+        "mean_total": 44.98199,
+        "actual_total": 45.85979,
+        "predicted_tie": 0.0267,
+        "actual_tie": 0.00397,
+        "winner_brier": 0.45924,
+        "spread_brier": 0.55179,
+        "total_brier": 0.5188,
+        "winner_pick": 0.63612,
+        "spread_pick": 0.46846,
+        "total_pick": 0.49137,
+        "spread_push_prob": 0.00919,
+        "spread_push_actual": 0.01455,
+        "total_push_prob": 0.0039,
+        "total_push_actual": 0.00397,
+        "winner_n": 753,
+        "winner_hits": 479,
+        "winner_ece_10bins": 0.03213,
+        "spread_n": 745,
+        "spread_hits": 349,
+        "spread_ece_10bins": 0.10852,
+        "total_n": 753,
+        "total_hits": 370,
+        "total_ece_10bins": 0.07478
+      },
+      "overtime": {
+        "games": 756,
+        "mae_margin": 10.36096,
+        "mae_total": 10.49111,
+        "mae_team": 7.53032,
+        "crps_margin": 7.44998,
+        "crps_total": 7.5197,
+        "interval_80": 0.87302,
+        "interval_width": 38.08413,
+        "mean_total": 45.00521,
+        "actual_total": 45.85979,
+        "predicted_tie": 0.00215,
+        "actual_tie": 0.00397,
+        "winner_brier": 0.45806,
+        "spread_brier": 0.54973,
+        "total_brier": 0.52192,
+        "winner_pick": 0.63745,
+        "spread_pick": 0.45772,
+        "total_pick": 0.49402,
+        "spread_push_prob": 0.01161,
+        "spread_push_actual": 0.01455,
+        "total_push_prob": 0.00399,
+        "total_push_actual": 0.00397,
+        "winner_n": 753,
+        "winner_hits": 480,
+        "winner_ece_10bins": 0.03877,
+        "spread_n": 745,
+        "spread_hits": 341,
+        "spread_ece_10bins": 0.11346,
+        "total_n": 753,
+        "total_hits": 372,
+        "total_ece_10bins": 0.07754
+      },
+      "paired": {
+        "winner": {
+          "n": 753,
+          "baseline_hits": 479,
+          "ot_hits": 480,
+          "changed_to_hit": 4,
+          "changed_to_miss": 3,
+          "delta_brier": -0.0011806091269841307,
+          "week_block_95pct_ci": [
+            -0.002246,
+            -0.000155
+          ],
+          "conditional_paired_hit_difference_95pct_ci_pp": [
+            -0.587,
+            0.746
+          ],
+          "conditional_paired_sign_p": 1
+        },
+        "spread": {
+          "n": 745,
+          "baseline_hits": 349,
+          "ot_hits": 341,
+          "changed_to_hit": 11,
+          "changed_to_miss": 19,
+          "delta_brier": -0.002061853835978831,
+          "week_block_95pct_ci": [
+            -0.003814,
+            -0.000402
+          ],
+          "conditional_paired_hit_difference_95pct_ci_pp": [
+            -2.422,
+            0.495
+          ],
+          "conditional_paired_sign_p": 0.2005
+        },
+        "total": {
+          "n": 753,
+          "baseline_hits": 370,
+          "ot_hits": 372,
+          "changed_to_hit": 26,
+          "changed_to_miss": 24,
+          "delta_brier": 0.003127588730158729,
+          "week_block_95pct_ci": [
+            0.000925,
+            0.005315
+          ],
+          "conditional_paired_hit_difference_95pct_ci_pp": [
+            -1.671,
+            2.17
+          ],
+          "conditional_paired_sign_p": 0.8877
+        }
+      }
+    }
+  },
+  "blend_selected_by_season": {
+    "2024": {
+      "n": 264,
+      "baseline": {
+        "games": 264,
+        "mae_margin": 10.74811,
+        "mae_total": 9.97032,
+        "mae_team": 7.49962,
+        "crps_margin": 7.75193,
+        "crps_total": 7.25089,
+        "interval_80": 0.89015,
+        "interval_width": 38.90985,
+        "mean_total": 44.28895,
+        "actual_total": 45.51894,
+        "predicted_tie": 0.02679,
+        "actual_tie": 0,
+        "winner_brier": 0.45444,
+        "spread_brier": 0.55664,
+        "total_brier": 0.52932,
+        "winner_pick": 0.65152,
+        "spread_pick": 0.45594,
+        "total_pick": 0.47126,
+        "spread_push_prob": 0.01321,
+        "spread_push_actual": 0.01136,
+        "total_push_prob": 0.01116,
+        "total_push_actual": 0.01136,
+        "winner_n": 264,
+        "winner_hits": 172,
+        "winner_ece_10bins": 0.06233,
+        "spread_n": 261,
+        "spread_hits": 119,
+        "spread_ece_10bins": 0.12415,
+        "total_n": 261,
+        "total_hits": 123,
+        "total_ece_10bins": 0.08584
+      },
+      "overtime": {
+        "games": 264,
+        "mae_margin": 10.76043,
+        "mae_total": 9.98757,
+        "mae_team": 7.50822,
+        "crps_margin": 7.74741,
+        "crps_total": 7.24325,
+        "interval_80": 0.89015,
+        "interval_width": 37.62992,
+        "mean_total": 44.26156,
+        "actual_total": 45.51894,
+        "predicted_tie": 0.00173,
+        "actual_tie": 0,
+        "winner_brier": 0.45259,
+        "spread_brier": 0.55317,
+        "total_brier": 0.53468,
+        "winner_pick": 0.6553,
+        "spread_pick": 0.46743,
+        "total_pick": 0.50575,
+        "spread_push_prob": 0.01608,
+        "spread_push_actual": 0.01136,
+        "total_push_prob": 0.01155,
+        "total_push_actual": 0.01136,
+        "winner_n": 264,
+        "winner_hits": 173,
+        "winner_ece_10bins": 0.03792,
+        "spread_n": 261,
+        "spread_hits": 122,
+        "spread_ece_10bins": 0.11474,
+        "total_n": 261,
+        "total_hits": 132,
+        "total_ece_10bins": 0.08883
+      },
+      "paired": {
+        "winner": {
+          "n": 264,
+          "baseline_hits": 172,
+          "ot_hits": 173,
+          "changed_to_hit": 3,
+          "changed_to_miss": 2,
+          "delta_brier": -0.0018571146969696927,
+          "week_block_95pct_ci": [
+            -0.00365,
+            -0.000138
+          ],
+          "conditional_paired_hit_difference_95pct_ci_pp": [
+            -1.339,
+            1.694
+          ],
+          "conditional_paired_sign_p": 1
+        },
+        "spread": {
+          "n": 261,
+          "baseline_hits": 119,
+          "ot_hits": 122,
+          "changed_to_hit": 7,
+          "changed_to_miss": 4,
+          "delta_brier": -0.003462303484848484,
+          "week_block_95pct_ci": [
+            -0.007909,
+            0.000451
+          ],
+          "conditional_paired_hit_difference_95pct_ci_pp": [
+            -1.619,
+            3.294
+          ],
+          "conditional_paired_sign_p": 0.5488
+        },
+        "total": {
+          "n": 261,
+          "baseline_hits": 123,
+          "ot_hits": 132,
+          "changed_to_hit": 15,
+          "changed_to_miss": 6,
+          "delta_brier": 0.005365739318181814,
+          "week_block_95pct_ci": [
+            -0.000068,
+            0.010209
+          ],
+          "conditional_paired_hit_difference_95pct_ci_pp": [
+            -0.35,
+            6.231
+          ],
+          "conditional_paired_sign_p": 0.0784
+        }
+      }
+    },
+    "2025": {
+      "n": 269,
+      "baseline": {
+        "games": 269,
+        "mae_margin": 10.37966,
+        "mae_total": 10.52534,
+        "mae_team": 7.4734,
+        "crps_margin": 7.42888,
+        "crps_total": 7.5895,
+        "interval_80": 0.86989,
+        "interval_width": 38.99071,
+        "mean_total": 45.29807,
+        "actual_total": 45.9368,
+        "predicted_tie": 0.02646,
+        "actual_tie": 0.00372,
+        "winner_brier": 0.46021,
+        "spread_brier": 0.53921,
+        "total_brier": 0.50315,
+        "winner_pick": 0.6194,
+        "spread_pick": 0.47015,
+        "total_pick": 0.53532,
+        "spread_push_prob": 0.00672,
+        "spread_push_actual": 0.00372,
+        "total_push_prob": 0,
+        "total_push_actual": 0,
+        "winner_n": 268,
+        "winner_hits": 166,
+        "winner_ece_10bins": 0.0488,
+        "spread_n": 268,
+        "spread_hits": 126,
+        "spread_ece_10bins": 0.10132,
+        "total_n": 269,
+        "total_hits": 144,
+        "total_ece_10bins": 0.058
+      },
+      "overtime": {
+        "games": 269,
+        "mae_margin": 10.39032,
+        "mae_total": 10.55202,
+        "mae_team": 7.47134,
+        "crps_margin": 7.42779,
+        "crps_total": 7.58244,
+        "interval_80": 0.85874,
+        "interval_width": 37.85279,
+        "mean_total": 45.27969,
+        "actual_total": 45.9368,
+        "predicted_tie": 0.00279,
+        "actual_tie": 0.00372,
+        "winner_brier": 0.45993,
+        "spread_brier": 0.53869,
+        "total_brier": 0.50524,
+        "winner_pick": 0.6306,
+        "spread_pick": 0.46442,
+        "total_pick": 0.51673,
+        "spread_push_prob": 0.00918,
+        "spread_push_actual": 0.00372,
+        "total_push_prob": 0,
+        "total_push_actual": 0,
+        "winner_n": 268,
+        "winner_hits": 169,
+        "winner_ece_10bins": 0.06715,
+        "spread_n": 267,
+        "spread_hits": 124,
+        "spread_ece_10bins": 0.11115,
+        "total_n": 269,
+        "total_hits": 139,
+        "total_ece_10bins": 0.06435
+      },
+      "paired": {
+        "winner": {
+          "n": 268,
+          "baseline_hits": 166,
+          "ot_hits": 169,
+          "changed_to_hit": 3,
+          "changed_to_miss": 0,
+          "delta_brier": -0.00027527197026022975,
+          "week_block_95pct_ci": [
+            -0.00203,
+            0.001546
+          ],
+          "conditional_paired_hit_difference_95pct_ci_pp": [
+            -0.465,
+            1.119
+          ],
+          "conditional_paired_sign_p": 0.25
+        },
+        "spread": {
+          "n": 267,
+          "baseline_hits": 126,
+          "ot_hits": 124,
+          "changed_to_hit": 5,
+          "changed_to_miss": 7,
+          "delta_brier": -0.0005261544237918241,
+          "week_block_95pct_ci": [
+            -0.002776,
+            0.001544
+          ],
+          "conditional_paired_hit_difference_95pct_ci_pp": [
+            -3.131,
+            2.007
+          ],
+          "conditional_paired_sign_p": 0.7744
+        },
+        "total": {
+          "n": 269,
+          "baseline_hits": 144,
+          "ot_hits": 139,
+          "changed_to_hit": 13,
+          "changed_to_miss": 18,
+          "delta_brier": 0.002090712267657997,
+          "week_block_95pct_ci": [
+            -0.003178,
+            0.007433
+          ],
+          "conditional_paired_hit_difference_95pct_ci_pp": [
+            -5.866,
+            2.518
+          ],
+          "conditional_paired_sign_p": 0.4731
+        }
+      }
+    },
+    "2026": {
+      "n": 223,
+      "baseline": {
+        "games": 223,
+        "mae_margin": 9.87991,
+        "mae_total": 11.00752,
+        "mae_team": 7.63069,
+        "crps_margin": 7.13661,
+        "crps_total": 7.7774,
+        "interval_80": 0.86547,
+        "interval_width": 38.96996,
+        "mean_total": 45.42118,
+        "actual_total": 46.1704,
+        "predicted_tie": 0.0269,
+        "actual_tie": 0.00897,
+        "winner_brier": 0.46375,
+        "spread_brier": 0.56121,
+        "total_brier": 0.52522,
+        "winner_pick": 0.63801,
+        "spread_pick": 0.48148,
+        "total_pick": 0.46188,
+        "spread_push_prob": 0.00742,
+        "spread_push_actual": 0.03139,
+        "total_push_prob": 0,
+        "total_push_actual": 0,
+        "winner_n": 221,
+        "winner_hits": 141,
+        "winner_ece_10bins": 0.04281,
+        "spread_n": 216,
+        "spread_hits": 104,
+        "spread_ece_10bins": 0.09993,
+        "total_n": 223,
+        "total_hits": 103,
+        "total_ece_10bins": 0.12518
+      },
+      "overtime": {
+        "games": 223,
+        "mae_margin": 9.84736,
+        "mae_total": 11.02855,
+        "mae_team": 7.62761,
+        "crps_margin": 7.11686,
+        "crps_total": 7.77329,
+        "interval_80": 0.85202,
+        "interval_width": 38.01121,
+        "mean_total": 45.43914,
+        "actual_total": 46.1704,
+        "predicted_tie": 0.00229,
+        "actual_tie": 0.00897,
+        "winner_brier": 0.46118,
+        "spread_brier": 0.55751,
+        "total_brier": 0.53094,
+        "winner_pick": 0.62896,
+        "spread_pick": 0.46759,
+        "total_pick": 0.46637,
+        "spread_push_prob": 0.01054,
+        "spread_push_actual": 0.03139,
+        "total_push_prob": 0,
+        "total_push_actual": 0,
+        "winner_n": 221,
+        "winner_hits": 139,
+        "winner_ece_10bins": 0.03,
+        "spread_n": 216,
+        "spread_hits": 101,
+        "spread_ece_10bins": 0.09294,
+        "total_n": 223,
+        "total_hits": 104,
+        "total_ece_10bins": 0.12118
+      },
+      "paired": {
+        "winner": {
+          "n": 221,
+          "baseline_hits": 141,
+          "ot_hits": 139,
+          "changed_to_hit": 0,
+          "changed_to_miss": 2,
+          "delta_brier": -0.0025698936322870046,
+          "week_block_95pct_ci": [
+            -0.005249,
+            0.000039
+          ],
+          "conditional_paired_hit_difference_95pct_ci_pp": [
+            -0.905,
+            0.619
+          ],
+          "conditional_paired_sign_p": 0.5
+        },
+        "spread": {
+          "n": 216,
+          "baseline_hits": 104,
+          "ot_hits": 101,
+          "changed_to_hit": 8,
+          "changed_to_miss": 11,
+          "delta_brier": -0.003708043856502234,
+          "week_block_95pct_ci": [
+            -0.006505,
+            -0.000775
+          ],
+          "conditional_paired_hit_difference_95pct_ci_pp": [
+            -5.233,
+            2.903
+          ],
+          "conditional_paired_sign_p": 0.6476
+        },
+        "total": {
+          "n": 223,
+          "baseline_hits": 103,
+          "ot_hits": 104,
+          "changed_to_hit": 9,
+          "changed_to_miss": 8,
+          "delta_brier": 0.005720869865470853,
+          "week_block_95pct_ci": [
+            0.002163,
+            0.008972
+          ],
+          "conditional_paired_hit_difference_95pct_ci_pp": [
+            -3.383,
+            4.119
+          ],
+          "conditional_paired_sign_p": 1
+        }
+      }
+    }
+  },
+  "blend_archived": {
+    "regular": {
+      "0": {
+        "n": 54,
+        "baseline": {
+          "games": 54,
+          "mae_margin": 9.18736,
+          "mae_total": 12.30736,
+          "mae_team": 8.10448,
+          "crps_margin": 6.7986,
+          "crps_total": 8.78188,
+          "interval_80": 0.81481,
+          "interval_width": 39.05926,
+          "mean_total": 44.42638,
+          "actual_total": 46.55556,
+          "predicted_tie": 0.02646,
+          "actual_tie": 0.01852,
+          "winner_brier": 0.43238,
+          "spread_brier": 0.52655,
+          "total_brier": 0.5897,
+          "winner_pick": 0.66038,
+          "spread_pick": 0.55556,
+          "total_pick": 0.35185,
+          "spread_push_prob": 0.00613,
+          "spread_push_actual": 0,
+          "total_push_prob": 0,
+          "total_push_actual": 0,
+          "winner_n": 53,
+          "winner_hits": 35,
+          "winner_ece_10bins": 0.081,
+          "spread_n": 54,
+          "spread_hits": 30,
+          "spread_ece_10bins": 0.09669,
+          "total_n": 54,
+          "total_hits": 19,
+          "total_ece_10bins": 0.24361
+        },
+        "overtime": {
+          "games": 54,
+          "mae_margin": 9.18829,
+          "mae_total": 12.30354,
+          "mae_team": 8.0993,
+          "crps_margin": 6.8022,
+          "crps_total": 8.77515,
+          "interval_80": 0.81481,
+          "interval_width": 39.22222,
+          "mean_total": 44.57664,
+          "actual_total": 46.55556,
+          "predicted_tie": 0.00176,
+          "actual_tie": 0.01852,
+          "winner_brier": 0.433,
+          "spread_brier": 0.5264,
+          "total_brier": 0.58825,
+          "winner_pick": 0.66038,
+          "spread_pick": 0.55556,
+          "total_pick": 0.35185,
+          "spread_push_prob": 0.00723,
+          "spread_push_actual": 0,
+          "total_push_prob": 0,
+          "total_push_actual": 0,
+          "winner_n": 53,
+          "winner_hits": 35,
+          "winner_ece_10bins": 0.08606,
+          "spread_n": 54,
+          "spread_hits": 30,
+          "spread_ece_10bins": 0.09069,
+          "total_n": 54,
+          "total_hits": 19,
+          "total_ece_10bins": 0.24331
+        },
+        "paired": {
+          "winner": {
+            "n": 53,
+            "baseline_hits": 35,
+            "ot_hits": 35,
+            "changed_to_hit": 0,
+            "changed_to_miss": 0,
+            "delta_brier": 0.0006143844444444455,
+            "week_block_95pct_ci": [
+              -0.001148,
+              0.00347
+            ],
+            "conditional_paired_hit_difference_95pct_ci_pp": null,
+            "conditional_paired_sign_p": null
+          },
+          "spread": {
+            "n": 54,
+            "baseline_hits": 30,
+            "ot_hits": 30,
+            "changed_to_hit": 1,
+            "changed_to_miss": 1,
+            "delta_brier": -0.00015052592592593173,
+            "week_block_95pct_ci": [
+              -0.002245,
+              0.00297
+            ],
+            "conditional_paired_hit_difference_95pct_ci_pp": [
+              -3.611,
+              3.611
+            ],
+            "conditional_paired_sign_p": 1
+          },
+          "total": {
+            "n": 54,
+            "baseline_hits": 19,
+            "ot_hits": 19,
+            "changed_to_hit": 0,
+            "changed_to_miss": 0,
+            "delta_brier": -0.00145074740740741,
+            "week_block_95pct_ci": [
+              -0.002598,
+              -0.0004
+            ],
+            "conditional_paired_hit_difference_95pct_ci_pp": null,
+            "conditional_paired_sign_p": null
+          }
+        }
+      },
+      "1": {
+        "n": 54,
+        "baseline": {
+          "games": 54,
+          "mae_margin": 9.18736,
+          "mae_total": 12.30736,
+          "mae_team": 8.10448,
+          "crps_margin": 6.7986,
+          "crps_total": 8.78188,
+          "interval_80": 0.81481,
+          "interval_width": 39.05926,
+          "mean_total": 44.42638,
+          "actual_total": 46.55556,
+          "predicted_tie": 0.02646,
+          "actual_tie": 0.01852,
+          "winner_brier": 0.43238,
+          "spread_brier": 0.52655,
+          "total_brier": 0.5897,
+          "winner_pick": 0.66038,
+          "spread_pick": 0.55556,
+          "total_pick": 0.35185,
+          "spread_push_prob": 0.00613,
+          "spread_push_actual": 0,
+          "total_push_prob": 0,
+          "total_push_actual": 0,
+          "winner_n": 53,
+          "winner_hits": 35,
+          "winner_ece_10bins": 0.081,
+          "spread_n": 54,
+          "spread_hits": 30,
+          "spread_ece_10bins": 0.09669,
+          "total_n": 54,
+          "total_hits": 19,
+          "total_ece_10bins": 0.24361
+        },
+        "overtime": {
+          "games": 54,
+          "mae_margin": 9.20242,
+          "mae_total": 12.32356,
+          "mae_team": 8.1062,
+          "crps_margin": 6.79124,
+          "crps_total": 8.77813,
+          "interval_80": 0.7963,
+          "interval_width": 37.74074,
+          "mean_total": 44.49378,
+          "actual_total": 46.55556,
+          "predicted_tie": 0.00226,
+          "actual_tie": 0.01852,
+          "winner_brier": 0.43317,
+          "spread_brier": 0.52706,
+          "total_brier": 0.59648,
+          "winner_pick": 0.66038,
+          "spread_pick": 0.48148,
+          "total_pick": 0.41509,
+          "spread_push_prob": 0.00845,
+          "spread_push_actual": 0,
+          "total_push_prob": 0,
+          "total_push_actual": 0,
+          "winner_n": 53,
+          "winner_hits": 35,
+          "winner_ece_10bins": 0.10089,
+          "spread_n": 54,
+          "spread_hits": 26,
+          "spread_ece_10bins": 0.11783,
+          "total_n": 53,
+          "total_hits": 22,
+          "total_ece_10bins": 0.26437
+        },
+        "paired": {
+          "winner": {
+            "n": 53,
+            "baseline_hits": 35,
+            "ot_hits": 35,
+            "changed_to_hit": 0,
+            "changed_to_miss": 0,
+            "delta_brier": 0.0007935544444444371,
+            "week_block_95pct_ci": [
+              -0.004712,
+              0.006113
+            ],
+            "conditional_paired_hit_difference_95pct_ci_pp": null,
+            "conditional_paired_sign_p": null
+          },
+          "spread": {
+            "n": 54,
+            "baseline_hits": 30,
+            "ot_hits": 26,
+            "changed_to_hit": 1,
+            "changed_to_miss": 5,
+            "delta_brier": 0.0005056048148148026,
+            "week_block_95pct_ci": [
+              -0.004737,
+              0.004734
+            ],
+            "conditional_paired_hit_difference_95pct_ci_pp": [
+              -11.018,
+              3.139
+            ],
+            "conditional_paired_sign_p": 0.2188
+          },
+          "total": {
+            "n": 53,
+            "baseline_hits": 19,
+            "ot_hits": 22,
+            "changed_to_hit": 4,
+            "changed_to_miss": 1,
+            "delta_brier": 0.0067754348148148175,
+            "week_block_95pct_ci": [
+              -0.00073,
+              0.01396
+            ],
+            "conditional_paired_hit_difference_95pct_ci_pp": [
+              -4.083,
+              9.339
+            ],
+            "conditional_paired_sign_p": 0.375
+          }
+        }
+      },
+      "0.25": {
+        "n": 54,
+        "baseline": {
+          "games": 54,
+          "mae_margin": 9.18736,
+          "mae_total": 12.30736,
+          "mae_team": 8.10448,
+          "crps_margin": 6.7986,
+          "crps_total": 8.78188,
+          "interval_80": 0.81481,
+          "interval_width": 39.05926,
+          "mean_total": 44.42638,
+          "actual_total": 46.55556,
+          "predicted_tie": 0.02646,
+          "actual_tie": 0.01852,
+          "winner_brier": 0.43238,
+          "spread_brier": 0.52655,
+          "total_brier": 0.5897,
+          "winner_pick": 0.66038,
+          "spread_pick": 0.55556,
+          "total_pick": 0.35185,
+          "spread_push_prob": 0.00613,
+          "spread_push_actual": 0,
+          "total_push_prob": 0,
+          "total_push_actual": 0,
+          "winner_n": 53,
+          "winner_hits": 35,
+          "winner_ece_10bins": 0.081,
+          "spread_n": 54,
+          "spread_hits": 30,
+          "spread_ece_10bins": 0.09669,
+          "total_n": 54,
+          "total_hits": 19,
+          "total_ece_10bins": 0.24361
+        },
+        "overtime": {
+          "games": 54,
+          "mae_margin": 9.17385,
+          "mae_total": 12.31153,
+          "mae_team": 8.09129,
+          "crps_margin": 6.78853,
+          "crps_total": 8.77125,
+          "interval_80": 0.7963,
+          "interval_width": 38.77963,
+          "mean_total": 44.56165,
+          "actual_total": 46.55556,
+          "predicted_tie": 0.00188,
+          "actual_tie": 0.01852,
+          "winner_brier": 0.43241,
+          "spread_brier": 0.52521,
+          "total_brier": 0.58924,
+          "winner_pick": 0.66038,
+          "spread_pick": 0.51852,
+          "total_pick": 0.38889,
+          "spread_push_prob": 0.00753,
+          "spread_push_actual": 0,
+          "total_push_prob": 0,
+          "total_push_actual": 0,
+          "winner_n": 53,
+          "winner_hits": 35,
+          "winner_ece_10bins": 0.10084,
+          "spread_n": 54,
+          "spread_hits": 28,
+          "spread_ece_10bins": 0.10062,
+          "total_n": 54,
+          "total_hits": 21,
+          "total_ece_10bins": 0.21409
+        },
+        "paired": {
+          "winner": {
+            "n": 53,
+            "baseline_hits": 35,
+            "ot_hits": 35,
+            "changed_to_hit": 0,
+            "changed_to_miss": 0,
+            "delta_brier": 0.00003293407407407252,
+            "week_block_95pct_ci": [
+              -0.002269,
+              0.002141
+            ],
+            "conditional_paired_hit_difference_95pct_ci_pp": null,
+            "conditional_paired_sign_p": null
+          },
+          "spread": {
+            "n": 54,
+            "baseline_hits": 30,
+            "ot_hits": 28,
+            "changed_to_hit": 1,
+            "changed_to_miss": 3,
+            "delta_brier": -0.0013430855555555661,
+            "week_block_95pct_ci": [
+              -0.004669,
+              0.002924
+            ],
+            "conditional_paired_hit_difference_95pct_ci_pp": [
+              -7.314,
+              4.532
+            ],
+            "conditional_paired_sign_p": 0.625
+          },
+          "total": {
+            "n": 54,
+            "baseline_hits": 19,
+            "ot_hits": 21,
+            "changed_to_hit": 2,
+            "changed_to_miss": 0,
+            "delta_brier": -0.00046474148148146425,
+            "week_block_95pct_ci": [
+              -0.001526,
+              0.000766
+            ],
+            "conditional_paired_hit_difference_95pct_ci_pp": [
+              -2.532,
+              3.704
+            ],
+            "conditional_paired_sign_p": 0.5
+          }
+        }
+      },
+      "0.5": {
+        "n": 54,
+        "baseline": {
+          "games": 54,
+          "mae_margin": 9.18736,
+          "mae_total": 12.30736,
+          "mae_team": 8.10448,
+          "crps_margin": 6.7986,
+          "crps_total": 8.78188,
+          "interval_80": 0.81481,
+          "interval_width": 39.05926,
+          "mean_total": 44.42638,
+          "actual_total": 46.55556,
+          "predicted_tie": 0.02646,
+          "actual_tie": 0.01852,
+          "winner_brier": 0.43238,
+          "spread_brier": 0.52655,
+          "total_brier": 0.5897,
+          "winner_pick": 0.66038,
+          "spread_pick": 0.55556,
+          "total_pick": 0.35185,
+          "spread_push_prob": 0.00613,
+          "spread_push_actual": 0,
+          "total_push_prob": 0,
+          "total_push_actual": 0,
+          "winner_n": 53,
+          "winner_hits": 35,
+          "winner_ece_10bins": 0.081,
+          "spread_n": 54,
+          "spread_hits": 30,
+          "spread_ece_10bins": 0.09669,
+          "total_n": 54,
+          "total_hits": 19,
+          "total_ece_10bins": 0.24361
+        },
+        "overtime": {
+          "games": 54,
+          "mae_margin": 9.20381,
+          "mae_total": 12.32903,
+          "mae_team": 8.11624,
+          "crps_margin": 6.8022,
+          "crps_total": 8.78542,
+          "interval_80": 0.7963,
+          "interval_width": 38.39074,
+          "mean_total": 44.51445,
+          "actual_total": 46.55556,
+          "predicted_tie": 0.00201,
+          "actual_tie": 0.01852,
+          "winner_brier": 0.43292,
+          "spread_brier": 0.52581,
+          "total_brier": 0.59393,
+          "winner_pick": 0.66038,
+          "spread_pick": 0.4717,
+          "total_pick": 0.40741,
+          "spread_push_prob": 0.00786,
+          "spread_push_actual": 0,
+          "total_push_prob": 0,
+          "total_push_actual": 0,
+          "winner_n": 53,
+          "winner_hits": 35,
+          "winner_ece_10bins": 0.11534,
+          "spread_n": 53,
+          "spread_hits": 25,
+          "spread_ece_10bins": 0.11948,
+          "total_n": 54,
+          "total_hits": 22,
+          "total_ece_10bins": 0.24287
+        },
+        "paired": {
+          "winner": {
+            "n": 53,
+            "baseline_hits": 35,
+            "ot_hits": 35,
+            "changed_to_hit": 0,
+            "changed_to_miss": 0,
+            "delta_brier": 0.0005360329629629569,
+            "week_block_95pct_ci": [
+              -0.004752,
+              0.00524
+            ],
+            "conditional_paired_hit_difference_95pct_ci_pp": null,
+            "conditional_paired_sign_p": null
+          },
+          "spread": {
+            "n": 53,
+            "baseline_hits": 29,
+            "ot_hits": 25,
+            "changed_to_hit": 0,
+            "changed_to_miss": 4,
+            "delta_brier": -0.0007389766666666737,
+            "week_block_95pct_ci": [
+              -0.007014,
+              0.003611
+            ],
+            "conditional_paired_hit_difference_95pct_ci_pp": [
+              -7.547,
+              1.545
+            ],
+            "conditional_paired_sign_p": 0.125
+          },
+          "total": {
+            "n": 54,
+            "baseline_hits": 19,
+            "ot_hits": 22,
+            "changed_to_hit": 3,
+            "changed_to_miss": 0,
+            "delta_brier": 0.0042229585185185065,
+            "week_block_95pct_ci": [
+              0.000829,
+              0.007759
+            ],
+            "conditional_paired_hit_difference_95pct_ci_pp": [
+              -2.307,
+              5.556
+            ],
+            "conditional_paired_sign_p": 0.25
+          }
+        }
+      },
+      "0.75": {
+        "n": 54,
+        "baseline": {
+          "games": 54,
+          "mae_margin": 9.18736,
+          "mae_total": 12.30736,
+          "mae_team": 8.10448,
+          "crps_margin": 6.7986,
+          "crps_total": 8.78188,
+          "interval_80": 0.81481,
+          "interval_width": 39.05926,
+          "mean_total": 44.42638,
+          "actual_total": 46.55556,
+          "predicted_tie": 0.02646,
+          "actual_tie": 0.01852,
+          "winner_brier": 0.43238,
+          "spread_brier": 0.52655,
+          "total_brier": 0.5897,
+          "winner_pick": 0.66038,
+          "spread_pick": 0.55556,
+          "total_pick": 0.35185,
+          "spread_push_prob": 0.00613,
+          "spread_push_actual": 0,
+          "total_push_prob": 0,
+          "total_push_actual": 0,
+          "winner_n": 53,
+          "winner_hits": 35,
+          "winner_ece_10bins": 0.081,
+          "spread_n": 54,
+          "spread_hits": 30,
+          "spread_ece_10bins": 0.09669,
+          "total_n": 54,
+          "total_hits": 19,
+          "total_ece_10bins": 0.24361
+        },
+        "overtime": {
+          "games": 54,
+          "mae_margin": 9.20844,
+          "mae_total": 12.30809,
+          "mae_team": 8.10666,
+          "crps_margin": 6.80125,
+          "crps_total": 8.77264,
+          "interval_80": 0.7963,
+          "interval_width": 38.05556,
+          "mean_total": 44.50322,
+          "actual_total": 46.55556,
+          "predicted_tie": 0.00212,
+          "actual_tie": 0.01852,
+          "winner_brier": 0.4337,
+          "spread_brier": 0.52694,
+          "total_brier": 0.59414,
+          "winner_pick": 0.66038,
+          "spread_pick": 0.48148,
+          "total_pick": 0.38889,
+          "spread_push_prob": 0.00803,
+          "spread_push_actual": 0,
+          "total_push_prob": 0,
+          "total_push_actual": 0,
+          "winner_n": 53,
+          "winner_hits": 35,
+          "winner_ece_10bins": 0.10063,
+          "spread_n": 54,
+          "spread_hits": 26,
+          "spread_ece_10bins": 0.1132,
+          "total_n": 54,
+          "total_hits": 21,
+          "total_ece_10bins": 0.24629
+        },
+        "paired": {
+          "winner": {
+            "n": 53,
+            "baseline_hits": 35,
+            "ot_hits": 35,
+            "changed_to_hit": 0,
+            "changed_to_miss": 0,
+            "delta_brier": 0.001318098518518518,
+            "week_block_95pct_ci": [
+              -0.003766,
+              0.005746
+            ],
+            "conditional_paired_hit_difference_95pct_ci_pp": null,
+            "conditional_paired_sign_p": null
+          },
+          "spread": {
+            "n": 54,
+            "baseline_hits": 30,
+            "ot_hits": 26,
+            "changed_to_hit": 0,
+            "changed_to_miss": 4,
+            "delta_brier": 0.00039336777777777214,
+            "week_block_95pct_ci": [
+              -0.004187,
+              0.003929
+            ],
+            "conditional_paired_hit_difference_95pct_ci_pp": [
+              -7.407,
+              1.517
+            ],
+            "conditional_paired_sign_p": 0.125
+          },
+          "total": {
+            "n": 54,
+            "baseline_hits": 19,
+            "ot_hits": 21,
+            "changed_to_hit": 3,
+            "changed_to_miss": 1,
+            "delta_brier": 0.004440041481481496,
+            "week_block_95pct_ci": [
+              -0.001115,
+              0.009471
+            ],
+            "conditional_paired_hit_difference_95pct_ci_pp": [
+              -4.532,
+              7.314
+            ],
+            "conditional_paired_sign_p": 0.625
+          }
+        }
+      }
+    },
+    "ml": {
+      "0": {
+        "n": 37,
+        "baseline": {
+          "games": 37,
+          "mae_margin": 9.51306,
+          "mae_total": 11.84281,
+          "mae_team": 7.92487,
+          "crps_margin": 7.00504,
+          "crps_total": 8.5543,
+          "interval_80": 0.83784,
+          "interval_width": 38.94865,
+          "mean_total": 44.97036,
+          "actual_total": 45.67568,
+          "predicted_tie": 0.02685,
+          "actual_tie": 0.02703,
+          "winner_brier": 0.51047,
+          "spread_brier": 0.54262,
+          "total_brier": 0.55642,
+          "winner_pick": 0.52778,
+          "spread_pick": 0.51351,
+          "total_pick": 0.40541,
+          "spread_push_prob": 0.00821,
+          "spread_push_actual": 0,
+          "total_push_prob": 0,
+          "total_push_actual": 0,
+          "winner_n": 36,
+          "winner_hits": 19,
+          "winner_ece_10bins": 0.12951,
+          "spread_n": 37,
+          "spread_hits": 19,
+          "spread_ece_10bins": 0.1849,
+          "total_n": 37,
+          "total_hits": 15,
+          "total_ece_10bins": 0.23621
+        },
+        "overtime": {
+          "games": 37,
+          "mae_margin": 9.51497,
+          "mae_total": 11.83679,
+          "mae_team": 7.92676,
+          "crps_margin": 7.0101,
+          "crps_total": 8.55385,
+          "interval_80": 0.83784,
+          "interval_width": 39.02703,
+          "mean_total": 45.12153,
+          "actual_total": 45.67568,
+          "predicted_tie": 0.00174,
+          "actual_tie": 0.02703,
+          "winner_brier": 0.51163,
+          "spread_brier": 0.54216,
+          "total_brier": 0.55542,
+          "winner_pick": 0.52778,
+          "spread_pick": 0.51351,
+          "total_pick": 0.40541,
+          "spread_push_prob": 0.00971,
+          "spread_push_actual": 0,
+          "total_push_prob": 0,
+          "total_push_actual": 0,
+          "winner_n": 36,
+          "winner_hits": 19,
+          "winner_ece_10bins": 0.11722,
+          "spread_n": 37,
+          "spread_hits": 19,
+          "spread_ece_10bins": 0.18441,
+          "total_n": 37,
+          "total_hits": 15,
+          "total_ece_10bins": 0.21626
+        },
+        "paired": {
+          "winner": {
+            "n": 36,
+            "baseline_hits": 19,
+            "ot_hits": 19,
+            "changed_to_hit": 0,
+            "changed_to_miss": 0,
+            "delta_brier": 0.0011685086486486165,
+            "week_block_95pct_ci": [
+              -0.001528,
+              0.005482
+            ],
+            "conditional_paired_hit_difference_95pct_ci_pp": null,
+            "conditional_paired_sign_p": null
+          },
+          "spread": {
+            "n": 37,
+            "baseline_hits": 19,
+            "ot_hits": 19,
+            "changed_to_hit": 0,
+            "changed_to_miss": 0,
+            "delta_brier": -0.0004547929729729849,
+            "week_block_95pct_ci": [
+              -0.003779,
+              0.00438
+            ],
+            "conditional_paired_hit_difference_95pct_ci_pp": null,
+            "conditional_paired_sign_p": null
+          },
+          "total": {
+            "n": 37,
+            "baseline_hits": 15,
+            "ot_hits": 15,
+            "changed_to_hit": 0,
+            "changed_to_miss": 0,
+            "delta_brier": -0.0010072081081081007,
+            "week_block_95pct_ci": [
+              -0.00238,
+              0.000519
+            ],
+            "conditional_paired_hit_difference_95pct_ci_pp": null,
+            "conditional_paired_sign_p": null
+          }
+        }
+      },
+      "1": {
+        "n": 37,
+        "baseline": {
+          "games": 37,
+          "mae_margin": 9.51306,
+          "mae_total": 11.84281,
+          "mae_team": 7.92487,
+          "crps_margin": 7.00504,
+          "crps_total": 8.5543,
+          "interval_80": 0.83784,
+          "interval_width": 38.94865,
+          "mean_total": 44.97036,
+          "actual_total": 45.67568,
+          "predicted_tie": 0.02685,
+          "actual_tie": 0.02703,
+          "winner_brier": 0.51047,
+          "spread_brier": 0.54262,
+          "total_brier": 0.55642,
+          "winner_pick": 0.52778,
+          "spread_pick": 0.51351,
+          "total_pick": 0.40541,
+          "spread_push_prob": 0.00821,
+          "spread_push_actual": 0,
+          "total_push_prob": 0,
+          "total_push_actual": 0,
+          "winner_n": 36,
+          "winner_hits": 19,
+          "winner_ece_10bins": 0.12951,
+          "spread_n": 37,
+          "spread_hits": 19,
+          "spread_ece_10bins": 0.1849,
+          "total_n": 37,
+          "total_hits": 15,
+          "total_ece_10bins": 0.23621
+        },
+        "overtime": {
+          "games": 37,
+          "mae_margin": 9.57081,
+          "mae_total": 11.83071,
+          "mae_team": 7.92709,
+          "crps_margin": 7.00947,
+          "crps_total": 8.54363,
+          "interval_80": 0.81081,
+          "interval_width": 38.08108,
+          "mean_total": 45.07037,
+          "actual_total": 45.67568,
+          "predicted_tie": 0.00239,
+          "actual_tie": 0.02703,
+          "winner_brier": 0.50993,
+          "spread_brier": 0.54392,
+          "total_brier": 0.55951,
+          "winner_pick": 0.52778,
+          "spread_pick": 0.51351,
+          "total_pick": 0.37838,
+          "spread_push_prob": 0.01106,
+          "spread_push_actual": 0,
+          "total_push_prob": 0,
+          "total_push_actual": 0,
+          "winner_n": 36,
+          "winner_hits": 19,
+          "winner_ece_10bins": 0.12501,
+          "spread_n": 37,
+          "spread_hits": 19,
+          "spread_ece_10bins": 0.15825,
+          "total_n": 37,
+          "total_hits": 14,
+          "total_ece_10bins": 0.23736
+        },
+        "paired": {
+          "winner": {
+            "n": 36,
+            "baseline_hits": 19,
+            "ot_hits": 19,
+            "changed_to_hit": 0,
+            "changed_to_miss": 0,
+            "delta_brier": -0.0005394216216216357,
+            "week_block_95pct_ci": [
+              -0.006495,
+              0.002437
+            ],
+            "conditional_paired_hit_difference_95pct_ci_pp": null,
+            "conditional_paired_sign_p": null
+          },
+          "spread": {
+            "n": 37,
+            "baseline_hits": 19,
+            "ot_hits": 19,
+            "changed_to_hit": 1,
+            "changed_to_miss": 1,
+            "delta_brier": 0.0013038405405405393,
+            "week_block_95pct_ci": [
+              -0.000257,
+              0.004614
+            ],
+            "conditional_paired_hit_difference_95pct_ci_pp": [
+              -5.269,
+              5.269
+            ],
+            "conditional_paired_sign_p": 1
+          },
+          "total": {
+            "n": 37,
+            "baseline_hits": 15,
+            "ot_hits": 14,
+            "changed_to_hit": 0,
+            "changed_to_miss": 1,
+            "delta_brier": 0.0030923227027027113,
+            "week_block_95pct_ci": [
+              -0.004555,
+              0.008627
+            ],
+            "conditional_paired_hit_difference_95pct_ci_pp": [
+              -2.703,
+              2.568
+            ],
+            "conditional_paired_sign_p": 1
+          }
+        }
+      },
+      "0.25": {
+        "n": 37,
+        "baseline": {
+          "games": 37,
+          "mae_margin": 9.51306,
+          "mae_total": 11.84281,
+          "mae_team": 7.92487,
+          "crps_margin": 7.00504,
+          "crps_total": 8.5543,
+          "interval_80": 0.83784,
+          "interval_width": 38.94865,
+          "mean_total": 44.97036,
+          "actual_total": 45.67568,
+          "predicted_tie": 0.02685,
+          "actual_tie": 0.02703,
+          "winner_brier": 0.51047,
+          "spread_brier": 0.54262,
+          "total_brier": 0.55642,
+          "winner_pick": 0.52778,
+          "spread_pick": 0.51351,
+          "total_pick": 0.40541,
+          "spread_push_prob": 0.00821,
+          "spread_push_actual": 0,
+          "total_push_prob": 0,
+          "total_push_actual": 0,
+          "winner_n": 36,
+          "winner_hits": 19,
+          "winner_ece_10bins": 0.12951,
+          "spread_n": 37,
+          "spread_hits": 19,
+          "spread_ece_10bins": 0.1849,
+          "total_n": 37,
+          "total_hits": 15,
+          "total_ece_10bins": 0.23621
+        },
+        "overtime": {
+          "games": 37,
+          "mae_margin": 9.55295,
+          "mae_total": 11.82022,
+          "mae_team": 7.92461,
+          "crps_margin": 7.02153,
+          "crps_total": 8.53,
+          "interval_80": 0.83784,
+          "interval_width": 38.75676,
+          "mean_total": 45.08245,
+          "actual_total": 45.67568,
+          "predicted_tie": 0.00193,
+          "actual_tie": 0.02703,
+          "winner_brier": 0.51283,
+          "spread_brier": 0.54437,
+          "total_brier": 0.55484,
+          "winner_pick": 0.52778,
+          "spread_pick": 0.51351,
+          "total_pick": 0.40541,
+          "spread_push_prob": 0.00987,
+          "spread_push_actual": 0,
+          "total_push_prob": 0,
+          "total_push_actual": 0,
+          "winner_n": 36,
+          "winner_hits": 19,
+          "winner_ece_10bins": 0.12512,
+          "spread_n": 37,
+          "spread_hits": 19,
+          "spread_ece_10bins": 0.18471,
+          "total_n": 37,
+          "total_hits": 15,
+          "total_ece_10bins": 0.23628
+        },
+        "paired": {
+          "winner": {
+            "n": 36,
+            "baseline_hits": 19,
+            "ot_hits": 19,
+            "changed_to_hit": 0,
+            "changed_to_miss": 0,
+            "delta_brier": 0.0023591032432432302,
+            "week_block_95pct_ci": [
+              -0.001647,
+              0.006987
+            ],
+            "conditional_paired_hit_difference_95pct_ci_pp": null,
+            "conditional_paired_sign_p": null
+          },
+          "spread": {
+            "n": 37,
+            "baseline_hits": 19,
+            "ot_hits": 19,
+            "changed_to_hit": 0,
+            "changed_to_miss": 0,
+            "delta_brier": 0.0017561702702702804,
+            "week_block_95pct_ci": [
+              -0.001056,
+              0.006342
+            ],
+            "conditional_paired_hit_difference_95pct_ci_pp": null,
+            "conditional_paired_sign_p": null
+          },
+          "total": {
+            "n": 37,
+            "baseline_hits": 15,
+            "ot_hits": 15,
+            "changed_to_hit": 0,
+            "changed_to_miss": 0,
+            "delta_brier": -0.0015839891891891748,
+            "week_block_95pct_ci": [
+              -0.004102,
+              0.00265
+            ],
+            "conditional_paired_hit_difference_95pct_ci_pp": null,
+            "conditional_paired_sign_p": null
+          }
+        }
+      },
+      "0.5": {
+        "n": 37,
+        "baseline": {
+          "games": 37,
+          "mae_margin": 9.51306,
+          "mae_total": 11.84281,
+          "mae_team": 7.92487,
+          "crps_margin": 7.00504,
+          "crps_total": 8.5543,
+          "interval_80": 0.83784,
+          "interval_width": 38.94865,
+          "mean_total": 44.97036,
+          "actual_total": 45.67568,
+          "predicted_tie": 0.02685,
+          "actual_tie": 0.02703,
+          "winner_brier": 0.51047,
+          "spread_brier": 0.54262,
+          "total_brier": 0.55642,
+          "winner_pick": 0.52778,
+          "spread_pick": 0.51351,
+          "total_pick": 0.40541,
+          "spread_push_prob": 0.00821,
+          "spread_push_actual": 0,
+          "total_push_prob": 0,
+          "total_push_actual": 0,
+          "winner_n": 36,
+          "winner_hits": 19,
+          "winner_ece_10bins": 0.12951,
+          "spread_n": 37,
+          "spread_hits": 19,
+          "spread_ece_10bins": 0.1849,
+          "total_n": 37,
+          "total_hits": 15,
+          "total_ece_10bins": 0.23621
+        },
+        "overtime": {
+          "games": 37,
+          "mae_margin": 9.56284,
+          "mae_total": 11.84311,
+          "mae_team": 7.93094,
+          "crps_margin": 7.00773,
+          "crps_total": 8.53674,
+          "interval_80": 0.83784,
+          "interval_width": 38.57027,
+          "mean_total": 45.09792,
+          "actual_total": 45.67568,
+          "predicted_tie": 0.00202,
+          "actual_tie": 0.02703,
+          "winner_brier": 0.51069,
+          "spread_brier": 0.54356,
+          "total_brier": 0.55777,
+          "winner_pick": 0.52778,
+          "spread_pick": 0.48649,
+          "total_pick": 0.40541,
+          "spread_push_prob": 0.01045,
+          "spread_push_actual": 0,
+          "total_push_prob": 0,
+          "total_push_actual": 0,
+          "winner_n": 36,
+          "winner_hits": 19,
+          "winner_ece_10bins": 0.12463,
+          "spread_n": 37,
+          "spread_hits": 18,
+          "spread_ece_10bins": 0.158,
+          "total_n": 37,
+          "total_hits": 15,
+          "total_ece_10bins": 0.23671
+        },
+        "paired": {
+          "winner": {
+            "n": 36,
+            "baseline_hits": 19,
+            "ot_hits": 19,
+            "changed_to_hit": 0,
+            "changed_to_miss": 0,
+            "delta_brier": 0.00022439135135133713,
+            "week_block_95pct_ci": [
+              -0.005797,
+              0.004246
+            ],
+            "conditional_paired_hit_difference_95pct_ci_pp": null,
+            "conditional_paired_sign_p": null
+          },
+          "spread": {
+            "n": 37,
+            "baseline_hits": 19,
+            "ot_hits": 18,
+            "changed_to_hit": 0,
+            "changed_to_miss": 1,
+            "delta_brier": 0.0009456291891891993,
+            "week_block_95pct_ci": [
+              -0.002645,
+              0.005772
+            ],
+            "conditional_paired_hit_difference_95pct_ci_pp": [
+              -2.703,
+              2.568
+            ],
+            "conditional_paired_sign_p": 1
+          },
+          "total": {
+            "n": 37,
+            "baseline_hits": 15,
+            "ot_hits": 15,
+            "changed_to_hit": 0,
+            "changed_to_miss": 0,
+            "delta_brier": 0.0013486551351351306,
+            "week_block_95pct_ci": [
+              -0.002258,
+              0.003925
+            ],
+            "conditional_paired_hit_difference_95pct_ci_pp": null,
+            "conditional_paired_sign_p": null
+          }
+        }
+      },
+      "0.75": {
+        "n": 37,
+        "baseline": {
+          "games": 37,
+          "mae_margin": 9.51306,
+          "mae_total": 11.84281,
+          "mae_team": 7.92487,
+          "crps_margin": 7.00504,
+          "crps_total": 8.5543,
+          "interval_80": 0.83784,
+          "interval_width": 38.94865,
+          "mean_total": 44.97036,
+          "actual_total": 45.67568,
+          "predicted_tie": 0.02685,
+          "actual_tie": 0.02703,
+          "winner_brier": 0.51047,
+          "spread_brier": 0.54262,
+          "total_brier": 0.55642,
+          "winner_pick": 0.52778,
+          "spread_pick": 0.51351,
+          "total_pick": 0.40541,
+          "spread_push_prob": 0.00821,
+          "spread_push_actual": 0,
+          "total_push_prob": 0,
+          "total_push_actual": 0,
+          "winner_n": 36,
+          "winner_hits": 19,
+          "winner_ece_10bins": 0.12951,
+          "spread_n": 37,
+          "spread_hits": 19,
+          "spread_ece_10bins": 0.1849,
+          "total_n": 37,
+          "total_hits": 15,
+          "total_ece_10bins": 0.23621
+        },
+        "overtime": {
+          "games": 37,
+          "mae_margin": 9.5585,
+          "mae_total": 11.81354,
+          "mae_team": 7.91581,
+          "crps_margin": 7.00934,
+          "crps_total": 8.53173,
+          "interval_80": 0.81081,
+          "interval_width": 38.2973,
+          "mean_total": 45.0889,
+          "actual_total": 45.67568,
+          "predicted_tie": 0.00226,
+          "actual_tie": 0.02703,
+          "winner_brier": 0.51016,
+          "spread_brier": 0.54319,
+          "total_brier": 0.55676,
+          "winner_pick": 0.52778,
+          "spread_pick": 0.51351,
+          "total_pick": 0.40541,
+          "spread_push_prob": 0.01081,
+          "spread_push_actual": 0,
+          "total_push_prob": 0,
+          "total_push_actual": 0,
+          "winner_n": 36,
+          "winner_hits": 19,
+          "winner_ece_10bins": 0.1251,
+          "spread_n": 37,
+          "spread_hits": 19,
+          "spread_ece_10bins": 0.18542,
+          "total_n": 37,
+          "total_hits": 15,
+          "total_ece_10bins": 0.21183
+        },
+        "paired": {
+          "winner": {
+            "n": 36,
+            "baseline_hits": 19,
+            "ot_hits": 19,
+            "changed_to_hit": 0,
+            "changed_to_miss": 0,
+            "delta_brier": -0.0003022643243243597,
+            "week_block_95pct_ci": [
+              -0.007234,
+              0.004256
+            ],
+            "conditional_paired_hit_difference_95pct_ci_pp": null,
+            "conditional_paired_sign_p": null
+          },
+          "spread": {
+            "n": 37,
+            "baseline_hits": 19,
+            "ot_hits": 19,
+            "changed_to_hit": 0,
+            "changed_to_miss": 0,
+            "delta_brier": 0.000572781081081074,
+            "week_block_95pct_ci": [
+              -0.001735,
+              0.003434
+            ],
+            "conditional_paired_hit_difference_95pct_ci_pp": null,
+            "conditional_paired_sign_p": null
+          },
+          "total": {
+            "n": 37,
+            "baseline_hits": 15,
+            "ot_hits": 15,
+            "changed_to_hit": 0,
+            "changed_to_miss": 0,
+            "delta_brier": 0.0003334027027027026,
+            "week_block_95pct_ci": [
+              -0.006406,
+              0.005269
+            ],
+            "conditional_paired_hit_difference_95pct_ci_pp": null,
+            "conditional_paired_sign_p": null
+          }
+        }
+      }
+    }
+  },
+  "team_point_mae_homeaway": {
+    "heldout": {
+      "mae_home": [
+        7.56025,
+        7.55829
+      ],
+      "mae_away": [
+        7.49765,
+        7.4957
+      ]
+    },
+    "archived_regular": {
+      "mae_home": [
+        8.02092,
+        8.00982
+      ],
+      "mae_away": [
+        8.18804,
+        8.18877
+      ]
+    },
+    "archived_ml": {
+      "mae_home": [
+        8.13906,
+        8.13445
+      ],
+      "mae_away": [
+        7.71068,
+        7.71908
+      ]
+    }
+  }
+}
