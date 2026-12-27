@@ -42,6 +42,21 @@ def draw_scores(margin,total,errors,sport,rng):
     return h,a
 
 
+def shift_score_total(scores, old_total, new_total, rng):
+    """Move both integer team scores equally, retaining the exact sampled margin.
+    Independent stochastic rounding preserves the requested mean change unless
+    a nonnegative-score floor is binding. The original RNG is never consumed.
+    """
+    shift=(new_total-old_total)/2
+    floor=math.floor(shift)
+    frac=shift-floor
+    result=[]
+    for h,a in scores:
+        delta=max(-min(h,a),floor + int(rng.random()<frac))
+        result.append((h+delta,a+delta))
+    return result
+
+
 def market_counts(scores,line,market):
     positive=negative=push=0
     for h,a in scores:
@@ -67,7 +82,15 @@ def simulate(row,cal,sport,draws=DRAWS):
         errors=select_pool(cal,model,margin)
         seed=str((VERSION,sport,row["id"],row["kickoff"],model)).encode()
         rng=Random(int.from_bytes(blake2s(seed,digest_size=8).digest()))
-        scores=[draw_scores(margin,total,errors,sport,rng) for _ in range(draws)]
+        reference=row.get("ml_simulation_reference_total")
+        preserve=(sport=="NCAAM" and model=="ml"
+                  and row.get("ml_variant")=="scoring_context_total_v1"
+                  and type(reference) in (int,float) and math.isfinite(reference))
+        scores=[draw_scores(margin,reference if preserve else total,errors,sport,rng) for _ in range(draws)]
+        if preserve:
+            shift_seed=b"scoring-context-total-v1:"+seed
+            shift_rng=Random(int.from_bytes(blake2s(shift_seed,digest_size=8).digest()))
+            scores=shift_score_total(scores,reference,total,shift_rng)
         totals=sorted(h+a for h,a in scores)
         margins=sorted(h-a for h,a in scores)
         bounds=lambda x:[x[int((draws-1)*.1)],x[int((draws-1)*.9)]]

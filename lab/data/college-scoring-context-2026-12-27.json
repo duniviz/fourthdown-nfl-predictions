@@ -1,0 +1,364 @@
+{
+  "method": "Recreated same baseline production architecture. Fit earlier seasons only; within-season features use completed games with 8-hour guard. Exact eligible archived market quotes; reconstructed forecasts, not original frozen predictions. No paid inputs. Sources referenced in README.",
+  "input_sha256": {
+    "data/MNCAATourneyCompactResults.csv": "5260a076b4e0937aa0420fd5eb72789b9931c662ed071c5060407458d8de8a05",
+    "data/MNCAATourneyDetailedResults.csv": "a4a2c782fa68a6ad140dc56d2fac2755eafa9d17076ad1491d6f802c9c51d7ba",
+    "data/MRegularSeasonCompactResults.csv": "f50b602151584b598d015a78355e7ffee533b031a66b8d9711ca01ad08b99e69",
+    "data/MRegularSeasonDetailedResults.csv": "5a7afaa262c2c725476ae3ee2a6abbf88ddc4a5973aab83d7140134a18b3d84d",
+    "data/MSeasons.csv": "984af245340df5c304348c2cc1899e770d5511ce0622de022591834b6e23a579",
+    "data/MTeams.csv": "2f5d3b1bc6bf6afbf80a6900f1aa1bfaebfa68b33a8d66dc29034800b1dd7b24",
+    "data/box2027.csv": "d39defac37b70f82795f12495b78d802515fc6322752a6232c383a224b45f309",
+    "data/cfb-locks.json": "023d465c45f5665283bb300ea892b20149027f3386bd876bc0c447bebe6906d6",
+    "data/mbb-locks.json": "230133aa5719245398ebd842d3cf6d7a36d16f5e7369d1fb666bbdb4ee1fd4a8",
+    "data/mbb2027.csv": "3990ff537ad3b7d5dfcb0929857ee46825e6c09bd57e5a38044898984dfc47f1",
+    "cfbdata/adv2014": "bba7037747bc534c18de42360ad944bc5a8a49283251b61112e4ddedf54ed49b",
+    "cfbdata/adv2015": "16f275c901f0971243c003ff9945b4cecb60e7f6688da1728373f54e60504071",
+    "cfbdata/adv2016": "b9774ccacebeabd849c4b8757a4813c8f42d5ff94a3f31f94fd05d5f472c01e2",
+    "cfbdata/adv2017": "6c001c705d76529508308d7aa69ac26da667673d81595ac41ffed9703e822abd",
+    "cfbdata/adv2018": "899df2de3a54ad2d7b1cde5224f278c8cca0499cea072c8c70d4aaac7b8a1f7a",
+    "cfbdata/adv2019": "0f3029b47a7215d8195f27d26b66a37b7fc2197d88d80c7b7f9cdbf36e8a21f3",
+    "cfbdata/adv2020": "418a1cf64501699e5a1fa31055fe762a41c4b7a73d0d4d435de8c6730454b94c",
+    "cfbdata/adv2021": "7e371d7caa1161ad3ac480daeefcd2d76f503d794034bb5e9e5197563ae86c91",
+    "cfbdata/adv2022": "033f3547a919a7969a1fb789afefb42e6e456a08a7b320dbb876dc5f7f249b92",
+    "cfbdata/adv2023": "5b8e78c0eca89165bf18c45ef4894bbb950b2353259d8bde60cf5e684bdc696e",
+    "cfbdata/adv2024": "ff8cdc31dd1719b37a4e71b3bf0e8afcce8317c44a388c6f9643e70a41aea25b",
+    "cfbdata/adv2025": "1cdd8f99e80d578ee458422acb0de23f55061d4073473a871ea9788d273fa77a",
+    "cfbdata/adv2026": "22e791d5930becbdedd72ba81f558d433324da38e75d523f9c9ad946c12b76aa",
+    "cfbdata/dr2014.gz": "93858cda1851380e0e8ece7ce04a286f8773e2b3c5b528a7b8e28a7d1670d197",
+    "cfbdata/dr2015.gz": "ea8489852faca50cf295b0633207f625986e9e43024f38a2c1b6d59a9b1e8f45",
+    "cfbdata/dr2016.gz": "8299c4d774394d663625ca31c715ea3b5cdf6d6a68f40ee20f98d7873c89eb5c",
+    "cfbdata/dr2017.gz": "a70db954e38fc43a74f0857c309452d63c6a943a1e2674762103d6f06de13ff7",
+    "cfbdata/dr2018.gz": "d0957cdd188e6fada96049b17939e4090ebcf7db019dce43de39a39b62ed9a61",
+    "cfbdata/dr2019.gz": "630c80372e4a574e31122e2b38a22afce30a141bd9246a0e3cc5573956745dc4",
+    "cfbdata/dr2020.gz": "10e7813a244635580885e0e1d1e2afec3420e7ea43fd2b4b9ababd69da0dfcd5",
+    "cfbdata/dr2021.gz": "be0763aace8f370b60842f146ba4b84a03c744125659b6342b4754e3f8e39242",
+    "cfbdata/dr2022.gz": "659c8624a07c1d8b539abba190aaf2beb78dd97815fffcfc95f7d6c234354560",
+    "cfbdata/dr2023.gz": "c401a5e6345b1efef3504ff10e5f76a24aa7caa67b09b14a74b4f31ce2aeb89c",
+    "cfbdata/dr2024.gz": "7b4b6be27a13d786c5e8d72151b36e624ceb9a48e4ba859fe2302a861106b749",
+    "cfbdata/dr2025.gz": "0d04b53b6a114e71ec4a81ff0994cf55f2f3ae08a385a768b25f510e672e7810",
+    "cfbdata/dr2026": "e01e0aedfaa968c2282a30759b9a69a0d94fe8a7fd6bbd335b48932616391e4f",
+    "cfbdata/sch2001": "c8ccf1786e1a46d341ff7293ed225468ad4a5429d2ef9240045fb3855ff01d2d",
+    "cfbdata/sch2002": "cad41175d46b4262be952b32fedda1e5d084270d0775ea7ac01ee8f57f9b34b6",
+    "cfbdata/sch2003": "1ab868d1c8553d8cc294c1754b3db1fb341725ddda5f22c95dac4f196b2b3d24",
+    "cfbdata/sch2004": "466c87606cef55f75e05275162f930a8f835792f5e5e358f3356b4ec2c18da06",
+    "cfbdata/sch2005": "ea98d357995c06d9bd6c6f10a8faad814cfb919c17631d92d798583882fa4a7c",
+    "cfbdata/sch2006": "8ed38b4cd69849649ad90a9e421fcc74cbd5c42852320e0c3d030ec011874869",
+    "cfbdata/sch2007": "6b4a87e86c60a91fd57f0a3ddba056ef05c3e2f2f5d4d259b2b198889c47b022",
+    "cfbdata/sch2008": "7c3c9e9c9a30846c95af14f975fa61f691c3f1ca73b573450d780c7e1fd79517",
+    "cfbdata/sch2009": "69d32eef2f43c8879eea53470b8361227c078aa98f559500d768d55d678d7e53",
+    "cfbdata/sch2010": "375c0ad0a028f6e4876846de0645e2aebb2bfe4e4c67b52f82d5932d8098147a",
+    "cfbdata/sch2011": "1de613eaf815c49b40539805c25edc50ec5007c8b3c6a13ea4466fa2d05d9a49",
+    "cfbdata/sch2012": "b74561c0054182d048f14959906db23f7556e828e04c15951f05f778dc52a3b5",
+    "cfbdata/sch2013": "8ce379ae3ba10ce5b003130460c4cff2d1bbd7602253821e4a41f85f7b9f8354",
+    "cfbdata/sch2014": "5b1a1f78bc63114c1e076b10e0d9316d079091afa9ac798982048fce6ce5a128",
+    "cfbdata/sch2015": "3044e8911721a711202f976133230a0c2cb557cfaf621cb1f3c21722cfd86fe9",
+    "cfbdata/sch2016": "f60e57cdab028d2d35bd589c46139a6dce11ee8c52c3f4ca975c5d98522f403c",
+    "cfbdata/sch2017": "c5a6f47dc1b121e366c0e9ef6cf1524e6ea54f58cf997874bf6d818e46fa3b26",
+    "cfbdata/sch2018": "a4d4c2ccd06f933c1b6848b3ef4fddbc56695f6b066c9376b1249bfb9d29c00f",
+    "cfbdata/sch2019": "d8665fa0aced3d02d59405c8b9ff157ba00ef128a90c1c5eab31d268d917abac",
+    "cfbdata/sch2020": "f902a845a7e79199ab15dff7c3ed91ee7ef1cb54d32ef80fed5aad5c0ac6c316",
+    "cfbdata/sch2021": "91616be40e7f4d611a6e714ee7284cdd7372249888287b05b790019e9397d5fd",
+    "cfbdata/sch2022": "bfee92544d7269f764dcb5726ce5c037837cb100a8c6326e0e4c7103a2e6656d",
+    "cfbdata/sch2023": "7ffc245da1242fc44c021dae724029074aece78544ba498937cc7703417f0dff",
+    "cfbdata/sch2024": "3e4f3cab542657015ff73d1b527c41df58e6a17acf5fbe7d6fb518a1aabcac61",
+    "cfbdata/sch2025": "bfecf10bc5a8ffd2e3b6a76b5f0b03b406e17c1a0e03b2000bdf7e2263712db4",
+    "cfbdata/sch2026": "3d678ec86a89f6fa8671e2b767cd19400bc402da58b6879a883ee0d063742dd8",
+    "college/simulation-errors.json": "5e83ae8504eeb50a00ddfd116e13a4b3bf21e0375fc32c2ed160efe51b6887c0"
+  },
+  "ncaam": {
+    "2024": {
+      "n": 4883,
+      "base": {
+        "margin_mae": 9.116170604929552,
+        "total_mae": 13.417725742484125,
+        "score_mae": 8.165851740103486,
+        "winner_hits": 3459
+      },
+      "new": {
+        "margin_mae": 9.05271102744302,
+        "total_mae": 13.253074402916917,
+        "score_mae": 8.0769970817912,
+        "winner_hits": 3485
+      },
+      "totals_only_hybrid": {
+        "n": 4883,
+        "base": {
+          "margin_mae": 9.116170604929552,
+          "total_mae": 13.417725742484125,
+          "score_mae": 8.165851740103486,
+          "winner_hits": 3459
+        },
+        "new": {
+          "margin_mae": 9.116170604929552,
+          "total_mae": 13.253074402916917,
+          "score_mae": 8.10227249633916,
+          "winner_hits": 3459
+        }
+      },
+      "regular_25pct_product": {
+        "n": 4883,
+        "base": {
+          "margin_mae": 9.443224296906935,
+          "total_mae": 13.664676112964633,
+          "score_mae": 8.374090099843869,
+          "winner_hits": 3404
+        },
+        "new": {
+          "margin_mae": 9.360297172678111,
+          "total_mae": 13.654168787216582,
+          "score_mae": 8.347574858731432,
+          "winner_hits": 3440
+        }
+      }
+    },
+    "2025": {
+      "n": 4899,
+      "base": {
+        "margin_mae": 9.110130344938337,
+        "total_mae": 13.121199233487046,
+        "score_mae": 8.059587468494826,
+        "winner_hits": 3487
+      },
+      "new": {
+        "margin_mae": 9.020665759555781,
+        "total_mae": 12.988033654051055,
+        "score_mae": 7.968810907011976,
+        "winner_hits": 3508
+      },
+      "totals_only_hybrid": {
+        "n": 4899,
+        "base": {
+          "margin_mae": 9.110130344938337,
+          "total_mae": 13.121199233487046,
+          "score_mae": 8.059587468494826,
+          "winner_hits": 3487
+        },
+        "new": {
+          "margin_mae": 9.110130344938337,
+          "total_mae": 12.988033654051055,
+          "score_mae": 7.993969207887073,
+          "winner_hits": 3487
+        }
+      },
+      "regular_25pct_product": {
+        "n": 4899,
+        "base": {
+          "margin_mae": 9.450697153426612,
+          "total_mae": 13.411682089296965,
+          "score_mae": 8.300462655749994,
+          "winner_hits": 3460
+        },
+        "new": {
+          "margin_mae": 9.341156889841855,
+          "total_mae": 13.390844981107366,
+          "score_mae": 8.257605617806588,
+          "winner_hits": 3481
+        }
+      }
+    },
+    "2026": {
+      "n": 4843,
+      "base": {
+        "margin_mae": 9.182684598334376,
+        "total_mae": 13.816431428355845,
+        "score_mae": 8.352127571219993,
+        "winner_hits": 3397
+      },
+      "new": {
+        "margin_mae": 9.117915747683098,
+        "total_mae": 13.65284999367117,
+        "score_mae": 8.260245899199434,
+        "winner_hits": 3425
+      },
+      "totals_only_hybrid": {
+        "n": 4843,
+        "base": {
+          "margin_mae": 9.182684598334376,
+          "total_mae": 13.816431428355845,
+          "score_mae": 8.352127571219993,
+          "winner_hits": 3397
+        },
+        "new": {
+          "margin_mae": 9.182684598334376,
+          "total_mae": 13.65284999367117,
+          "score_mae": 8.286233738743496,
+          "winner_hits": 3397
+        }
+      },
+      "regular_25pct_product": {
+        "n": 4843,
+        "base": {
+          "margin_mae": 9.521904661066214,
+          "total_mae": 14.168639280251844,
+          "score_mae": 8.616946724390711,
+          "winner_hits": 3397
+        },
+        "new": {
+          "margin_mae": 9.405102061504332,
+          "total_mae": 14.165310576728617,
+          "score_mae": 8.577042669008092,
+          "winner_hits": 3394
+        }
+      }
+    },
+    "2027": {
+      "n": 1585,
+      "base": {
+        "margin_mae": 10.995661142127886,
+        "total_mae": 13.59549599492943,
+        "score_mae": 8.89203921345274,
+        "winner_hits": 1143
+      },
+      "new": {
+        "margin_mae": 10.799885327870205,
+        "total_mae": 13.52268901348543,
+        "score_mae": 8.799372721885245,
+        "winner_hits": 1148
+      },
+      "spread": {
+        "paired": 321,
+        "base_hits": 164,
+        "new_hits": 154
+      },
+      "total": {
+        "paired": 322,
+        "base_hits": 173,
+        "new_hits": 183
+      },
+      "totals_only_hybrid": {
+        "n": 1585,
+        "base": {
+          "margin_mae": 10.995661142127886,
+          "total_mae": 13.59549599492943,
+          "score_mae": 8.89203921345274,
+          "winner_hits": 1143
+        },
+        "new": {
+          "margin_mae": 10.995661142127886,
+          "total_mae": 13.52268901348543,
+          "score_mae": 8.858939260972557,
+          "winner_hits": 1143
+        },
+        "spread": {
+          "paired": 321,
+          "base_hits": 164,
+          "new_hits": 164
+        },
+        "total": {
+          "paired": 322,
+          "base_hits": 173,
+          "new_hits": 183
+        }
+      },
+      "regular_25pct_product": {
+        "n": 1585,
+        "base": {
+          "margin_mae": 11.931432438069562,
+          "total_mae": 14.052053538622673,
+          "score_mae": 9.360459518966076,
+          "winner_hits": 1150
+        },
+        "new": {
+          "margin_mae": 11.648775210976725,
+          "total_mae": 14.04178749435099,
+          "score_mae": 9.27085070236024,
+          "winner_hits": 1155
+        },
+        "spread": {
+          "paired": 321,
+          "base_hits": 162,
+          "new_hits": 165
+        },
+        "total": {
+          "paired": 322,
+          "base_hits": 169,
+          "new_hits": 170
+        }
+      }
+    }
+  },
+  "ncaaf": {
+    "2023": {
+      "n": 573,
+      "base": {
+        "margin_mae": 13.029079528483454,
+        "total_mae": 12.646963522642734,
+        "score_mae": 9.125745644596476,
+        "winner_hits": 400
+      },
+      "new": {
+        "margin_mae": 12.996037981211382,
+        "total_mae": 12.673121837531085,
+        "score_mae": 9.107128316111208,
+        "winner_hits": 413
+      }
+    },
+    "2024": {
+      "n": 569,
+      "base": {
+        "margin_mae": 12.477689141840646,
+        "total_mae": 13.09105186875346,
+        "score_mae": 9.03974897076306,
+        "winner_hits": 391
+      },
+      "new": {
+        "margin_mae": 12.535887898411438,
+        "total_mae": 13.130077771796072,
+        "score_mae": 9.058571139817062,
+        "winner_hits": 390
+      }
+    },
+    "2025": {
+      "n": 587,
+      "base": {
+        "margin_mae": 12.553948763779738,
+        "total_mae": 12.64315921592463,
+        "score_mae": 8.929519086730055,
+        "winner_hits": 421
+      },
+      "new": {
+        "margin_mae": 12.46234156276173,
+        "total_mae": 12.55343015388172,
+        "score_mae": 8.861890882235269,
+        "winner_hits": 425
+      }
+    },
+    "2026": {
+      "n": 576,
+      "base": {
+        "margin_mae": 12.271126634824855,
+        "total_mae": 12.684110132231694,
+        "score_mae": 8.861820323003037,
+        "winner_hits": 407
+      },
+      "new": {
+        "margin_mae": 12.275915160945466,
+        "total_mae": 12.617662044644314,
+        "score_mae": 8.851992916518384,
+        "winner_hits": 403
+      },
+      "spread": {
+        "paired": 8,
+        "base_hits": 6,
+        "new_hits": 4
+      },
+      "total": {
+        "paired": 8,
+        "base_hits": 8,
+        "new_hits": 8
+      }
+    }
+  },
+  "ncaam_simulated_totals": {
+    "all_exact_quotes": 322,
+    "paired_decided": 322,
+    "baseline_hits": 173,
+    "challenger_hits": 185,
+    "actual_pushes": 0,
+    "no_decision": 0,
+    "baseline_brier": 0.2509732405590062,
+    "challenger_brier": 0.24634143111801246,
+    "margin_draw_invariance": true,
+    "calibration_year": 2025
+  }
+}
