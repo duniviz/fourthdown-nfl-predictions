@@ -6,6 +6,7 @@ import json, pathlib, datetime, urllib.request, sys
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]))
 from live.dk_identity import QuoteIndex, market as canonical_market, finite
 from live.game_pregame_observations import committed_cards, dt
+from live.td_receipts import capture as capture_td_receipts
 from tools.count_prop_lineage import COUNT_MARKETS, count_row_hash
 from tools.weekly_card_comparison import verified_count_card
 from tools.weather_adjustment_template import scenario, adjusted_projection
@@ -119,8 +120,9 @@ LABELS = {"completions":"Pass completions","attempts":"Pass attempts","carries":
 def collect(data, now, game_ids=None):
  global DATA
  DATA=data
- schedule={g["game_id"]:dt(g.get("kickoff_utc")) for g in read("live-v2.json").get("games",[])
-           if game_ids is None or g["game_id"] in game_ids}
+ game_rows={g["game_id"]:g for g in read("live-v2.json").get("games",[])
+            if game_ids is None or g["game_id"] in game_ids}
+ schedule={gid:dt(g.get("kickoff_utc")) for gid,g in game_rows.items()}
  if not schedule:raise ValueError("No scheduled games to capture")
  sources={}
  for filename in ("player-research.json","count-projections.json"):
@@ -139,8 +141,13 @@ def collect(data, now, game_ids=None):
  if read("simulations.json").get("player_forecast_generated_at_utc"):
   simulation_research_evidence(rows,read("simulations.json"),read("player-research.json"),read("count-projections.json"),read("ml-card-rotation.json"),now,read("live-v2.json"))
  if len(rows)<len(old):raise ValueError("Refusing to discard frozen records")
- if rows!=old:
-  (data/"pregame-snapshots.json").write_text(json.dumps({**snapshots,"schema_version":2,"records":rows},indent=2)+"\n")
+ td_old=snapshots.get("td_research_receipts",[])
+ td_rows=capture_td_receipts(td_old,read("player-research.json"),odds,game_rows,now)
+ if rows!=old or td_rows!=td_old:
+  payload={**snapshots,"schema_version":2,"records":rows}
+  if td_rows or "td_research_receipts" in snapshots:payload["td_research_receipts"]=td_rows
+  (data/"pregame-snapshots.json").write_text(json.dumps(payload,indent=2)+"\n")
+ print(f"TD research receipts: {len(td_rows)}")
  history=read("player-history.json")
  old_players=history.get("players",[])
  def compact_record(source):
@@ -221,3 +228,4 @@ def collect(data, now, game_ids=None):
 def main():
  collect(DATA,datetime.datetime.now(datetime.timezone.utc))
 if __name__=="__main__":main()
+

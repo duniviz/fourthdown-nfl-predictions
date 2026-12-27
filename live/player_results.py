@@ -6,6 +6,7 @@ from datetime import datetime,timedelta,timezone
 from pathlib import Path
 import nflreadpy as nfl
 from live.player_research import METRICS
+from live import td_receipts
 
 def select_frozen_ml_pairs(observations):
     """Select the latest verified pair saved within 30 minutes before kickoff."""
@@ -34,6 +35,10 @@ def select_frozen_ml_pairs(observations):
 def main():
     archive=Path("data/player-history.json")
     observations=json.loads(archive.read_text()).get("players",[])
+    snapshots=Path("data/pregame-snapshots.json")
+    td_rows=json.loads(snapshots.read_text()).get("td_research_receipts",[]) if snapshots.exists() else []
+    previous_results=Path("data/player-results.json")
+    td_previous=json.loads(previous_results.read_text()).get("td_research",{}).get("rows",[]) if previous_results.exists() else []
     # Historical observations remain append-only, but each player/game/market
     # contributes exactly one closest eligible pre-kickoff record to grading.
     # Never select a quote or forecast captured after kickoff.
@@ -62,8 +67,9 @@ def main():
             latest[key]=(candidate,row)
     rows=[entry[1] for entry in latest.values()]
     print(f"Selected {len(rows)} official pregame snapshots from {len(observations)} observations")
-    seasons=sorted({int(x["game_id"].split("_")[0]) for x in rows if x.get("game_id")})
+    seasons=sorted({int(x["game_id"].split("_")[0]) for x in rows+td_rows if x.get("game_id")})
     actual={}
+    td_schedules=[];td_stats=[];td_pbp=[]
     for season in seasons:
         for attempt in range(3):
             try:
@@ -75,6 +81,19 @@ def main():
                     print(f"WARNING: nflverse download failed for {season}; preserving existing player grading: {exc}")
                     return
                 time.sleep(2 ** attempt)
+        td_schedules.extend(schedules)
+        td_stats.extend(stats)
+        # Use one extra public PBP load only where an anytime scorer receipt
+        # is final and still lacks a complete grade. No new scheduled workflow.
+        final_ids={str(g.get("game_id")) for g in schedules if g.get("home_score") is not None and g.get("away_score") is not None}
+        finished_ids={td_receipts.identity(x.get("receipt",{})) for x in td_previous if x.get("status")=="graded"}
+        needed={x["game_id"] for x in td_rows if x.get("stat_key")=="anytime_td" and x.get("game_id") in final_ids and td_receipts.identity(x) not in finished_ids}
+        if needed:
+            try:
+                import polars as pl
+                td_pbp.extend(nfl.load_pbp([season]).select(td_receipts.PBP_COLUMNS).filter(pl.col("game_id").is_in(list(needed))).to_dicts())
+            except Exception as exc:
+                print(f"WARNING: TD scorer evidence unavailable for {season}; leave incomplete games ungraded: {exc}")
         completed={(int(g["week"]),g["home_team"],g["away_team"]):str(g["game_id"]) for g in schedules
             if g.get("game_type")=="REG" and g.get("home_score") is not None and g.get("away_score") is not None}
         for r in stats:
@@ -143,13 +162,14 @@ def main():
                         "probability_calibrated":False,
                         "note":"Residual bias is tracked after 40 forecasts. Probability calibration for betting recommendations is not established by residual MAE alone."})
     generated=datetime.now(timezone.utc).isoformat()
-    Path("data/player-results.json").write_text(json.dumps({
-        "generated_at_utc":generated,
-        "note":"Only archived pregame projections; missing player stats and absent DK lines are not graded",
-        "rows":out},indent=2)+"\n")
+    result_doc={"generated_at_utc":generated,"note":"Only archived pregame projections; missing player stats and absent DK lines are not graded","rows":out}
+    if td_rows or td_previous:
+        result_doc["td_research"]=td_receipts.grade(td_rows,td_schedules,td_stats,td_pbp,td_previous)
+    Path("data/player-results.json").write_text(json.dumps(result_doc,indent=2)+"\n")
     Path("data/player-calibration.json").write_text(json.dumps({
         "generated_at_utc":generated,
         "method":"Market-level mean residual from archived pregame forecasts. This is not probability calibration; recommendation probability gates remain off until separately validated.",
         "markets":markets},indent=2)+"\n")
     print(f"Graded {len(out)} archived player forecasts; no recommendations inferred")
 if __name__=="__main__":main()
+

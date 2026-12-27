@@ -4,6 +4,9 @@ on:
     branches: [main]
     paths:
       - 'scripts/capture_pregame_snapshots.py'
+      - 'live/td_receipts.py'
+      - 'tests/test_td_receipts.py'
+      - 'live/player_results.py'
       - 'scripts/check_pregame_kickoff_window.py'
       - 'tests/test_player_ml_snapshot_end_to_end.py'
       - '.github/workflows/capture-pregame-snapshots.yml'
@@ -18,6 +21,9 @@ on:
   pull_request:
     paths:
       - 'scripts/capture_pregame_snapshots.py'
+      - 'live/td_receipts.py'
+      - 'tests/test_td_receipts.py'
+      - 'live/player_results.py'
       - 'scripts/check_pregame_kickoff_window.py'
       - 'tests/test_player_ml_snapshot_end_to_end.py'
       - '.github/workflows/capture-pregame-snapshots.yml'
@@ -68,6 +74,8 @@ jobs:
           node-version: '20'
       - name: Run snapshot unit tests
         run: python -m unittest discover -s tests -p 'test_capture_pregame_snapshots.py' -v
+      - name: Verify separate prospective TD receipts and grading
+        run: python -m unittest discover -s tests -p test_td_receipts.py -v
       - name: Test frontend DraftKings identity and freshness
         run: node tests/test_dk_lines_frontend.js && node tests/test_dk_identity_browser.js && node tests/test_legacy_dk_slate_lookup.js
       - name: Verify player aliases through pregame capture
@@ -101,3 +109,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PR_URL: ${{ github.event.pull_request.html_url }}
         run: gh pr merge "$PR_URL" --squash --delete-branch
+
