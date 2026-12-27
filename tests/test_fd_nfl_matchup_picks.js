@@ -68,3 +68,7 @@ for(let margin=-21; margin<=21; margin+=1.75) {
 }
 assert.ok(exercised>750);
 console.log('NFL matchup picks: all three markets, partial ML, missing quotes, precision, whole scores, and escape checks passed');
+
+const winEstimated={...sim,models:{...sim.models,regular:{...sim.models.regular,winner:{home:5400,away:4300,push:300},winner_estimate:{method:"nfl-ot-winner-v1",home:.55,away:.446,tie:.004}}}};
+assert.match(card.render(forecast,odds,ml,winEstimated),/Win estimate \(OT adjusted\):/);
+assert.match(card.render(forecast,odds,ml,winEstimated),/Simulated chance: 47\.5%/);

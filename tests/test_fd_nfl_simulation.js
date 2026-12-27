@@ -33,7 +33,7 @@ const out=api.render(input);
 assert.equal(out.tag,"details");assert.equal(out.children[0].textContent,"10,000 simulations");
 const shown=JSON.stringify(out);
 assert.ok(shown.includes("Our projection")&&shown.includes("ML projection"));
-if(row.tie_pct>0)assert.ok(shown.includes("Game tie"));
+if(row.tie_pct>0)assert.ok(shown.includes("Equal score draws"));
 if(row.dk_total!==undefined)assert.ok(shown.includes("Over "+row.dk_total)&&shown.includes("Under "+row.dk_total));
 const different=api.build({...input,line:{home_spread:99.5,total:99.5}});
 assert.ok(!different.simulation.models.regular.spread&&!different.simulation.models.ml.spread);
@@ -175,3 +175,31 @@ assert.match(tile('ML Model',230.2,223.3,{over:48.5,under:51.5}),/fd-model-ml/);
 console.log('Player photo identity checks and model color classes passed');
 
 require('./test_fd_player_projection_why.js');
+
+// Valid exact draw source: winner-only adjustment is a separate probability
+// calculated from raw counts; all old counts and spread/total odds stay intact.
+const rawWinner={home:4593,away:5111,push:296};
+const eligibleRow={...row,kickoff_utc:p.kickoff_utc,forecast_points:[p.projected_home_score,p.projected_away_score],raw_counts:{...(row.raw_counts||{}),winner:rawWinner}};
+const upcomingInput={...input,row:eligibleRow};
+const adjusted=api.build(upcomingInput);
+const estimate=adjusted.simulation.models.regular.winner_estimate;
+assert.ok(estimate);assert.equal(estimate.method,"nfl-ot-winner-v1");
+assert.ok(Math.abs(estimate.tie-.004144)<1e-12);
+assert.ok(Math.abs(estimate.home+estimate.away+estimate.tie-1)<1e-12);
+assert.ok(estimate.away>estimate.home);
+assert.equal(JSON.stringify(adjusted.simulation.models.regular.winner),JSON.stringify(rawWinner));
+for(const market of ["spread","total"])assert.equal(JSON.stringify(adjusted.simulation.models.regular[market]),JSON.stringify(built.simulation.models.regular[market]));
+assert.ok(adjusted.simulation.models.ml.winner_estimate);
+assert.match(JSON.stringify(api.render(upcomingInput)),/Final tie \(est.\)/);
+assert.match(JSON.stringify(api.render(upcomingInput)),/0\.4%/);
+assert.equal(api.regularWinnerEstimate({...upcomingInput,row:{...eligibleRow,kickoff_utc:"2020-01-01"}}),null);
+assert.equal(api.winnerEstimate(rawWinner,"2026_19_JAX_DAL"),null);
+assert.equal(api.winnerEstimate({home:3,away:4,push:5},p.game_id),null);
+assert.equal(api.winnerEstimate({home:0,away:0,push:10000},p.game_id),null);
+assert.equal(locked.simulation.models.regular.winner_estimate,undefined);
+const newReceipt={...spreadLock,pregame_simulation:{...spreadLock.pregame_simulation,winner_estimate_method:"nfl-ot-winner-v1"}};
+const newResult=api.build({...lockedInput,lock:newReceipt});
+assert.ok(newResult.simulation.models.regular.winner_estimate);
+assert.ok(newResult.simulation.models.ml.winner_estimate);
+assert.equal(JSON.stringify(newResult.simulation.models.regular.spread),JSON.stringify(withSpread.simulation.models.regular.spread));
+assert.match(JSON.stringify(api.render({...lockedInput,lock:newReceipt})),/Final tie \(est.\)/);

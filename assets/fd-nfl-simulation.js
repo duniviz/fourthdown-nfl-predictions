@@ -12,6 +12,25 @@
    if(!keys||!raw||keys.some(k=>!Number.isInteger(raw[k])||raw[k]<0)||keys.reduce((sum,k)=>sum+raw[k],0)!==DRAWS)return null;
    return Object.fromEntries(keys.map(k=>[k,raw[k]]));
  }
+ // Winner-only probability estimate; leave all 10K score/market counts intact.
+ // 2017–23 final tie frequency / raw tied-score frequency, rounded to 0.14.
+ const WINNER_METHOD="nfl-ot-winner-v1", TIE_RETAINED=0.14;
+ function regularSeason(id){return /^\d{4}_(0[1-9]|1[0-8])_/.test(String(id||""));}
+ function winnerEstimate(raw,id){
+   const w=exactCounts(raw,"winner");
+   if(!regularSeason(id)||!w||w.home+w.away===0)return null;
+   const tie=w.push*TIE_RETAINED/DRAWS, remaining=1-tie;
+   return {method:WINNER_METHOD,home:remaining*w.home/(w.home+w.away),
+           away:remaining*w.away/(w.home+w.away),tie};
+ }
+ function regularWinnerEstimate({projection,game,row,simulationAt,forecastAt,canonical=x=>x,now=Date.now()}){
+   if(!projection||!game||!row||row.game_id!==projection.game_id||row.simulations!==DRAWS)return null;
+   const k=stamp(projection.kickoff_utc),g=stamp(game.date),s=stamp(simulationAt),f=stamp(forecastAt);
+   if(![k,g,s,f].every(Number.isFinite)||k!==g||stamp(row.kickoff_utc)!==k||f>s||s>=k||s>now||now>=k||["in","post"].includes(game.state))return null;
+   if(canonical(row.home)!==canonical(game.home.abbr)||canonical(row.away)!==canonical(game.away.abbr))return null;
+   if(!Array.isArray(row.forecast_points)||!eq(row.forecast_points[0],projection.projected_home_score)||!eq(row.forecast_points[1],projection.projected_away_score))return null;
+   return winnerEstimate(row.raw_counts?.winner,projection.game_id);
+ }
  function exactSummary(raw){
    if(!raw||typeof raw!=="object"||!raw.median||!raw.mode)return null;
    const dimensions=["home","away","margin","total"];
@@ -55,6 +74,7 @@
      const v=ev.models?.[name], winner=exactCounts(v?.winner,"winner");
      if(!winner)continue;
      const m={winner};
+     if(ev.winner_estimate_method===WINNER_METHOD){const estimate=winnerEstimate(winner,lock.game_id);if(estimate)m.winner_estimate=estimate;}
      const summary=exactSummary(ev.score_draw_summaries?.[name]);
      if(summary)m.score_draw_summary=summary;
      for(const [market,field,target] of [["spread","dk_home_spread","home_spread"],["total","dk_total","total"]]){
@@ -125,6 +145,8 @@
    const market={}, regular={};
    regular.winner=exactCounts(row.raw_counts?.winner,"winner")||counts(row.home_win_pct,row.away_win_pct,row.tie_pct,["home","away","push"]);
    if(!regular.winner)return null;
+   const estimate=regularWinnerEstimate({projection,game,row,simulationAt,forecastAt,canonical,now});
+   if(estimate)regular.winner_estimate=estimate;
    if(positive(row.total_p10)&&positive(row.total_p90)&&Number(row.total_p10)<=Number(row.total_p90)){
      regular.total_range=[Number(row.total_p10),Number(row.total_p90)];
    }
@@ -143,6 +165,7 @@
    const pregame=now<k&&!["in","post"].includes(game.state);
    if(pregame&&m!==null&&t!==null&&t>0&&Math.abs(m)<=t){
      models.ml=mlSimulation(projection.game_id+"|"+projection.kickoff_utc+"|ml-v1",m,t,market);
+     const estimate=winnerEstimate(models.ml.winner,projection.game_id);if(estimate)models.ml.winner_estimate=estimate;
    }
    const name=x=>x.name||x.abbr;
    return {home:name(game.home),away:name(game.away),simulation:{draws:DRAWS,line:market,models},
@@ -151,6 +174,8 @@
  function render(input,result=build(input)){
    if(!result||!root.collegeSim)return null;
    const notes=[result.locked?"Saved before kickoff. These chances do not change during the game.":"Regular uses the saved NFL simulation. ML uses the same scoring variability around its own forecast."];
+   if(Object.values(result.simulation.models).some(m=>m.winner_estimate))notes.push("Winner estimates allow for overtime; spread and total still count the original score draws. Not validated betting confidence.");
+   else notes.push("Equal score draws are not estimates of final NFL ties.");
    if(!result.hasMl)notes.push(result.locked?"No verified ML simulation was saved for this game.":"A complete ML score projection is not available for this panel.");
    if(result.simulation?.line?.home_spread===undefined)notes.push(result.locked?"Spread simulation was not saved before kickoff for this DraftKings line.":"No spread simulation currently matches the DraftKings line.");
    if(result.simulation?.line?.total===undefined)notes.push(result.locked?"Total simulation was not saved before kickoff for this DraftKings line.":"No total simulation currently matches the DraftKings line.");
@@ -166,8 +191,8 @@
      if(matched&&exactCounts(input.row?.raw_counts?.[market],market)&&result.simulation.models.regular?.[market])historyMarkets.regular.push(market);
      if(matched&&exactCounts(result.simulation.models.ml?.[market],market))historyMarkets.ml.push(market);
    }
-   return root.collegeSim(result,{allowPartial:true,winnerPushLabel:"Game tie",notes,historySport:"NFL",historyKickoff:input.game?.date,historyLocked:result.locked,historyMarkets});
+   return root.collegeSim(result,{allowPartial:true,winnerPushLabel:"Equal score draws",nflWinnerDisplay:true,notes,historySport:"NFL",historyKickoff:input.game?.date,historyLocked:result.locked,historyMarkets});
  }
- root.FDNFLGameSimulation={build,render,selected};
+ root.FDNFLGameSimulation={build,render,selected,winnerEstimate,regularWinnerEstimate};
  if(typeof module!=="undefined")module.exports=root.FDNFLGameSimulation;
 })(typeof window==="undefined"?globalThis:window);
