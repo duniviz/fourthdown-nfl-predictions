@@ -19,6 +19,7 @@ class MedianResearch(unittest.TestCase):
         for row in report["groups"]:
             self.assertEqual(row["point"]["miss"],1)
             self.assertEqual(row["median"]["hit"],1)
+            self.assertEqual(row["disagree"],{"paired":1,"point_hits":0,"alternative_hits":1})
     def test_no_postkickoff_or_unproven_lineage(self):
         evidence([self.row],self.sim,self.feed,{}, {},datetime.fromisoformat(self.k.replace("Z","+00:00")))
         self.assertNotIn("simulation_research_evidence",self.row)

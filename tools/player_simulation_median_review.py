@@ -68,11 +68,11 @@ def evidence(rows,simulations,player_source,count_source,rotation,now,live=None)
         # A point match alone is insufficient: require same saved source, same candidate.
         c=cards.get((ident[0],ident[1],r["market"] if s in COUNTS else s))
         selected=(c or {}).get("selected") or {}
-        ml=number((p.get("player_ml_shadow") or {}).get("candidate"))
+        ml=None if s in COUNTS else number((p.get("player_ml_shadow") or {}).get("candidate"))
         if c and rotation.get("research_only") is True and live and rotation.get("forecast_generated_at_utc")==live.get("generated_at_utc") and rotation.get("season")==live.get("season") and rotation.get("week")==live.get("week") and stamp(rotation.get("generated_at_utc")) is not None and stamp(rotation["generated_at_utc"])<=saved:
             rotation_source=rotation.get("count_generated_at_utc" if s in COUNTS else "player_generated_at_utc")
             selected_value=number((c.get("predictions") or {}).get(selected.get("model")))
-            if stamp(rotation_source)==forecast and stamp(c.get("kickoff_utc"))==k and selected_value is not None and selected.get("model") in {a+b for a in ("ridge","random_forest","gradient_boosting","xgboost") for b in ("","_recent","_form","_form_recent")} and isinstance(selected.get("samples"),int) and selected["samples"]>=10:
+            if stamp(rotation_source)==forecast and stamp(c.get("source_forecast_at_utc"))==forecast and stamp(c.get("kickoff_utc"))==k and selected_value is not None and selected.get("model") in {a+b for a in ("ridge","random_forest","gradient_boosting","xgboost") for b in ("","_recent","_form","_form_recent")} and isinstance(selected.get("samples"),int) and selected["samples"]>=10:
                 ml=selected_value
         if ml is not None and sim.get("ml_simulations")==10000 and number(sim.get("ml_candidate_projection"))==round(ml,1) and number(sim.get("ml_median")) is not None:
             models["ml"]={"point":ml,"median":number(sim["ml_median"])}
