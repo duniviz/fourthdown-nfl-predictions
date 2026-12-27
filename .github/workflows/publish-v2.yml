@@ -194,6 +194,10 @@ jobs:
         run: python -m live.weekly_learning
       - name: Generate player research baselines
         if: steps.schedule_guard.outputs.run == 'true'
+        env:
+          FOURTHDOWN_TEAM_SCORE_CONTEXT: ${{ vars.FOURTHDOWN_TEAM_SCORE_CONTEXT }}
+          FOURTHDOWN_REGULAR_MARGIN_WEIGHTING: ${{ vars.FOURTHDOWN_REGULAR_MARGIN_WEIGHTING }}
+          FOURTHDOWN_REGULAR_TOTAL_CALIBRATION: ${{ vars.FOURTHDOWN_REGULAR_TOTAL_CALIBRATION }}
         run: python -m live.player_research
       - name: Build same-refresh research ML card candidates
         if: steps.schedule_guard.outputs.run == 'true'

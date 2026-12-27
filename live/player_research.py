@@ -754,6 +754,17 @@ def generate():
             "availability_status":source["availability_status"],"bet_recommendation":False,
             "method":"Derived from the model's rushing and receiving TD-rate forecasts; independent-event approximation; research only.",
         })
+    # Score context is a separately versioned Regular-only player adjustment.
+    # Run before rotation and simulation so they see identical point inputs.
+    from live.team_score_context import preview_forecast, build_factors, apply_rows
+    context_now=datetime.now(timezone.utc)
+    try:
+        score_forecast,score_locks=preview_forecast(Path("data"),context_now)
+        factors=build_factors(schedule,rows,score_forecast,score_locks,season,week,context_now)
+    except (OSError,ValueError,TypeError,KeyError,AttributeError) as exc:
+        print(f"::warning::Team-score context unavailable ({type(exc).__name__}); retaining baseline")
+        factors={}
+    print("Team-score context: adjusted",apply_rows(results,factors),"eligible Regular player rows")
     results.sort(key=lambda x:(x["game_id"],x["team"],x["market"],-x["projection"]))
     # Validate before writing either the current feed or the immutable archive.
     from live.validate_props import validate

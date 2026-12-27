@@ -94,6 +94,10 @@ jobs:
           python tools/download_current_player_stats.py --season "$SEASON" --output staging/player_stats.csv
       - name: Generate projections for the published forecast week
         if: steps.freshness.outputs.run == 'true'
+        env:
+          FOURTHDOWN_TEAM_SCORE_CONTEXT: ${{ vars.FOURTHDOWN_TEAM_SCORE_CONTEXT }}
+          FOURTHDOWN_REGULAR_MARGIN_WEIGHTING: ${{ vars.FOURTHDOWN_REGULAR_MARGIN_WEIGHTING }}
+          FOURTHDOWN_REGULAR_TOTAL_CALIBRATION: ${{ vars.FOURTHDOWN_REGULAR_TOTAL_CALIBRATION }}
         run: |
           set -euo pipefail
           read -r SEASON WEEK <<< "$(python -c 'import json;d=json.load(open("data/live-v2.json"));print(d["season"],d["week"])')"

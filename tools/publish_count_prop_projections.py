@@ -87,6 +87,20 @@ def main():
     a=p.parse_args()
     with a.weekly_csv.open(newline="",encoding="utf-8-sig") as f:rows=list(csv.DictReader(f))
     out=generate(rows,a.schedule_csv,a.season,a.week)
+    # Count feed inherits the same approved context and exact published score.
+    # Missing/mismatched sources leave the existing forecast unchanged.
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+    from live.team_score_context import preview_forecast,build_factors,apply_rows
+    with a.schedule_csv.open(newline="",encoding="utf-8-sig") as f:schedule=list(csv.DictReader(f))
+    now=datetime.now(timezone.utc)
+    try:
+        forecast,locks=preview_forecast(Path("data"),now)
+        factors=build_factors(schedule,rows,forecast,locks,a.season,a.week,now)
+    except (OSError,ValueError,TypeError,KeyError,AttributeError) as exc:
+        print(f"::warning::Team-score context unavailable ({type(exc).__name__}); retaining baseline")
+        factors={}
+    print("Team-score context: adjusted",apply_rows(out["players"],factors,count=True),"eligible count rows")
+
     if not out["players"]:raise SystemExit("No count projections available; refusing empty publish")
     a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(json.dumps(out,indent=2)+"\n")
     print("Generated",len(out["players"]),"count prop projections for",a.season,a.week)
