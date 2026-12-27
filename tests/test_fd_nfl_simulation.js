@@ -52,3 +52,17 @@ assert.ok(front.indexOf("assets/college-sim.js")<front.indexOf("assets/fd-nfl-si
 const excerpt=front.slice(front.indexOf("function fdSimulationInput(p,g,line){"),front.indexOf("function fdAdvantagesPanel"));
 assert.doesNotThrow(()=>new vm.Script(excerpt));
 console.log("NFL matchup panel verified: published regular results, complete ML, unchanged picks, ties, missing/stale lines, kickoff checks");
+// A higher mean can have a lower median (Herbert, 225.5 line).
+const helper=front.slice(front.indexOf('function fdPropSimulationPick('),front.indexOf('function fdSimulationInput('));
+vm.runInContext(helper,ctx);
+const pick=ctx.fdPropSimulationPick;
+assert.equal(pick({over:46.7,under:53.3},{over:48.5,under:51.5},true,false,true).label,'PASS');
+assert.match(pick({over:46.7,under:53.3},{over:48.5,under:51.5},true,false,true).detail,/under/);
+assert.equal(pick({over:61,under:39},{over:60,under:40},true,false,true).label,'OVER');
+assert.equal(pick({over:38,under:62},{over:40,under:60},true,false,true).label,'UNDER');
+assert.equal(pick({over:61,under:39},{over:39,under:61},true,false,true).label,'PASS');
+assert.equal(pick({over:61,under:39},null,true,false,true).label,'PASS');
+assert.equal(pick({over:61,under:39},{over:61,under:39},true,true,true).label,'PASS');
+assert.equal(pick({over:61,under:39},{over:61,under:39},true,false,false).label,'PASS');
+assert.equal(pick(null,null,false,false,true).label,'NO LINE');
+console.log('Player card simulated consensus checks passed');
