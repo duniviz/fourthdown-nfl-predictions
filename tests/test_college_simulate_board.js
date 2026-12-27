@@ -21,3 +21,33 @@ const older={...one,score_draw_summary:undefined};
 const olderView=JSON.stringify(ctx.collegeSim({...row,simulation:{...row.simulation,models:{regular:older,ml:older}}}));
 assert.ok(!olderView.includes("Typical simulated total")&&!olderView.includes("Most common simulated total"));
 assert.ok(olderView.includes("Under 137"),"existing O/U evidence remains visible");
+
+// Exact probability ranges compare the majority of non-push simulations only.
+const hist=ctx.FDHistoricalHitRate, now=Date.parse("2026-12-27T18:00:00Z"),kickoff="2026-12-28T18:00:00Z";
+const bucket=hist.currentBucket({over:6300,under:2700,push:1000},"total");
+assert.equal(bucket.probability,.7);assert.equal(bucket.side,"over");
+assert.equal(JSON.stringify(bucket.range),"[70,75]");
+assert.equal(hist.currentBucket({over:5000,under:5000,push:0},"total"),null);
+assert.equal(hist.currentBucket({over:6000,under:4000},"total"),null);
+assert.equal(hist.currentBucket({over:10000,under:0,push:0},"total").range[0],90);
+const record={market:"total",model:"regular",decisive_picks:60,bins:[{range:[70,75],n:35,hits:20}]};
+const report={schema:1,research_only:true,generated_at:"2026-12-27T16:00:00Z",reliability:{NCAAM:[record],NFL:[],NCAAF:[]}};
+const e=hist.evidence(report,"NCAAM","regular","total",bucket,kickoff,now);
+assert.equal(e.n,35);assert.equal(e.hits,20);assert.equal(e.small,false);
+assert.equal(hist.evidence(report,"NFL","regular","total",bucket,kickoff,now),null);
+assert.equal(hist.evidence(report,"NCAAM","ml","total",bucket,kickoff,now),null);
+assert.equal(hist.evidence({...report,generated_at:kickoff},"NCAAM","regular","total",bucket,kickoff,now),null);
+assert.equal(hist.evidence(report,"NCAAM","regular","total",bucket,kickoff,Date.parse(kickoff)),null);
+const small={...report,reliability:{NCAAM:[{...record,bins:[{range:[70,75],n:4,hits:4}]}]}};
+assert.equal(hist.evidence(small,"NCAAM","regular","total",bucket,kickoff,now).small,true);
+const absent={...report,reliability:{NCAAM:[{...record,bins:[]}]}};
+assert.equal(hist.evidence(absent,"NCAAM","regular","total",bucket,kickoff,now).n,0);
+const q={kickoff,lines:{source:"DraftKings via ParlayAPI",event_id:"event",home_spread:-2.5,
+    home_spread_updated_at:"2026-12-27T16:00:00Z",observed_at:"2026-12-27T17:00:00Z"},
+    simulation:{source:"DraftKings via ParlayAPI",line:{home_spread:-2.5}}};
+assert.equal(hist.eligibleCollege(q,"spread",now),true);
+assert.equal(hist.eligibleCollege({...q,display_lines:{display_only:true}},"spread",now),false);
+assert.equal(hist.eligibleCollege({...q,simulation:{...q.simulation,line:{home_spread:-3.5}}},"spread",now),false);
+assert.equal(hist.eligibleCollege({...q,lines:{...q.lines,home_spread_updated_at:"2026-12-27T10:00:00Z"}},"spread",now),false);
+assert.equal(hist.eligibleCollege(q,"winner",now),false);
+console.log("Historical hit rates: exact counts, push exclusion, bucket boundaries, sample threshold, sport/model, quote and pregame receipt guards passed.");
