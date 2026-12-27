@@ -27,7 +27,7 @@ const assert=require('node:assert/strict');
  assert.equal(await page.locator('#bet-cards .bet-card').count(),60);
  assert.match(await page.locator('#bet-cards').innerText(),/No matching DraftKings line/);
  const changed=page.locator('#bet-cards .bet-card').filter({hasText:'Test Player 0'});
- await changed.locator('.fd-compact-details summary').click();
+ await changed.locator('.fd-compact-details > summary').click();
  assert.match(await changed.innerText(),/180.0 → 200.0/);
  await changed.locator('.fd-changes summary').click();
  assert.match(await changed.innerText(),/reason for a change was not recorded/);
