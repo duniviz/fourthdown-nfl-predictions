@@ -67,8 +67,10 @@
     if(preview){
       const badges=models.flatMap(([key])=>{
         const score=byModel[key], name=key==="regular"?"Our model":"ML";
-        if(!score&&!isClose(g,key))return [];
-        const label=score?score.away+"–"+score.home:"Too close to call";
+        const winner=Number.isFinite(g[key]?.home_margin)?signs(g[key].home_margin,"home","away"):null;
+        const near=isClose(g,key)||simFor(g,key,"winner",g.picks?.[key]?.winner??winner)?.close;
+        if(!score&&!near)return [];
+        const label=score?score.away+"–"+score.home+(near?" · Too close to call":""):"Too close to call";
         const chip=make("span",name+" "+label,"college-compact-score");
         chip.title=score?g.away+" "+score.away+" · "+g.home+" "+score.home:name+": projected margin under one point";
         return [chip];
@@ -154,7 +156,9 @@
     if(!valid(counts?.[lean])||!valid(counts?.[other])||
        !valid(counts.push??0)||counts[lean]+counts[other]+(counts.push??0)!==s.draws)return null;
     const pct=side=>(100*counts[side]/s.draws).toFixed(1)+"%";
-    return {chance:pct(lean),other:counts[other]>counts[lean]?displayPick(g,key,other)+" "+pct(other):null};
+    const decisive=counts[lean]+counts[other];
+    return {chance:pct(lean),close:decisive>0&&Math.max(counts[lean],counts[other])<=.52*decisive,
+      other:counts[other]>counts[lean]?displayPick(g,key,other)+" "+pct(other):null};
   }
   function logosFor(g){
     const index=globalThis.FDCollegeLogoIds;
@@ -245,16 +249,21 @@
       for(const [model] of models){
         const lean=g.picks?.[model]?.[key];
         const cell=make("td");
-        const projected=g[model], hasForecast=Number.isFinite(projected?.home_margin)&&Number.isFinite(projected?.total);
+        const projected=g[model],hasForecast=Number.isFinite(projected?.home_margin)&&Number.isFinite(projected?.total);
+        const winner=Number.isFinite(projected?.home_margin)?signs(projected.home_margin,"home","away"):null;
+        const winnerForecast=winner?g[winner]:null;
         const forecastText=hasForecast?(key==="spread"?
           (isClose(g,model)?"Too close to call":g[projected.home_margin>0?"home":"away"]+" by "+(Math.round(Math.abs(projected.home_margin)*10)/10)):
           "Projected "+(Math.round(projected.total*10)/10)+" pts"):"Forecast unavailable";
-        const pick=displayPick(g,key,lean);
-        if(key==="winner"&&isClose(g,model)){
+        const pick=displayPick(g,key,lean), sim=simFor(g,model,key,lean??(key==="winner"?winner:null));
+        const pointText=key==="winner"&&!lines.length?(winnerForecast?"Forecast: "+winnerForecast:
+          hasForecast?"Even forecast":"Forecast unavailable"):!lines.length&&key!=="winner"?forecastText:
+          pick==="No lean"&&!hasForecast?"Forecast unavailable":pick;
+        if((key==="winner"&&isClose(g,model))||sim?.close){
           cell.append(make("span","Too close to call","college-model-lean"));
-          if(pick!=="No lean")cell.append(make("small","Model leans "+pick,"college-lean-chance"));
-        }else cell.append(make("span",!lines.length&&key!=="winner"?forecastText:pick==="No lean"&&!hasForecast?"Forecast unavailable":pick,"college-model-lean"));
-        const sim=simFor(g,model,key,lean);
+          if(pointText!=="No lean"&&pointText!=="Too close to call")
+            cell.append(make("small",key==="winner"&&!lines.length?pointText:"Model leans "+pointText,"college-lean-chance"));
+        }else cell.append(make("span",pointText,"college-model-lean"));
         if(sim){
           cell.append(make("small",sim.chance+" simulated chance","college-lean-chance"));
           if(sim.other)cell.append(make("small","Simulation leans "+sim.other,"college-lean-disagrees"));
@@ -353,16 +362,16 @@
         shown.push(cards.get(game));
       }
       if(!shown.length){
-        const nextGame=[...matched].sort((a,b)=>Date.parse(a.kickoff)-Date.parse(b.kickoff))[0];
+        const nextGame=matched.filter(g=>Date.parse(g.kickoff)>Date.now()).sort((a,b)=>Date.parse(a.kickoff)-Date.parse(b.kickoff))[0];
         const empty=make("div",undefined,"college-slate-empty");
         const shortRange=range==="today"||range==="week";
-        empty.append(make("p",!games.length?"No upcoming games have DraftKings lines yet.":
+        empty.append(make("p",!games.length?"No upcoming games have DraftKings lines yet.":!matched.length?"No games match those filters. Try changing your search or clearing filters.":
           shortRange?(range==="today"?"No games with DraftKings lines today.":"No games with DraftKings lines in the next 7 days."):
           "No games match those filters. Try All dates, change your search or clear filters."));
         if(shortRange&&nextGame)
           empty.append(make("p","Next up: "+nextGame.away+" at "+nextGame.home+" · "+date.format(new Date(nextGame.kickoff))));
         const allButton=presets.find(([mode])=>mode==="all")?.[1];
-        if(shortRange&&allButton){
+        if(shortRange&&allButton&&matched.length){
           const button=make("button","Show all dates");
           button.type="button";
           button.addEventListener("click",()=>{range="all";from.value="";through.value="";apply();});

@@ -65,7 +65,7 @@ assert.ok(texts(card.children[0]).includes("ML 29–24"));
 const missingMarket=ctx.collegeMatchup.render({...g,lines:{total:52.5,observed_at:g.lines.observed_at},
   regular:{...g.regular,home_margin:.4}, picks:{...g.picks,regular:{winner:"home",total:"over"}}},null);
 const missingText=texts(missingMarket);
-assert.ok(missingText.includes("Too close to call")&&missingText.includes("Model leans Army"));
+assert.ok(missingText.includes("Too close to call")&&missingText.includes("Forecast: Army"));
 assert.ok(missingText.includes("No moneyline posted")&&missingText.includes("No line posted"));
 assert.ok(missingText.includes("Navy by 4.6"),"market absence does not hide the model margin");
 const sameTime=ctx.collegeMatchup.render({...g,lines:{...g.lines,home_spread_updated_at:undefined}},null);
@@ -101,3 +101,19 @@ for(const variant of [
 ])assert.ok(texts(mlTile(ctx.collegeMatchup.render(variant,hist))).includes("No whole-number score fits the forecast"));
 assert.ok(texts(mlTile(ctx.collegeMatchup.render(displaysOnly,{choose:()=>({home:21,away:17})}))).includes("No whole-number score fits the forecast"));
 console.log("Iowa–Tennessee ESPN example preserves all picks: Tennessee "+homePoints+"–"+awayPoints);
+
+const closeMarket={...g,simulation:{...g.simulation,models:{
+ regular:{...g.simulation.models.regular,spread:{home:4970,away:5030,push:0},total:{over:4500,under:4600,push:900}},
+ ml:{...g.simulation.models.ml,spread:{home:4700,away:4800,push:500},total:{over:2500,under:6500,push:1000}}
+}}};
+const closeCard=ctx.collegeMatchup.render(closeMarket,null), closeTexts=texts(closeCard);
+assert.ok(closeTexts.filter(t=>t==="Too close to call").length>=3);
+assert.ok(closeTexts.includes("49.7% simulated chance")&&closeTexts.includes("Model leans Army -3.5"));
+assert.ok(closeTexts.includes("Simulation leans Navy +3.5 50.3%"));
+const absentWinner=ctx.collegeMatchup.render({...g,lines:{total:52.5},picks:{regular:{total:"over"},ml:{total:"over"}}},null);
+assert.ok(texts(absentWinner).includes("Forecast: Army")&&texts(absentWinner).includes("Forecast: Navy"));
+
+const closeWinner=ctx.collegeMatchup.render({...g,simulation:{...g.simulation,models:{
+ ...g.simulation.models,ml:{...g.simulation.models.ml,winner:{home:5030,away:4970,push:0}}
+}}},null);
+assert.ok(texts(closeWinner.children[0]).some(x=>x==="ML 29–24 · Too close to call"));
