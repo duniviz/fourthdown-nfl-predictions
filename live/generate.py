@@ -324,6 +324,22 @@ def main():
         print(f'Scoreboard kickoff validation unavailable: {type(exc).__name__}')
         overrides={}
     data=forecast(schedules,epa,now,injury_reports,weekly,team_metric_rows,qb_starters,overrides)
+    # Only the final starter-aware generation loads optional weekly QBR.
+    # The already-loaded current-season PBP supplies the other prior-week inputs.
+    if os.environ.get("FOURTHDOWN_SKIP_V2_ARCHIVE") != "1":
+        from live.publish_regular_qbr import prepare as prepare_qbr, enabled as qbr_enabled, load_weights as qbr_weights, PBP_COLUMNS
+        weights,_=qbr_weights()
+        if qbr_enabled() and weights and weights["target_season"]==season and set(PBP_COLUMNS).issubset(pbp.columns):
+            try:
+                locks=json.loads(Path("data/game-official-pregame-locks.json").read_text())["records"]
+                qbr=nfl.load_espn_qbr([season],summary_type="week").to_dicts()
+                checked=datetime.now(timezone.utc)
+                count=prepare_qbr(data,schedules,pbp.select(PBP_COLUMNS).to_dicts(),qbr,locks,checked)
+                print(f"Regular QBR totals source receipts: {count}")
+            except Exception as exc:
+                # Optional source cannot block the existing approved forecast.
+                for game in data.get("games",[]):game.pop("regular_qbr_input",None)
+                print(f"Regular QBR source unavailable ({type(exc).__name__}); retaining incumbent")
     dest=Path("data/live-v2.json")
     dest.parent.mkdir(parents=True,exist_ok=True)
     # The first workflow pass only discovers this week's slate for the
@@ -344,3 +360,4 @@ def main():
     print(f"Generated {len(data['games'])} v2 forecasts for {season} week {data['week']}")
 
 if __name__=="__main__":main()
+

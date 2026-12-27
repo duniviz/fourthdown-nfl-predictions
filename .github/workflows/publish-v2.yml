@@ -188,6 +188,8 @@ jobs:
       # after refresh so the final score and win share use the current QB feed.
       - name: Recalculate forecasts with refreshed QB starters
         if: steps.schedule_guard.outputs.run == 'true'
+        env:
+          FOURTHDOWN_REGULAR_QBR_TOTAL: ${{ vars.FOURTHDOWN_REGULAR_QBR_TOTAL }}
         run: python -m live.generate
       - name: Learn from completed games and validate before applying corrections
         if: steps.schedule_guard.outputs.run == 'true'
@@ -196,6 +198,7 @@ jobs:
         if: steps.schedule_guard.outputs.run == 'true'
         env:
           FOURTHDOWN_TEAM_SCORE_CONTEXT: ${{ vars.FOURTHDOWN_TEAM_SCORE_CONTEXT }}
+          FOURTHDOWN_REGULAR_QBR_TOTAL: ${{ vars.FOURTHDOWN_REGULAR_QBR_TOTAL }}
           FOURTHDOWN_REGULAR_MARGIN_WEIGHTING: ${{ vars.FOURTHDOWN_REGULAR_MARGIN_WEIGHTING }}
           FOURTHDOWN_REGULAR_TOTAL_CALIBRATION: ${{ vars.FOURTHDOWN_REGULAR_TOTAL_CALIBRATION }}
         run: python -m live.player_research
@@ -233,6 +236,11 @@ jobs:
         env:
           FOURTHDOWN_REGULAR_TOTAL_CALIBRATION: ${{ vars.FOURTHDOWN_REGULAR_TOTAL_CALIBRATION }}
         run: python -m live.publish_regular_total
+      - name: Apply approved prior-week QBR Regular total adjustment
+        if: steps.schedule_guard.outputs.run == 'true'
+        env:
+          FOURTHDOWN_REGULAR_QBR_TOTAL: ${{ vars.FOURTHDOWN_REGULAR_QBR_TOTAL }}
+        run: python -m live.publish_regular_qbr
       - name: Refresh free game previews from final forecasts
         if: steps.schedule_guard.outputs.run == 'true'
         run: python tools/generate_free_game_previews.py
@@ -298,4 +306,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           EVENT_NAME: schedule
         run: python -m scripts.pregame_window_wait --role forecast --follow-up
+
 

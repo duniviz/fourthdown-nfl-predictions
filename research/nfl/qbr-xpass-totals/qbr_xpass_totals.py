@@ -20,15 +20,15 @@ def team(v):return TEAMS.get(str(v),str(v))
 def iso(v):return datetime.fromisoformat(v.replace('Z','+00:00'))
 def finite(v):return pd.notna(v) and np.isfinite(float(v))
 
-def setup(pbpdir,qbrpath):
+def setup(pbpdir,qbrpath,first_season=2018,last_season=2026):
     sched=pd.read_parquet(pbpdir/'schedule.parquet')
-    sched=sched[sched.game_type.eq('REG') & sched.season.between(2018,2026) & sched.home_score.notna() & sched.away_score.notna()].copy()
+    sched=sched[sched.game_type.eq('REG') & sched.season.between(first_season,last_season) & sched.home_score.notna() & sched.away_score.notna()].copy()
     sched.home_team=sched.home_team.map(team);sched.away_team=sched.away_team.map(team);schedule=sched.set_index('game_id').to_dict('index')
-    q=pd.read_parquet(qbrpath);q=q[q.season.between(2018,2026)&q.season_type.eq('Regular')].copy()
+    q=pd.read_parquet(qbrpath);q=q[q.season.between(first_season,last_season)&q.season_type.eq('Regular')].copy()
     # exact stable IDs and qualification; never impute unqualified rows as zeros
     q['team_abb']=q.team_abb.map(team);q['opp_abb']=q.opp_abb.map(team)
     counts=defaultdict(int);qbr_by_game={};features={};source_counts={}
-    for yr in range(2018,2027):
+    for yr in range(first_season,last_season+1):
         cols=['game_id','week','season_type','posteam','defteam','play_type','epa','success','cpoe','yardline_100','qb_dropback','passer_player_id','rusher_player_id','xpass','pass_oe','down','wp','total_home_score','total_away_score']
         raw=pd.read_parquet(pbpdir/f'pbp-{yr}.parquet',columns=cols)
         raw.posteam=raw.posteam.map(team);raw.defteam=raw.defteam.map(team)
