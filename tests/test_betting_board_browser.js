@@ -70,8 +70,12 @@ const assert = require('node:assert/strict');
     await page.goto('http://127.0.0.1:8123/bets.html', {waitUntil: 'domcontentloaded'});
     await page.waitForSelector('#bet-cards');
     assert.deepEqual(await page.locator('header .fd-public-sports a').allTextContents(),['NFL','NCAAF','NCAAM','NFL Props']);
-    if (await page.locator('#bet-cards .fd-bet-ml-projection').count()) {
-      assert.match(await page.locator('#bet-cards .fd-bet-ml-projection').first().innerText(), /ML projection, research/);
+    await page.waitForFunction(()=>!document.querySelector('#bet-cards')?.innerText.includes('Loading player projections'));
+    const cards=page.locator('#bet-cards .fd-compact-prop .fd-compact-ml');
+    if (await page.locator('#bet-cards .bet-card').count()) {
+      assert.ok(await cards.count()>0, 'yard cards keep a distinct ML projection');
+      assert.match(await cards.first().innerText(), /ML model/);
+      assert.equal(await cards.first().locator('strong').evaluate(el=>el.scrollWidth<=el.clientWidth&&getComputedStyle(el).whiteSpace==='nowrap'),true);
     }
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true, 'overflow ' + width);
     assert.deepEqual(errors, []);
