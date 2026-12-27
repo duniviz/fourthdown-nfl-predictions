@@ -1,0 +1,663 @@
+{
+  "coverage": {
+    "2018": {
+      "rows": 5133,
+      "timestamped": 5133
+    },
+    "2019": {
+      "rows": 5392,
+      "timestamped": 5392
+    },
+    "2020": {
+      "rows": 5661,
+      "timestamped": 5661
+    },
+    "2021": {
+      "rows": 5587,
+      "timestamped": 5587
+    },
+    "2022": {
+      "rows": 5682,
+      "timestamped": 5682
+    },
+    "2023": {
+      "rows": 5599,
+      "timestamped": 5599
+    },
+    "2024": {
+      "rows": 6215,
+      "timestamped": 6215
+    },
+    "2025": {
+      "rows": 6068,
+      "timestamped": 0
+    },
+    "2026": {
+      "rows": 5208,
+      "timestamped": 0
+    }
+  },
+  "exact_audit": {
+    "exact_unmatched_injury_names": 38,
+    "exact_qb1_sides": 110,
+    "exact_qb1_changed_prior_leader": 10
+  },
+  "research": {
+    "pace": {
+      "tune_years": [
+        2023,
+        2024
+      ],
+      "grid": [
+        {
+          "weight": 0,
+          "n": 544,
+          "mae": 10.3043,
+          "bias": -0.5832,
+          "hits": 253,
+          "misses": 286,
+          "pushes": 5,
+          "no_pick": 0
+        },
+        {
+          "weight": 0.25,
+          "n": 544,
+          "mae": 10.2888,
+          "bias": -0.5136,
+          "hits": 259,
+          "misses": 280,
+          "pushes": 5,
+          "no_pick": 0
+        },
+        {
+          "weight": 0.5,
+          "n": 544,
+          "mae": 10.277,
+          "bias": -0.444,
+          "hits": 261,
+          "misses": 278,
+          "pushes": 5,
+          "no_pick": 0
+        },
+        {
+          "weight": 1.0,
+          "n": 544,
+          "mae": 10.2606,
+          "bias": -0.3048,
+          "hits": 267,
+          "misses": 272,
+          "pushes": 5,
+          "no_pick": 0
+        }
+      ],
+      "selected": {
+        "weight": 1.0,
+        "n": 544,
+        "mae": 10.2606,
+        "bias": -0.3048,
+        "hits": 267,
+        "misses": 272,
+        "pushes": 5,
+        "no_pick": 0
+      },
+      "holdout": {
+        "2025": {
+          "baseline": {
+            "n": 272,
+            "mae": 10.6782,
+            "bias": -0.5506,
+            "hits": 130,
+            "misses": 142,
+            "pushes": 0,
+            "no_pick": 0
+          },
+          "selected": {
+            "n": 272,
+            "mae": 10.7339,
+            "bias": 0.2545,
+            "hits": 129,
+            "misses": 143,
+            "pushes": 0,
+            "no_pick": 0
+          },
+          "fixed_half": {
+            "n": 272,
+            "mae": 10.6986,
+            "bias": -0.1481,
+            "hits": 126,
+            "misses": 146,
+            "pushes": 0,
+            "no_pick": 0
+          }
+        },
+        "2026": {
+          "baseline": {
+            "n": 236,
+            "mae": 11.1589,
+            "bias": -0.6285,
+            "hits": 109,
+            "misses": 127,
+            "pushes": 0,
+            "no_pick": 0
+          },
+          "selected": {
+            "n": 236,
+            "mae": 11.2095,
+            "bias": 0.041,
+            "hits": 107,
+            "misses": 129,
+            "pushes": 0,
+            "no_pick": 0
+          },
+          "fixed_half": {
+            "n": 236,
+            "mae": 11.1746,
+            "bias": -0.2937,
+            "hits": 107,
+            "misses": 129,
+            "pushes": 0,
+            "no_pick": 0
+          }
+        }
+      }
+    },
+    "weather": {
+      "tune_years": [
+        2023,
+        2024
+      ],
+      "grid": [
+        {
+          "weight": 0,
+          "n": 424,
+          "mae": 10.352,
+          "bias": 0.1032,
+          "hits": 190,
+          "misses": 230,
+          "pushes": 4,
+          "no_pick": 0
+        },
+        {
+          "weight": 0.25,
+          "n": 424,
+          "mae": 10.3409,
+          "bias": 0.019,
+          "hits": 190,
+          "misses": 230,
+          "pushes": 4,
+          "no_pick": 0
+        },
+        {
+          "weight": 0.5,
+          "n": 424,
+          "mae": 10.3301,
+          "bias": -0.0651,
+          "hits": 191,
+          "misses": 229,
+          "pushes": 4,
+          "no_pick": 0
+        },
+        {
+          "weight": 1.0,
+          "n": 424,
+          "mae": 10.3125,
+          "bias": -0.2335,
+          "hits": 191,
+          "misses": 229,
+          "pushes": 4,
+          "no_pick": 0
+        }
+      ],
+      "selected": {
+        "weight": 1.0,
+        "n": 424,
+        "mae": 10.3125,
+        "bias": -0.2335,
+        "hits": 191,
+        "misses": 229,
+        "pushes": 4,
+        "no_pick": 0
+      },
+      "holdout": {
+        "2025": {
+          "baseline": {
+            "n": 226,
+            "mae": 10.7471,
+            "bias": 0.1742,
+            "hits": 109,
+            "misses": 117,
+            "pushes": 0,
+            "no_pick": 0
+          },
+          "selected": {
+            "n": 226,
+            "mae": 10.7349,
+            "bias": -0.1194,
+            "hits": 103,
+            "misses": 123,
+            "pushes": 0,
+            "no_pick": 0
+          },
+          "fixed_half": {
+            "n": 226,
+            "mae": 10.7008,
+            "bias": 0.0274,
+            "hits": 104,
+            "misses": 122,
+            "pushes": 0,
+            "no_pick": 0
+          }
+        },
+        "2026": {
+          "baseline": {
+            "n": 89,
+            "mae": 11.1771,
+            "bias": -0.2062,
+            "hits": 39,
+            "misses": 50,
+            "pushes": 0,
+            "no_pick": 0
+          },
+          "selected": {
+            "n": 89,
+            "mae": 11.1948,
+            "bias": -0.0511,
+            "hits": 39,
+            "misses": 50,
+            "pushes": 0,
+            "no_pick": 0
+          },
+          "fixed_half": {
+            "n": 89,
+            "mae": 11.185,
+            "bias": -0.1287,
+            "hits": 39,
+            "misses": 50,
+            "pushes": 0,
+            "no_pick": 0
+          }
+        }
+      }
+    },
+    "injury": {
+      "tune_years": [
+        2022
+      ],
+      "grid": [
+        {
+          "weight": 0,
+          "n": 268,
+          "mae": 10.6562,
+          "bias": 1.366,
+          "hits": 132,
+          "misses": 133,
+          "pushes": 3,
+          "no_pick": 0
+        },
+        {
+          "weight": 0.25,
+          "n": 268,
+          "mae": 10.6394,
+          "bias": 1.3637,
+          "hits": 129,
+          "misses": 136,
+          "pushes": 3,
+          "no_pick": 0
+        },
+        {
+          "weight": 0.5,
+          "n": 268,
+          "mae": 10.6277,
+          "bias": 1.3613,
+          "hits": 127,
+          "misses": 138,
+          "pushes": 3,
+          "no_pick": 0
+        },
+        {
+          "weight": 1.0,
+          "n": 268,
+          "mae": 10.6194,
+          "bias": 1.3566,
+          "hits": 140,
+          "misses": 125,
+          "pushes": 3,
+          "no_pick": 0
+        }
+      ],
+      "selected": {
+        "weight": 1.0,
+        "n": 268,
+        "mae": 10.6194,
+        "bias": 1.3566,
+        "hits": 140,
+        "misses": 125,
+        "pushes": 3,
+        "no_pick": 0
+      },
+      "holdout": {
+        "2023": {
+          "baseline": {
+            "n": 271,
+            "mae": 10.7097,
+            "bias": -0.0263,
+            "hits": 119,
+            "misses": 150,
+            "pushes": 2,
+            "no_pick": 0
+          },
+          "selected": {
+            "n": 271,
+            "mae": 10.7177,
+            "bias": -0.0917,
+            "hits": 116,
+            "misses": 153,
+            "pushes": 2,
+            "no_pick": 0
+          },
+          "fixed_half": {
+            "n": 271,
+            "mae": 10.7116,
+            "bias": -0.059,
+            "hits": 118,
+            "misses": 151,
+            "pushes": 2,
+            "no_pick": 0
+          }
+        },
+        "2024": {
+          "baseline": {
+            "n": 271,
+            "mae": 9.9669,
+            "bias": -1.1363,
+            "hits": 132,
+            "misses": 136,
+            "pushes": 3,
+            "no_pick": 0
+          },
+          "selected": {
+            "n": 271,
+            "mae": 9.9864,
+            "bias": -1.0378,
+            "hits": 139,
+            "misses": 129,
+            "pushes": 3,
+            "no_pick": 0
+          },
+          "fixed_half": {
+            "n": 271,
+            "mae": 9.9755,
+            "bias": -1.087,
+            "hits": 136,
+            "misses": 132,
+            "pushes": 3,
+            "no_pick": 0
+          }
+        },
+        "2025": {
+          "baseline": {
+            "n": 272,
+            "mae": 10.6782,
+            "bias": -0.5506,
+            "hits": 130,
+            "misses": 142,
+            "pushes": 0,
+            "no_pick": 0
+          },
+          "selected": {
+            "n": 272,
+            "mae": 10.7362,
+            "bias": -0.4807,
+            "hits": 126,
+            "misses": 146,
+            "pushes": 0,
+            "no_pick": 0
+          },
+          "fixed_half": {
+            "n": 272,
+            "mae": 10.705,
+            "bias": -0.5157,
+            "hits": 125,
+            "misses": 147,
+            "pushes": 0,
+            "no_pick": 0
+          }
+        },
+        "2026": {
+          "baseline": {
+            "n": 236,
+            "mae": 11.1589,
+            "bias": -0.6285,
+            "hits": 109,
+            "misses": 127,
+            "pushes": 0,
+            "no_pick": 0
+          },
+          "selected": {
+            "n": 236,
+            "mae": 11.1056,
+            "bias": -0.587,
+            "hits": 107,
+            "misses": 129,
+            "pushes": 0,
+            "no_pick": 0
+          },
+          "fixed_half": {
+            "n": 236,
+            "mae": 11.1262,
+            "bias": -0.6078,
+            "hits": 107,
+            "misses": 129,
+            "pushes": 0,
+            "no_pick": 0
+          }
+        }
+      }
+    }
+  },
+  "official": {
+    "regular": {
+      "pace": {
+        "base": {
+          "n": 61,
+          "mae": 12.2884,
+          "bias": -1.7497,
+          "hits": 23,
+          "misses": 38,
+          "pushes": 0,
+          "no_pick": 0
+        },
+        "selected": {
+          "n": 61,
+          "mae": 12.3803,
+          "bias": -1.0803,
+          "hits": 21,
+          "misses": 40,
+          "pushes": 0,
+          "no_pick": 0
+        },
+        "fixed_half": {
+          "n": 61,
+          "mae": 12.3235,
+          "bias": -1.415,
+          "hits": 22,
+          "misses": 39,
+          "pushes": 0,
+          "no_pick": 0
+        }
+      },
+      "weather": {
+        "base": {
+          "n": 41,
+          "mae": 11.53,
+          "bias": 1.1188,
+          "hits": 16,
+          "misses": 25,
+          "pushes": 0,
+          "no_pick": 0
+        },
+        "selected": {
+          "n": 41,
+          "mae": 11.2926,
+          "bias": 0.5357,
+          "hits": 17,
+          "misses": 24,
+          "pushes": 0,
+          "no_pick": 0
+        },
+        "fixed_half": {
+          "n": 41,
+          "mae": 11.3932,
+          "bias": 0.8273,
+          "hits": 17,
+          "misses": 24,
+          "pushes": 0,
+          "no_pick": 0
+        }
+      },
+      "injury": {
+        "base": {
+          "n": 61,
+          "mae": 12.2884,
+          "bias": -1.7497,
+          "hits": 23,
+          "misses": 38,
+          "pushes": 0,
+          "no_pick": 0
+        },
+        "selected": {
+          "n": 61,
+          "mae": 12.274,
+          "bias": -1.5138,
+          "hits": 25,
+          "misses": 36,
+          "pushes": 0,
+          "no_pick": 0
+        },
+        "fixed_half": {
+          "n": 61,
+          "mae": 12.2812,
+          "bias": -1.6317,
+          "hits": 24,
+          "misses": 37,
+          "pushes": 0,
+          "no_pick": 0
+        }
+      },
+      "rain_wind_exact": {
+        "train_n": 17,
+        "test_base": {
+          "n": 24,
+          "mae": 11.6017,
+          "bias": -0.9017,
+          "hits": 10,
+          "misses": 14,
+          "pushes": 0,
+          "no_pick": 0
+        },
+        "test_adjust": {
+          "n": 24,
+          "mae": 11.5511,
+          "bias": -1.7465,
+          "hits": 10,
+          "misses": 14,
+          "pushes": 0,
+          "no_pick": 0
+        },
+        "coeff": [
+          -3.002052631142616,
+          -1.592134099550237
+        ]
+      }
+    },
+    "ml": {
+      "pace": {
+        "base": {
+          "n": 44,
+          "mae": 11.9988,
+          "bias": -0.2517,
+          "hits": 17,
+          "misses": 27,
+          "pushes": 0,
+          "no_pick": 0
+        },
+        "selected": {
+          "n": 44,
+          "mae": 12.2003,
+          "bias": 0.4289,
+          "hits": 18,
+          "misses": 26,
+          "pushes": 0,
+          "no_pick": 0
+        },
+        "fixed_half": {
+          "n": 44,
+          "mae": 12.0996,
+          "bias": 0.0886,
+          "hits": 18,
+          "misses": 26,
+          "pushes": 0,
+          "no_pick": 0
+        }
+      },
+      "weather": {
+        "base": {
+          "n": 32,
+          "mae": 11.4503,
+          "bias": 0.7581,
+          "hits": 14,
+          "misses": 18,
+          "pushes": 0,
+          "no_pick": 0
+        },
+        "selected": {
+          "n": 32,
+          "mae": 11.3475,
+          "bias": 0.2321,
+          "hits": 15,
+          "misses": 17,
+          "pushes": 0,
+          "no_pick": 0
+        },
+        "fixed_half": {
+          "n": 32,
+          "mae": 11.3448,
+          "bias": 0.4951,
+          "hits": 14,
+          "misses": 18,
+          "pushes": 0,
+          "no_pick": 0
+        }
+      },
+      "injury": {
+        "base": {
+          "n": 44,
+          "mae": 11.9988,
+          "bias": -0.2517,
+          "hits": 17,
+          "misses": 27,
+          "pushes": 0,
+          "no_pick": 0
+        },
+        "selected": {
+          "n": 44,
+          "mae": 12.006,
+          "bias": -0.0129,
+          "hits": 18,
+          "misses": 26,
+          "pushes": 0,
+          "no_pick": 0
+        },
+        "fixed_half": {
+          "n": 44,
+          "mae": 12.0024,
+          "bias": -0.1323,
+          "hits": 18,
+          "misses": 26,
+          "pushes": 0,
+          "no_pick": 0
+        }
+      }
+    }
+  }
+}
