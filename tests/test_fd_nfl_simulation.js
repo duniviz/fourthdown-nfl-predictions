@@ -57,6 +57,23 @@ const locked=api.build(lockedInput);
 assert.equal(locked.simulation.models.regular.winner.home,4427);assert.equal(locked.simulation.models.ml.total.over,6233);
 assert.equal(locked.simulation.line.total,40.5);assert.equal(locked.simulation.models.ml.spread,undefined);
 assert.match(JSON.stringify(api.render(lockedInput)),/Saved before kickoff/);
+assert.match(JSON.stringify(api.render(lockedInput)),/Spread simulation was not saved before kickoff/);
+assert.match(JSON.stringify(api.render({...input,line:{home_spread:99.5,total:99.5}})),/No spread simulation currently matches/);
+const spreadCounts={home:5284,away:4430,push:286};
+const mlSpreadCounts={home:5840,away:3900,push:260};
+const spreadLock={...lock,dk_home_spread:3,dk_home_spread_updated_at_utc:qAt,dk_home_spread_observed_at_utc:qAt,
+ pregame_simulation:{...lock.pregame_simulation,spread_simulated_at:sAt,
+ quotes:{...lock.pregame_simulation.quotes,spread:{value:3,quoted:qAt,observed:qAt}},models:{
+ regular:{...lock.pregame_simulation.models.regular,spread:spreadCounts},
+ ml:{...lock.pregame_simulation.models.ml,spread:mlSpreadCounts}}}};
+const withSpread=api.build({...lockedInput,lock:spreadLock});
+assert.equal(withSpread.simulation.models.regular.spread.home,5284);
+assert.equal(withSpread.simulation.models.regular.spread.push,286);
+assert.equal(withSpread.simulation.models.ml.spread.away,3900);
+const spreadShown=JSON.stringify(api.render({...lockedInput,lock:spreadLock}));
+assert.match(spreadShown,/covers/);assert.match(spreadShown,/Spread push/);
+assert.doesNotMatch(spreadShown,/Spread simulation was not saved/);
+assert.equal(api.build({...lockedInput,lock:{...spreadLock,dk_home_spread_observed_at_utc:stamp(-39)}}).simulation.models.regular.spread,undefined);
 assert.equal(api.build({...lockedInput,lock:{...lock,kickoff_utc:stamp(-1)}}),null);
 assert.equal(api.build({...lockedInput,lock:{...lock,pregame_simulation:{...lock.pregame_simulation,saved_at:stamp(1)}}}),null);
 assert.equal(api.build({...lockedInput,lock:{...lock,dk_total:41.5}}).simulation.models.regular.total,undefined);
