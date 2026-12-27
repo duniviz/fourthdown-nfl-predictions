@@ -25,4 +25,5 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_player_simulation_median_review.py' -v
       - run: python -m tools.player_simulation_median_review
       - if: github.event_name != 'pull_request'
-        run: bash scripts/publish_data.sh 'data: review paired player simulation medians' lab/data/player-simulation-median-review.json
+        run: |
+          bash scripts/publish_data.sh 'data: review paired player simulation medians' lab/data/player-simulation-median-review.json
