@@ -9,7 +9,7 @@ window.FDProjectionChanges=(()=>{
  const fmt=x=>Number(x).toFixed(1);
  const isNum=x=>x!==null&&x!==undefined&&x!==''&&Number.isFinite(Number(x));
  const same=(a,b)=>isNum(a)&&isNum(b)&&Math.abs(Number(a)-Number(b))<0.051;
- const block=(summary,rows)=>'<details class="fd-changes"><summary>'+summary+'</summary><div class="fd-changes-body">'+rows+'<p>Saved pregame forecasts · Central Time. A difference is not evidence of its cause.</p></div></details>';
+ const block=(summary,rows)=>'<details class="fd-changes"><summary>'+summary+'</summary><div class="fd-changes-body">'+rows+'<p>Saved pregame forecasts · Central Time. The reason for a change was not recorded. A difference is not evidence of its cause.</p></div></details>';
  const gameEmpty=reason=>block("What changed in our forecast",'<p>'+esc(reason)+'</p><p>Starter and injury reports do not retain comparable earlier status for this game.</p>');
  const versionRows=(v,p)=>{const cutoff=Date.parse(p?.kickoff_utc),shown=Date.parse(p?.forecast_at_utc||p?.forecast_captured_at_utc||p?.published_at_utc);return (Array.isArray(v)?v:[]).filter(x=>{const t=Date.parse(x.at);return Number.isFinite(t)&&t<=Date.now()&&(!Number.isFinite(cutoff)||t<cutoff)&&(!Number.isFinite(shown)||t<=shown);}).sort((a,b)=>Date.parse(a.at)-Date.parse(b.at));};
  function player(p){
