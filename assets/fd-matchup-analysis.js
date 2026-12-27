@@ -12,6 +12,9 @@ const name=x=>teams[String(x||"").toUpperCase()]||String(x||"Team");
 function winnerChance(sim,model){
  const n=sim?.draws,c=sim?.models?.[model]?.winner;
  if(n!==10000||!c||![c.home,c.away,c.push??0].every(x=>Number.isInteger(x)&&x>=0)||c.home+c.away+(c.push??0)!==n)return null;
+ const e=sim?.models?.[model]?.winner_estimate;
+ if(e?.method==="nfl-ot-winner-v1"&&[e.home,e.away,e.tie].every(x=>finite(x)&&x>=0&&x<=1)&&Math.abs(e.home+e.away+e.tie-1)<1e-9)
+  return {home:fmt(e.home*100)+"%",away:fmt(e.away*100)+"%",tie:fmt(e.tie*100)+"%",adjusted:true};
  return {home:fmt(c.home/n*100)+"%",away:fmt(c.away/n*100)+"%",tie:c.push?fmt(c.push/n*100)+"%":null};
 }
 // Keep observations and matchup hypotheses separate. All ranks and values come from completed prior games.
@@ -165,11 +168,11 @@ function scoreBand(g,examples,sim,options={}){
  const logo=side=>{const id=canon(g[side]);return teams[id]?'<img alt="" width="30" height="30" loading="lazy" src="https://a.espncdn.com/i/teamlogos/nfl/500/'+esc(id.toLowerCase())+'.png">':'';};
  const panels=[["regular","Our Model"],["ml","ML"]].map(([key,title])=>{
    const e=examples?.[key],valid=Number.isInteger(e?.home)&&e.home>=0&&Number.isInteger(e?.away)&&e.away>=0,chance=winnerChance(sim,key);
-   return '<section class="fd-prediction-model is-'+key+'"><strong class="fd-prediction-model-title">'+title+'</strong>'+["away","home"].map(side=>'<div class="fd-prediction-team">'+logo(side)+'<span>'+esc(name(g[side]))+'<small>'+esc(g[side])+'</small></span><b>'+esc(valid?e[side]:"—")+'</b>'+(chance?'<small class="fd-prediction-chance">'+chance[side]+' win</small>':'')+'</div>').join("")+
-   (finite(options.totals?.[key])?'<small class="fd-prediction-tie">Model total: '+fmt(options.totals[key])+' points</small>':'')+(chance?.tie?'<small class="fd-prediction-tie">Tie: '+chance.tie+'</small>':'')+
+   return '<section class="fd-prediction-model is-'+key+'"><strong class="fd-prediction-model-title">'+title+'</strong>'+["away","home"].map(side=>'<div class="fd-prediction-team">'+logo(side)+'<span>'+esc(name(g[side]))+'<small>'+esc(g[side])+'</small></span><b>'+esc(valid?e[side]:"—")+'</b>'+(chance?'<small class="fd-prediction-chance">'+chance[side]+(chance.adjusted?' win est.':options.nfl?' ahead in draws':' win')+'</small>':'')+'</div>').join("")+
+   (finite(options.totals?.[key])?'<small class="fd-prediction-tie">Model total: '+fmt(options.totals[key])+' points</small>':'')+(chance?.tie?'<small class="fd-prediction-tie">'+(chance.adjusted?'Final tie est.: ':options.nfl?'Equal score draws: ':'Tie: ')+chance.tie+'</small>':'')+
    (!valid?'<small class="fd-prediction-tie">No matching whole-number score available.</small>':'')+'</section>';
  }).join("");
- return '<div class="fd-prediction-band" aria-label="'+esc(label)+'"><h3>'+esc(label)+'</h3><div class="fd-prediction-grid">'+panels+'</div><p>Whole-number score examples and simulated win chances, where available. Estimates, not guaranteed outcomes.</p></div>';
+ return '<div class="fd-prediction-band" aria-label="'+esc(label)+'"><h3>'+esc(label)+'</h3><div class="fd-prediction-grid">'+panels+'</div><p>Whole-number score examples and win chances, where available. Estimates account for overtime when supported; not guaranteed outcomes.</p></div>';
 }
 return {winnerChance,nflFacts,collegeFacts,analysisHtml,scoreBand,selectLine,availability,scoringOutlook};
 });

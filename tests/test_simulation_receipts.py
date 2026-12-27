@@ -68,6 +68,7 @@ class Receipts(unittest.TestCase):
 
     def test_nfl_exact_real_counts_and_browser_ml(self):
         r=receipt(self.lock,self.feed,NOW)
+        self.assertEqual(r["winner_estimate_method"],"nfl-ot-winner-v1")
         for market in ("winner","spread","total"):
             for model in ("regular","ml"):
                 self.assertEqual(10000,sum(r["models"][model][market].values()))

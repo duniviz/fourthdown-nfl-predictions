@@ -82,6 +82,10 @@
     const other=names.find(x=>x!==pick.side);
     if(!stats||!Number.isInteger(stats[pick.side])||!Number.isInteger(stats[other]))return '';
     const conflict=stats[other]>stats[pick.side];
+    const e=key==='winner'?snapshot?.models?.[model]?.winner_estimate:null;
+    if(e?.method==='nfl-ot-winner-v1'&&Number.isFinite(e[pick.side])&&e[pick.side]>=0&&e[pick.side]<=1)
+      return '<small class="fd-matchup-sim-chance">Win estimate (OT adjusted): '+(100*e[pick.side]).toFixed(1)+'%</small>'+
+        (conflict?'<small class="fd-matchup-sim-disagreement">Simulation favors the other side</small>':'');
     return '<small class="fd-matchup-sim-chance">Simulated chance: '+(stats[pick.side]/100).toFixed(1)+'%</small>'+
       (conflict?'<small class="fd-matchup-sim-disagreement">Simulation favors the other side</small>':'');
   }
@@ -89,7 +93,7 @@
   function render(forecast, lines, ml = {}, simulation=null, now=Date.now()) {
     if (!forecast) return '';
     const data = build(forecast, lines, ml);
-    const scoreBand=analysis?.scoreBand(forecast,{regular:data.regularExample,ml:data.mlExample},simulation,{totals:{regular:data.regularTotal,ml:data.mlTotal}})||'';
+    const scoreBand=analysis?.scoreBand(forecast,{regular:data.regularExample,ml:data.mlExample},simulation,{nfl:true,totals:{regular:data.regularTotal,ml:data.mlTotal}})||'';
     const labels = ['Winner','Spread','Over/Under'];
     const kick=Date.parse(forecast.kickoff_utc||'');
     const timeBase=Number.isFinite(kick)?Math.min(now,kick):now;
@@ -111,7 +115,7 @@
         (notes[i]?'<small>'+escape(notes[i])+'</small>':'')+quoteText(lines,key,timeBase)+'</th>' +
         cell(data.regular[i],key,'regular') + cell(data.ml[i],key,'ml') + '</tr>';
     }).join('');
-    const notesText = (data.active ? 'ML active for both markets.' : 'ML is a separate research comparison.') + ' Model leans use point projections; simulated chances count outcomes in 10,000 runs. Example scores are historical score combinations that fit the picks; they are not exact-score predictions.';
+    const notesText = (data.active ? 'ML active for both markets.' : 'ML is a separate research comparison.') + ' Model leans use point projections; spread and total chances count outcomes in 10,000 runs. NFL win estimates adjust for overtime when supported. Example scores are historical score combinations that fit the picks; they are not exact-score predictions.';
     return '<section class="fd-game-market fd-ml-game-card fd-matchup-picks" aria-label="NFL model picks">' +
       scoreBand+'<div class="fd-matchup-picks-heading"><small>FOURTHDOWN · MODEL COMPARISON</small><h3>Game picks</h3></div>' +
       '<table class="fd-matchup-picks-table" role="table"><thead><tr><th scope="col">Market</th>' +

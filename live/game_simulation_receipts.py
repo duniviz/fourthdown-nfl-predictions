@@ -1,6 +1,7 @@
 """Capture verified NFL pregame simulation inputs and actual counts at the lock."""
 import json
 import math
+import re
 import subprocess
 from datetime import timedelta
 
@@ -114,6 +115,10 @@ def receipt(lock, feed, now, ml_builder=None):
     result={"draws":DRAWS,"method":"nfl-matchup-panel-v1","forecast_at":forecast.isoformat(),
             "regular_simulated_at":sim_at.isoformat(),"saved_at":now.isoformat(),
             "quotes":matched,"models":{"regular":regular}}
+    # Version the winner-only display estimate for NEW pregame receipts.
+    # Preserve exact raw counts for grading, including tied score draws.
+    if re.match(r"^\d{4}_(0[1-9]|1[0-8])_",str(lock.get("game_id",""))):
+        result["winner_estimate_method"]="nfl-ot-winner-v1"
     if isinstance(r.get("score_draw_summary"),dict):
         result["score_draw_summaries"]={"regular":r["score_draw_summary"]}
     for market in refreshed:

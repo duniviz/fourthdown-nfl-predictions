@@ -7,7 +7,7 @@ globalThis.collegeSim = (game, options={}) => {
   const signed=n=>n>0?"+"+n:String(n);
   const details=el(options.inline?"div":"details");details.className="college-sim";
   details.append(el(options.inline?"h3":"summary",options.summary||"10,000 simulations"));
-  const note=el("p","How often each outcome happened in the simulation. These are estimates, not guarantees.");note.className="college-sim-note";
+  const note=el("p",options.nflWinnerDisplay?"Score draws and estimated game outcomes, not guarantees.":"How often each outcome happened in the simulation. These are estimates, not guarantees.");note.className="college-sim-note";
   if(!options.summary)details.append(note);
   for(const text of options.notes||[]){
     const n=el("p",text); n.className="college-sim-note"; details.append(n);
@@ -24,9 +24,18 @@ globalThis.collegeSim = (game, options={}) => {
     const list=el("dl");
     function add(label,value,explanation,wide=false){const term=el("dt",label),detail=el("dd",value);if(explanation)term.title=explanation;if(wide){term.className="college-sim-wide-label";detail.className="college-sim-wide-value";}list.append(term,detail);}
     if(x.winner){
-      add(game.away+" wins",pct(x.winner.away));
-      add(game.home+" wins",pct(x.winner.home));
-      if(options.winnerPushLabel&&x.winner.push)add(options.winnerPushLabel,pct(x.winner.push));
+      const e=options.nflWinnerDisplay?x.winner_estimate:null;
+      if(e?.method==="nfl-ot-winner-v1"){
+        const chance=n=>(100*n).toFixed(1)+"%";
+        add(game.away+" wins (est.)",chance(e.away));
+        add(game.home+" wins (est.)",chance(e.home));
+        add("Final tie (est.)",chance(e.tie));
+      }else{
+        const suffix=options.nflWinnerDisplay?" ahead in draws":" wins";
+        add(game.away+suffix,pct(x.winner.away));
+        add(game.home+suffix,pct(x.winner.home));
+        if(options.winnerPushLabel&&x.winner.push)add(options.winnerPushLabel,pct(x.winner.push));
+      }
     }
     if(x.spread){
       add(game.away+" "+signed(-s.line.home_spread)+" covers",pct(x.spread.away));
