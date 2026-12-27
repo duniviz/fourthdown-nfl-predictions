@@ -38,7 +38,8 @@ def main():
     snapshots=Path("data/pregame-snapshots.json")
     td_rows=json.loads(snapshots.read_text()).get("td_research_receipts",[]) if snapshots.exists() else []
     previous_results=Path("data/player-results.json")
-    td_previous=json.loads(previous_results.read_text()).get("td_research",{}).get("rows",[]) if previous_results.exists() else []
+    td_previous_doc=json.loads(previous_results.read_text()).get("td_research",{}) if previous_results.exists() else {}
+    td_previous=td_previous_doc.get("rows",[])
     # Historical observations remain append-only, but each player/game/market
     # contributes exactly one closest eligible pre-kickoff record to grading.
     # Never select a quote or forecast captured after kickoff.
@@ -163,8 +164,18 @@ def main():
                         "note":"Residual bias is tracked after 40 forecasts. Probability calibration for betting recommendations is not established by residual MAE alone."})
     generated=datetime.now(timezone.utc).isoformat()
     result_doc={"generated_at_utc":generated,"note":"Only archived pregame projections; missing player stats and absent DK lines are not graded","rows":out}
-    if td_rows or td_previous:
-        result_doc["td_research"]=td_receipts.grade(td_rows,td_schedules,td_stats,td_pbp,td_previous)
+    if td_rows:
+        # Missing an earlier receipt indicates an incomplete snapshot archive;
+        # preserve previous evidence rather than silently erasing graded rows.
+        receipt_ids={td_receipts.identity(x) for x in td_rows}
+        previous_ids={td_receipts.identity(x.get("receipt",{})) for x in td_previous}
+        if previous_ids<=receipt_ids:
+            result_doc["td_research"]=td_receipts.grade(td_rows,td_schedules,td_stats,td_pbp,td_previous)
+        else:
+            print("WARNING: TD snapshot archive incomplete; preserving previous research grading")
+            result_doc["td_research"]=td_previous_doc
+    elif td_previous:
+        result_doc["td_research"]=td_previous_doc
     Path("data/player-results.json").write_text(json.dumps(result_doc,indent=2)+"\n")
     Path("data/player-calibration.json").write_text(json.dumps({
         "generated_at_utc":generated,
