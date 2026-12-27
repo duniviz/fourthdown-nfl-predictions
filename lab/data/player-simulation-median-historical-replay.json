@@ -135,5 +135,54 @@
         }
       ]
     }
-  ]
+  ],
+  "approximate_combined_screen": {
+    "note": "501-point empirical grid only, rate excludes pushes; requires both models on same side at threshold for all 84 matched props. Not an exact 10,000-draw probability or validated pick threshold.",
+    "rows": [
+      {
+        "threshold": 0.55,
+        "coverage": 48,
+        "sim_hits": 26,
+        "regular_common": 48,
+        "regular_hits": 28,
+        "sim_regular_common_hits": 26,
+        "ml_common": 45,
+        "ml_hits": 25,
+        "sim_ml_common_hits": 24
+      },
+      {
+        "threshold": 0.6,
+        "coverage": 30,
+        "sim_hits": 16,
+        "regular_common": 30,
+        "regular_hits": 18,
+        "sim_regular_common_hits": 16,
+        "ml_common": 28,
+        "ml_hits": 17,
+        "sim_ml_common_hits": 15
+      },
+      {
+        "threshold": 0.65,
+        "coverage": 21,
+        "sim_hits": 12,
+        "regular_common": 21,
+        "regular_hits": 13,
+        "sim_regular_common_hits": 12,
+        "ml_common": 19,
+        "ml_hits": 11,
+        "sim_ml_common_hits": 11
+      },
+      {
+        "threshold": 0.7,
+        "coverage": 12,
+        "sim_hits": 7,
+        "regular_common": 12,
+        "regular_hits": 7,
+        "sim_regular_common_hits": 7,
+        "ml_common": 12,
+        "ml_hits": 7,
+        "sim_ml_common_hits": 7
+      }
+    ]
+  }
 }
