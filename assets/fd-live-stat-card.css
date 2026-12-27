@@ -20,3 +20,16 @@
 .fd-compact-pick{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding:9px 12px;border:1px solid #3c5766;border-radius:9px;background:#142832;color:#e1e6ed}
 .fd-compact-pick span{font-size:10px;font-weight:800;letter-spacing:.06em;color:#b4c7d5}.fd-compact-pick strong{font-size:18px;font-weight:900}
 .fd-compact-prop-note{font-size:11px;color:#c6d1da;margin:8px 0 0}
+
+/* Distinguish the model identity (teal / violet) from the pick direction (green / blue). */
+.fd-compact-model-tile.fd-model-our{border-color:#39867c;background:linear-gradient(180deg,#12312f,#0d1b26 42%)}
+.fd-compact-model-tile.fd-model-ml{border-color:#7663a7;background:linear-gradient(180deg,#29253f,#0d1b26 42%)}
+.fd-model-our .fd-compact-model-title{color:#8aede0;border-bottom:2px solid #54c5b4;padding-bottom:6px}
+.fd-model-ml .fd-compact-model-title{color:#d8c3ff;border-bottom:2px solid #a88bdc;padding-bottom:6px}
+.fd-compact-model-tile>div:nth-child(2) b{font-size:clamp(17px,4.4vw,23px);color:#fff}
+.fd-compact-model-tile .fd-compact-lean{border:1px solid #40545f;border-radius:7px;padding:6px 2px;background:#152637}
+.fd-compact-model-tile .fd-compact-lean-over{background:#243a20;border-color:#587a38}
+.fd-compact-model-tile .fd-compact-lean-under{background:#12354b;border-color:#39799e}
+.fd-compact-player-card .fd-team-avatar{width:48px!important;height:48px!important;flex:0 0 48px!important;overflow:hidden;border-radius:10px!important}
+.fd-compact-player-card .fd-team-avatar img{width:100%!important;height:100%!important;object-fit:contain!important}
+.fd-compact-player-card .fd-team-avatar [hidden]{display:none!important}
