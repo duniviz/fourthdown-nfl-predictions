@@ -41,3 +41,38 @@ test('index loads renderer and inserts context into the matchup and player analy
  assert.match(h,/FDSimilarMatchups\?\.render\(similarContext/);
  assert.match(h,/FDSimilarMatchups\?\.renderPlayer\(similarContext,x\)/);
 });
+
+test('optional context is fetched after the matchup opens, never in the critical path',()=>{
+ const h=fs.readFileSync('index.html','utf8'),open=h.slice(h.indexOf('async function fdOpenMatchup(g)'),h.indexOf('async function fdHydrateSimilarMatchups'));
+ assert.doesNotMatch(open,/nfl-similar-matchups\.json/);
+ assert(open.indexOf("classList.add('open')")<open.indexOf('void fdHydrateSimilarMatchups'));
+ assert.doesNotMatch(open,/await fdHydrateSimilarMatchups/);
+});
+test('delayed optional context hydrates only the original open card and tolerates failure',async()=>{
+ const vm=require('node:vm');
+ const h=fs.readFileSync('index.html','utf8'),source=h.slice(h.indexOf('async function fdHydrateSimilarMatchups'),h.indexOf('function fdCloseMatchup()'));
+ const [pid,player]=Object.entries(r.players)[0],market=Object.keys(player.markets)[0];
+ const row={player_id:pid,team:player.team,stat_key:market,projection:20};
+ let resolve,warning=0;
+ const sandbox={window:{FDSimilarMatchups:{...api,match:(report,p,g)=>api.match(report,p,g,now)}},fetch:()=>new Promise(r=>resolve=r),console:{warn:()=>warning++}};
+ const hydrate=vm.runInNewContext(source+'\nfdHydrateSimilarMatchups',sandbox);
+ const modal={classList:{contains:()=>true}};
+ const html=()=>({isConnected:true,innerHTML:''});
+ const slot=html(),prop={...html(),dataset:{fdSimilarPlayerIndex:'0'}};
+ const args={modal,slot,propSlots:[prop],similarPlayerRows:[row],props:[row],p,g};
+ const pending=hydrate(args);
+ assert.equal(slot.innerHTML,'');assert.equal(prop.innerHTML,'');
+ resolve({ok:true,json:async()=>report});await pending;
+ assert.match(slot.innerHTML,/Similar matchups/);assert.match(prop.innerHTML,/Similar matchups/);
+ // A different matchup replaces the original slot while the optional request is pending.
+ const stale=html(),staleProp={...html(),dataset:{fdSimilarPlayerIndex:'0'}};
+ const later=hydrate({...args,slot:stale,propSlots:[staleProp]});stale.isConnected=false;
+ resolve({ok:true,json:async()=>report});await later;
+ assert.equal(stale.innerHTML,'');assert.equal(staleProp.innerHTML,'');
+ const closed=html(),closedModal={classList:{contains:()=>false}};
+ const closedRequest=hydrate({...args,modal:closedModal,slot:closed});resolve({ok:true,json:async()=>report});await closedRequest;
+ assert.equal(closed.innerHTML,'');
+ sandbox.fetch=async()=>{throw Error('network unavailable')};
+ const failed=html();await hydrate({...args,slot:failed});
+ assert.equal(failed.innerHTML,'');assert.equal(warning,1);
+});
