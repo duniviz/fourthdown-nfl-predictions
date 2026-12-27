@@ -13,13 +13,13 @@ await page.route("https://a.espncdn.com/**",r=>r.abort());
 for(const [file,sport,prefix] of [["college-football.html","ncaaf","FBS"],["college-basketball.html","ncaam","CBB"],["index.html","nfl","NFL"]]){
  requests.length=0;await page.goto("http://127.0.0.1:8123/"+file,{waitUntil:"domcontentloaded"});
  const ticker=page.locator("[data-fd-score-ticker]"),rail=ticker.locator(".fd-ticker-rail");
- if(sport==="nfl")await page.evaluate(games=>{window.fdTickerNflFeed={games,source:"ESPN"};window.fdScoreboardFeed="ok";window.dispatchEvent(new Event("fd-scoreboard-updated"));},fixture("NFL"));
+ if(sport==="nfl"){await page.waitForFunction(()=>["failed","ok","stale"].includes(window.fdScoreboardFeed));await page.evaluate(games=>{window.fdTickerNflFeed={games,source:"ESPN"};window.fdScoreboardFeed="ok";window.dispatchEvent(new Event("fd-scoreboard-updated"));},fixture("NFL"));}
  await ticker.getByText(prefix+" Away 0",{exact:true}).waitFor();
  assert.equal(await ticker.getAttribute("data-fd-score-ticker"),sport);
  assert.equal(await ticker.locator(".fd-ticker-game").count(),12);
  assert.ok((await ticker.innerText()).includes("Live · Q2 8:15"));
  assert.ok((await ticker.innerText()).includes("Final"));
- const upcoming=ticker.locator(".fd-ticker-game").filter({hasText:prefix+" Away 1"});
+ const upcoming=ticker.locator(".fd-ticker-game").filter({has:page.getByText(prefix+" Away 1",{exact:true})});
  assert.deepEqual(await upcoming.locator(".fd-ticker-team b").allTextContents(),["—","—"]);
  const other=["FBS","CBB","NFL"].filter(x=>x!==prefix);
  for(const wrong of other)assert.equal(await ticker.getByText(wrong+" Away 0",{exact:true}).count(),0);
