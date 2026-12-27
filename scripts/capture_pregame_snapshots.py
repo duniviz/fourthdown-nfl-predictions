@@ -9,6 +9,7 @@ from live.game_pregame_observations import committed_cards, dt
 from tools.count_prop_lineage import COUNT_MARKETS, count_row_hash
 from tools.weekly_card_comparison import verified_count_card
 from tools.weather_adjustment_template import scenario, adjusted_projection
+from tools.player_simulation_median_review import evidence as simulation_research_evidence
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 DATA=ROOT/"data"
 def read(name):
@@ -97,6 +98,10 @@ def capture(existing,projections,quotes,games,now,weather_feed=None,count_batche
     "weather_projection":weather_projection,
     "weather_version":"weather-template-v1" if weather_projection is not None else None,
     "kickoff":kickoff.isoformat(),"saved_at_utc":now.isoformat()}
+  if previous and previous.get("simulation_research_evidence"):
+   proof=previous["simulation_research_evidence"]
+   if all(proof.get(f)==records[key].get(f) for f in ("captured_at","dk_captured_at","dk_provider_updated_at_utc","dk_line","projection","kickoff")):
+    records[key]["simulation_research_evidence"]=proof
   if digest:
    row=records[key]
    row['count_source_sha256']=digest
@@ -131,6 +136,8 @@ def collect(data, now, game_ids=None):
  snapshots=read("pregame-snapshots.json")
  old=snapshots.get("records",[])
  rows=capture(old,sources.values(),quotes,schedule,now,read("weather.json"), committed_cards(player_cards=True))
+ if read("simulations.json").get("player_forecast_generated_at_utc"):
+  simulation_research_evidence(rows,read("simulations.json"),read("player-research.json"),read("count-projections.json"),read("ml-card-rotation.json"),now,read("live-v2.json"))
  if len(rows)<len(old):raise ValueError("Refusing to discard frozen records")
  if rows!=old:
   (data/"pregame-snapshots.json").write_text(json.dumps({**snapshots,"schema_version":2,"records":rows},indent=2)+"\n")
