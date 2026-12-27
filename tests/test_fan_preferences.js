@@ -49,15 +49,15 @@ page=open();
 assert.equal(page.get("conference").value,"Big Ten");
 assert.equal(page.get("team-search").value,"Iowa");
 assert.equal(page.get("range-today").ariaPressed,"true");
-assert.equal(page.cards.children.length,1);
+assert.equal(page.cards.children.filter(e=>e.className?.split(" ").includes("college-matchup")).length,1);
 assert.match(JSON.stringify(page.cards),/Tennessee at Iowa/);
 page.get("filter-clear").handlers.click();
 page=open();assert.equal(page.get("team-search").value,"");assert.equal(page.get("range-all").ariaPressed,"true");
-assert.equal(page.cards.children.length,2);
+assert.equal(page.cards.children.filter(e=>e.className?.split(" ").includes("college-matchup")).length,2);
 // Old or malformed dates should never hide all current matchups after a return.
 localStorage.setItem("fd-fan-v1:cf:filters",JSON.stringify({range:"custom",through:"2099-12-01",from:"2099-11-01"}));
 page=open();assert.equal(page.get("range-all").ariaPressed,"true");
-assert.equal(page.cards.children.length,2);
+assert.equal(page.cards.children.filter(e=>e.className?.split(" ").includes("college-matchup")).length,2);
 const usual=ctx.collegeMatchup.render(g,null), locked=ctx.collegeMatchup.render({...g,locked_at:"2099-12-11T23:00:00Z"},null);
 assert.match(JSON.stringify(usual),/"textContent":"Upcoming"/);
 assert.match(JSON.stringify(locked),/"textContent":"Locked"/);
