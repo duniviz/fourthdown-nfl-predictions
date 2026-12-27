@@ -15,6 +15,6 @@ jobs:
         with:
           python-version: '3.12'
       - name: Inspect production generator integration
-        run: python tools/check_production_generator.py
+        run: python -m tools.check_production_generator
       - name: Verify published data without changing it
-        run: python tools/validate_prediction_refresh.py
+        run: python -m tools.validate_prediction_refresh
