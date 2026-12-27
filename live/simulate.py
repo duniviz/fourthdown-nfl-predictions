@@ -94,13 +94,33 @@ def simulate_games(games, odds=()):
         away=float(game["projected_away_score"])
         seed=int(hashlib.sha256(str(game["game_id"]).encode()).hexdigest()[:16],16)
         rng=random.Random(seed)
+        base_home,base_away,shift=home,away,0.0
+        meta=game.get("regular_total_calibration")
+        if isinstance(meta,dict) and meta.get("version")=="regular-total-band-v1":
+            bh,ba,delta,total=(meta.get(k) for k in ("base_home_score","base_away_score","delta","base_total"))
+            if (all(type(v) in (int,float) and math.isfinite(v) for v in (bh,ba,delta,total))
+                    and min(bh,ba)>=0 and abs(delta)<=4.0
+                    and abs(home-round(bh+delta/2,1))<1e-8
+                    and abs(away-round(ba+delta/2,1))<1e-8
+                    and abs(float(game["projected_total"])-(total+delta))<0.011):
+                base_home,base_away,shift=bh,ba,delta/2
+            else:
+                raise ValueError("Invalid Regular total calibration evidence for "+str(game.get("game_id")))
+        # Independent stochastic round of the common score shift; the original
+        # RNG stream and every sampled integer scoring margin stay identical.
+        shift_rng=random.Random(seed ^ 0x6F4A54B3)
         home_scores=[];away_scores=[];totals=[];margins=[]
         wins=ties=0
         for _ in range(DRAWS):
             # Shared pace/game environment introduces positive scoring correlation.
             pace=rng.gauss(0,3.0)
-            h=max(0,round(rng.gauss(home+pace,10.0)))
-            a=max(0,round(rng.gauss(away+pace,10.0)))
+            h=max(0,round(rng.gauss(base_home+pace,10.0)))
+            a=max(0,round(rng.gauss(base_away+pace,10.0)))
+            if shift:
+                common=math.floor(shift)+(shift_rng.random()<shift-math.floor(shift))
+                common=max(common,-min(h,a))
+                h+=common
+                a+=common
             home_scores.append(h);away_scores.append(a);totals.append(h+a);margins.append(h-a)
             wins+=h>a
             ties+=h==a
