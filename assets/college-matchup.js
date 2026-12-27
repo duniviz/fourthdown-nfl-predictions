@@ -235,7 +235,7 @@
     const populated=Object.values(sourceNotes).filter(Boolean);
     const commonNote=populated.length>1&&populated.every(note=>note===populated[0])?populated[0]:null;
     if(commonNote)panel.append(make("p",commonNote,"college-source-note college-quote-time"));
-    const table=make("table",undefined,"college-matchup-picks");
+    const table=make("table",undefined,"college-matchup-picks");table.setAttribute?.("role","table");
     const head=make("thead"), headerRow=make("tr");
     for(const label of ["Market","DraftKings","Our Model","ML"]){
       const th=make("th",label);th.scope="col";headerRow.append(th);

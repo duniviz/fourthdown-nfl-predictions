@@ -114,7 +114,7 @@
     const notesText = (data.active ? 'ML active for both markets.' : 'ML is a separate research comparison.') + ' Model leans use point projections; simulated chances count outcomes in 10,000 runs. Example scores are historical score combinations that fit the picks; they are not exact-score predictions.';
     return '<section class="fd-game-market fd-ml-game-card fd-matchup-picks" aria-label="NFL model picks">' +
       scoreBand+'<div class="fd-matchup-picks-heading"><small>FOURTHDOWN · MODEL COMPARISON</small><h3>Game picks</h3></div>' +
-      '<table class="fd-matchup-picks-table"><thead><tr><th scope="col">Market</th>' +
+      '<table class="fd-matchup-picks-table" role="table"><thead><tr><th scope="col">Market</th>' +
       '<th scope="col" class="fd-matchup-picks-regular">Our model<small>Model lean</small></th>' +
       '<th scope="col" class="fd-matchup-picks-ml">ML model<small>Model lean</small></th></tr></thead>' +
       '<tbody>' + (scoreBand?'':'<tr class="fd-matchup-picks-scores"><th scope="row">Example score</th><td><strong>' +
