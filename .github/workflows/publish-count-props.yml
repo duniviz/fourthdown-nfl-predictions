@@ -96,6 +96,7 @@ jobs:
         if: steps.freshness.outputs.run == 'true'
         env:
           FOURTHDOWN_TEAM_SCORE_CONTEXT: ${{ vars.FOURTHDOWN_TEAM_SCORE_CONTEXT }}
+          FOURTHDOWN_REGULAR_QBR_TOTAL: ${{ vars.FOURTHDOWN_REGULAR_QBR_TOTAL }}
           FOURTHDOWN_REGULAR_MARGIN_WEIGHTING: ${{ vars.FOURTHDOWN_REGULAR_MARGIN_WEIGHTING }}
           FOURTHDOWN_REGULAR_TOTAL_CALIBRATION: ${{ vars.FOURTHDOWN_REGULAR_TOTAL_CALIBRATION }}
         run: |
@@ -114,3 +115,4 @@ jobs:
             git commit -m "Refresh count-prop player projections"
             bash scripts/publish_with_retry.sh origin main
           fi
+

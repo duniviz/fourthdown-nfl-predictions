@@ -74,6 +74,7 @@ def preview_forecast(root,now):
         return {},[]
     from live.publish_regular_margin import apply as apply_margin
     from live.publish_regular_total import apply as apply_total
+    from live.publish_regular_qbr import apply as apply_qbr
     if not stamp(data.get("generated_at_utc")) or stamp(data.get("generated_at_utc"))>now:
         return {},locks
     data=copy.deepcopy(data)
@@ -83,6 +84,7 @@ def preview_forecast(root,now):
             finals=json.loads((root/"game-official-results.json").read_text())["rows"]
             quotes=json.loads((root/"dk-game-odds.json").read_text())["games"]
             apply_total(data,{"games":[]},locks,finals,quotes,now)
+        apply_qbr(data,{"games":[]},locks,now)
     except (OSError,ValueError,KeyError,TypeError):
         # No speculative projection correction if a source cannot be validated.
         return {},locks
@@ -230,3 +232,4 @@ def apply_rows(rows,factors,*,count=False):
                 if meta is not None:
                     r["projection"]=meta["base_projection"];changed-=1
     return changed
+

@@ -1,0 +1,33 @@
+name: Test Regular QBR total scoring
+on:
+  pull_request:
+    paths:
+      - 'live/publish_regular_qbr.py'
+      - 'live/qbr_total_inference.py'
+      - 'live/qbr_total_weights.json'
+      - 'live/team_score_context.py'
+      - 'live/publish_regular_total.py'
+      - 'live/generate.py'
+      - 'live/simulate.py'
+      - 'live/game_official_pregame_locks.py'
+      - 'live/game_pregame_observations.py'
+      - 'tests/test_regular_qbr_total.py'
+      - '.github/workflows/publish-v2.yml'
+      - '.github/workflows/publish-count-props.yml'
+      - '.github/workflows/test-regular-qbr-total.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify Regular QBR, band, team context and freeze
+        run: |
+          python -m py_compile live/qbr_total_inference.py live/publish_regular_qbr.py live/generate.py
+          for file in test_regular_qbr_total.py test_regular_total_calibration.py test_team_score_context.py test_game_official_pregame_locks.py test_game_pregame_observations.py test_simulate_discrete.py; do
+            python -m unittest discover -s tests -p "$file" -v
+          done

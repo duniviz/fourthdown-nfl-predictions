@@ -94,16 +94,20 @@ def simulate_games(games, odds=()):
         away=float(game["projected_away_score"])
         seed=int(hashlib.sha256(str(game["game_id"]).encode()).hexdigest()[:16],16)
         rng=random.Random(seed)
-        base_home,base_away,shift=home,away,0.0
+        # Restore the post-band and then pre-band score centers. The sum of
+        # both common shifts uses the original integer-margin draw stream.
+        from live.publish_regular_qbr import unshift
+        post_band_total,post_band_home,post_band_away,qbr_delta=unshift(game) if game.get("regular_qbr_calibration") is not None else (game.get("projected_total"),home,away,0.0)
+        base_home,base_away,shift=post_band_home,post_band_away,qbr_delta/2
         meta=game.get("regular_total_calibration")
         if isinstance(meta,dict) and meta.get("version")=="regular-total-band-v1":
             bh,ba,delta,total=(meta.get(k) for k in ("base_home_score","base_away_score","delta","base_total"))
             if (all(type(v) in (int,float) and math.isfinite(v) for v in (bh,ba,delta,total))
                     and min(bh,ba)>=0 and abs(delta)<=4.0
-                    and abs(home-round(bh+delta/2,1))<1e-8
-                    and abs(away-round(ba+delta/2,1))<1e-8
-                    and abs(float(game["projected_total"])-(total+delta))<0.011):
-                base_home,base_away,shift=bh,ba,delta/2
+                    and abs(post_band_home-round(bh+delta/2,1))<1e-8
+                    and abs(post_band_away-round(ba+delta/2,1))<1e-8
+                    and abs(post_band_total-(total+delta))<0.011):
+                base_home,base_away,shift=bh,ba,(delta+qbr_delta)/2
             else:
                 raise ValueError("Invalid Regular total calibration evidence for "+str(game.get("game_id")))
         # Independent stochastic round of the common score shift; the original
@@ -234,3 +238,4 @@ def main():
     Path("data/simulations.json").write_text(json.dumps(result,separators=(",",":"))+"\n")
     print(f"Simulated {len(result['games'])} games and {len(result['players'])} player markets {DRAWS} times each")
 if __name__=="__main__": main()
+

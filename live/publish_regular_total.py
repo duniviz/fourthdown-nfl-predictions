@@ -40,6 +40,14 @@ def training(locks, finals, season, week):
             continue
         line, actual_h, actual_a = row.get("dk_total"), final.get("home_score"), final.get("away_score")
         recorded = row.get("projected_total")
+        # Keep the band's historical target independent of the newer QBR overlay.
+        # A malformed QBR receipt cannot be treated as an unadjusted baseline.
+        if row.get("regular_qbr_calibration") is not None:
+            from live.publish_regular_qbr import unshift
+            try:
+                recorded,_,_,_=unshift(row)
+            except ValueError:
+                continue
         meta = row.get("regular_total_calibration")
         # Future locks retain the underlying forecast so the same adjustment is
         # never trained on its own corrected outputs as if they were baseline.
@@ -157,3 +165,4 @@ def main():
 
 if __name__=="__main__":
     main()
+

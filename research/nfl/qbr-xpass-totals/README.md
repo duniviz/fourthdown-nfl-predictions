@@ -55,3 +55,23 @@ python -m unittest -v test_qbr_xpass_totals test_inference
 ```
 
 Use `--predictions` only to export local paired research forecasts for another experiment; not official locks. No production model, configuration or data feed is altered.
+
+## Approved Regular-only production overlay
+
+After reviewing the joint FG/QBR research, apply **only the QBR delta** to unlocked Regular team totals. It is capped at ±4 points, rounded to two decimals, added once to the already approved margin + band center; ML remains independent. The cap was replayed on the same untouched 2024–26 games: O/U 104→113/200, 103→105/211 and 84→84/179; all three total MAEs improved. 
+
+Exact saved-DK comparison using the existing band's prior-week `training()`, plus archived preforecast provider/observation timestamps (not a final-only line): among the 60 exact Regular pairs, 27 qualified for reconstructed band correction and 33 correctly had no preforecast band quote. Uncapped band+QBR 24→27/60, MAE11.973→11.629. **Deployed ±4 cap:** 24→26/60, MAE11.973→11.687; among the 27 exact band-applied games, 12→14, MAE12.260→11.704. Final-lock-line-only proxy sensitivity (not exact forecast inputs): 27→27/60 and MAE11.882→11.618. See `band-results.json`, `band-capped-results.json`, reproducible `band_replay.py`.
+
+The final starter-aware generator uses existing loaded PBP and optional weekly QBR, attaches compact identity/retrieval/feature/weight receipts only when both teams' recent completed prior-game inputs are qualified. The same in-memory player team-score preview and actual approved publisher apply the QBR once after existing band and margin overlays. The existing official lock lead (currently T30, stricter than T15) and all finalized lock statuses are excluded; no old history rows overwritten. Integer-margin simulation draws remain exactly the same even when band+QBR are combined. The band learner removes QBR correction from prior forecast centers before learning its own residual. Keep ML and frozen grades unchanged. Rollback for new forecasts: repository variable `FOURTHDOWN_REGULAR_QBR_TOTAL=off`.
+
+No game-day training. The 2026 portable artifact is pinned to target season 2026, and the source freshness/qualifying-prior checks abstain until valid inputs are present. It fails closed when the schedule advances into the 2027 season until a new reviewed artifact is promoted. Refresh annually **after the prior regular season has completed**. From the research folder, download prior seasons into the existing input directory and run:
+
+```
+OPENBLAS_NUM_THREADS=2 python train_artifact.py --target-season 2027 --pbpdir /path/cache --qbr /path/qbr_week.parquet --output /tmp/qbr-total-2027.json
+```
+
+This exporter refuses an incomplete latest regular season, uses only earlier seasons, and writes only the specified research artifact. Review checksums, holdouts and provenance, then explicitly promote a validated artifact to `live/qbr_total_weights.json`; do not automatically alter production selection from new data. The regular weekly model refresh does not expire the 2026 artifact during that season.
+
+Offline end-to-end verification used actual current-year PBP, weekly QBR, schedule, and original local official archive copies with a fresh **isolated test generation**, never an actual published forecast. Two eligible future games produced exact preweek source receipts; both approved margin/band/QBR entrypoints and the player team-score in-memory preview returned identical final forecasts. For both, the 10,000-draw winner and spread counts were identical to the existing band center, with live-format DK lines. All 134 pre-existing history rows and 114 official lock records remained unchanged. No example test projections are published as actual live forecasts.
+
+Annual exporter verification recreated the exact 2026 artifact coefficient arrays from 1,651 2018–25 completed-history samples. A trial 2027 export was correctly refused with 236/272 2026 regular-season games final, and produced no artifact.
