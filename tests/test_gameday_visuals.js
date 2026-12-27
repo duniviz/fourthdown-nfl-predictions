@@ -73,7 +73,7 @@ const assert=require('node:assert/strict');
   assert.equal(await compact.locator('.fd-model-ml').count(),1);
   assert.match(await compact.innerText(),/DK line\s*225\.5/i);
   assert.match(await compact.innerText(),/Projection\s*225\.9[\s\S]*10K median\s*220\.7[\s\S]*UNDER 65\.0%/);
-  assert.match(await compact.innerText(),/Projection\s*230\.2[\s\S]*10K median\s*223\.3[\s\S]*UNDER 71\.4%/);
+  assert.match(await compact.innerText(),/Projection\s*230\.2[\s\S]*10K median\s*223\.3[\s\S]*UNDER ≈71%/);
   assert.match(await compact.locator('.fd-compact-pick').innerText(),/UNDER/);
   assert.equal(await compact.locator('details').count(),0,'No nested Trends & analysis panel');
   assert.equal(await compact.locator('.fd-live-stat-cell').count(),1);
