@@ -83,6 +83,10 @@ jobs:
       - name: Validate Python syntax
         run: python -m py_compile scripts/capture_pregame_snapshots.py
 
+      - name: Test prospective player simulation comparison and report
+        run: |
+          python -m unittest discover -s tests -p test_player_simulation_median_review.py -v
+          python -m tools.player_simulation_median_review
       - name: Verify exact game simulation receipts
         run: python -m unittest tests.test_simulation_receipts -v
       - name: Validate T-30 slate and T-15 official lock

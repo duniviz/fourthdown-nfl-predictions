@@ -7,6 +7,7 @@ import json
 import math
 import random
 import hashlib
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 from college.score_draw_summary import summary
@@ -50,6 +51,10 @@ def player_draws(rng,stat_key,mu,sigma):
     shape=max(.25,(mu/max(1,sigma))**2)
     scale=mu/shape if mu else 0
     return [rng.gammavariate(shape,scale) if mu else 0 for _ in range(DRAWS)]
+
+def unique_mode(values):
+    frequencies=Counter(values).most_common(2)
+    return frequencies[0][0] if frequencies and (len(frequencies)==1 or frequencies[0][1]>frequencies[1][1]) else None
 
 def quantile(values,p):
     v=sorted(values)
@@ -167,6 +172,7 @@ def simulate_players(players):
             entry["under_pct"]=round(100*sum(x<threshold for x in vals)/DRAWS,1)
             entry["push_pct"]=round(100*sum(x==threshold for x in vals)/DRAWS,1)
         entry["sorted_draws"]=compact_draws(vals)
+        if stat_key in COUNT_STATS: entry["mode"]=unique_mode(vals)
 
         # Research ML candidates currently provide alternate yardage point estimates,
         # but no model-specific residual distribution. Reuse the current model's
@@ -187,18 +193,21 @@ def simulate_players(players):
                     ml_simulations=DRAWS,ml_uncertainty_basis="shared_current_model_width",
                     ml_median=quantile(ml_vals,.5),ml_p10=quantile(ml_vals,.1),ml_p90=quantile(ml_vals,.9),
                     ml_sorted_draws=compact_draws(ml_vals))
+                if stat_key in COUNT_STATS: entry["ml_mode"]=unique_mode(ml_vals)
         output.append(entry)
     return output
 
 def main():
     forecast=json.loads(Path("data/live-v2.json").read_text())
     games=forecast["games"]
-    players=json.loads(Path("data/player-research.json").read_text())["players"]
+    player_feed=json.loads(Path("data/player-research.json").read_text())
+    players=player_feed["players"]
     try:
         odds=json.loads(Path("data/dk-game-odds.json").read_text()).get("games",[])
     except (OSError,ValueError):
         odds=[]
-    result=dict(forecast_generated_at_utc=forecast.get("generated_at_utc"),simulations=DRAWS,
+    result=dict(forecast_generated_at_utc=forecast.get("generated_at_utc"),
+        player_forecast_generated_at_utc=player_feed.get("generated_at_utc"),simulations=DRAWS,
         status="exploratory_uncalibrated",distribution_note="Correlated Gaussian game scores, gamma yardage, discrete count and Poisson TD/INT simulations; historical calibration pending",
         games=simulate_games(games,odds),players=simulate_players(players))
     result["generated_at_utc"]=datetime.now(timezone.utc).isoformat()
