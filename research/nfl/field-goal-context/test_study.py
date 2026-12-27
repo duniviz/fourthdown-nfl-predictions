@@ -12,7 +12,7 @@ class TestStudy(unittest.TestCase):
         data={(str(w),t):(x.copy(),[(1,1,"k-"+t),(2,0,"k-"+t)]) for w in range(1,6) for t in ["BUF","NYJ"]}
         before,_=build(s,data)
         data["4","BUF"]=(x*3,[(3,1,"other")]);after,_=build(s,data)
-        for k in ["base","opportunity","range","kicker"]:
+        for k in ["base","opportunity","range","kicker","recent_range","recent_kicker"]:
             self.assertEqual(before.loc[before.id=="4",k+"_h"].iloc[0],after.loc[after.id=="4",k+"_h"].iloc[0])
         self.assertNotEqual(before.loc[before.id=="5","kicker_h"].iloc[0],after.loc[after.id=="5","kicker_h"].iloc[0])
     def test_grading_separates_push_and_no_pick(self):

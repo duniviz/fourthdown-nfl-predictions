@@ -20,3 +20,5 @@ python "$D/study.py" --cache "$W" --output "$W/results.json"
 ```
 
 Results: 2024–26 combined 361/771 vs 375/771 with FG opportunity; range 374/771, kicker 374/771. Exact regular 25/67 vs 27/67 (full opportunity residual), ML 19/48 vs 20/48 (25% residual; MAE slightly worse). No production switch; maintain future prospective Lab-only evaluation. [Report](../../../lab/data/nfl-field-goal-context-2026-12-27.json).
+
+Modern-kicker follow-up: annual 50% decay of prior league/team distance distribution and kicker residual evidence. Recent range 374/771; recent kicker 376/771. Exact saved DK regular 25→28/67, MAE 11.680→11.634; ML 19→20/48, MAE 11.456→11.449 at full residual overlay. Small sample, 2025 score error worsened, later-period evidence not independent of initial research; no promotion. Descriptive league kick trends use all matching scheduled completed game IDs; model subset further requires exact offensive and defensive team identity. All 67 archive rows also match scheduled kickoff/team identities and final scores. Optional `--predictions-output` exports prior-only per-game estimates to support separate research joins.

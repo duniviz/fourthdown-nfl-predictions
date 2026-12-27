@@ -32,14 +32,19 @@ def aggregate(p):
         data[(g,t)]=(v,fgs)
     return data
 def build(s,data):
-    state=defaultdict(list); league_fgs=np.zeros((2,4,2)); kicker=defaultdict(lambda:np.zeros(2)); last_kicker={}; team_dist=defaultdict(lambda:np.zeros(4)); hist_total=[]; rows=[]; coverage=defaultdict(int)
+    state=defaultdict(list); league_fgs=np.zeros((2,4,2)); kicker=defaultdict(lambda:np.zeros(2)); last_kicker={}; team_dist=defaultdict(lambda:np.zeros(4)); recent_league=np.zeros((2,4,2)); recent_kicker=defaultdict(lambda:np.zeros(2)); recent_dist=defaultdict(lambda:np.zeros(4)); last_year=None; hist_total=[]; rows=[]; coverage=defaultdict(int)
     prior_make=np.array([.92,.81,.68,.5])
-    def rates(dome):
-        counts=league_fgs.sum(axis=0)
+    def rates(dome,source):
+        counts=source.sum(axis=0)
         allrate=(counts[:,1]+20*prior_make)/(counts[:,0]+20)
-        v=league_fgs[dome]
+        v=source[dome]
         return (v[:,1]+30*allrate)/(v[:,0]+30)
     for (year,week),block in s.groupby(['season','week'],sort=True):
+        if last_year is not None and year!=last_year:
+            recent_league*=.5
+            for v in recent_kicker.values():v*=.5
+            for v in recent_dist.values():v*=.5
+        last_year=year
         gmean=float(np.mean(hist_total[-100:])) if len(hist_total)>=30 else 44.
         def team_state(t):
             hist=state[t][-12:]
@@ -53,7 +58,7 @@ def build(s,data):
         for g in block.itertuples():
             h,a=g.home_team,g.away_team; H,A=team_state(h),team_state(a)
             dome=int(g.roof=='dome') # do not use observed wind or open/closed retractable roof.
-            gp=rates(dome)
+            gp=rates(dome,league_fgs); recent_gp=rates(dome,recent_league)
             def side(t,X,Y):
                 # X offense and Y defense. Prior-only competition and pace context.
                 xf=X[2:11]; yd=Y[11:20]
@@ -73,33 +78,36 @@ def build(s,data):
                 p=float(np.clip(expected+adj,.05,.98))
                 range_features=[expected,dist[2]+dist[3],attempts*expected*3,xf[7],yd[7]]
                 kicker_features=[p,attempts*p*3,adj,min(kn,50)/50]
-                return base,opportunity,range_features,kicker_features,bool(k)
+                rc=recent_league.sum(axis=0)[:,0]; rl=(rc+np.array([8,5,3,2]))/(rc.sum()+18); rt=recent_dist[t]; rd=(rt+16*rl)/(rt.sum()+16)
+                re=float(np.dot(rd,recent_gp)); rn,rs=recent_kicker[k] if k else (0.,0.); ra=rs/(rn+40); rp=float(np.clip(re+ra,.05,.98))
+                recent_range=[re,rd[2]+rd[3],attempts*re*3,xf[7],yd[7]]; recent_k=[rp,attempts*rp*3,ra,min(rn,50)/50]
+                return base,opportunity,range_features,kicker_features,recent_range,recent_k,bool(k)
             if H is not None and A is not None:
                 hs,as_=side(h,H,A),side(a,A,H)
                 common=[gmean,week,int(g.div_game==1),dome,float(g.home_rest-g.away_rest)]
                 def join(z):return z[0]+common+[1 if z is hs else 0]
                 # Score predictions separately; summed total. Matched same baseline and candidates.
                 e=dict(id=g.game_id,season=year,week=week,actual=g.home_score+g.away_score,line=g.total_line,hs=g.home_score,as_=g.away_score)
-                for label,parts in {'base':(0,),'opportunity':(0,1),'range':(0,1,2),'kicker':(0,1,2,3)}.items():
+                for label,parts in {'base':(0,),'opportunity':(0,1),'range':(0,1,2),'kicker':(0,1,2,3),'recent_range':(0,1,4),'recent_kicker':(0,1,4,5)}.items():
                     e[label+'_h']=sum((hs[i] for i in parts),[])+common+[1]
                     e[label+'_a']=sum((as_[i] for i in parts),[])+common+[0]
-                rows.append(e);coverage['pregame_kicker_continuity_proxy']+=int(hs[4])+int(as_[4]);coverage['predicted_teams']+=2
+                rows.append(e);coverage['pregame_kicker_continuity_proxy']+=int(hs[6])+int(as_[6]);coverage['predicted_teams']+=2
             if (g.game_id,h) not in data or (g.game_id,a) not in data:continue
             hh,hf=data[g.game_id,h];aa,af=data[g.game_id,a]
-            pending.append((h,year,np.r_[g.home_score,g.away_score,hh,aa],hf,dome,gp));pending.append((a,year,np.r_[g.away_score,g.home_score,aa,hh],af,dome,gp))
+            pending.append((h,year,np.r_[g.home_score,g.away_score,hh,aa],hf,dome,gp,recent_gp));pending.append((a,year,np.r_[g.away_score,g.home_score,aa,hh],af,dome,gp,recent_gp))
         # Update AFTER all games in week evaluated; same-week games never enter.
-        for t,year,v,fgs,dome,gp in pending:
+        for t,year,v,fgs,dome,gp,recent_gp in pending:
             state[t].append((year,v))
             kick_ids=[]
             for b,m,k in fgs:
-                league_fgs[dome,b]+=[1,m]; team_dist[t][b]+=1;coverage['verified_attempts']+=1
+                league_fgs[dome,b]+=[1,m]; team_dist[t][b]+=1;recent_league[dome,b]+=[1,m];recent_dist[t][b]+=1;coverage['verified_attempts']+=1
                 if k:
-                    kicker[k]+=[1,m-gp[b]];kick_ids.append(k);coverage['kicker_id_attempts']+=1
+                    kicker[k]+=[1,m-gp[b]];recent_kicker[k]+=[1,m-recent_gp[b]];kick_ids.append(k);coverage['kicker_id_attempts']+=1
             if kick_ids:last_kicker[t]=max(set(kick_ids),key=lambda k:(kick_ids.count(k),k))
         hist_total.extend((block.home_score+block.away_score).tolist())
     return pd.DataFrame(rows),dict(coverage)
 def replay(f):
-    models=['base','opportunity','range','kicker']
+    models=['base','opportunity','range','kicker','recent_range','recent_kicker']
     for (yr,w),test in f.groupby(['season','week'],sort=True):
         train=f[(f.season<yr)|((f.season==yr)&(f.week<w))]
         if len(train)<250:continue
@@ -108,7 +116,7 @@ def replay(f):
             reg=make_pipeline(StandardScaler(),Ridge(alpha=100));reg.fit(x,y)
             f.loc[test.index,m]=reg.predict(test[m+'_h'].tolist())+reg.predict(test[m+'_a'].tolist())
     return f.dropna(subset=models),models
-def official(f,models,cache):
+def official(f,models,cache,schedule):
     locks=json.loads((cache/'game-official-pregame-locks.json').read_text())['records']; finals={x['game_id']:x for x in json.loads((cache/'game-official-results.json').read_text())['rows']}
     out=[]
     for l in locks:
@@ -118,6 +126,13 @@ def official(f,models,cache):
         try:
             if not all(l.get(k) for k in ['forecast_at_utc','dk_at_utc','kickoff_utc']):continue
             if max(pd.Timestamp(l[k]) for k in ['forecast_at_utc','dk_at_utc'])>=pd.Timestamp(l['kickoff_utc']):continue
+        except Exception:continue
+        sr=schedule[schedule.game_id==l['game_id']]
+        if len(sr)!=1:continue
+        sr=sr.iloc[0]
+        try:
+            scheduled=pd.Timestamp(sr.gameday+' '+sr.gametime,tz='America/New_York').tz_convert('UTC')
+            if scheduled!=pd.Timestamp(l['kickoff_utc']) or sr.home_team!=r['home'] or sr.away_team!=r['away'] or sr.home_score!=r['home_score'] or sr.away_score!=r['away_score']:continue
         except Exception:continue
         card=l.get('game_ml_card_evidence',{}).get('game_total',{});selected=card.get('selected',{}).get('model');ml=card.get('predictions',{}).get(selected)
         if not (card.get('published_at_utc') and card.get('generated_at_utc') and card.get('source_forecast_at_utc')==l['forecast_at_utc'] and card.get('kickoff_utc')==l['kickoff_utc'] and max(pd.Timestamp(card[k]) for k in ['published_at_utc','generated_at_utc'])<pd.Timestamp(l['kickoff_utc'])):ml=None
@@ -131,23 +146,31 @@ def official(f,models,cache):
                 result[k][m+'_overlay_'+str(factor)]=metric(b[k]+factor*(b[m]-b.base),b.actual,b.line)
     return result
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--cache',type=Path,required=True);ap.add_argument('--output',type=Path,required=True);a=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--cache',type=Path,required=True);ap.add_argument('--output',type=Path,required=True);ap.add_argument('--predictions-output',type=Path);a=ap.parse_args()
     s=pd.read_parquet(a.cache/'schedule.parquet');s=s[(s.season.between(2018,2026))&(s.game_type=='REG')&s.home_score.notna()&s.away_score.notna()&(s.gameday<'2026-12-27')].copy()
     blocks=s.groupby(['season','week']).gameday.agg(['min','max'])
     if (blocks['min']<=blocks['max'].shift()).any():raise ValueError('Overlapping week dates')
-    data={}
+    data={}; trend={}; matched_trend={}
     for year in range(2018,2027):
         p=pd.read_parquet(a.cache/f'pbp-{year}.parquet',columns=COLS)
         valid=s[s.season==year]
         p=p[p.game_id.isin(valid.game_id)]
+        def kick_trend(z):
+            d=z[(z.play_type=='field_goal')&(z.field_goal_attempt==1)&z.kick_distance.between(10,75)&z.field_goal_result.isin(['made','missed','blocked'])].copy()
+            d['made']=(d.field_goal_result=='made');d['bucket']=d.kick_distance.map(bucket)
+            return {'games':len(valid),'attempts':len(d),'attempts_per_game':round(len(d)/len(valid),3),'distance_buckets':{str(b):{'attempts':len(v),'made':int(v.made.sum()),'make_rate':round(float(v.made.mean()),4)} for b,v in d.groupby('bucket')}}
+        trend[str(year)]=kick_trend(p)
         mapping=valid.set_index('game_id')
         home=p.game_id.map(mapping.home_team);away=p.game_id.map(mapping.away_team)
         p=p[((p.posteam==home)&(p.defteam==away))|((p.posteam==away)&(p.defteam==home))]
+        matched_trend[str(year)]=kick_trend(p)
         data.update(aggregate(p))
     f,c=build(s,data);f,models=replay(f)
+    if a.predictions_output:
+        f[["id","season","week","actual","line"]+models].to_csv(a.predictions_output,index=False,float_format="%.6f")
     reports={str(year):{m:metric(z[m],z.actual,z.line) for m in models} for year,z in f.groupby('season') if year>=2022}
     for year,z in f.groupby('season'):
         if year>=2022:reports[str(year)]['market_reference']=metric(z.line,z.actual,z.line)
-    result={"study":"Prior-week field-goal opportunity, range and kicker context","research_only":True,"production_changed":False,"cutoff":"2026-12-27 exclusive","source":"Free nflverse schedule and play-by-play release 2018–26; exact saved DK official forecasts evaluated separately","schedule_games":len(s),"matched_team_games":len(data),"coverage":c,"historical":reports,"official":official(f,models,a.cache),"method":"Identical walk-forward pooled home/away Ridge score baseline (alpha=100), then nested FG attempts/stalled drive, expected make probability/distance and last prior kicker residual features. All features use earlier completed weeks only, with fixed weights/shrinkage. Fixed dome only, no observed weather or current kicker. Schedule market lines grading only, not verified DK; official saved forecasts evaluated using exact lock lineage and residual overlays. No selected live promotion.","limitations":["Prior kicker continuity proxy is not verified current starter","Observed future weather and retractable roof position excluded; no hindsight","All attacking/defensive field-goal rates from earlier games","Stalled drive defined as non-touchdown drive reaching opponent 44 (roughly 61 yard attempt); not necessarily viable attempt","Historical schedule markets are not proven DK pregame quotes","Exact saved-line candidate overlays are retrospective, not frozen candidate predictions"]}
+    result={"study":"Prior-week field-goal opportunity, range and kicker context","research_only":True,"production_changed":False,"cutoff":"2026-12-27 exclusive","source":"Free nflverse schedule and play-by-play release 2018–26; exact saved DK official forecasts evaluated separately","schedule_games":len(s),"matched_team_games":len(data),"coverage":c,"descriptive_kick_trend":trend,"matched_team_kick_trend":matched_trend,"historical":reports,"official":official(f,models,a.cache,s),"method":"Identical walk-forward pooled home/away Ridge score baseline (alpha=100), then nested FG attempts/stalled drive, expected make probability/distance and last prior kicker residual features, including separate recent variants that decay each previous season by 50%. All features use earlier completed weeks only, with fixed weights/shrinkage. Fixed dome only, no observed weather or current kicker. Schedule market lines grading only, not verified DK; official saved forecasts evaluated using exact lock lineage and residual overlays. No selected live promotion.","limitations":["Prior kicker continuity proxy is not verified current starter","Observed future weather and retractable roof position excluded; no hindsight","All attacking/defensive field-goal rates from earlier games","Stalled drive defined as non-touchdown drive reaching opponent 44 (roughly 61 yard attempt); not necessarily viable attempt","Historical schedule markets are not proven DK pregame quotes","Exact saved-line candidate overlays are retrospective, not frozen candidate predictions"]}
     a.output.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))
 if __name__=='__main__':main()
