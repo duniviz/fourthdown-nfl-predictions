@@ -11,6 +11,8 @@ from itertools import combinations
 import hashlib
 import json
 import math
+from copy import deepcopy
+from tools.parlay_scoring_markets import ADDED_MARKETS, paired_team_history, scoring_candidates, retrieve_td_results
 from pathlib import Path
 
 MARKETS = {
@@ -98,8 +100,10 @@ def signature(ls):
     return tuple((r["market"],r["side"]) for r in ls),tuple(ls[i]["team"]==ls[j]["team"] for i,j in ((0,1),(0,2),(1,2)))
 
 def combos(ls):
-    best=sorted(ls,key=lambda r:(-r["edge"],r["player"],r["market"]))[:MAX_LEGS]
-    return [order(c) for c in combinations(best,3) if len({r["player"] for r in c})==3]
+    best=sorted((r for r in ls if r["market"] not in ADDED_MARKETS),key=lambda r:(-r["edge"],r["player"],r["market"]))[:MAX_LEGS]
+    best += [r for r in ls if r["market"] in ADDED_MARKETS]
+    return [order(c) for c in combinations(best,3) if len({r["player"] for r in c})==3
+            and not {"game_winner","game_spread"}.issubset({r["market"] for r in c})]
 
 class Learner:
     def __init__(self, groups):
@@ -228,7 +232,7 @@ def live(root,now):
         out[gid].append(l)
     return {gid:dict(kickoff=g["kickoff_utc"],home=g["home"],away=g["away"],legs=out.get(gid,[])) for gid,g in games.items() if dt(g.get("kickoff_utc")) and now<dt(g["kickoff_utc"])<=now+timedelta(days=7)}
 
-def run(root,now):
+def run(root,now,collect_td=False):
     history,actuals=historic(root)
     training={gid:g for gid,g in history.items() if g["kickoff"]+timedelta(hours=8)<now}
     model=Learner(training)
@@ -236,7 +240,8 @@ def run(root,now):
     records=report["records"]
     frozen={r["game_id"] for r in records}
     upcoming=[]
-    for gid,g in live(root,now).items():
+    live_games=live(root,now)
+    for gid,g in live_games.items():
         ranked=model.rank(g["legs"])
         upcoming.append(dict(game_id=gid,kickoff=g["kickoff"],home=g["home"],away=g["away"],eligible_legs=len(g["legs"]),top=ranked[0] if ranked else None))
         if ranked and gid not in frozen and timedelta(0)<dt(g["kickoff"])-now<=timedelta(hours=24):
@@ -255,11 +260,74 @@ def run(root,now):
              prospective=dict(frozen=len(records),graded=n,hits=sum(g["outcome"] for g in grades),
                               brier=round(sum((g["probability"]-g["outcome"])**2 for g in grades)/n,6) if n else None,
                               grades=grades))
+    if (root/"data/game-official-results.json").exists():
+        expanded_history=deepcopy(training)
+        expanded_actuals=dict(actuals)
+        paired_team_history(root,expanded_history,expanded_actuals)
+        expanded_records=report.get("expanded_records",[])
+        final_games=unique(read(root,"data/game-official-results.json")["rows"],lambda x:x.get("game_id"))
+        player_final=defaultdict(set)
+        for row in read(root,"data/player-results.json")["rows"]:
+            if row.get("player_id") and num(row.get("actual")):
+                player_final[(row.get("game_id"),row["player_id"],row.get("stat_key"))].add(row["actual"])
+        if collect_td: retrieve_td_results(root,[r for r in expanded_records
+            if (k:=dt(r.get("kickoff"))) and k+timedelta(hours=8)<now])
+        # Only actual outcomes of earlier, prospectively captured candidates
+        # may extend the training set. Never infer a missing touchdown as zero.
+        expanded_grades=[]
+        for r in expanded_records:
+            gid=r["game_id"]; kick=dt(r.get("kickoff")); frozen_at=dt(r.get("captured_at"))
+            if not kick or not frozen_at or not frozen_at<kick or kick+timedelta(hours=8)>=now:continue
+            f=final_games.get(gid)
+            if not f or dt(f.get("kickoff_utc"))!=kick or f.get("home")!=r.get("home") or f.get("away")!=r.get("away") or not all(num(f.get(k)) for k in ("home_score","away_score")):continue
+            rows=[]
+            for l in r["legs"]:
+                market=l["market"]; value=(r.get("td_results") or {}).get("actuals",{}).get(l.get("player_id")) if market=="anytime_td" else expanded_actuals.get((gid,l["player"],market))
+                if market not in ADDED_MARKETS:
+                    # Match exact stable ID where available; do not substitute
+                    # another player with the same display name.
+                    vals=player_final.get((gid,l.get("player_id"),market),set())
+                    value=next(iter(vals)) if len(vals)==1 else None
+                if not num(value) or value==l["line"]:continue
+                rows.append(dict(l,actual=value,hit=int((value>l["line"])==(l["side"]=="over"))))
+            if rows:
+                g=expanded_history.setdefault(gid,dict(week=(int(gid.split("_")[0]),int(gid.split("_")[1])),kickoff=kick,legs=[]))
+                # Prefer the prospectively frozen observations if the same
+                # player/market also appears in the official archive.
+                replaced={(l["player"],l["market"]) for l in rows}
+                g["legs"]=[l for l in g["legs"] if (l["player"],l["market"]) not in replaced]+rows
+            top=r.get("top")
+            if top:
+                hit_by={(l["player"],l["market"],l["line"],l["side"]):l["hit"] for l in rows}
+                values=[hit_by.get((l["player"],l["market"],l["line"],l["side"])) for l in top["legs"]]
+                if all(v is not None for v in values):
+                    expanded_grades.append(dict(game_id=gid,outcome=math.prod(values),probability=top["probability"]))
+        expanded_model=Learner(expanded_history)
+        candidates=scoring_candidates(root,now,deepcopy(live_games))
+        seen={r["game_id"] for r in expanded_records}
+        expanded=[]
+        for gid,g in candidates.items():
+            ranked=expanded_model.rank(g["legs"])
+            top=ranked[0] if ranked else None
+            added=[l for l in g["legs"] if l["market"] in ADDED_MARKETS]
+            expanded.append(dict(game_id=gid,kickoff=g["kickoff"],home=g["home"],away=g["away"],
+                eligible_legs=len(g["legs"]),scoring_candidates=added,top=top))
+            if added and gid not in seen and timedelta(0)<dt(g["kickoff"])-now<=timedelta(hours=24):
+                expanded_records.append(dict(game_id=gid,kickoff=g["kickoff"],home=g["home"],away=g["away"],
+                    captured_at=now.isoformat(),legs=g["legs"],top=top))
+        report["expanded_records"]=expanded_records
+        n=len(expanded_grades)
+        out["expanded"]=dict(training_games=len(expanded_history),replay=replay(expanded_history),upcoming=expanded,
+            scoring_training={m:sum(any(l["market"]==m for l in g["legs"]) for g in expanded_history.values()) for m in sorted(ADDED_MARKETS)},
+            prospective=dict(frozen=len(expanded_records),ranked=sum(bool(r.get("top")) for r in expanded_records),graded=n,
+                hits=sum(g["outcome"] for g in expanded_grades),
+                brier=round(sum((g["probability"]-g["outcome"])**2 for g in expanded_grades)/n,6) if n else None,
+                grades=expanded_grades))
     write(root/"lab/data/parlay-learning.json",out)
-    write(root/"lab/data/parlay-learning-snapshots.json",{"schema_version":1,"records":records})
+    write(root/"lab/data/parlay-learning-snapshots.json",{"schema_version":1,"records":records,**({"expanded_records":report["expanded_records"]} if "expanded_records" in report else {})})
     return out
 
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--root",type=Path,default=Path("."));args=p.parse_args()
-    result=run(args.root,datetime.now(timezone.utc))
+    p=argparse.ArgumentParser();p.add_argument("--root",type=Path,default=Path("."));p.add_argument("--collect-td-finals",action="store_true");args=p.parse_args()
+    result=run(args.root,datetime.now(timezone.utc),args.collect_td_finals)
     print(json.dumps({k:result[k] for k in ("training_games","prospective")}|{"replay":{k:v for k,v in result["replay"].items() if k!="rows"},"upcoming_games":len(result["upcoming"])},indent=2))

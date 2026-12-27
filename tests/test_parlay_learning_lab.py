@@ -5,6 +5,7 @@ from pathlib import Path
 import json
 from datetime import datetime, timezone, timedelta
 from tools.parlay_learning_lab import leg, combos, Learner, replay, signature, run
+from tools.parlay_scoring_markets import scoring_leg, td_box_results, price
 
 def rows(i, actual=20):
     gid=f"2026_{i:02}_HOU_PHI"
@@ -64,5 +65,38 @@ class TestParlayLearning(unittest.TestCase):
             with patch("tools.parlay_learning_lab.historic",return_value=(hist,actual)),patch("tools.parlay_learning_lab.live",return_value={}):
                 self.assertEqual(run(root,kickoff+timedelta(hours=1))["prospective"]["graded"],0)
                 self.assertEqual(run(root,kickoff+timedelta(hours=9))["prospective"]["hits"],1)
+
+class TestScoringMarkets(unittest.TestCase):
+    def test_spread_and_total_sides(self):
+        gid="2026_01_HOU_PHI"
+        x=scoring_leg(gid,"game_spread","PHI","HOU",3,4,5.5,1)
+        self.assertEqual((x["team"],x["side"],x["hit"]),("HOU","under",1))
+        self.assertIsNone(scoring_leg(gid,"game_spread","PHI","HOU",3,4,4,1))
+        x=scoring_leg(gid,"game_total","PHI","HOU",45,44,42.5,49)
+        self.assertEqual((x["team"],x["hit"]),("GAME",1))
+        w=scoring_leg(gid,"game_winner","PHI","HOU",3,4,0,0)
+        self.assertNotIn("hit",w)
+
+    def test_no_redundant_winner_and_spread(self):
+        gid="2026_01_HOU_PHI"
+        winner=scoring_leg(gid,"game_winner","PHI","HOU",3,4,0)
+        spread=scoring_leg(gid,"game_spread","PHI","HOU",3,4,1.5)
+        self.assertEqual(combos([winner,spread,rows(1)[0]]),[])
+
+    def test_td_requires_final_exact_game_and_participant(self):
+        game={"home":"PHI","away":"HOU","kickoff":"2026-12-25T01:15:00Z"}
+        def athlete(name,pid):
+            return {"athlete":{"id":pid,"displayName":name},"stats":["1"]}
+        detail={"header":{"competitions":[{"date": game["kickoff"],"status":{"type":{"completed":True}},
+          "competitors":[{"homeAway":"home","team":{"abbreviation":"PHI"},"score":"7"},{"homeAway":"away","team":{"abbreviation":"HOU"},"score":"0"}]}]},
+          "boxscore":{"players":[{"team":{"abbreviation":"PHI"},"statistics":[{"athletes":[athlete("A Runner","1"),athlete("B Player","2")]}]}]},
+          "scoringPlays":[{"scoringType":{"abbreviation":"TD"},"team":{"abbreviation":"PHI"},"text":"A Runner 2 Yd Rush","homeScore":7,"awayScore":0}]}
+        legs=[{"team":"PHI","espn_athlete_id":str(i),"player_id":str(i)} for i in (1,2,3)]
+        self.assertEqual(td_box_results(detail,game,legs),{"1":1,"2":0})
+        self.assertEqual(td_box_results(detail,dict(game,kickoff="2026-12-25T02:15:00Z"),legs),{})
+        detail["scoringPlays"][0]["text"]="Unknown athlete 2 Yd Rush"
+        self.assertEqual(td_box_results(detail,game,legs),{})
+        self.assertIsNone(price("99"))
+        self.assertEqual(price("+150"),150)
 
 if __name__=="__main__":unittest.main()

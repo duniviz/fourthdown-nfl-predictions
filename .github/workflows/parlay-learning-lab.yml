@@ -5,9 +5,9 @@ on:
     - cron: '23 0,14,20,22 * * *'
   push:
     branches: [main]
-    paths: ['tools/parlay_learning_lab.py', '.github/workflows/parlay-learning-lab.yml']
+    paths: ['tools/parlay_learning_lab.py','tools/parlay_scoring_markets.py', '.github/workflows/parlay-learning-lab.yml']
   pull_request:
-    paths: ['tools/parlay_learning_lab.py','tests/test_parlay_learning_lab.py','lab/parlay-learning.html','lab/parlay-learning.js','lab/index.html','.github/workflows/parlay-learning-lab.yml']
+    paths: ['tools/parlay_learning_lab.py','tools/parlay_scoring_markets.py','tests/test_parlay_learning_lab.py','lab/parlay-learning.html','lab/parlay-learning.js','lab/index.html','.github/workflows/parlay-learning-lab.yml']
 permissions:
   contents: read
 concurrency:
@@ -40,7 +40,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p test_parlay_learning_lab.py -v
-      - run: python -m tools.parlay_learning_lab
+      - run: python -m tools.parlay_learning_lab --collect-td-finals
       - name: Publish only research report and frozen picks
         run: |
           git config user.name "github-actions[bot]"
