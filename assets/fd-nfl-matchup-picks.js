@@ -19,7 +19,7 @@
     const marginKnown = margin !== null;
     const winner = !marginKnown ? unavailable(label + ' margin not published') :
       Math.abs(margin) < marketEpsilon ? neutral('Projected tie') :
-      {text:margin > 0 ? h : a, detail:'Projected winner', side:margin > 0 ? 'home' : 'away'};
+      {text:margin > 0 ? h : a, detail:'Projected by '+Math.abs(margin).toFixed(1)+' pts', side:margin > 0 ? 'home' : 'away'};
     let ats = !marginKnown ? unavailable(label + ' margin not published') : unavailable('No verified DK spread');
     if (marginKnown && spread !== null) {
       const diff = margin + spread;

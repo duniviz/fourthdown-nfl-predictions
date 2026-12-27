@@ -294,7 +294,8 @@
     if(missingPrice)panel.append(make("p","Some DraftKings lines don’t include a price.","college-source-note"));
     const simulation=globalThis.collegeSim?.(g,{summary:"See all 10,000 simulation results",historySport:sport});
     if(globalThis.FDMatchupAnalysis){
-      const host=make("div");host.innerHTML=globalThis.FDMatchupAnalysis.analysisHtml(globalThis.FDMatchupAnalysis.collegeFacts(g,String(sport||"").toLowerCase()));panel.append(host);
+      const facts=globalThis.FDMatchupAnalysis.collegeFacts(g,String(sport||"").toLowerCase()).filter(f=>f.label!=="Scoring outlook vs. DraftKings");
+      if(facts.length){const host=make("div");host.innerHTML=globalThis.FDMatchupAnalysis.analysisHtml(facts);panel.append(host);}
     }
     if(simulation)panel.append(simulation);
     else{
