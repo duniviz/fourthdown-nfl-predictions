@@ -1233,10 +1233,8 @@ async function fdOpenMatchup(g){
  const similarSlot=!started&&p?'<div data-fd-similar-context-slot></div>':'';
  const detailHtml=header+(!p||isFinal||g.state==='in'?headline:'')+liveScore+'<div class="fd-detail-primary">'+(livePicks&&!isFinal&&livePicks.includes('fd-prediction-band')?'':score)+(!isFinal?livePicks:'')+keyContext+similarSlot+previewLink+(p?window.FDProjectionChanges.game(p):'')+'<div class="fd-detail-market">'+market+'</div></div>'
    +'<div class="fd-detail-simulation">'+simPanel+'</div>'
-   +propsFold
-   +'<details class="fd-detail-more"><summary>AI matchup breakdown, team stats &amp; injuries <span>Expand analysis</span></summary><div class="fd-detail-more-body">'+insight+fdSpotlightPanel(p,g)+stats+(isFinal?historicalInjury:injury)+'</div></details>';
+   +propsFold;
  document.getElementById('fd-modal-body').innerHTML=detailHtml;
- if(!isFinal)loadModalGameCardInjuries(g);
  document.getElementById('fd-modal').classList.add('open');document.body.style.overflow='hidden';document.getElementById('fd-modal').scrollTop=0;document.dispatchEvent(new Event('fd-matchup-opened'));document.querySelector('[data-close-matchup]').focus();
  // Historical context is optional. Fetch only after the projections and modal are visible.
  if(g.state==='pre'&&p){
