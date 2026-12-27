@@ -51,7 +51,7 @@ const samePlayer=(a,b)=>playerKey(a)===playerKey(b)||(shortNameKey(a)!==''&&shor
 // a unique name match within the same team, market and (when available) game.
 // Never silently attach another player's stats to a prop.
 const teamKey=x=>playerKey(globalThis.fdTeams?.label(x)||x);
-function matchActual(rows,player,team,market,playerId='',gameId=''){
+function matchActual(rows,player,team,market,playerId='',gameId='',strictId=false){
  if(!String(gameId||'').trim())return null;
  const candidates=rows.filter(r=>r.market===market&&teamKey(r.team)===teamKey(team)&&(!gameId||String(r.game_id)===String(gameId)));
  const id=String(playerId||'').trim();
@@ -60,6 +60,7 @@ function matchActual(rows,player,team,market,playerId='',gameId=''){
   if(byId.length===1)return byId[0];
   if(byId.length>1)return null;
  }
+ if(strictId)return null;
  const exact=candidates.filter(r=>playerKey(r.player)===playerKey(player));
  if(exact.length===1)return exact[0];
  if(exact.length>1)return null;
@@ -156,7 +157,7 @@ function paintModalTotals(){
   // The visible pregame card is authoritative for the frozen line displayed
   // to the user. Do not substitute a refreshed quote in the live grading row.
   const cards=[...document.querySelectorAll('.fd-merged-player-props .fd-mobile-prop-card[data-fd-player][data-fd-market]')];
-  const matchingCards=cards.filter(c=>samePlayer(c.dataset.fdPlayer,x.player)&&teamKey(c.dataset.fdTeam)===teamKey(x.team)&&c.dataset.fdMarket===x.market);
+  const matchingCards=cards.filter(c=>samePlayer(c.dataset.fdPlayer,x.player)&&teamKey(c.dataset.fdTeam)===teamKey(x.team)&&c.dataset.fdMarket===x.market&&(c.dataset.fdStarterFallback!=='true'||String(x.player_id||'')===String(c.dataset.fdPlayerId||'')));
   const visibleCard=matchingCards.length===1?matchingCards[0]:null;
   const compact=visibleCard?.classList.contains('fd-compact-player-card');
   const visibleLine=compact?visibleCard.dataset.fdDkLine:visibleCard?.querySelector('.fd-mobile-prop-numbers>div:nth-child(2) b')?.textContent?.trim();
@@ -191,9 +192,9 @@ function paintModalTotals(){
    for(const card of forecastCards){
     const candidates=liveRows.filter(row=>samePlayer(row.dataset.fdLivePlayer,card.dataset.fdPlayer)&&row.dataset.fdLiveMarket===card.dataset.fdMarket&&(!row.dataset.fdLiveTeam||teamKey(row.dataset.fdLiveTeam)===teamKey(card.dataset.fdTeam)));
     const match=candidates.length===1?candidates[0]:null;
-    const direct=matchActual(state.rows,card.dataset.fdPlayer,card.dataset.fdTeam,card.dataset.fdMarket,card.dataset.fdPlayerId,gameId);
+    const direct=matchActual(state.rows,card.dataset.fdPlayer,card.dataset.fdTeam,card.dataset.fdMarket,card.dataset.fdPlayerId,gameId,card.dataset.fdStarterFallback==='true');
     if(direct)showCardActual(card,direct);
-    if(match){
+    if(match&&(card.dataset.fdStarterFallback!=='true'||direct)){
      match.remove();
     }
     card.hidden=false;card.style.display='';
@@ -311,7 +312,7 @@ function paintCards(){
  try{
   document.querySelectorAll('.fd-mobile-prop-card[data-fd-player]').forEach(card=>{
    const p=playerKey(card.dataset.fdPlayer),team=playerKey(card.dataset.fdTeam),market=card.dataset.fdMarket;
-   const match=matchActual(state.rows,card.dataset.fdPlayer,card.dataset.fdTeam,market,card.dataset.fdPlayerId,cardGameId(card));
+   const match=matchActual(state.rows,card.dataset.fdPlayer,card.dataset.fdTeam,market,card.dataset.fdPlayerId,cardGameId(card),card.dataset.fdStarterFallback==='true');
    let slot=card.querySelector('.fd-live-inline');
    if(!match){card.querySelector('.fd-live-final-bar')?.remove();card.querySelector('.fd2-actual-result')?.remove();const metrics=card.querySelector('.fd-mobile-prop-numbers');if(metrics){let cell=metrics.querySelector('.fd-live-stat-cell');if(!cell){cell=document.createElement('div');cell.className='fd-live-stat-cell';cell.innerHTML='<small>ESPN Pending</small><b>—</b>';metrics.appendChild(cell);}cell.querySelector('small').textContent=card.dataset.fdGameState==='pre'?'ESPN Pregame':'ESPN Pending';cell.querySelector('b').textContent='—';cell.removeAttribute('aria-label');}slot?.remove();return;}
    const r=match;
