@@ -246,11 +246,12 @@
     const extra = id==="nfl"?Promise.all(["game-learning-status","player-weight-learning","ml-card-rotation","game-ml-runtime"].map(x=>read("data/"+x+".json"))):Promise.resolve([]);
     Promise.all([feed,extra]).then(([f,[learn,weights,rotate,runtime]])=>{
       root.replaceChildren();
-      showProjections(root,id,f,rotate);
+      const published=el("div");showProjections(published,id,f,rotate);
+      root.append(detail("Published matchup forecasts",published));
       if(id==="nfl")showNFL(root,learn,weights,rotate,runtime);
       else {
         showCollege(root,f);
-        if(id==="ncaam")read("lab/data/ncaam-torvik-shadow.json").then(data=>showTorvikShadow(root,data));
+        if(id==="ncaam")read("lab/data/ncaam-torvik-shadow.json").then(data=>{const panel=el("div");showTorvikShadow(panel,data);root.append(detail("Torvik ML paired grades",panel));});
       }
     }).catch(()=>{root.textContent="This sport’s snapshots couldn’t be rendered.";});
   }
