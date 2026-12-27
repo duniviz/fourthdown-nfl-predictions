@@ -1,6 +1,6 @@
 {
   "status": "timestamped_pregame_accuracy_only",
-  "generated_at_utc": "2026-12-26T18:16:35.107135+00:00",
+  "generated_at_utc": "2026-12-27T19:03:54.401886+00:00",
   "graded_weeks": 9,
   "weekly_reports": [
     {
@@ -296,45 +296,45 @@
       "week": 16,
       "locked_at_utc": "2026-12-22T19:59:12.560178+00:00",
       "status": "graded_observed_only",
-      "completed_games": 4,
+      "completed_games": 6,
       "game_metrics": {
         "home_margin": {
-          "samples": 4,
-          "mae": 2.98,
-          "rmse": 3.12,
-          "bias": 1.1
+          "samples": 6,
+          "mae": 6.55,
+          "rmse": 8.48,
+          "bias": 5.31
         },
         "total": {
-          "samples": 4,
-          "mae": 9.06,
-          "rmse": 9.88,
-          "bias": 9.06
+          "samples": 6,
+          "mae": 11.4,
+          "rmse": 12.31,
+          "bias": 5.75
         }
       },
       "player_metrics": {
         "passing_yards": {
-          "samples": 8,
-          "mae": 57.8,
-          "rmse": 79.45,
-          "bias": 25.95
+          "samples": 12,
+          "mae": 66.5,
+          "rmse": 83.77,
+          "bias": 19.37
         },
         "rushing_yards": {
-          "samples": 11,
-          "mae": 29.71,
-          "rmse": 33.2,
-          "bias": 2.96
+          "samples": 20,
+          "mae": 33.79,
+          "rmse": 41.87,
+          "bias": -8.29
         },
         "receiving_yards": {
-          "samples": 18,
-          "mae": 25.15,
-          "rmse": 31.15,
-          "bias": 7.23
+          "samples": 27,
+          "mae": 28.92,
+          "rmse": 35.29,
+          "bias": 9.54
         }
       },
       "market_diagnostics": {
-        "spread_lines_present_not_graded": 4,
-        "total_lines_present": 4,
-        "total_side_incorrect": 2,
+        "spread_lines_present_not_graded": 6,
+        "total_lines_present": 6,
+        "total_side_incorrect": 4,
         "total_side_correct": 2
       },
       "note": "Only timestamped pre-kickoff snapshots are graded. Missing players/lines are not counted as misses. ATS omitted until sportsbook line sign and timestamp are verified."
@@ -439,31 +439,31 @@
   "season_to_date": {
     "player_metrics": {
       "passing_yards": {
-        "samples": 224,
-        "mae": 67.84,
-        "rmse": 84.68
+        "samples": 228,
+        "mae": 68.12,
+        "rmse": 84.81
       },
       "rushing_yards": {
-        "samples": 417,
-        "mae": 25.49,
-        "rmse": 32.97
+        "samples": 426,
+        "mae": 25.77,
+        "rmse": 33.43
       },
       "receiving_yards": {
-        "samples": 516,
-        "mae": 28.75,
-        "rmse": 37.6
+        "samples": 525,
+        "mae": 28.88,
+        "rmse": 37.69
       }
     },
     "game_metrics": {
       "home_margin": {
-        "samples": 121,
-        "mae": 10.02,
-        "rmse": 12.73
+        "samples": 123,
+        "mae": 10.08,
+        "rmse": 12.75
       },
       "total": {
-        "samples": 121,
-        "mae": 10.88,
-        "rmse": 14.12
+        "samples": 123,
+        "mae": 10.96,
+        "rmse": 14.16
       }
     }
   },
