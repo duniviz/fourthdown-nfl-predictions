@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "research_only": true,
-  "generated_at": "2026-12-27T18:31:07.049236+00:00",
+  "generated_at": "2026-12-27T19:04:58.557764+00:00",
   "sports": {
     "NFL": [
       {
@@ -1298,6 +1298,1875 @@
         "projection_hit_rate": null,
         "simulation_mae": null,
         "simulation_hit_rate": null
+      }
+    ]
+  },
+  "reliability": {
+    "NFL": [
+      {
+        "market": "winner",
+        "model": "regular",
+        "games_with_lock": 73,
+        "market_locked": 73,
+        "exact_receipts": 27,
+        "missing_exact_receipt": 46,
+        "market_not_locked": 0,
+        "pending_or_unmatched_final": 6,
+        "actual_push": 1,
+        "no_pick": 0,
+        "no_decisive_simulations": 0,
+        "brier_n": 20,
+        "brier": 0.20477,
+        "decisive_picks": 20,
+        "hits": 15,
+        "hit_rate": 0.75,
+        "wilson_95": [
+          0.5313,
+          0.8881
+        ],
+        "small_sample": true,
+        "bins": [
+          {
+            "range": [
+              50,
+              55
+            ],
+            "n": 4,
+            "hits": 2,
+            "average_chance": 0.5242,
+            "observed_rate": 0.5,
+            "wilson_95": [
+              0.15,
+              0.85
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              55,
+              60
+            ],
+            "n": 5,
+            "hits": 5,
+            "average_chance": 0.5765,
+            "observed_rate": 1.0,
+            "wilson_95": [
+              0.5655,
+              1
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              60,
+              65
+            ],
+            "n": 5,
+            "hits": 4,
+            "average_chance": 0.6229,
+            "observed_rate": 0.8,
+            "wilson_95": [
+              0.3755,
+              0.9638
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              65,
+              70
+            ],
+            "n": 2,
+            "hits": 1,
+            "average_chance": 0.6544,
+            "observed_rate": 0.5,
+            "wilson_95": [
+              0.0945,
+              0.9055
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              70,
+              75
+            ],
+            "n": 2,
+            "hits": 1,
+            "average_chance": 0.7336,
+            "observed_rate": 0.5,
+            "wilson_95": [
+              0.0945,
+              0.9055
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              75,
+              80
+            ],
+            "n": 1,
+            "hits": 1,
+            "average_chance": 0.7564,
+            "observed_rate": 1.0,
+            "wilson_95": [
+              0.2065,
+              1
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              80,
+              90
+            ],
+            "n": 1,
+            "hits": 1,
+            "average_chance": 0.827,
+            "observed_rate": 1.0,
+            "wilson_95": [
+              0.2065,
+              1
+            ],
+            "small_sample": true
+          }
+        ],
+        "priced_n": 0,
+        "average_break_even": null,
+        "priced_observed_rate": null
+      },
+      {
+        "market": "winner",
+        "model": "ml",
+        "games_with_lock": 73,
+        "market_locked": 73,
+        "exact_receipts": 27,
+        "missing_exact_receipt": 46,
+        "market_not_locked": 0,
+        "pending_or_unmatched_final": 6,
+        "actual_push": 1,
+        "no_pick": 0,
+        "no_decisive_simulations": 0,
+        "brier_n": 20,
+        "brier": 0.25984,
+        "decisive_picks": 20,
+        "hits": 11,
+        "hit_rate": 0.55,
+        "wilson_95": [
+          0.3421,
+          0.7418
+        ],
+        "small_sample": true,
+        "bins": [
+          {
+            "range": [
+              50,
+              55
+            ],
+            "n": 3,
+            "hits": 1,
+            "average_chance": 0.5186,
+            "observed_rate": 0.3333,
+            "wilson_95": [
+              0.0615,
+              0.7923
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              55,
+              60
+            ],
+            "n": 8,
+            "hits": 5,
+            "average_chance": 0.5736,
+            "observed_rate": 0.625,
+            "wilson_95": [
+              0.3057,
+              0.8632
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              60,
+              65
+            ],
+            "n": 3,
+            "hits": 2,
+            "average_chance": 0.6133,
+            "observed_rate": 0.6667,
+            "wilson_95": [
+              0.2077,
+              0.9385
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              65,
+              70
+            ],
+            "n": 4,
+            "hits": 3,
+            "average_chance": 0.6777,
+            "observed_rate": 0.75,
+            "wilson_95": [
+              0.3006,
+              0.9544
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              70,
+              75
+            ],
+            "n": 1,
+            "hits": 0,
+            "average_chance": 0.7144,
+            "observed_rate": 0.0,
+            "wilson_95": [
+              0,
+              0.7935
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              75,
+              80
+            ],
+            "n": 1,
+            "hits": 0,
+            "average_chance": 0.7516,
+            "observed_rate": 0.0,
+            "wilson_95": [
+              0,
+              0.7935
+            ],
+            "small_sample": true
+          }
+        ],
+        "priced_n": 0,
+        "average_break_even": null,
+        "priced_observed_rate": null
+      },
+      {
+        "market": "spread",
+        "model": "regular",
+        "games_with_lock": 73,
+        "market_locked": 73,
+        "exact_receipts": 0,
+        "missing_exact_receipt": 73,
+        "market_not_locked": 0,
+        "pending_or_unmatched_final": 0,
+        "actual_push": 0,
+        "no_pick": 0,
+        "no_decisive_simulations": 0,
+        "brier_n": 0,
+        "brier": null,
+        "decisive_picks": 0,
+        "hits": 0,
+        "hit_rate": null,
+        "wilson_95": null,
+        "small_sample": true,
+        "bins": [],
+        "priced_n": 0,
+        "average_break_even": null,
+        "priced_observed_rate": null
+      },
+      {
+        "market": "spread",
+        "model": "ml",
+        "games_with_lock": 73,
+        "market_locked": 73,
+        "exact_receipts": 0,
+        "missing_exact_receipt": 73,
+        "market_not_locked": 0,
+        "pending_or_unmatched_final": 0,
+        "actual_push": 0,
+        "no_pick": 0,
+        "no_decisive_simulations": 0,
+        "brier_n": 0,
+        "brier": null,
+        "decisive_picks": 0,
+        "hits": 0,
+        "hit_rate": null,
+        "wilson_95": null,
+        "small_sample": true,
+        "bins": [],
+        "priced_n": 0,
+        "average_break_even": null,
+        "priced_observed_rate": null
+      },
+      {
+        "market": "total",
+        "model": "regular",
+        "games_with_lock": 73,
+        "market_locked": 73,
+        "exact_receipts": 13,
+        "missing_exact_receipt": 60,
+        "market_not_locked": 0,
+        "pending_or_unmatched_final": 6,
+        "actual_push": 0,
+        "no_pick": 0,
+        "no_decisive_simulations": 0,
+        "brier_n": 7,
+        "brier": 0.30566,
+        "decisive_picks": 7,
+        "hits": 3,
+        "hit_rate": 0.4286,
+        "wilson_95": [
+          0.1582,
+          0.7495
+        ],
+        "small_sample": true,
+        "bins": [
+          {
+            "range": [
+              50,
+              55
+            ],
+            "n": 2,
+            "hits": 1,
+            "average_chance": 0.5184,
+            "observed_rate": 0.5,
+            "wilson_95": [
+              0.0945,
+              0.9055
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              60,
+              65
+            ],
+            "n": 2,
+            "hits": 1,
+            "average_chance": 0.64,
+            "observed_rate": 0.5,
+            "wilson_95": [
+              0.0945,
+              0.9055
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              65,
+              70
+            ],
+            "n": 2,
+            "hits": 1,
+            "average_chance": 0.6752,
+            "observed_rate": 0.5,
+            "wilson_95": [
+              0.0945,
+              0.9055
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              70,
+              75
+            ],
+            "n": 1,
+            "hits": 0,
+            "average_chance": 0.7233,
+            "observed_rate": 0.0,
+            "wilson_95": [
+              0,
+              0.7935
+            ],
+            "small_sample": true
+          }
+        ],
+        "priced_n": 0,
+        "average_break_even": null,
+        "priced_observed_rate": null
+      },
+      {
+        "market": "total",
+        "model": "ml",
+        "games_with_lock": 73,
+        "market_locked": 73,
+        "exact_receipts": 13,
+        "missing_exact_receipt": 60,
+        "market_not_locked": 0,
+        "pending_or_unmatched_final": 6,
+        "actual_push": 0,
+        "no_pick": 0,
+        "no_decisive_simulations": 0,
+        "brier_n": 7,
+        "brier": 0.32635,
+        "decisive_picks": 7,
+        "hits": 3,
+        "hit_rate": 0.4286,
+        "wilson_95": [
+          0.1582,
+          0.7495
+        ],
+        "small_sample": true,
+        "bins": [
+          {
+            "range": [
+              50,
+              55
+            ],
+            "n": 1,
+            "hits": 1,
+            "average_chance": 0.5229,
+            "observed_rate": 1.0,
+            "wilson_95": [
+              0.2065,
+              1
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              55,
+              60
+            ],
+            "n": 1,
+            "hits": 0,
+            "average_chance": 0.5773,
+            "observed_rate": 0.0,
+            "wilson_95": [
+              0,
+              0.7935
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              60,
+              65
+            ],
+            "n": 1,
+            "hits": 1,
+            "average_chance": 0.6352,
+            "observed_rate": 1.0,
+            "wilson_95": [
+              0.2065,
+              1
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              65,
+              70
+            ],
+            "n": 2,
+            "hits": 1,
+            "average_chance": 0.6871,
+            "observed_rate": 0.5,
+            "wilson_95": [
+              0.0945,
+              0.9055
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              70,
+              75
+            ],
+            "n": 2,
+            "hits": 0,
+            "average_chance": 0.7156,
+            "observed_rate": 0.0,
+            "wilson_95": [
+              0,
+              0.6576
+            ],
+            "small_sample": true
+          }
+        ],
+        "priced_n": 0,
+        "average_break_even": null,
+        "priced_observed_rate": null
+      }
+    ],
+    "NCAAF": [
+      {
+        "market": "winner",
+        "model": "regular",
+        "games_with_lock": 8,
+        "market_locked": 8,
+        "exact_receipts": 7,
+        "missing_exact_receipt": 1,
+        "market_not_locked": 0,
+        "pending_or_unmatched_final": 0,
+        "actual_push": 0,
+        "no_pick": 0,
+        "no_decisive_simulations": 0,
+        "brier_n": 7,
+        "brier": 0.1949,
+        "decisive_picks": 7,
+        "hits": 5,
+        "hit_rate": 0.7143,
+        "wilson_95": [
+          0.3589,
+          0.9178
+        ],
+        "small_sample": true,
+        "bins": [
+          {
+            "range": [
+              55,
+              60
+            ],
+            "n": 2,
+            "hits": 1,
+            "average_chance": 0.5942,
+            "observed_rate": 0.5,
+            "wilson_95": [
+              0.0945,
+              0.9055
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              60,
+              65
+            ],
+            "n": 3,
+            "hits": 2,
+            "average_chance": 0.6277,
+            "observed_rate": 0.6667,
+            "wilson_95": [
+              0.2077,
+              0.9385
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              65,
+              70
+            ],
+            "n": 2,
+            "hits": 2,
+            "average_chance": 0.6746,
+            "observed_rate": 1.0,
+            "wilson_95": [
+              0.3424,
+              1
+            ],
+            "small_sample": true
+          }
+        ],
+        "priced_n": 7,
+        "average_break_even": 0.6876,
+        "priced_observed_rate": 0.7143
+      },
+      {
+        "market": "winner",
+        "model": "ml",
+        "games_with_lock": 8,
+        "market_locked": 8,
+        "exact_receipts": 7,
+        "missing_exact_receipt": 1,
+        "market_not_locked": 0,
+        "pending_or_unmatched_final": 0,
+        "actual_push": 0,
+        "no_pick": 0,
+        "no_decisive_simulations": 0,
+        "brier_n": 7,
+        "brier": 0.17967,
+        "decisive_picks": 7,
+        "hits": 5,
+        "hit_rate": 0.7143,
+        "wilson_95": [
+          0.3589,
+          0.9178
+        ],
+        "small_sample": true,
+        "bins": [
+          {
+            "range": [
+              50,
+              55
+            ],
+            "n": 1,
+            "hits": 0,
+            "average_chance": 0.5336,
+            "observed_rate": 0.0,
+            "wilson_95": [
+              0,
+              0.7935
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              55,
+              60
+            ],
+            "n": 3,
+            "hits": 2,
+            "average_chance": 0.5823,
+            "observed_rate": 0.6667,
+            "wilson_95": [
+              0.2077,
+              0.9385
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              60,
+              65
+            ],
+            "n": 1,
+            "hits": 1,
+            "average_chance": 0.6041,
+            "observed_rate": 1.0,
+            "wilson_95": [
+              0.2065,
+              1
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              70,
+              75
+            ],
+            "n": 2,
+            "hits": 2,
+            "average_chance": 0.7197,
+            "observed_rate": 1.0,
+            "wilson_95": [
+              0.3424,
+              1
+            ],
+            "small_sample": true
+          }
+        ],
+        "priced_n": 7,
+        "average_break_even": 0.6876,
+        "priced_observed_rate": 0.7143
+      },
+      {
+        "market": "spread",
+        "model": "regular",
+        "games_with_lock": 8,
+        "market_locked": 8,
+        "exact_receipts": 7,
+        "missing_exact_receipt": 1,
+        "market_not_locked": 0,
+        "pending_or_unmatched_final": 0,
+        "actual_push": 0,
+        "no_pick": 0,
+        "no_decisive_simulations": 0,
+        "brier_n": 7,
+        "brier": 0.25424,
+        "decisive_picks": 7,
+        "hits": 4,
+        "hit_rate": 0.5714,
+        "wilson_95": [
+          0.2505,
+          0.8418
+        ],
+        "small_sample": true,
+        "bins": [
+          {
+            "range": [
+              50,
+              55
+            ],
+            "n": 1,
+            "hits": 0,
+            "average_chance": 0.5377,
+            "observed_rate": 0.0,
+            "wilson_95": [
+              0,
+              0.7935
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              55,
+              60
+            ],
+            "n": 3,
+            "hits": 2,
+            "average_chance": 0.5741,
+            "observed_rate": 0.6667,
+            "wilson_95": [
+              0.2077,
+              0.9385
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              60,
+              65
+            ],
+            "n": 1,
+            "hits": 1,
+            "average_chance": 0.6089,
+            "observed_rate": 1.0,
+            "wilson_95": [
+              0.2065,
+              1
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              65,
+              70
+            ],
+            "n": 1,
+            "hits": 1,
+            "average_chance": 0.6989,
+            "observed_rate": 1.0,
+            "wilson_95": [
+              0.2065,
+              1
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              70,
+              75
+            ],
+            "n": 1,
+            "hits": 0,
+            "average_chance": 0.7452,
+            "observed_rate": 0.0,
+            "wilson_95": [
+              0,
+              0.7935
+            ],
+            "small_sample": true
+          }
+        ],
+        "priced_n": 0,
+        "average_break_even": null,
+        "priced_observed_rate": null
+      },
+      {
+        "market": "spread",
+        "model": "ml",
+        "games_with_lock": 8,
+        "market_locked": 8,
+        "exact_receipts": 7,
+        "missing_exact_receipt": 1,
+        "market_not_locked": 0,
+        "pending_or_unmatched_final": 0,
+        "actual_push": 0,
+        "no_pick": 0,
+        "no_decisive_simulations": 0,
+        "brier_n": 7,
+        "brier": 0.24567,
+        "decisive_picks": 7,
+        "hits": 5,
+        "hit_rate": 0.7143,
+        "wilson_95": [
+          0.3589,
+          0.9178
+        ],
+        "small_sample": true,
+        "bins": [
+          {
+            "range": [
+              50,
+              55
+            ],
+            "n": 3,
+            "hits": 2,
+            "average_chance": 0.5209,
+            "observed_rate": 0.6667,
+            "wilson_95": [
+              0.2077,
+              0.9385
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              55,
+              60
+            ],
+            "n": 1,
+            "hits": 1,
+            "average_chance": 0.567,
+            "observed_rate": 1.0,
+            "wilson_95": [
+              0.2065,
+              1
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              65,
+              70
+            ],
+            "n": 1,
+            "hits": 1,
+            "average_chance": 0.6955,
+            "observed_rate": 1.0,
+            "wilson_95": [
+              0.2065,
+              1
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              70,
+              75
+            ],
+            "n": 1,
+            "hits": 1,
+            "average_chance": 0.7106,
+            "observed_rate": 1.0,
+            "wilson_95": [
+              0.2065,
+              1
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              75,
+              80
+            ],
+            "n": 1,
+            "hits": 0,
+            "average_chance": 0.7936,
+            "observed_rate": 0.0,
+            "wilson_95": [
+              0,
+              0.7935
+            ],
+            "small_sample": true
+          }
+        ],
+        "priced_n": 0,
+        "average_break_even": null,
+        "priced_observed_rate": null
+      },
+      {
+        "market": "total",
+        "model": "regular",
+        "games_with_lock": 8,
+        "market_locked": 8,
+        "exact_receipts": 7,
+        "missing_exact_receipt": 1,
+        "market_not_locked": 0,
+        "pending_or_unmatched_final": 0,
+        "actual_push": 0,
+        "no_pick": 0,
+        "no_decisive_simulations": 0,
+        "brier_n": 7,
+        "brier": 0.20931,
+        "decisive_picks": 7,
+        "hits": 5,
+        "hit_rate": 0.7143,
+        "wilson_95": [
+          0.3589,
+          0.9178
+        ],
+        "small_sample": true,
+        "bins": [
+          {
+            "range": [
+              50,
+              55
+            ],
+            "n": 3,
+            "hits": 2,
+            "average_chance": 0.5333,
+            "observed_rate": 0.6667,
+            "wilson_95": [
+              0.2077,
+              0.9385
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              55,
+              60
+            ],
+            "n": 2,
+            "hits": 1,
+            "average_chance": 0.5732,
+            "observed_rate": 0.5,
+            "wilson_95": [
+              0.0945,
+              0.9055
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              60,
+              65
+            ],
+            "n": 1,
+            "hits": 1,
+            "average_chance": 0.6302,
+            "observed_rate": 1.0,
+            "wilson_95": [
+              0.2065,
+              1
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              65,
+              70
+            ],
+            "n": 1,
+            "hits": 1,
+            "average_chance": 0.6705,
+            "observed_rate": 1.0,
+            "wilson_95": [
+              0.2065,
+              1
+            ],
+            "small_sample": true
+          }
+        ],
+        "priced_n": 0,
+        "average_break_even": null,
+        "priced_observed_rate": null
+      },
+      {
+        "market": "total",
+        "model": "ml",
+        "games_with_lock": 8,
+        "market_locked": 8,
+        "exact_receipts": 7,
+        "missing_exact_receipt": 1,
+        "market_not_locked": 0,
+        "pending_or_unmatched_final": 0,
+        "actual_push": 0,
+        "no_pick": 0,
+        "no_decisive_simulations": 0,
+        "brier_n": 7,
+        "brier": 0.23614,
+        "decisive_picks": 7,
+        "hits": 3,
+        "hit_rate": 0.4286,
+        "wilson_95": [
+          0.1582,
+          0.7495
+        ],
+        "small_sample": true,
+        "bins": [
+          {
+            "range": [
+              50,
+              55
+            ],
+            "n": 5,
+            "hits": 2,
+            "average_chance": 0.5198,
+            "observed_rate": 0.4,
+            "wilson_95": [
+              0.1176,
+              0.7693
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              55,
+              60
+            ],
+            "n": 1,
+            "hits": 0,
+            "average_chance": 0.5582,
+            "observed_rate": 0.0,
+            "wilson_95": [
+              0,
+              0.7935
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              70,
+              75
+            ],
+            "n": 1,
+            "hits": 1,
+            "average_chance": 0.7032,
+            "observed_rate": 1.0,
+            "wilson_95": [
+              0.2065,
+              1
+            ],
+            "small_sample": true
+          }
+        ],
+        "priced_n": 0,
+        "average_break_even": null,
+        "priced_observed_rate": null
+      }
+    ],
+    "NCAAM": [
+      {
+        "market": "winner",
+        "model": "regular",
+        "games_with_lock": 330,
+        "market_locked": 297,
+        "exact_receipts": 277,
+        "missing_exact_receipt": 20,
+        "market_not_locked": 33,
+        "pending_or_unmatched_final": 7,
+        "actual_push": 0,
+        "no_pick": 0,
+        "no_decisive_simulations": 0,
+        "brier_n": 270,
+        "brier": 0.16183,
+        "decisive_picks": 270,
+        "hits": 202,
+        "hit_rate": 0.7481,
+        "wilson_95": [
+          0.6931,
+          0.7962
+        ],
+        "small_sample": false,
+        "bins": [
+          {
+            "range": [
+              50,
+              55
+            ],
+            "n": 15,
+            "hits": 9,
+            "average_chance": 0.5403,
+            "observed_rate": 0.6,
+            "wilson_95": [
+              0.3575,
+              0.8018
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              55,
+              60
+            ],
+            "n": 63,
+            "hits": 37,
+            "average_chance": 0.5753,
+            "observed_rate": 0.5873,
+            "wilson_95": [
+              0.4642,
+              0.7004
+            ],
+            "small_sample": false
+          },
+          {
+            "range": [
+              60,
+              65
+            ],
+            "n": 36,
+            "hits": 19,
+            "average_chance": 0.6227,
+            "observed_rate": 0.5278,
+            "wilson_95": [
+              0.3701,
+              0.6801
+            ],
+            "small_sample": false
+          },
+          {
+            "range": [
+              65,
+              70
+            ],
+            "n": 32,
+            "hits": 22,
+            "average_chance": 0.6787,
+            "observed_rate": 0.6875,
+            "wilson_95": [
+              0.5143,
+              0.8205
+            ],
+            "small_sample": false
+          },
+          {
+            "range": [
+              70,
+              75
+            ],
+            "n": 26,
+            "hits": 23,
+            "average_chance": 0.717,
+            "observed_rate": 0.8846,
+            "wilson_95": [
+              0.7102,
+              0.96
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              80,
+              90
+            ],
+            "n": 36,
+            "hits": 32,
+            "average_chance": 0.8698,
+            "observed_rate": 0.8889,
+            "wilson_95": [
+              0.7468,
+              0.9559
+            ],
+            "small_sample": false
+          },
+          {
+            "range": [
+              90,
+              100
+            ],
+            "n": 62,
+            "hits": 60,
+            "average_chance": 0.9569,
+            "observed_rate": 0.9677,
+            "wilson_95": [
+              0.8898,
+              0.9911
+            ],
+            "small_sample": false
+          }
+        ],
+        "priced_n": 270,
+        "average_break_even": 0.7648,
+        "priced_observed_rate": 0.7481
+      },
+      {
+        "market": "winner",
+        "model": "ml",
+        "games_with_lock": 330,
+        "market_locked": 297,
+        "exact_receipts": 277,
+        "missing_exact_receipt": 20,
+        "market_not_locked": 33,
+        "pending_or_unmatched_final": 7,
+        "actual_push": 0,
+        "no_pick": 0,
+        "no_decisive_simulations": 0,
+        "brier_n": 270,
+        "brier": 0.16535,
+        "decisive_picks": 270,
+        "hits": 197,
+        "hit_rate": 0.7296,
+        "wilson_95": [
+          0.6737,
+          0.7791
+        ],
+        "small_sample": false,
+        "bins": [
+          {
+            "range": [
+              50,
+              55
+            ],
+            "n": 43,
+            "hits": 20,
+            "average_chance": 0.5223,
+            "observed_rate": 0.4651,
+            "wilson_95": [
+              0.3251,
+              0.6108
+            ],
+            "small_sample": false
+          },
+          {
+            "range": [
+              55,
+              60
+            ],
+            "n": 39,
+            "hits": 21,
+            "average_chance": 0.5748,
+            "observed_rate": 0.5385,
+            "wilson_95": [
+              0.3857,
+              0.6843
+            ],
+            "small_sample": false
+          },
+          {
+            "range": [
+              60,
+              65
+            ],
+            "n": 18,
+            "hits": 12,
+            "average_chance": 0.6294,
+            "observed_rate": 0.6667,
+            "wilson_95": [
+              0.4375,
+              0.8372
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              65,
+              70
+            ],
+            "n": 15,
+            "hits": 9,
+            "average_chance": 0.6716,
+            "observed_rate": 0.6,
+            "wilson_95": [
+              0.3575,
+              0.8018
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              70,
+              75
+            ],
+            "n": 16,
+            "hits": 12,
+            "average_chance": 0.7174,
+            "observed_rate": 0.75,
+            "wilson_95": [
+              0.505,
+              0.8982
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              75,
+              80
+            ],
+            "n": 46,
+            "hits": 35,
+            "average_chance": 0.7749,
+            "observed_rate": 0.7609,
+            "wilson_95": [
+              0.6206,
+              0.8609
+            ],
+            "small_sample": false
+          },
+          {
+            "range": [
+              80,
+              90
+            ],
+            "n": 33,
+            "hits": 31,
+            "average_chance": 0.8398,
+            "observed_rate": 0.9394,
+            "wilson_95": [
+              0.8039,
+              0.9832
+            ],
+            "small_sample": false
+          },
+          {
+            "range": [
+              90,
+              100
+            ],
+            "n": 60,
+            "hits": 57,
+            "average_chance": 0.957,
+            "observed_rate": 0.95,
+            "wilson_95": [
+              0.863,
+              0.9829
+            ],
+            "small_sample": false
+          }
+        ],
+        "priced_n": 270,
+        "average_break_even": 0.7522,
+        "priced_observed_rate": 0.7296
+      },
+      {
+        "market": "spread",
+        "model": "regular",
+        "games_with_lock": 330,
+        "market_locked": 329,
+        "exact_receipts": 306,
+        "missing_exact_receipt": 23,
+        "market_not_locked": 1,
+        "pending_or_unmatched_final": 7,
+        "actual_push": 0,
+        "no_pick": 0,
+        "no_decisive_simulations": 0,
+        "brier_n": 299,
+        "brier": 0.27678,
+        "decisive_picks": 299,
+        "hits": 145,
+        "hit_rate": 0.4849,
+        "wilson_95": [
+          0.4289,
+          0.5414
+        ],
+        "small_sample": false,
+        "bins": [
+          {
+            "range": [
+              50,
+              55
+            ],
+            "n": 93,
+            "hits": 48,
+            "average_chance": 0.5241,
+            "observed_rate": 0.5161,
+            "wilson_95": [
+              0.416,
+              0.615
+            ],
+            "small_sample": false
+          },
+          {
+            "range": [
+              55,
+              60
+            ],
+            "n": 62,
+            "hits": 29,
+            "average_chance": 0.5733,
+            "observed_rate": 0.4677,
+            "wilson_95": [
+              0.3491,
+              0.5902
+            ],
+            "small_sample": false
+          },
+          {
+            "range": [
+              60,
+              65
+            ],
+            "n": 61,
+            "hits": 27,
+            "average_chance": 0.6248,
+            "observed_rate": 0.4426,
+            "wilson_95": [
+              0.3251,
+              0.567
+            ],
+            "small_sample": false
+          },
+          {
+            "range": [
+              65,
+              70
+            ],
+            "n": 30,
+            "hits": 11,
+            "average_chance": 0.6724,
+            "observed_rate": 0.3667,
+            "wilson_95": [
+              0.2187,
+              0.5449
+            ],
+            "small_sample": false
+          },
+          {
+            "range": [
+              70,
+              75
+            ],
+            "n": 22,
+            "hits": 14,
+            "average_chance": 0.7211,
+            "observed_rate": 0.6364,
+            "wilson_95": [
+              0.4295,
+              0.8027
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              75,
+              80
+            ],
+            "n": 8,
+            "hits": 5,
+            "average_chance": 0.7746,
+            "observed_rate": 0.625,
+            "wilson_95": [
+              0.3057,
+              0.8632
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              80,
+              90
+            ],
+            "n": 15,
+            "hits": 9,
+            "average_chance": 0.8411,
+            "observed_rate": 0.6,
+            "wilson_95": [
+              0.3575,
+              0.8018
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              90,
+              100
+            ],
+            "n": 8,
+            "hits": 2,
+            "average_chance": 0.9236,
+            "observed_rate": 0.25,
+            "wilson_95": [
+              0.0715,
+              0.5907
+            ],
+            "small_sample": true
+          }
+        ],
+        "priced_n": 0,
+        "average_break_even": null,
+        "priced_observed_rate": null
+      },
+      {
+        "market": "spread",
+        "model": "ml",
+        "games_with_lock": 330,
+        "market_locked": 329,
+        "exact_receipts": 306,
+        "missing_exact_receipt": 23,
+        "market_not_locked": 1,
+        "pending_or_unmatched_final": 7,
+        "actual_push": 0,
+        "no_pick": 0,
+        "no_decisive_simulations": 0,
+        "brier_n": 299,
+        "brier": 0.29057,
+        "decisive_picks": 299,
+        "hits": 152,
+        "hit_rate": 0.5084,
+        "wilson_95": [
+          0.4519,
+          0.5646
+        ],
+        "small_sample": false,
+        "bins": [
+          {
+            "range": [
+              50,
+              55
+            ],
+            "n": 57,
+            "hits": 35,
+            "average_chance": 0.5291,
+            "observed_rate": 0.614,
+            "wilson_95": [
+              0.4843,
+              0.7294
+            ],
+            "small_sample": false
+          },
+          {
+            "range": [
+              55,
+              60
+            ],
+            "n": 68,
+            "hits": 36,
+            "average_chance": 0.5759,
+            "observed_rate": 0.5294,
+            "wilson_95": [
+              0.4124,
+              0.6433
+            ],
+            "small_sample": false
+          },
+          {
+            "range": [
+              60,
+              65
+            ],
+            "n": 38,
+            "hits": 14,
+            "average_chance": 0.6212,
+            "observed_rate": 0.3684,
+            "wilson_95": [
+              0.2338,
+              0.5272
+            ],
+            "small_sample": false
+          },
+          {
+            "range": [
+              65,
+              70
+            ],
+            "n": 34,
+            "hits": 19,
+            "average_chance": 0.6752,
+            "observed_rate": 0.5588,
+            "wilson_95": [
+              0.3945,
+              0.7112
+            ],
+            "small_sample": false
+          },
+          {
+            "range": [
+              70,
+              75
+            ],
+            "n": 38,
+            "hits": 16,
+            "average_chance": 0.7241,
+            "observed_rate": 0.4211,
+            "wilson_95": [
+              0.2785,
+              0.5781
+            ],
+            "small_sample": false
+          },
+          {
+            "range": [
+              75,
+              80
+            ],
+            "n": 28,
+            "hits": 13,
+            "average_chance": 0.7726,
+            "observed_rate": 0.4643,
+            "wilson_95": [
+              0.2953,
+              0.6419
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              80,
+              90
+            ],
+            "n": 33,
+            "hits": 18,
+            "average_chance": 0.8424,
+            "observed_rate": 0.5455,
+            "wilson_95": [
+              0.3799,
+              0.7016
+            ],
+            "small_sample": false
+          },
+          {
+            "range": [
+              90,
+              100
+            ],
+            "n": 3,
+            "hits": 1,
+            "average_chance": 0.9274,
+            "observed_rate": 0.3333,
+            "wilson_95": [
+              0.0615,
+              0.7923
+            ],
+            "small_sample": true
+          }
+        ],
+        "priced_n": 0,
+        "average_break_even": null,
+        "priced_observed_rate": null
+      },
+      {
+        "market": "total",
+        "model": "regular",
+        "games_with_lock": 330,
+        "market_locked": 330,
+        "exact_receipts": 307,
+        "missing_exact_receipt": 23,
+        "market_not_locked": 0,
+        "pending_or_unmatched_final": 7,
+        "actual_push": 0,
+        "no_pick": 0,
+        "no_decisive_simulations": 0,
+        "brier_n": 300,
+        "brier": 0.26022,
+        "decisive_picks": 300,
+        "hits": 157,
+        "hit_rate": 0.5233,
+        "wilson_95": [
+          0.4669,
+          0.5792
+        ],
+        "small_sample": false,
+        "bins": [
+          {
+            "range": [
+              50,
+              55
+            ],
+            "n": 77,
+            "hits": 39,
+            "average_chance": 0.5274,
+            "observed_rate": 0.5065,
+            "wilson_95": [
+              0.3972,
+              0.6152
+            ],
+            "small_sample": false
+          },
+          {
+            "range": [
+              55,
+              60
+            ],
+            "n": 78,
+            "hits": 42,
+            "average_chance": 0.5716,
+            "observed_rate": 0.5385,
+            "wilson_95": [
+              0.4286,
+              0.6447
+            ],
+            "small_sample": false
+          },
+          {
+            "range": [
+              60,
+              65
+            ],
+            "n": 71,
+            "hits": 37,
+            "average_chance": 0.6221,
+            "observed_rate": 0.5211,
+            "wilson_95": [
+              0.4069,
+              0.6332
+            ],
+            "small_sample": false
+          },
+          {
+            "range": [
+              65,
+              70
+            ],
+            "n": 32,
+            "hits": 16,
+            "average_chance": 0.6715,
+            "observed_rate": 0.5,
+            "wilson_95": [
+              0.3363,
+              0.6637
+            ],
+            "small_sample": false
+          },
+          {
+            "range": [
+              70,
+              75
+            ],
+            "n": 26,
+            "hits": 14,
+            "average_chance": 0.7212,
+            "observed_rate": 0.5385,
+            "wilson_95": [
+              0.3546,
+              0.7124
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              75,
+              80
+            ],
+            "n": 12,
+            "hits": 5,
+            "average_chance": 0.7715,
+            "observed_rate": 0.4167,
+            "wilson_95": [
+              0.1933,
+              0.6805
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              80,
+              90
+            ],
+            "n": 4,
+            "hits": 4,
+            "average_chance": 0.8239,
+            "observed_rate": 1.0,
+            "wilson_95": [
+              0.5101,
+              1
+            ],
+            "small_sample": true
+          }
+        ],
+        "priced_n": 0,
+        "average_break_even": null,
+        "priced_observed_rate": null
+      },
+      {
+        "market": "total",
+        "model": "ml",
+        "games_with_lock": 330,
+        "market_locked": 330,
+        "exact_receipts": 307,
+        "missing_exact_receipt": 23,
+        "market_not_locked": 0,
+        "pending_or_unmatched_final": 7,
+        "actual_push": 0,
+        "no_pick": 0,
+        "no_decisive_simulations": 0,
+        "brier_n": 300,
+        "brier": 0.24849,
+        "decisive_picks": 300,
+        "hits": 162,
+        "hit_rate": 0.54,
+        "wilson_95": [
+          0.4835,
+          0.5955
+        ],
+        "small_sample": false,
+        "bins": [
+          {
+            "range": [
+              50,
+              55
+            ],
+            "n": 89,
+            "hits": 44,
+            "average_chance": 0.5258,
+            "observed_rate": 0.4944,
+            "wilson_95": [
+              0.3929,
+              0.5963
+            ],
+            "small_sample": false
+          },
+          {
+            "range": [
+              55,
+              60
+            ],
+            "n": 88,
+            "hits": 40,
+            "average_chance": 0.572,
+            "observed_rate": 0.4545,
+            "wilson_95": [
+              0.3546,
+              0.5583
+            ],
+            "small_sample": false
+          },
+          {
+            "range": [
+              60,
+              65
+            ],
+            "n": 60,
+            "hits": 39,
+            "average_chance": 0.6222,
+            "observed_rate": 0.65,
+            "wilson_95": [
+              0.5236,
+              0.7583
+            ],
+            "small_sample": false
+          },
+          {
+            "range": [
+              65,
+              70
+            ],
+            "n": 32,
+            "hits": 19,
+            "average_chance": 0.6692,
+            "observed_rate": 0.5938,
+            "wilson_95": [
+              0.4226,
+              0.7448
+            ],
+            "small_sample": false
+          },
+          {
+            "range": [
+              70,
+              75
+            ],
+            "n": 22,
+            "hits": 17,
+            "average_chance": 0.7228,
+            "observed_rate": 0.7727,
+            "wilson_95": [
+              0.5656,
+              0.8988
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              75,
+              80
+            ],
+            "n": 8,
+            "hits": 3,
+            "average_chance": 0.7658,
+            "observed_rate": 0.375,
+            "wilson_95": [
+              0.1368,
+              0.6943
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              80,
+              90
+            ],
+            "n": 1,
+            "hits": 0,
+            "average_chance": 0.835,
+            "observed_rate": 0.0,
+            "wilson_95": [
+              0,
+              0.7935
+            ],
+            "small_sample": true
+          }
+        ],
+        "priced_n": 0,
+        "average_break_even": null,
+        "priced_observed_rate": null
       }
     ]
   }
