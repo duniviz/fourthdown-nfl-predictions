@@ -17,6 +17,7 @@
     get("cf-status").textContent="Projections updated "+date.format(new Date(d.generated_at))+
       (upcoming.length?"":" · No DraftKings lines to show");
     const setSelector=collegeMatchup.setupFilters(upcoming,{prefix:"cf",target:"cf-up",defaultRange:"all",now});
+    globalThis.FDCollegeBoardChanges?.mount(upcoming,{target:"cf-up",sport:"college-football",season:d.season,generatedAt:d.generated_at});
     if(upcoming.length&&typeof globalThis.FDHistoricalScoreline?.makeSelector==="function"){
       // Optional static enhancement. The board still renders if history is unavailable.
       read("assets/fd-fbs-scoreline-counts.json").then(counts=>{
