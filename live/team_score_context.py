@@ -195,6 +195,8 @@ def apply_rows(rows,factors,*,count=False):
         m=COUNT_MARKETS.get(r.get("market_key")) if count else r.get("stat_key")
         proof=factors.get((str(r.get("game_id")),team(r.get("team")),m))
         if not proof or r.get("team_scoring_context"):continue
+        # An approved active ML candidate is authoritative, not a Regular input.
+        if (r.get("player_ml_shadow") or {}).get("active") is True:continue
         base=number(r.get("projection"));f=proof["factor"]
         if base is None or base<0:continue
         if m=="anytime_td":

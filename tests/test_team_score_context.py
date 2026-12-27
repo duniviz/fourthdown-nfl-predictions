@@ -72,6 +72,13 @@ class TeamScoreContextTests(unittest.TestCase):
         self.assertTrue(0<rows[2]["projection_probability"]<1)
         self.assertEqual(apply_rows(rows,factors),0)
 
+    def test_active_ml_candidate_is_authoritative(self):
+        row={"game_id":GID,"team":"DAL","stat_key":"passing_yards","projection":205.,
+             "player_ml_shadow":{"active":True,"baseline":195.,"candidate":205.}}
+        original=copy.deepcopy(row)
+        self.assertEqual(apply_rows([row],{(GID,"DAL","passing_yards"):{"factor":1.1,"version":VERSION}}),0)
+        self.assertEqual(row,original)
+
     def test_impossible_completions_reverts_new_overlay(self):
         rows=[{"game_id":GID,"team":"DAL","player_id":"qb","stat_key":"attempts","projection":10.},
               {"game_id":GID,"team":"DAL","player_id":"qb","stat_key":"completions","projection":9.}]
