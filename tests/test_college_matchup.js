@@ -59,7 +59,7 @@ const changed=ctx.collegeMatchup.render({...g,lines:{...g.lines,home_spread:-4.5
 assert.ok(!texts(changed).some(x=>/simulated chance/.test(x)&&x.startsWith("44.2%")),"do not attach sim to a different DK line");
 assert.equal(content.filter(x=>x==="See all 10,000 simulation results").length,1);
 assert.equal(content.filter(x=>x==="55.8%").length,2);
-assert.equal(content.filter(x=>x==="31–65").length,2);
+assert.equal(content.filter(x=>x==="31–65").length,0,"wide range remains stored but is not shown");
 assert.equal(trees(card).filter(x=>x.tag==="details").length,2,"full simulation stats are optional");
 assert.ok(texts(card.children[0]).includes("ML 29–24"));
 const missingMarket=ctx.collegeMatchup.render({...g,lines:{total:52.5,observed_at:g.lines.observed_at},
