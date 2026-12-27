@@ -224,6 +224,11 @@ jobs:
         env:
           FOURTHDOWN_REGULAR_MARGIN_WEIGHTING: ${{ vars.FOURTHDOWN_REGULAR_MARGIN_WEIGHTING }}
         run: python -m live.publish_regular_margin
+      - name: Apply the approved Regular NFL scoring-band correction
+        if: steps.schedule_guard.outputs.run == 'true'
+        env:
+          FOURTHDOWN_REGULAR_TOTAL_CALIBRATION: ${{ vars.FOURTHDOWN_REGULAR_TOTAL_CALIBRATION }}
+        run: python -m live.publish_regular_total
       - name: Refresh free game previews from final forecasts
         if: steps.schedule_guard.outputs.run == 'true'
         run: python tools/generate_free_game_previews.py

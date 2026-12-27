@@ -19,6 +19,8 @@ on:
       - '.github/workflows/daily-dk-player-props.yml'
       - 'live/generate.py'
       - 'live/publish_regular_margin.py'
+      - 'live/publish_regular_total.py'
+      - 'tests/test_regular_total_calibration.py'
       - 'live/game_official_pregame_locks.py'
       - 'tests/test_regular_margin_weighting.py'
       - 'live/verified_scoreboard_kickoffs.py'
@@ -55,6 +57,8 @@ on:
       - '.github/workflows/daily-dk-player-props.yml'
       - 'live/generate.py'
       - 'live/publish_regular_margin.py'
+      - 'live/publish_regular_total.py'
+      - 'tests/test_regular_total_calibration.py'
       - 'live/game_official_pregame_locks.py'
       - 'tests/test_regular_margin_weighting.py'
       - 'live/verified_scoreboard_kickoffs.py'
@@ -89,3 +93,4 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_dk_daily_completion.py' -v
       - run: python -m unittest discover -s tests -p 'test_daily_dk_game_refresh.py' -v
       - run: python -m unittest discover -s tests -p 'test_regular_margin_weighting.py' -v
+      - run: python -m unittest discover -s tests -p 'test_regular_total_calibration.py' -v
