@@ -26,6 +26,7 @@
    });
   }
   const setSelector=collegeMatchup.setupFilters(games,{prefix:"ncaam",target:"ncaam-games"});
+  globalThis.FDCollegeBoardChanges?.mount(games,{target:"ncaam-games",sport:"college-basketball",season:data.season,generatedAt:data.generated_at});
   historical.then(value=>{if(value)setSelector(value);});
  }).catch(()=>{$("ncaam-status").textContent="Basketball projections are updating. Please check back soon.";});
 })();
