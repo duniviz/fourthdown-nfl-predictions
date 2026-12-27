@@ -14,6 +14,7 @@ from college import market_trial as trial
 from college import simulate as sim
 from college.simulation_receipts import preserve as save_simulations
 from college_basketball import postseason as post
+from college_basketball import scoring_context as sc
 
 RESULTS_URL = "https://media.githubusercontent.com/media/Nate-Cheney/March-Machine-Learning-Mania-2026/master/raw_data/MRegularSeasonCompactResults.csv"
 TOURNEY_URL = "https://media.githubusercontent.com/media/Nate-Cheney/March-Machine-Learning-Mania-2026/master/raw_data/MNCAATourneyCompactResults.csv"
@@ -433,15 +434,41 @@ def publish(now, live=None, records=None, clock=None, display=None):
     live=[replace(g,home_conference=conferences.get(g.home_id,g.home_conference),
                   away_conference=conferences.get(g.away_id,g.away_conference)) for g in live]
     try:
-        advanced=historical_advanced(fetch(DETAILED_URL),fetch(TOURNEY_DETAILED_URL))
+        detailed,tourney_detailed=fetch(DETAILED_URL),fetch(TOURNEY_DETAILED_URL)
+        advanced=historical_advanced(detailed,tourney_detailed)
     except (OSError,ValueError,KeyError) as exc:
         print(f"Historical basketball box scores unavailable ({type(exc).__name__})")
         advanced={}
-    try: advanced.update(current_box_advanced(fetch(TEAM_BOX_URL.format(season=season))))
+        detailed=tourney_detailed=""
+    current_boxes=""
+    try:
+        current_boxes=fetch(TEAM_BOX_URL.format(season=season))
+        advanced.update(current_box_advanced(current_boxes))
     except (OSError,ValueError) as exc: print(f"Current basketball box scores unavailable ({type(exc).__name__})")
     games=hist+live
     rows=list(feature_rows(games,now,advanced)); finished=[r for r in rows if r[0].scores and r[0].date+GUARD<=now]
     model=fit(finished); recent=[r for r in rows if r[0].season==season and post.on_slate(r[0],now)]
+    context_totals={}
+    context_enabled=os.environ.get("FOURTHDOWN_NCAAM_SCORING_CONTEXT","").strip().lower() not in {"off","false","0"}
+    if context_enabled and recent and detailed and tourney_detailed and current_boxes:
+        try:
+            profiles=sc.mbb_profiles(detailed,tourney_detailed)
+            current_profiles=sc.mbb_espn_profiles(current_boxes)
+            if profiles and current_profiles:
+                profiles.update(current_profiles)
+                augmented,contexts=sc.augment(rows,profiles,now,GUARD)
+                train_rows=[r for r in augmented if r[0].scores and r[0].date+GUARD<=now]
+                eligible_ids={r[0].id for r in recent if contexts[r[0].id] is not None}
+                requested=[r for r in augmented if r[0].id in eligible_ids]
+                if requested and sum(contexts[r[0].id] is not None for r in train_rows)>=200:
+                    challenger=sc.fit_total(train_rows,HALF_LIFE)
+                    context_totals={r[0].id:t for r,t in zip(requested,sc.predict_total(challenger,requested),strict=True)
+                                    if math.isfinite(t)}
+        except (KeyError,ValueError,TypeError,ArithmeticError) as exc:
+            # Preserve the incumbent rather than publishing a partially formed forecast.
+            print(f"NCAAM scoring context unavailable ({type(exc).__name__})")
+            context_totals={}
+    print(f"NCAAM opponent-adjusted scoring totals: {len(context_totals)}/{len(recent)} upcoming games")
     ratings,dates=trank_inputs(season,now) if recent else ({},[])
     opponent={}
     if ratings:
@@ -462,6 +489,13 @@ def publish(now, live=None, records=None, clock=None, display=None):
         g,vector,reg=row; market=match_lines(g,lines,observed)
         regular_score,regular_input=regular_forecast(g,reg,opponent.get(g.id),ratings,dates,now,mismatch_margin=mismatch_margin)
         regular,mlscore=scores(regular_score),scores(ml)
+        ml_extra={}
+        new_total=context_totals.get(g.id)
+        if new_total is not None and 80<=new_total<=190 and new_total>=abs(mlscore["home_margin"]):
+            candidate=scores((ml[0],new_total))
+            if candidate["home_margin"]==mlscore["home_margin"]:
+                ml_extra={"ml_variant":"scoring_context_total_v1","ml_simulation_reference_total":mlscore["total"]}
+                mlscore=candidate
         def display_stats(offset):
             x=vector[offset:offset+7]; n=vector[offset+7]
             return {"off_efficiency":round(x[0],1),"def_efficiency":round(x[1],1),
@@ -469,7 +503,7 @@ def publish(now, live=None, records=None, clock=None, display=None):
                     "off_rebound_pct":round(x[4]*100,1),"free_throw_rate":round(x[5]*100,1),
                     "pace":round(x[6],1),"games":int(n)}
         upcoming.append({"id":g.id,"home":g.home,"away":g.away,"home_conference":g.home_conference,"away_conference":g.away_conference,"neutral":g.neutral,"postseason_label":g.postseason_label,"kickoff":g.date.isoformat(),"lines":market,"regular":regular,"ml":mlscore,"regular_input":regular_input,
-                         "advanced":{"home":display_stats(12),"away":display_stats(20)},
+                         **ml_extra,"advanced":{"home":display_stats(12),"away":display_stats(20)},
                          "picks":{"regular":pick(regular,market),"ml":pick(mlscore,market)}})
     upcoming=[r for r in upcoming if dt(r["kickoff"])>observed]
     # One sportsbook event cannot validate two schedule rows.
@@ -495,7 +529,7 @@ def publish(now, live=None, records=None, clock=None, display=None):
     print(f"T-Rank: {active}/{len(upcoming)} Regular matchups; {adjusted} use the mismatch margin adjustment")
     oldest=min(g.season for g,_,_ in finished)
     latest=max(g.date for g,_,_ in finished)
-    return {"league":"NCAAM","model_version":MODEL_VERSION,"market_trial":summary,"odds_coverage":verified_coverage,"training_inputs":{"trank_regular_games":active,"trank_mismatch_margin_games":adjusted},"season":season,"generated_at":now.isoformat(),"training_games":len(finished),"training":{"first_season":oldest,"latest_season":max(g.season for g,_,_ in finished),"latest_completed_kickoff":latest.isoformat(),"half_life_seasons":HALF_LIFE},"upcoming":upcoming}
+    return {"league":"NCAAM","model_version":MODEL_VERSION,"market_trial":summary,"odds_coverage":verified_coverage,"training_inputs":{"trank_regular_games":active,"trank_mismatch_margin_games":adjusted,"scoring_context_total_games":sum(row.get("ml_variant")=="scoring_context_total_v1" for row in upcoming)},"season":season,"generated_at":now.isoformat(),"training_games":len(finished),"training":{"first_season":oldest,"latest_season":max(g.season for g,_,_ in finished),"latest_completed_kickoff":latest.isoformat(),"half_life_seasons":HALF_LIFE},"upcoming":upcoming}
 
 def weekday_odds_refresh_due(now, prior):
     """Refresh once in the weekday afternoon, even without a due tipoff."""
