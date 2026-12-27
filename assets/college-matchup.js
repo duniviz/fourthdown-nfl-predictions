@@ -197,7 +197,7 @@
     ["cf","https://www.actionnetwork.com/ncaaf/public-betting"],
     ["ncaam","https://www.actionnetwork.com/ncaab/public-betting"],
   ]);
-  function render(g,selector,publicLeanUrl){
+  function render(g,selector,publicLeanUrl,sport){
     const card=make("details",undefined,"college-matchup");
     if(g.id!==undefined)card.setAttribute?.("data-game-id",String(g.id));
     setTeamAccent(card,g);
@@ -287,7 +287,7 @@
     const missingPrice=(Number.isFinite(l.home_spread)&&![l.home_spread_price,l.away_spread_price].some(validOdds))||
       (Number.isFinite(l.total)&&l.total>0&&![l.over_price,l.under_price].some(validOdds));
     if(missingPrice)panel.append(make("p","Some DraftKings lines don’t include a price.","college-source-note"));
-    const simulation=globalThis.collegeSim?.(g,{summary:"See all 10,000 simulation results"});
+    const simulation=globalThis.collegeSim?.(g,{summary:"See all 10,000 simulation results",historySport:sport});
     if(simulation)panel.append(simulation);
     else{
       const empty=make("div",undefined,"college-matchup-empty");
@@ -359,7 +359,7 @@
             dayLabel.format(new Date(game.kickoff)),"college-slate-day"));
           previousDay=day;
         }
-        if(!cards.has(game))cards.set(game,render(game,selector,publicLeanUrls.get(prefix)));
+        if(!cards.has(game))cards.set(game,render(game,selector,publicLeanUrls.get(prefix),prefix==="cf"?"NCAAF":prefix==="ncaam"?"NCAAM":null));
         shown.push(cards.get(game));
       }
       if(!shown.length){
