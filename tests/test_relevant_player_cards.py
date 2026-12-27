@@ -23,8 +23,11 @@ class RelevantPlayerCardsTests(unittest.TestCase):
         self.assertNotIn("&&!unavailablePlayer(x)&&x.dk_line!==null", self.html)
 
     def test_prop_analysis_is_short_and_without_duplicate_rankings(self):
-        self.assertIn("Display a short, plain-English explanation", self.html)
-        self.assertIn("Our projection is ", self.html)
+        self.assertIn("FDPlayerProjectionWhy?.render", self.html)
+        why = Path("assets/fd-player-projection-why.js").read_text(encoding="utf-8")
+        self.assertIn("Why this projection?", why)
+        self.assertIn("How Our Model got there", why)
+        self.assertIn("not a separately measured effect", why)
         self.assertNotIn("ranking '+positionRank+' of '+positionTeams", self.html)
         self.assertNotIn("Defensive matchup source:", self.html)
         self.assertNotIn("Putting it together, our ", self.html)
