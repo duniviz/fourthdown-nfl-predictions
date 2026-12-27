@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "research_only": true,
+  "input_grade_published_at": "2026-12-27T12:11:36.586804+00:00",
+  "paired_frozen_decisions": 20,
+  "latest_week": [
+    2026,
+    16
+  ],
+  "method": "Binary probability conditional on no actual tie. Each test week uses only earlier weeks for fitting; spread proxy is not a moneyline probability. No postgame backfill or production changes.",
+  "overall_raw": {
+    "regular": {
+      "games": 20,
+      "winner_hits": 15,
+      "no_pick": 0,
+      "brier": 0.204765,
+      "log_loss": 0.598373
+    },
+    "ml": {
+      "games": 20,
+      "winner_hits": 11,
+      "no_pick": 0,
+      "brier": 0.259837,
+      "log_loss": 0.717158
+    }
+  },
+  "walk_forward": [
+    {
+      "season": 2026,
+      "week": 16,
+      "prior_games": 14,
+      "evaluations": {
+        "regular": {
+          "temperature_scale": 1.1125,
+          "raw": {
+            "games": 6,
+            "winner_hits": 5,
+            "no_pick": 0,
+            "brier": 0.181759,
+            "log_loss": 0.554117
+          },
+          "calibrated": {
+            "games": 6,
+            "winner_hits": 5,
+            "no_pick": 0,
+            "brier": 0.175518,
+            "log_loss": 0.540794
+          },
+          "spread_proxy_blend": {
+            "market_weight": 0,
+            "prior_games": 14,
+            "raw": {
+              "games": 6,
+              "winner_hits": 5,
+              "no_pick": 0,
+              "brier": 0.181759,
+              "log_loss": 0.554117
+            },
+            "market_proxy": {
+              "games": 6,
+              "winner_hits": 5,
+              "no_pick": 0,
+              "brier": 0.189927,
+              "log_loss": 0.569339
+            },
+            "blend": {
+              "games": 6,
+              "winner_hits": 5,
+              "no_pick": 0,
+              "brier": 0.181759,
+              "log_loss": 0.554117
+            }
+          }
+        },
+        "ml": {
+          "temperature_scale": 0.6,
+          "raw": {
+            "games": 6,
+            "winner_hits": 4,
+            "no_pick": 0,
+            "brier": 0.229375,
+            "log_loss": 0.652062
+          },
+          "calibrated": {
+            "games": 6,
+            "winner_hits": 4,
+            "no_pick": 0,
+            "brier": 0.234204,
+            "log_loss": 0.661453
+          },
+          "spread_proxy_blend": {
+            "market_weight": 1,
+            "prior_games": 14,
+            "raw": {
+              "games": 6,
+              "winner_hits": 4,
+              "no_pick": 0,
+              "brier": 0.229375,
+              "log_loss": 0.652062
+            },
+            "market_proxy": {
+              "games": 6,
+              "winner_hits": 5,
+              "no_pick": 0,
+              "brier": 0.189927,
+              "log_loss": 0.569339
+            },
+            "blend": {
+              "games": 6,
+              "winner_hits": 5,
+              "no_pick": 0,
+              "brier": 0.189927,
+              "log_loss": 0.569339
+            }
+          }
+        }
+      }
+    }
+  ]
+}
