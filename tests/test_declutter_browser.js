@@ -80,7 +80,7 @@ const assert = require('node:assert/strict');
   assert.equal(await page.locator('#fd-prop-help-tip').count(), 1);
   assert.equal(await page.locator('#fd-compare-panel').isHidden(), true);
   assert.equal(await page.locator('.fd-about-data').evaluate(node => node.open), false);
-  assert.match(await page.locator('#bet-order').innerText(), /Largest edge/);
+  assert.match(await page.locator('#bet-order').innerText(), /Largest projection gap/);
 
   await page.goto('http://127.0.0.1:8123/lab/nfl-history.html', {waitUntil: 'domcontentloaded'});
   assert.equal(await page.locator('#fd-coverage-note').evaluate(node => node.open), false);
