@@ -347,6 +347,21 @@
     "training_residual_p90": 60.44,
     "holdout_coverage": 0.829
   },
+  "prospective_league_candidate": {
+    "status": "candidate_only_no_live_forecast",
+    "method": "For a future verified regular-season starter with limited history, use the cohort prior pass attempts times the cohort passing yards per attempt shrunk toward 6.4, using only prior completed weeks. Never use current-game or postkickoff data.",
+    "same_cohort_minimum": 10,
+    "minimum_prior_cold_start_records": 12,
+    "ypa_shrink_attempts": 100,
+    "ypa_shrink_prior": 6.4,
+    "interval": "Add training-only residual P10/P90 to the estimate; floor yards at zero. Empirical range is not a guaranteed coverage interval.",
+    "training_residual_n": 134,
+    "p10_yards": -110.55,
+    "p90_yards": 107.06,
+    "historical_holdout_coverage": 0.829,
+    "eligibility": "Exact future kickoff, verified pregame player/team QB1 identity, timestamped pregame source and regular-season history only; skip if identity or completeness is uncertain.",
+    "publication": "In Lab only, stamp prior data cutoff and candidate generation before kickoff. No recommendation, confidence badge, official lock, grading, or production forecast. No retroactive candidate creation."
+  },
   "verified_dk_replay": {
     "n": 10,
     "nonpush": 10,
