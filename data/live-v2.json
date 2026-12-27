@@ -1,439 +1,11 @@
 {
   "model": "FOURTHDOWN v2",
-  "generated_at_utc": "2026-12-26T23:05:46.760377+00:00",
+  "generated_at_utc": "2026-12-27T16:06:06.700343+00:00",
   "season": 2026,
   "week": 16,
   "status": "research_uncalibrated",
   "note": "Pregame EPA projections with capped, low-confidence incoming-QB adjustments when recent player data supports them; other injuries and weather not numerically adjusted.",
   "games": [
-    {
-      "game_id": "2026_16_WAS_MIN",
-      "season": 2026,
-      "week": 16,
-      "kickoff_utc": "2026-12-27T01:00:00+00:00",
-      "home": "MIN",
-      "away": "WAS",
-      "projected_home_score": 20.5,
-      "projected_away_score": 20.0,
-      "projected_margin_home": 0.48,
-      "projected_total": 40.56,
-      "predicted_winner": "MIN",
-      "injury_adjustments": {
-        "MIN": {
-          "points": 0.0,
-          "status": "insufficient_verified_replacement_data",
-          "players": [],
-          "reported_out": 3,
-          "unmodeled_injuries": [
-            {
-              "player": "Kyle Van Noy",
-              "position": "LB",
-              "status": "Out"
-            },
-            {
-              "player": "Josh Oliver",
-              "position": "TE",
-              "status": "Injured Reserve"
-            },
-            {
-              "player": "Gavin Bartholomew",
-              "position": "TE",
-              "status": "Injured Reserve"
-            }
-          ]
-        },
-        "WAS": {
-          "points": 0.0,
-          "status": "insufficient_verified_replacement_data",
-          "players": [],
-          "reported_out": 4,
-          "unmodeled_injuries": [
-            {
-              "player": "Quan Martin",
-              "position": "S",
-              "status": "Out"
-            },
-            {
-              "player": "Charles Omenihu",
-              "position": "DE",
-              "status": "Out"
-            },
-            {
-              "player": "Treylon Burks",
-              "position": "WR",
-              "status": "Out"
-            },
-            {
-              "player": "Drew Stevens",
-              "position": "PK",
-              "status": "Injured Reserve"
-            }
-          ]
-        }
-      },
-      "qb_starter_adjustments": {
-        "MIN": {
-          "points": 0.0,
-          "status": "starter_already_in_team_baseline",
-          "players": [],
-          "confidence": "low"
-        },
-        "WAS": {
-          "points": 0.0,
-          "status": "starter_already_in_team_baseline",
-          "players": [],
-          "confidence": "low"
-        }
-      },
-      "analysis": {
-        "home": {
-          "team": "MIN",
-          "games_used": 14,
-          "offense_epa_rating": -0.0405,
-          "defense_epa_rating": -0.0361,
-          "offense_rank": 26,
-          "defense_rank": 5,
-          "ranked_teams": 32,
-          "recent_form": {
-            "games": 5,
-            "wins": 3,
-            "avg_points_for": 20.4,
-            "avg_points_against": 20.4,
-            "avg_margin": 0.0,
-            "results": [
-              {
-                "week": 11,
-                "points_for": 10,
-                "points_against": 35,
-                "result": "L"
-              },
-              {
-                "week": 12,
-                "points_for": 28,
-                "points_against": 14,
-                "result": "W"
-              },
-              {
-                "week": 13,
-                "points_for": 30,
-                "points_against": 17,
-                "result": "W"
-              },
-              {
-                "week": 14,
-                "points_for": 10,
-                "points_against": 9,
-                "result": "W"
-              },
-              {
-                "week": 15,
-                "points_for": 24,
-                "points_against": 27,
-                "result": "L"
-              }
-            ]
-          }
-        },
-        "away": {
-          "team": "WAS",
-          "games_used": 14,
-          "offense_epa_rating": -0.0027,
-          "defense_epa_rating": 0.0028,
-          "offense_rank": 16,
-          "defense_rank": 16,
-          "ranked_teams": 32,
-          "recent_form": {
-            "games": 5,
-            "wins": 3,
-            "avg_points_for": 22.4,
-            "avg_points_against": 21.0,
-            "avg_margin": 1.4,
-            "results": [
-              {
-                "week": 11,
-                "points_for": 22,
-                "points_against": 20,
-                "result": "W"
-              },
-              {
-                "week": 12,
-                "points_for": 27,
-                "points_against": 17,
-                "result": "W"
-              },
-              {
-                "week": 13,
-                "points_for": 20,
-                "points_against": 27,
-                "result": "L"
-              },
-              {
-                "week": 14,
-                "points_for": 22,
-                "points_against": 19,
-                "result": "W"
-              },
-              {
-                "week": 15,
-                "points_for": 21,
-                "points_against": 22,
-                "result": "L"
-              }
-            ]
-          }
-        },
-        "matchup_metrics": [
-          {
-            "category": "total",
-            "label": "Points / game",
-            "unit": "pts/g",
-            "away_offense": {
-              "rank": 21,
-              "value": 22.0
-            },
-            "home_defense": {
-              "rank": 1,
-              "value": 16.29
-            },
-            "home_offense": {
-              "rank": 25,
-              "value": 19.86
-            },
-            "away_defense": {
-              "rank": 19,
-              "value": 23.43
-            }
-          },
-          {
-            "category": "total",
-            "label": "Yards / play",
-            "unit": "yds/play",
-            "away_offense": {
-              "rank": 16,
-              "value": 5.47
-            },
-            "home_defense": {
-              "rank": 3,
-              "value": 4.82
-            },
-            "home_offense": {
-              "rank": 23,
-              "value": 5.03
-            },
-            "away_defense": {
-              "rank": 15,
-              "value": 5.34
-            }
-          },
-          {
-            "category": "epa",
-            "label": "EPA / play",
-            "unit": "EPA/play",
-            "away_offense": {
-              "rank": 18,
-              "value": 0.0
-            },
-            "home_defense": {
-              "rank": 4,
-              "value": -0.07
-            },
-            "home_offense": {
-              "rank": 27,
-              "value": -0.06
-            },
-            "away_defense": {
-              "rank": 15,
-              "value": 0.02
-            }
-          },
-          {
-            "category": "epa",
-            "label": "EPA / pass",
-            "unit": "EPA/pass",
-            "away_offense": {
-              "rank": 22,
-              "value": -0.02
-            },
-            "home_defense": {
-              "rank": 2,
-              "value": -0.1
-            },
-            "home_offense": {
-              "rank": 24,
-              "value": -0.07
-            },
-            "away_defense": {
-              "rank": 20,
-              "value": 0.04
-            }
-          },
-          {
-            "category": "epa",
-            "label": "EPA / rush",
-            "unit": "EPA/rush",
-            "away_offense": {
-              "rank": 10,
-              "value": 0.03
-            },
-            "home_defense": {
-              "rank": 7,
-              "value": -0.03
-            },
-            "home_offense": {
-              "rank": 25,
-              "value": -0.06
-            },
-            "away_defense": {
-              "rank": 15,
-              "value": -0.01
-            }
-          },
-          {
-            "category": "negative",
-            "label": "Sacks / game",
-            "unit": "sacks/g",
-            "away_offense": {
-              "rank": 17,
-              "value": 2.36
-            },
-            "home_defense": {
-              "rank": 2,
-              "value": 3.43
-            },
-            "home_offense": {
-              "rank": 22,
-              "value": 2.79
-            },
-            "away_defense": {
-              "rank": 31,
-              "value": 1.86
-            }
-          },
-          {
-            "category": "negative",
-            "label": "Turnovers / game",
-            "unit": "TO/g",
-            "away_offense": {
-              "rank": 8,
-              "value": 0.86
-            },
-            "home_defense": {
-              "rank": 5,
-              "value": 1.5
-            },
-            "home_offense": {
-              "rank": 21,
-              "value": 1.29
-            },
-            "away_defense": {
-              "rank": 4,
-              "value": 1.57
-            }
-          },
-          {
-            "category": "conversion",
-            "label": "3rd down conversion",
-            "unit": "%",
-            "away_offense": {
-              "rank": 28,
-              "value": 35.4
-            },
-            "home_defense": {
-              "rank": 4,
-              "value": 33.7
-            },
-            "home_offense": {
-              "rank": 18,
-              "value": 39.9
-            },
-            "away_defense": {
-              "rank": 23,
-              "value": 43.8
-            }
-          },
-          {
-            "category": "conversion",
-            "label": "4th down conversion",
-            "unit": "%",
-            "away_offense": {
-              "rank": 24,
-              "value": 46.7
-            },
-            "home_defense": {
-              "rank": 16,
-              "value": 52.6
-            },
-            "home_offense": {
-              "rank": 20,
-              "value": 52.9
-            },
-            "away_defense": {
-              "rank": 31,
-              "value": 75.0
-            }
-          },
-          {
-            "category": "conversion",
-            "label": "Red-zone TD rate",
-            "unit": "%",
-            "away_offense": {
-              "rank": 22,
-              "value": 55.3
-            },
-            "home_defense": {
-              "rank": 3,
-              "value": 43.8
-            },
-            "home_offense": {
-              "rank": 26,
-              "value": 52.6
-            },
-            "away_defense": {
-              "rank": 23,
-              "value": 63.3
-            }
-          }
-        ],
-        "estimated_home_advantage_points": 1.5,
-        "scoring_edge_components": {
-          "home_offense_vs_away_defense": -1.7,
-          "away_offense_vs_home_defense": -1.75,
-          "home_field_points": 1.5,
-          "home_qb_adjustment_points": 0.0,
-          "away_qb_adjustment_points": 0.0
-        },
-        "method": "Recency-weighted, opponent-adjusted EPA per play with shrinkage; recent form uses last five completed prior games."
-      },
-      "weekly_learning": {
-        "version": "bias-v1",
-        "margin_adjustment": 0.0,
-        "total_adjustment": 0.0
-      },
-      "game_ml_shadow": {
-        "family": "game-score-ridge-v1",
-        "markets": {
-          "game_margin_home": {
-            "baseline": 1.55,
-            "candidate": 2.18,
-            "active": false,
-            "trained_season": 2026,
-            "trained_week": 15
-          },
-          "game_total": {
-            "baseline": 40.56,
-            "candidate": 43.56,
-            "active": false,
-            "trained_season": 2026,
-            "trained_week": 15
-          }
-        }
-      },
-      "regular_margin_weighting": {
-        "version": "epa-margin-v2",
-        "prior_margin": 1.55,
-        "applied_delta": -1.07
-      }
-    },
     {
       "game_id": "2026_16_TB_ATL",
       "season": 2026,
@@ -477,13 +49,13 @@
           "reported_out": 5,
           "unmodeled_injuries": [
             {
-              "player": "Antoine Winfield Jr.",
-              "position": "S",
+              "player": "Bucky Irving",
+              "position": "RB",
               "status": "Out"
             },
             {
-              "player": "Bucky Irving",
-              "position": "RB",
+              "player": "Antoine Winfield Jr.",
+              "position": "S",
               "status": "Out"
             },
             {
@@ -891,9 +463,9 @@
       "injury_adjustments": {
         "BAL": {
           "points": 0.0,
-          "status": "insufficient_verified_replacement_data",
+          "status": "starter_confirmation_required",
           "players": [],
-          "reported_out": 6,
+          "reported_out": 7,
           "unmodeled_injuries": [
             {
               "player": "Mike Green",
@@ -901,13 +473,13 @@
               "status": "Injured Reserve"
             },
             {
-              "player": "Jaylinn Hawkins",
-              "position": "S",
+              "player": "Nate Wiggins",
+              "position": "CB",
               "status": "Out"
             },
             {
-              "player": "Nate Wiggins",
-              "position": "CB",
+              "player": "Jaylinn Hawkins",
+              "position": "S",
               "status": "Out"
             },
             {
@@ -1752,14 +1324,14 @@
           "reported_out": 4,
           "unmodeled_injuries": [
             {
-              "player": "Anfernee Jennings",
-              "position": "LB",
-              "status": "Out"
-            },
-            {
               "player": "Martin Emerson Jr.",
               "position": "CB",
               "status": "Injured Reserve"
+            },
+            {
+              "player": "Anfernee Jennings",
+              "position": "LB",
+              "status": "Out"
             },
             {
               "player": "Barion Brown",
@@ -2603,14 +2175,14 @@
           "reported_out": 6,
           "unmodeled_injuries": [
             {
-              "player": "Pat Freiermuth",
-              "position": "TE",
-              "status": "Out"
-            },
-            {
               "player": "Sean Murphy-Bunting",
               "position": "CB",
               "status": "Injured Reserve"
+            },
+            {
+              "player": "Pat Freiermuth",
+              "position": "TE",
+              "status": "Out"
             },
             {
               "player": "Donte Kent",
@@ -3059,6 +2631,16 @@
           "reported_out": 7,
           "unmodeled_injuries": [
             {
+              "player": "James Williams Sr.",
+              "position": "LB",
+              "status": "Injured Reserve"
+            },
+            {
+              "player": "Tommy Townsend",
+              "position": "P",
+              "status": "Injured Reserve"
+            },
+            {
               "player": "Truman Jones",
               "position": "DE",
               "status": "Out"
@@ -3081,16 +2663,6 @@
             {
               "player": "Wan'Dale Robinson",
               "position": "WR",
-              "status": "Injured Reserve"
-            },
-            {
-              "player": "Tommy Townsend",
-              "position": "P",
-              "status": "Injured Reserve"
-            },
-            {
-              "player": "James Williams Sr.",
-              "position": "LB",
               "status": "Injured Reserve"
             }
           ]
@@ -3502,6 +3074,11 @@
           "reported_out": 6,
           "unmodeled_injuries": [
             {
+              "player": "Isaac Guerendo",
+              "position": "RB",
+              "status": "Out"
+            },
+            {
               "player": "Dominick Puni",
               "position": "G",
               "status": "Out"
@@ -3519,11 +3096,6 @@
             {
               "player": "Mike Evans",
               "position": "WR",
-              "status": "Out"
-            },
-            {
-              "player": "Isaac Guerendo",
-              "position": "RB",
               "status": "Out"
             },
             {
@@ -4345,14 +3917,9 @@
           "reported_out": 6,
           "unmodeled_injuries": [
             {
-              "player": "Cade Mays",
-              "position": "C",
-              "status": "Injured Reserve"
-            },
-            {
-              "player": "Blake Miller",
+              "player": "Penei Sewell",
               "position": "OT",
-              "status": "Out"
+              "status": "Injured Reserve"
             },
             {
               "player": "Giovanni Manu",
@@ -4365,13 +3932,18 @@
               "status": "Injured Reserve"
             },
             {
-              "player": "Joe Bachie",
-              "position": "LB",
+              "player": "Cade Mays",
+              "position": "C",
               "status": "Injured Reserve"
             },
             {
-              "player": "Penei Sewell",
+              "player": "Blake Miller",
               "position": "OT",
+              "status": "Out"
+            },
+            {
+              "player": "Joe Bachie",
+              "position": "LB",
               "status": "Injured Reserve"
             }
           ]
@@ -4382,11 +3954,6 @@
           "players": [],
           "reported_out": 5,
           "unmodeled_injuries": [
-            {
-              "player": "Darnell Mooney",
-              "position": "WR",
-              "status": "Out"
-            },
             {
               "player": "Jon Runyan",
               "position": "G",
@@ -4400,6 +3967,11 @@
             {
               "player": "Paulson Adebo",
               "position": "CB",
+              "status": "Out"
+            },
+            {
+              "player": "Darnell Mooney",
+              "position": "WR",
               "status": "Out"
             }
           ]
