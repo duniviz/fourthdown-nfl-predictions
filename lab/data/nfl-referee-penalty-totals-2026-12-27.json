@@ -1,0 +1,909 @@
+{
+  "coverage": {
+    "completed_games": 2363,
+    "actual_head_games": 2357,
+    "actual_full_crew_games": 2356,
+    "capsule_exact_lock_with_prior_head": 58,
+    "capsule_head_crosswalk_missing": 2
+  },
+  "capsule_meta": [
+    {
+      "week": 11,
+      "pages": 13,
+      "matched": 13,
+      "created": "2026-11-17T21:37:54+00:00",
+      "modified": "2026-11-17T22:03:55+00:00"
+    },
+    {
+      "week": 12,
+      "pages": 16,
+      "matched": 16,
+      "created": "2026-11-24T22:43:45+00:00",
+      "modified": "2026-11-25T17:15:10+00:00"
+    },
+    {
+      "week": 13,
+      "pages": 14,
+      "matched": 14,
+      "created": "2026-12-01T22:22:21+00:00",
+      "modified": "2026-12-01T23:51:58+00:00"
+    },
+    {
+      "week": 14,
+      "pages": 15,
+      "matched": 15,
+      "created": "2026-12-08T19:56:30+00:00",
+      "modified": "2026-12-08T21:48:20+00:00"
+    },
+    {
+      "week": 15,
+      "pages": 16,
+      "matched": 16,
+      "created": "2026-12-15T20:17:59+00:00",
+      "modified": "2026-12-15T22:07:16+00:00"
+    },
+    {
+      "week": 16,
+      "pages": 16,
+      "matched": 14,
+      "created": "2026-12-22T19:56:41+00:00",
+      "modified": "2026-12-22T21:17:24+00:00"
+    }
+  ],
+  "research": {
+    "team": {
+      "grid": [
+        {
+          "weight": 0,
+          "n": 544,
+          "mae": 10.2902,
+          "bias": -0.6471,
+          "hits": 266,
+          "misses": 273,
+          "pushes": 5,
+          "no_pick": 0,
+          "team_score_mae": 7.5158
+        },
+        {
+          "weight": 0.25,
+          "n": 544,
+          "mae": 10.2926,
+          "bias": -0.6528,
+          "hits": 264,
+          "misses": 275,
+          "pushes": 5,
+          "no_pick": 0,
+          "team_score_mae": 7.5163
+        },
+        {
+          "weight": 0.5,
+          "n": 544,
+          "mae": 10.2969,
+          "bias": -0.6584,
+          "hits": 262,
+          "misses": 277,
+          "pushes": 5,
+          "no_pick": 0,
+          "team_score_mae": 7.5171
+        },
+        {
+          "weight": 1.0,
+          "n": 544,
+          "mae": 10.3117,
+          "bias": -0.6698,
+          "hits": 260,
+          "misses": 279,
+          "pushes": 5,
+          "no_pick": 0,
+          "team_score_mae": 7.52
+        }
+      ],
+      "selected": {
+        "weight": 0,
+        "n": 544,
+        "mae": 10.2902,
+        "bias": -0.6471,
+        "hits": 266,
+        "misses": 273,
+        "pushes": 5,
+        "no_pick": 0,
+        "team_score_mae": 7.5158
+      },
+      "holdout": {
+        "2025": {
+          "base": {
+            "n": 272,
+            "mae": 10.6807,
+            "bias": -0.5551,
+            "hits": 128,
+            "misses": 144,
+            "pushes": 0,
+            "no_pick": 0,
+            "team_score_mae": 7.5059
+          },
+          "selected": {
+            "n": 272,
+            "mae": 10.6807,
+            "bias": -0.5551,
+            "hits": 128,
+            "misses": 144,
+            "pushes": 0,
+            "no_pick": 0,
+            "team_score_mae": 7.5059
+          },
+          "fixed_half": {
+            "n": 272,
+            "mae": 10.69,
+            "bias": -0.461,
+            "hits": 128,
+            "misses": 144,
+            "pushes": 0,
+            "no_pick": 0,
+            "team_score_mae": 7.5081
+          }
+        },
+        "2026": {
+          "base": {
+            "n": 236,
+            "mae": 11.1834,
+            "bias": -0.6629,
+            "hits": 103,
+            "misses": 133,
+            "pushes": 0,
+            "no_pick": 0,
+            "team_score_mae": 7.6262
+          },
+          "selected": {
+            "n": 236,
+            "mae": 11.1834,
+            "bias": -0.6629,
+            "hits": 103,
+            "misses": 133,
+            "pushes": 0,
+            "no_pick": 0,
+            "team_score_mae": 7.6262
+          },
+          "fixed_half": {
+            "n": 236,
+            "mae": 11.1728,
+            "bias": -0.5292,
+            "hits": 103,
+            "misses": 133,
+            "pushes": 0,
+            "no_pick": 0,
+            "team_score_mae": 7.6231
+          }
+        }
+      }
+    },
+    "ref": {
+      "grid": [
+        {
+          "weight": 0,
+          "n": 544,
+          "mae": 10.2902,
+          "bias": -0.6471,
+          "hits": 266,
+          "misses": 273,
+          "pushes": 5,
+          "no_pick": 0,
+          "team_score_mae": 7.5158
+        },
+        {
+          "weight": 0.25,
+          "n": 544,
+          "mae": 10.2852,
+          "bias": -0.6552,
+          "hits": 265,
+          "misses": 274,
+          "pushes": 5,
+          "no_pick": 0,
+          "team_score_mae": 7.5146
+        },
+        {
+          "weight": 0.5,
+          "n": 544,
+          "mae": 10.2804,
+          "bias": -0.6634,
+          "hits": 263,
+          "misses": 276,
+          "pushes": 5,
+          "no_pick": 0,
+          "team_score_mae": 7.5134
+        },
+        {
+          "weight": 1.0,
+          "n": 544,
+          "mae": 10.2753,
+          "bias": -0.6796,
+          "hits": 260,
+          "misses": 279,
+          "pushes": 5,
+          "no_pick": 0,
+          "team_score_mae": 7.5122
+        }
+      ],
+      "selected": {
+        "weight": 0,
+        "n": 544,
+        "mae": 10.2902,
+        "bias": -0.6471,
+        "hits": 266,
+        "misses": 273,
+        "pushes": 5,
+        "no_pick": 0,
+        "team_score_mae": 7.5158
+      },
+      "holdout": {
+        "2025": {
+          "base": {
+            "n": 272,
+            "mae": 10.6807,
+            "bias": -0.5551,
+            "hits": 128,
+            "misses": 144,
+            "pushes": 0,
+            "no_pick": 0,
+            "team_score_mae": 7.5059
+          },
+          "selected": {
+            "n": 272,
+            "mae": 10.6807,
+            "bias": -0.5551,
+            "hits": 128,
+            "misses": 144,
+            "pushes": 0,
+            "no_pick": 0,
+            "team_score_mae": 7.5059
+          },
+          "fixed_half": {
+            "n": 272,
+            "mae": 10.6671,
+            "bias": -0.4171,
+            "hits": 126,
+            "misses": 146,
+            "pushes": 0,
+            "no_pick": 0,
+            "team_score_mae": 7.5044
+          }
+        },
+        "2026": {
+          "base": {
+            "n": 230,
+            "mae": 11.2456,
+            "bias": -0.8223,
+            "hits": 101,
+            "misses": 129,
+            "pushes": 0,
+            "no_pick": 0,
+            "team_score_mae": 7.6108
+          },
+          "selected": {
+            "n": 230,
+            "mae": 11.2456,
+            "bias": -0.8223,
+            "hits": 101,
+            "misses": 129,
+            "pushes": 0,
+            "no_pick": 0,
+            "team_score_mae": 7.6108
+          },
+          "fixed_half": {
+            "n": 230,
+            "mae": 11.2582,
+            "bias": -0.6877,
+            "hits": 103,
+            "misses": 127,
+            "pushes": 0,
+            "no_pick": 0,
+            "team_score_mae": 7.6181
+          }
+        }
+      }
+    },
+    "team_ref": {
+      "grid": [
+        {
+          "weight": 0,
+          "n": 544,
+          "mae": 10.2902,
+          "bias": -0.6471,
+          "hits": 266,
+          "misses": 273,
+          "pushes": 5,
+          "no_pick": 0,
+          "team_score_mae": 7.5158
+        },
+        {
+          "weight": 0.25,
+          "n": 544,
+          "mae": 10.2882,
+          "bias": -0.6579,
+          "hits": 263,
+          "misses": 276,
+          "pushes": 5,
+          "no_pick": 0,
+          "team_score_mae": 7.5153
+        },
+        {
+          "weight": 0.5,
+          "n": 544,
+          "mae": 10.2901,
+          "bias": -0.6688,
+          "hits": 268,
+          "misses": 271,
+          "pushes": 5,
+          "no_pick": 0,
+          "team_score_mae": 7.5153
+        },
+        {
+          "weight": 1.0,
+          "n": 544,
+          "mae": 10.3028,
+          "bias": -0.6904,
+          "hits": 258,
+          "misses": 281,
+          "pushes": 5,
+          "no_pick": 0,
+          "team_score_mae": 7.5166
+        }
+      ],
+      "selected": {
+        "weight": 0.5,
+        "n": 544,
+        "mae": 10.2901,
+        "bias": -0.6688,
+        "hits": 268,
+        "misses": 271,
+        "pushes": 5,
+        "no_pick": 0,
+        "team_score_mae": 7.5153
+      },
+      "holdout": {
+        "2025": {
+          "base": {
+            "n": 272,
+            "mae": 10.6807,
+            "bias": -0.5551,
+            "hits": 128,
+            "misses": 144,
+            "pushes": 0,
+            "no_pick": 0,
+            "team_score_mae": 7.5059
+          },
+          "selected": {
+            "n": 272,
+            "mae": 10.6712,
+            "bias": -0.4273,
+            "hits": 125,
+            "misses": 147,
+            "pushes": 0,
+            "no_pick": 0,
+            "team_score_mae": 7.5073
+          },
+          "fixed_half": {
+            "n": 272,
+            "mae": 10.6712,
+            "bias": -0.4273,
+            "hits": 125,
+            "misses": 147,
+            "pushes": 0,
+            "no_pick": 0,
+            "team_score_mae": 7.5073
+          }
+        },
+        "2026": {
+          "base": {
+            "n": 230,
+            "mae": 11.2456,
+            "bias": -0.8223,
+            "hits": 101,
+            "misses": 129,
+            "pushes": 0,
+            "no_pick": 0,
+            "team_score_mae": 7.6108
+          },
+          "selected": {
+            "n": 230,
+            "mae": 11.2477,
+            "bias": -0.6885,
+            "hits": 101,
+            "misses": 129,
+            "pushes": 0,
+            "no_pick": 0,
+            "team_score_mae": 7.6145
+          },
+          "fixed_half": {
+            "n": 230,
+            "mae": 11.2477,
+            "bias": -0.6885,
+            "hits": 101,
+            "misses": 129,
+            "pushes": 0,
+            "no_pick": 0,
+            "team_score_mae": 7.6145
+          }
+        }
+      }
+    },
+    "crew": {
+      "grid": [
+        {
+          "weight": 0,
+          "n": 451,
+          "mae": 10.4002,
+          "bias": -0.4708,
+          "hits": 213,
+          "misses": 236,
+          "pushes": 2,
+          "no_pick": 0,
+          "team_score_mae": 7.4108
+        },
+        {
+          "weight": 0.25,
+          "n": 451,
+          "mae": 10.4032,
+          "bias": -0.4366,
+          "hits": 209,
+          "misses": 240,
+          "pushes": 2,
+          "no_pick": 0,
+          "team_score_mae": 7.413
+        },
+        {
+          "weight": 0.5,
+          "n": 451,
+          "mae": 10.4084,
+          "bias": -0.4025,
+          "hits": 206,
+          "misses": 243,
+          "pushes": 2,
+          "no_pick": 0,
+          "team_score_mae": 7.4159
+        },
+        {
+          "weight": 1.0,
+          "n": 451,
+          "mae": 10.4297,
+          "bias": -0.3342,
+          "hits": 201,
+          "misses": 248,
+          "pushes": 2,
+          "no_pick": 0,
+          "team_score_mae": 7.4228
+        }
+      ],
+      "selected": {
+        "weight": 0,
+        "n": 451,
+        "mae": 10.4002,
+        "bias": -0.4708,
+        "hits": 213,
+        "misses": 236,
+        "pushes": 2,
+        "no_pick": 0,
+        "team_score_mae": 7.4108
+      },
+      "holdout": {
+        "2025": {
+          "base": {
+            "n": 243,
+            "mae": 10.8401,
+            "bias": -0.9155,
+            "hits": 116,
+            "misses": 127,
+            "pushes": 0,
+            "no_pick": 0,
+            "team_score_mae": 7.5529
+          },
+          "selected": {
+            "n": 243,
+            "mae": 10.8401,
+            "bias": -0.9155,
+            "hits": 116,
+            "misses": 127,
+            "pushes": 0,
+            "no_pick": 0,
+            "team_score_mae": 7.5529
+          },
+          "fixed_half": {
+            "n": 243,
+            "mae": 10.841,
+            "bias": -0.7088,
+            "hits": 113,
+            "misses": 130,
+            "pushes": 0,
+            "no_pick": 0,
+            "team_score_mae": 7.5587
+          }
+        },
+        "2026": {
+          "base": {
+            "n": 172,
+            "mae": 11.2435,
+            "bias": -0.5034,
+            "hits": 79,
+            "misses": 93,
+            "pushes": 0,
+            "no_pick": 0,
+            "team_score_mae": 7.587
+          },
+          "selected": {
+            "n": 172,
+            "mae": 11.2435,
+            "bias": -0.5034,
+            "hits": 79,
+            "misses": 93,
+            "pushes": 0,
+            "no_pick": 0,
+            "team_score_mae": 7.587
+          },
+          "fixed_half": {
+            "n": 172,
+            "mae": 11.2709,
+            "bias": -0.3011,
+            "hits": 77,
+            "misses": 95,
+            "pushes": 0,
+            "no_pick": 0,
+            "team_score_mae": 7.5949
+          }
+        }
+      }
+    }
+  },
+  "official": {
+    "regular": {
+      "team": {
+        "base": {
+          "n": 61,
+          "mae": 12.2884,
+          "bias": -1.7497,
+          "hits": 23,
+          "misses": 38,
+          "pushes": 0,
+          "no_pick": 0
+        },
+        "selected": {
+          "n": 61,
+          "mae": 12.2884,
+          "bias": -1.7497,
+          "hits": 23,
+          "misses": 38,
+          "pushes": 0,
+          "no_pick": 0
+        },
+        "fixed_half": {
+          "n": 61,
+          "mae": 12.3078,
+          "bias": -1.6138,
+          "hits": 25,
+          "misses": 36,
+          "pushes": 0,
+          "no_pick": 0
+        }
+      },
+      "ref_verified": {
+        "base": {
+          "n": 58,
+          "mae": 11.9824,
+          "bias": -1.2279,
+          "hits": 23,
+          "misses": 35,
+          "pushes": 0,
+          "no_pick": 0
+        },
+        "selected": {
+          "n": 58,
+          "mae": 11.9824,
+          "bias": -1.2279,
+          "hits": 23,
+          "misses": 35,
+          "pushes": 0,
+          "no_pick": 0
+        },
+        "fixed_half": {
+          "n": 58,
+          "mae": 11.9945,
+          "bias": -1.0198,
+          "hits": 23,
+          "misses": 35,
+          "pushes": 0,
+          "no_pick": 0
+        }
+      },
+      "team_ref_verified": {
+        "base": {
+          "n": 58,
+          "mae": 11.9824,
+          "bias": -1.2279,
+          "hits": 23,
+          "misses": 35,
+          "pushes": 0,
+          "no_pick": 0
+        },
+        "selected": {
+          "n": 58,
+          "mae": 11.9999,
+          "bias": -1.0453,
+          "hits": 24,
+          "misses": 34,
+          "pushes": 0,
+          "no_pick": 0
+        },
+        "fixed_half": {
+          "n": 58,
+          "mae": 11.9999,
+          "bias": -1.0453,
+          "hits": 24,
+          "misses": 34,
+          "pushes": 0,
+          "no_pick": 0
+        }
+      },
+      "ref_actual": {
+        "base": {
+          "n": 61,
+          "mae": 12.2884,
+          "bias": -1.7497,
+          "hits": 23,
+          "misses": 38,
+          "pushes": 0,
+          "no_pick": 0
+        },
+        "selected": {
+          "n": 61,
+          "mae": 12.2884,
+          "bias": -1.7497,
+          "hits": 23,
+          "misses": 38,
+          "pushes": 0,
+          "no_pick": 0
+        },
+        "fixed_half": {
+          "n": 61,
+          "mae": 12.2957,
+          "bias": -1.5498,
+          "hits": 24,
+          "misses": 37,
+          "pushes": 0,
+          "no_pick": 0
+        }
+      },
+      "team_ref_actual": {
+        "base": {
+          "n": 61,
+          "mae": 12.2884,
+          "bias": -1.7497,
+          "hits": 23,
+          "misses": 38,
+          "pushes": 0,
+          "no_pick": 0
+        },
+        "selected": {
+          "n": 61,
+          "mae": 12.3115,
+          "bias": -1.5708,
+          "hits": 24,
+          "misses": 37,
+          "pushes": 0,
+          "no_pick": 0
+        },
+        "fixed_half": {
+          "n": 61,
+          "mae": 12.3115,
+          "bias": -1.5708,
+          "hits": 24,
+          "misses": 37,
+          "pushes": 0,
+          "no_pick": 0
+        }
+      },
+      "crew_actual": {
+        "base": {
+          "n": 58,
+          "mae": 11.9193,
+          "bias": -0.9662,
+          "hits": 22,
+          "misses": 36,
+          "pushes": 0,
+          "no_pick": 0
+        },
+        "selected": {
+          "n": 58,
+          "mae": 11.9193,
+          "bias": -0.9662,
+          "hits": 22,
+          "misses": 36,
+          "pushes": 0,
+          "no_pick": 0
+        },
+        "fixed_half": {
+          "n": 58,
+          "mae": 11.974,
+          "bias": -0.7998,
+          "hits": 24,
+          "misses": 34,
+          "pushes": 0,
+          "no_pick": 0
+        }
+      }
+    },
+    "ml": {
+      "team": {
+        "base": {
+          "n": 44,
+          "mae": 11.9988,
+          "bias": -0.2517,
+          "hits": 17,
+          "misses": 27,
+          "pushes": 0,
+          "no_pick": 0
+        },
+        "selected": {
+          "n": 44,
+          "mae": 11.9988,
+          "bias": -0.2517,
+          "hits": 17,
+          "misses": 27,
+          "pushes": 0,
+          "no_pick": 0
+        },
+        "fixed_half": {
+          "n": 44,
+          "mae": 11.9796,
+          "bias": -0.0676,
+          "hits": 18,
+          "misses": 26,
+          "pushes": 0,
+          "no_pick": 0
+        }
+      },
+      "ref_verified": {
+        "base": {
+          "n": 42,
+          "mae": 11.8349,
+          "bias": -0.0898,
+          "hits": 17,
+          "misses": 25,
+          "pushes": 0,
+          "no_pick": 0
+        },
+        "selected": {
+          "n": 42,
+          "mae": 11.8349,
+          "bias": -0.0898,
+          "hits": 17,
+          "misses": 25,
+          "pushes": 0,
+          "no_pick": 0
+        },
+        "fixed_half": {
+          "n": 42,
+          "mae": 11.8675,
+          "bias": 0.1283,
+          "hits": 18,
+          "misses": 24,
+          "pushes": 0,
+          "no_pick": 0
+        }
+      },
+      "team_ref_verified": {
+        "base": {
+          "n": 42,
+          "mae": 11.8349,
+          "bias": -0.0898,
+          "hits": 17,
+          "misses": 25,
+          "pushes": 0,
+          "no_pick": 0
+        },
+        "selected": {
+          "n": 42,
+          "mae": 11.8227,
+          "bias": 0.1452,
+          "hits": 18,
+          "misses": 24,
+          "pushes": 0,
+          "no_pick": 0
+        },
+        "fixed_half": {
+          "n": 42,
+          "mae": 11.8227,
+          "bias": 0.1452,
+          "hits": 18,
+          "misses": 24,
+          "pushes": 0,
+          "no_pick": 0
+        }
+      },
+      "ref_actual": {
+        "base": {
+          "n": 44,
+          "mae": 11.9988,
+          "bias": -0.2517,
+          "hits": 17,
+          "misses": 27,
+          "pushes": 0,
+          "no_pick": 0
+        },
+        "selected": {
+          "n": 44,
+          "mae": 11.9988,
+          "bias": -0.2517,
+          "hits": 17,
+          "misses": 27,
+          "pushes": 0,
+          "no_pick": 0
+        },
+        "fixed_half": {
+          "n": 44,
+          "mae": 12.0203,
+          "bias": -0.0368,
+          "hits": 18,
+          "misses": 26,
+          "pushes": 0,
+          "no_pick": 0
+        }
+      },
+      "team_ref_actual": {
+        "base": {
+          "n": 44,
+          "mae": 11.9988,
+          "bias": -0.2517,
+          "hits": 17,
+          "misses": 27,
+          "pushes": 0,
+          "no_pick": 0
+        },
+        "selected": {
+          "n": 44,
+          "mae": 11.9857,
+          "bias": -0.0096,
+          "hits": 18,
+          "misses": 26,
+          "pushes": 0,
+          "no_pick": 0
+        },
+        "fixed_half": {
+          "n": 44,
+          "mae": 11.9857,
+          "bias": -0.0096,
+          "hits": 18,
+          "misses": 26,
+          "pushes": 0,
+          "no_pick": 0
+        }
+      },
+      "crew_actual": {
+        "base": {
+          "n": 44,
+          "mae": 11.9988,
+          "bias": -0.2517,
+          "hits": 17,
+          "misses": 27,
+          "pushes": 0,
+          "no_pick": 0
+        },
+        "selected": {
+          "n": 44,
+          "mae": 11.9988,
+          "bias": -0.2517,
+          "hits": 17,
+          "misses": 27,
+          "pushes": 0,
+          "no_pick": 0
+        },
+        "fixed_half": {
+          "n": 44,
+          "mae": 12.0133,
+          "bias": -0.0555,
+          "hits": 19,
+          "misses": 25,
+          "pushes": 0,
+          "no_pick": 0
+        }
+      }
+    }
+  }
+}
