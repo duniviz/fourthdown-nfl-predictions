@@ -2,15 +2,15 @@
   "schema_version": 1,
   "research_only": true,
   "production_changed": false,
-  "generated_at_utc": "2026-12-27T05:55:07.317007+00:00",
+  "generated_at_utc": "2026-12-27T18:07:15.483334+00:00",
   "method": "same-game historical outcome analogues, shrunk toward learned independent rates",
-  "training_games": 69,
+  "training_games": 71,
   "replay": {
-    "games": 48,
+    "games": 50,
     "hits": 6,
-    "joint_brier": 0.129234,
-    "independent_brier": 0.118961,
-    "average_probability": 0.248522,
+    "joint_brier": 0.127698,
+    "independent_brier": 0.115576,
+    "average_probability": 0.250611,
     "rows": [
       {
         "game_id": "2026_13_CAR_MIN",
@@ -463,6 +463,16 @@
         "independent": 0.198351
       },
       {
+        "game_id": "2026_16_CIN_IND",
+        "week": [
+          2026,
+          16
+        ],
+        "outcome": 0,
+        "joint": 0.320645,
+        "independent": 0.194005
+      },
+      {
         "game_id": "2026_16_GB_CHI",
         "week": [
           2026,
@@ -491,259 +501,20 @@
         "outcome": 0,
         "joint": 0.282964,
         "independent": 0.19428
+      },
+      {
+        "game_id": "2026_16_WAS_MIN",
+        "week": [
+          2026,
+          16
+        ],
+        "outcome": 0,
+        "joint": 0.280851,
+        "independent": 0.176073
       }
     ]
   },
   "upcoming": [
-    {
-      "game_id": "2026_16_TB_ATL",
-      "kickoff": "2026-12-27T18:00:00+00:00",
-      "home": "ATL",
-      "away": "TB",
-      "eligible_legs": 8,
-      "top": {
-        "probability": 0.186977,
-        "independent": 0.133841,
-        "distribution": [
-          0.09885216513561887,
-          0.0832968233522435,
-          0.09115546140811814,
-          0.15942147912025834,
-          0.19823124426121125,
-          0.0906933207214206,
-          0.0913721771802848,
-          0.18697732882084453
-        ],
-        "training_games": 34,
-        "effective_support": 28.2,
-        "marginal": [
-          0.549751,
-          0.469078,
-          0.519011
-        ],
-        "legs": [
-          {
-            "game_id": "2026_16_TB_ATL",
-            "player": "Cade Otton",
-            "team": "TB",
-            "market": "receiving_yards",
-            "side": "over",
-            "regular": 35.0,
-            "ml": 41.9,
-            "line": 25.5,
-            "edge": 0.475,
-            "player_id": "00-0038129",
-            "quote_observed_at": "2026-12-27T00:18:34.131174+00:00",
-            "quote_updated_at": "2026-12-27T00:17:19Z",
-            "price": -110
-          },
-          {
-            "game_id": "2026_16_TB_ATL",
-            "player": "Tez Johnson",
-            "team": "TB",
-            "market": "receiving_yards",
-            "side": "over",
-            "regular": 18.9,
-            "ml": 19.8,
-            "line": 5.5,
-            "edge": 0.67,
-            "player_id": "00-0040237",
-            "quote_observed_at": "2026-12-27T00:18:34.131174+00:00",
-            "quote_updated_at": "2026-12-27T00:17:19Z",
-            "price": -111
-          },
-          {
-            "game_id": "2026_16_TB_ATL",
-            "player": "Jalen McMillan",
-            "team": "TB",
-            "market": "receiving_yards",
-            "side": "under",
-            "regular": 18.9,
-            "ml": 23.6,
-            "line": 27.5,
-            "edge": 0.195,
-            "player_id": "00-0039855",
-            "quote_observed_at": "2026-12-27T00:18:34.131174+00:00",
-            "quote_updated_at": "2026-12-27T00:17:19Z",
-            "price": -115
-          }
-        ]
-      }
-    },
-    {
-      "game_id": "2026_16_CLE_BAL",
-      "kickoff": "2026-12-27T18:00:00+00:00",
-      "home": "BAL",
-      "away": "CLE",
-      "eligible_legs": 5,
-      "top": {
-        "probability": 0.152699,
-        "independent": 0.102873,
-        "distribution": [
-          0.12858269046661683,
-          0.0762190788341401,
-          0.09702847333644377,
-          0.13238094582802576,
-          0.2590510234302909,
-          0.05423739569570741,
-          0.09980120520793584,
-          0.15269918720083947
-        ],
-        "training_games": 34,
-        "effective_support": 30.59,
-        "marginal": [
-          0.440024,
-          0.462251,
-          0.505765
-        ],
-        "legs": [
-          {
-            "game_id": "2026_16_CLE_BAL",
-            "player": "KC Concepcion",
-            "team": "CLE",
-            "market": "receiving_yards",
-            "side": "over",
-            "regular": 53.7,
-            "ml": 55.3,
-            "line": 46.5,
-            "edge": 0.36,
-            "player_id": "00-0041547",
-            "quote_observed_at": "2026-12-27T00:18:34.131174+00:00",
-            "quote_updated_at": "2026-12-26T23:57:22Z",
-            "price": -113
-          },
-          {
-            "game_id": "2026_16_CLE_BAL",
-            "player": "Jerry Jeudy",
-            "team": "CLE",
-            "market": "receiving_yards",
-            "side": "over",
-            "regular": 26.6,
-            "ml": 33.0,
-            "line": 18.5,
-            "edge": 0.405,
-            "player_id": "00-0036407",
-            "quote_observed_at": "2026-12-27T00:18:34.131174+00:00",
-            "quote_updated_at": "2026-12-27T00:15:43Z",
-            "price": -109
-          },
-          {
-            "game_id": "2026_16_CLE_BAL",
-            "player": "Denzel Boston",
-            "team": "CLE",
-            "market": "receiving_yards",
-            "side": "under",
-            "regular": 27.5,
-            "ml": 32.4,
-            "line": 36.5,
-            "edge": 0.205,
-            "player_id": "00-0041037",
-            "quote_observed_at": "2026-12-27T00:18:34.131174+00:00",
-            "quote_updated_at": "2026-12-27T00:13:30Z",
-            "price": -115
-          }
-        ]
-      }
-    },
-    {
-      "game_id": "2026_16_LAC_MIA",
-      "kickoff": "2026-12-27T18:00:00+00:00",
-      "home": "MIA",
-      "away": "LAC",
-      "eligible_legs": 5,
-      "top": {
-        "probability": 0.186992,
-        "independent": 0.118345,
-        "distribution": [
-          0.14789194062706676,
-          0.11945496814931483,
-          0.1383026460789854,
-          0.12337709578694268,
-          0.06512771580197474,
-          0.11941620378909873,
-          0.0994372938184693,
-          0.18699213594814748
-        ],
-        "training_games": 11,
-        "effective_support": 8.56,
-        "marginal": [
-          0.550069,
-          0.464476,
-          0.463202
-        ],
-        "legs": [
-          {
-            "game_id": "2026_16_LAC_MIA",
-            "player": "Justin Herbert",
-            "team": "LAC",
-            "market": "passing_yards",
-            "side": "over",
-            "regular": 225.9,
-            "ml": 230.2,
-            "line": 222.5,
-            "edge": 0.085,
-            "player_id": "00-0036355",
-            "quote_observed_at": "2026-12-27T00:18:34.131174+00:00",
-            "quote_updated_at": "2026-12-27T00:00:09Z",
-            "price": -111
-          },
-          {
-            "game_id": "2026_16_LAC_MIA",
-            "player": "Kevin Coleman Jr.",
-            "team": "MIA",
-            "market": "receiving_yards",
-            "side": "over",
-            "regular": 19.0,
-            "ml": 23.8,
-            "line": 12.5,
-            "edge": 0.325,
-            "player_id": "00-0041529",
-            "quote_observed_at": "2026-12-27T00:18:34.131174+00:00",
-            "quote_updated_at": "2026-12-27T00:01:33Z",
-            "price": -112
-          },
-          {
-            "game_id": "2026_16_LAC_MIA",
-            "player": "Chris Bell",
-            "team": "MIA",
-            "market": "receiving_yards",
-            "side": "under",
-            "regular": 22.6,
-            "ml": 28.2,
-            "line": 28.5,
-            "edge": 0.015,
-            "player_id": "00-0041525",
-            "quote_observed_at": "2026-12-27T00:18:34.131174+00:00",
-            "quote_updated_at": "2026-12-27T00:16:14Z",
-            "price": -113
-          }
-        ]
-      }
-    },
-    {
-      "game_id": "2026_16_ARI_NO",
-      "kickoff": "2026-12-27T18:00:00+00:00",
-      "home": "NO",
-      "away": "ARI",
-      "eligible_legs": 0,
-      "top": null
-    },
-    {
-      "game_id": "2026_16_NE_NYJ",
-      "kickoff": "2026-12-27T18:00:00+00:00",
-      "home": "NYJ",
-      "away": "NE",
-      "eligible_legs": 0,
-      "top": null
-    },
-    {
-      "game_id": "2026_16_CAR_PIT",
-      "kickoff": "2026-12-27T18:00:00+00:00",
-      "home": "PIT",
-      "away": "CAR",
-      "eligible_legs": 0,
-      "top": null
-    },
     {
       "game_id": "2026_16_TEN_LV",
       "kickoff": "2026-12-27T21:05:00+00:00",
@@ -751,24 +522,24 @@
       "away": "TEN",
       "eligible_legs": 9,
       "top": {
-        "probability": 0.17183,
-        "independent": 0.114958,
+        "probability": 0.196647,
+        "independent": 0.144921,
         "distribution": [
-          0.1625257961050808,
-          0.1708181255104658,
-          0.08967411992510406,
-          0.0762431294297014,
-          0.09594918753347026,
-          0.07607241394647465,
-          0.15688700852642526,
-          0.1718302190232777
+          0.11604017515118427,
+          0.12516184222555654,
+          0.1285936138063043,
+          0.11587194889261128,
+          0.10411091847167522,
+          0.0695248450965149,
+          0.14404921934656392,
+          0.19664743700958945
         ],
-        "training_games": 38,
-        "effective_support": 30.03,
+        "training_games": 39,
+        "effective_support": 31.89,
         "marginal": [
-          0.523037,
-          0.453346,
-          0.484818
+          0.535517,
+          0.544638,
+          0.496879
         ],
         "legs": [
           {
@@ -782,9 +553,9 @@
             "line": 10.5,
             "edge": 0.09,
             "player_id": "00-0038115",
-            "quote_observed_at": "2026-12-27T00:18:34.131174+00:00",
-            "quote_updated_at": "2026-12-27T00:16:14Z",
-            "price": -113
+            "quote_observed_at": "2026-12-27T17:18:32.457710+00:00",
+            "quote_updated_at": "2026-12-27T17:09:02Z",
+            "price": -108
           },
           {
             "game_id": "2026_16_TEN_LV",
@@ -794,27 +565,27 @@
             "side": "over",
             "regular": 31.5,
             "ml": 35.1,
-            "line": 24.5,
-            "edge": 0.35,
+            "line": 22.5,
+            "edge": 0.45,
             "player_id": "00-0040729",
-            "quote_observed_at": "2026-12-27T00:18:34.131174+00:00",
-            "quote_updated_at": "2026-12-27T00:15:18Z",
+            "quote_observed_at": "2026-12-27T17:18:32.457710+00:00",
+            "quote_updated_at": "2026-12-27T17:09:02Z",
             "price": -114
           },
           {
             "game_id": "2026_16_TEN_LV",
-            "player": "Xavier Restrepo",
+            "player": "Elic Ayomanor",
             "team": "TEN",
             "market": "receiving_yards",
             "side": "under",
-            "regular": 29.4,
-            "ml": 32.5,
-            "line": 51.5,
-            "edge": 0.95,
-            "player_id": "00-0040522",
-            "quote_observed_at": "2026-12-27T00:18:34.131174+00:00",
-            "quote_updated_at": "2026-12-26T23:56:36Z",
-            "price": -114
+            "regular": 33.5,
+            "ml": 36.9,
+            "line": 53.5,
+            "edge": 0.83,
+            "player_id": "00-0040170",
+            "quote_observed_at": "2026-12-27T17:18:32.457710+00:00",
+            "quote_updated_at": "2026-12-27T17:17:24Z",
+            "price": -110
           }
         ]
       }
@@ -824,26 +595,26 @@
       "kickoff": "2026-12-27T21:25:00+00:00",
       "home": "KC",
       "away": "SF",
-      "eligible_legs": 4,
+      "eligible_legs": 5,
       "top": {
-        "probability": 0.169854,
-        "independent": 0.112368,
+        "probability": 0.176421,
+        "independent": 0.127624,
         "distribution": [
-          0.16099604545744658,
-          0.11347865581112108,
-          0.13849713080745055,
-          0.09300206740898875,
-          0.05719485253791485,
-          0.16112648347448463,
-          0.10585091110555571,
-          0.1698538533970378
+          0.12748827146773556,
+          0.07904728317416856,
+          0.18532315060307783,
+          0.10844744520404333,
+          0.09416390354967928,
+          0.1552295463790283,
+          0.07387929788708669,
+          0.17642110173518052
         ],
         "training_games": 48,
-        "effective_support": 42.73,
+        "effective_support": 40.67,
         "marginal": [
-          0.53665,
-          0.451894,
-          0.463358
+          0.535826,
+          0.479291,
+          0.496945
         ],
         "legs": [
           {
@@ -854,12 +625,12 @@
             "side": "over",
             "regular": 22.8,
             "ml": 19.7,
-            "line": 17.5,
-            "edge": 0.11,
+            "line": 18.5,
+            "edge": 0.06,
             "player_id": "00-0032775",
-            "quote_observed_at": "2026-12-27T00:18:34.131174+00:00",
-            "quote_updated_at": "2026-12-27T00:16:14Z",
-            "price": -112
+            "quote_observed_at": "2026-12-27T17:18:32.457710+00:00",
+            "quote_updated_at": "2026-12-27T17:15:18Z",
+            "price": -108
           },
           {
             "game_id": "2026_16_SF_KC",
@@ -869,12 +640,12 @@
             "side": "over",
             "regular": 16.0,
             "ml": 17.2,
-            "line": 8.5,
-            "edge": 0.375,
+            "line": 2.5,
+            "edge": 0.675,
             "player_id": "00-0031236",
-            "quote_observed_at": "2026-12-27T00:18:34.131174+00:00",
-            "quote_updated_at": "2026-12-27T00:05:25Z",
-            "price": -116
+            "quote_observed_at": "2026-12-27T17:18:32.457710+00:00",
+            "quote_updated_at": "2026-12-27T17:14:53Z",
+            "price": -110
           },
           {
             "game_id": "2026_16_SF_KC",
@@ -884,12 +655,12 @@
             "side": "under",
             "regular": 31.7,
             "ml": 35.6,
-            "line": 36.5,
-            "edge": 0.045,
+            "line": 37.5,
+            "edge": 0.095,
             "player_id": "00-0038997",
-            "quote_observed_at": "2026-12-27T00:18:34.131174+00:00",
-            "quote_updated_at": "2026-12-27T00:08:09Z",
-            "price": -113
+            "quote_observed_at": "2026-12-27T17:18:32.457710+00:00",
+            "quote_updated_at": "2026-12-27T17:00:24Z",
+            "price": -114
           }
         ]
       }
@@ -917,5 +688,926 @@
     "hits": 0,
     "brier": null,
     "grades": []
+  },
+  "expanded": {
+    "training_games": 71,
+    "replay": {
+      "games": 50,
+      "hits": 7,
+      "joint_brier": 0.138029,
+      "independent_brier": 0.130637,
+      "average_probability": 0.251085,
+      "rows": [
+        {
+          "game_id": "2026_13_CAR_MIN",
+          "week": [
+            2026,
+            13
+          ],
+          "outcome": 0,
+          "joint": 0.189218,
+          "independent": 0.166484
+        },
+        {
+          "game_id": "2026_13_CIN_CLE",
+          "week": [
+            2026,
+            13
+          ],
+          "outcome": 1,
+          "joint": 0.152935,
+          "independent": 0.07713
+        },
+        {
+          "game_id": "2026_13_DAL_SEA",
+          "week": [
+            2026,
+            13
+          ],
+          "outcome": 1,
+          "joint": 0.178573,
+          "independent": 0.083419
+        },
+        {
+          "game_id": "2026_13_DET_ATL",
+          "week": [
+            2026,
+            13
+          ],
+          "outcome": 0,
+          "joint": 0.201656,
+          "independent": 0.147318
+        },
+        {
+          "game_id": "2026_13_GB_NO",
+          "week": [
+            2026,
+            13
+          ],
+          "outcome": 0,
+          "joint": 0.191468,
+          "independent": 0.189008
+        },
+        {
+          "game_id": "2026_13_HOU_PIT",
+          "week": [
+            2026,
+            13
+          ],
+          "outcome": 0,
+          "joint": 0.148925,
+          "independent": 0.107676
+        },
+        {
+          "game_id": "2026_13_JAX_CHI",
+          "week": [
+            2026,
+            13
+          ],
+          "outcome": 0,
+          "joint": 0.283839,
+          "independent": 0.278345
+        },
+        {
+          "game_id": "2026_13_LAC_TB",
+          "week": [
+            2026,
+            13
+          ],
+          "outcome": 0,
+          "joint": 0.220285,
+          "independent": 0.207603
+        },
+        {
+          "game_id": "2026_13_MIA_DEN",
+          "week": [
+            2026,
+            13
+          ],
+          "outcome": 0,
+          "joint": 0.151874,
+          "independent": 0.128317
+        },
+        {
+          "game_id": "2026_13_PHI_ARI",
+          "week": [
+            2026,
+            13
+          ],
+          "outcome": 0,
+          "joint": 0.224467,
+          "independent": 0.161879
+        },
+        {
+          "game_id": "2026_13_SF_NYG",
+          "week": [
+            2026,
+            13
+          ],
+          "outcome": 0,
+          "joint": 0.181142,
+          "independent": 0.061087
+        },
+        {
+          "game_id": "2026_13_WAS_TEN",
+          "week": [
+            2026,
+            13
+          ],
+          "outcome": 0,
+          "joint": 0.255689,
+          "independent": 0.214178
+        },
+        {
+          "game_id": "2026_13_BUF_NE",
+          "week": [
+            2026,
+            13
+          ],
+          "outcome": 0,
+          "joint": 0.273167,
+          "independent": 0.181833
+        },
+        {
+          "game_id": "2026_13_KC_LA",
+          "week": [
+            2026,
+            13
+          ],
+          "outcome": 0,
+          "joint": 0.258211,
+          "independent": 0.16028
+        },
+        {
+          "game_id": "2026_14_CHI_MIA",
+          "week": [
+            2026,
+            14
+          ],
+          "outcome": 0,
+          "joint": 0.332991,
+          "independent": 0.220906
+        },
+        {
+          "game_id": "2026_14_DEN_NYJ",
+          "week": [
+            2026,
+            14
+          ],
+          "outcome": 0,
+          "joint": 0.305617,
+          "independent": 0.184372
+        },
+        {
+          "game_id": "2026_14_HOU_WAS",
+          "week": [
+            2026,
+            14
+          ],
+          "outcome": 0,
+          "joint": 0.278063,
+          "independent": 0.17596
+        },
+        {
+          "game_id": "2026_14_KC_CIN",
+          "week": [
+            2026,
+            14
+          ],
+          "outcome": 0,
+          "joint": 0.296366,
+          "independent": 0.223123
+        },
+        {
+          "game_id": "2026_14_LAC_LV",
+          "week": [
+            2026,
+            14
+          ],
+          "outcome": 0,
+          "joint": 0.270012,
+          "independent": 0.166142
+        },
+        {
+          "game_id": "2026_14_LA_SF",
+          "week": [
+            2026,
+            14
+          ],
+          "outcome": 0,
+          "joint": 0.270376,
+          "independent": 0.177456
+        },
+        {
+          "game_id": "2026_14_MIN_NE",
+          "week": [
+            2026,
+            14
+          ],
+          "outcome": 1,
+          "joint": 0.309546,
+          "independent": 0.239627
+        },
+        {
+          "game_id": "2026_14_NO_CAR",
+          "week": [
+            2026,
+            14
+          ],
+          "outcome": 0,
+          "joint": 0.25707,
+          "independent": 0.229904
+        },
+        {
+          "game_id": "2026_14_NYG_SEA",
+          "week": [
+            2026,
+            14
+          ],
+          "outcome": 0,
+          "joint": 0.276772,
+          "independent": 0.263318
+        },
+        {
+          "game_id": "2026_14_PIT_JAX",
+          "week": [
+            2026,
+            14
+          ],
+          "outcome": 0,
+          "joint": 0.30583,
+          "independent": 0.243812
+        },
+        {
+          "game_id": "2026_14_TB_BAL",
+          "week": [
+            2026,
+            14
+          ],
+          "outcome": 0,
+          "joint": 0.229197,
+          "independent": 0.148859
+        },
+        {
+          "game_id": "2026_14_TEN_DET",
+          "week": [
+            2026,
+            14
+          ],
+          "outcome": 0,
+          "joint": 0.17218,
+          "independent": 0.078375
+        },
+        {
+          "game_id": "2026_14_ATL_CLE",
+          "week": [
+            2026,
+            14
+          ],
+          "outcome": 0,
+          "joint": 0.263135,
+          "independent": 0.135215
+        },
+        {
+          "game_id": "2026_14_IND_PHI",
+          "week": [
+            2026,
+            14
+          ],
+          "outcome": 0,
+          "joint": 0.277346,
+          "independent": 0.17531
+        },
+        {
+          "game_id": "2026_15_ATL_WAS",
+          "week": [
+            2026,
+            15
+          ],
+          "outcome": 0,
+          "joint": 0.237771,
+          "independent": 0.160684
+        },
+        {
+          "game_id": "2026_15_BAL_PIT",
+          "week": [
+            2026,
+            15
+          ],
+          "outcome": 0,
+          "joint": 0.293436,
+          "independent": 0.177911
+        },
+        {
+          "game_id": "2026_15_CHI_BUF",
+          "week": [
+            2026,
+            15
+          ],
+          "outcome": 0,
+          "joint": 0.260507,
+          "independent": 0.141436
+        },
+        {
+          "game_id": "2026_15_CIN_CAR",
+          "week": [
+            2026,
+            15
+          ],
+          "outcome": 0,
+          "joint": 0.271138,
+          "independent": 0.165293
+        },
+        {
+          "game_id": "2026_15_CLE_NYG",
+          "week": [
+            2026,
+            15
+          ],
+          "outcome": 0,
+          "joint": 0.251714,
+          "independent": 0.184222
+        },
+        {
+          "game_id": "2026_15_DEN_LV",
+          "week": [
+            2026,
+            15
+          ],
+          "outcome": 0,
+          "joint": 0.259894,
+          "independent": 0.216656
+        },
+        {
+          "game_id": "2026_15_DET_MIN",
+          "week": [
+            2026,
+            15
+          ],
+          "outcome": 0,
+          "joint": 0.267152,
+          "independent": 0.213256
+        },
+        {
+          "game_id": "2026_15_MIA_GB",
+          "week": [
+            2026,
+            15
+          ],
+          "outcome": 0,
+          "joint": 0.266318,
+          "independent": 0.150135
+        },
+        {
+          "game_id": "2026_15_NE_KC",
+          "week": [
+            2026,
+            15
+          ],
+          "outcome": 0,
+          "joint": 0.253586,
+          "independent": 0.162562
+        },
+        {
+          "game_id": "2026_15_NYJ_ARI",
+          "week": [
+            2026,
+            15
+          ],
+          "outcome": 0,
+          "joint": 0.269201,
+          "independent": 0.223129
+        },
+        {
+          "game_id": "2026_15_SEA_PHI",
+          "week": [
+            2026,
+            15
+          ],
+          "outcome": 1,
+          "joint": 0.275263,
+          "independent": 0.208578
+        },
+        {
+          "game_id": "2026_15_SF_LAC",
+          "week": [
+            2026,
+            15
+          ],
+          "outcome": 0,
+          "joint": 0.185344,
+          "independent": 0.112273
+        },
+        {
+          "game_id": "2026_15_DAL_LA",
+          "week": [
+            2026,
+            15
+          ],
+          "outcome": 1,
+          "joint": 0.257859,
+          "independent": 0.150747
+        },
+        {
+          "game_id": "2026_15_IND_TEN",
+          "week": [
+            2026,
+            15
+          ],
+          "outcome": 1,
+          "joint": 0.25359,
+          "independent": 0.183848
+        },
+        {
+          "game_id": "2026_15_JAX_HOU",
+          "week": [
+            2026,
+            15
+          ],
+          "outcome": 0,
+          "joint": 0.300007,
+          "independent": 0.271465
+        },
+        {
+          "game_id": "2026_15_NO_TB",
+          "week": [
+            2026,
+            15
+          ],
+          "outcome": 0,
+          "joint": 0.22416,
+          "independent": 0.164394
+        },
+        {
+          "game_id": "2026_16_BUF_DEN",
+          "week": [
+            2026,
+            16
+          ],
+          "outcome": 0,
+          "joint": 0.29516,
+          "independent": 0.198351
+        },
+        {
+          "game_id": "2026_16_CIN_IND",
+          "week": [
+            2026,
+            16
+          ],
+          "outcome": 0,
+          "joint": 0.320645,
+          "independent": 0.194005
+        },
+        {
+          "game_id": "2026_16_GB_CHI",
+          "week": [
+            2026,
+            16
+          ],
+          "outcome": 0,
+          "joint": 0.243529,
+          "independent": 0.151975
+        },
+        {
+          "game_id": "2026_16_HOU_PHI",
+          "week": [
+            2026,
+            16
+          ],
+          "outcome": 1,
+          "joint": 0.248207,
+          "independent": 0.113312
+        },
+        {
+          "game_id": "2026_16_LA_SEA",
+          "week": [
+            2026,
+            16
+          ],
+          "outcome": 0,
+          "joint": 0.282964,
+          "independent": 0.19428
+        },
+        {
+          "game_id": "2026_16_WAS_MIN",
+          "week": [
+            2026,
+            16
+          ],
+          "outcome": 0,
+          "joint": 0.280851,
+          "independent": 0.176073
+        }
+      ]
+    },
+    "upcoming": [
+      {
+        "game_id": "2026_16_TEN_LV",
+        "kickoff": "2026-12-27T21:05:00+00:00",
+        "home": "LV",
+        "away": "TEN",
+        "eligible_legs": 11,
+        "scoring_candidates": [
+          {
+            "game_id": "2026_16_TEN_LV",
+            "player": "GAME:game_total",
+            "team": "GAME",
+            "market": "game_total",
+            "side": "under",
+            "regular": 50.28,
+            "ml": 45.123,
+            "line": 51.5,
+            "edge": 0.122,
+            "quote_updated_at": "2026-12-27T17:18:11+00:00",
+            "quote_observed_at": "2026-12-27T17:18:26.551985+00:00",
+            "price": -104.0,
+            "forecast_at": "2026-12-27T16:06:06.700343+00:00"
+          },
+          {
+            "game_id": "2026_16_TEN_LV",
+            "player": "Tony Pollard",
+            "player_id": "00-0035261",
+            "espn_athlete_id": "3916148",
+            "team": "TEN",
+            "market": "anytime_td",
+            "side": "over",
+            "line": 0.5,
+            "regular": 0.5507,
+            "ml": null,
+            "edge": 0.5507,
+            "probability_model": 0.5507,
+            "market_implied_probability": 0.6666666666666666,
+            "price": -200.0,
+            "forecast_at": "2026-12-27T16:06:08.166289+00:00",
+            "quote_updated_at": "2026-12-27T17:10:04+00:00",
+            "quote_observed_at": "2026-12-27T17:18:32.457710+00:00"
+          },
+          {
+            "game_id": "2026_16_TEN_LV",
+            "player": "Ashton Jeanty",
+            "player_id": "00-0040122",
+            "espn_athlete_id": "4890973",
+            "team": "LV",
+            "market": "anytime_td",
+            "side": "over",
+            "line": 0.5,
+            "regular": 0.3935,
+            "ml": null,
+            "edge": 0.3935,
+            "probability_model": 0.3935,
+            "market_implied_probability": 0.6428571428571429,
+            "price": -180.0,
+            "forecast_at": "2026-12-27T16:06:08.166289+00:00",
+            "quote_updated_at": "2026-12-27T17:10:04+00:00",
+            "quote_observed_at": "2026-12-27T17:18:32.457710+00:00"
+          },
+          {
+            "game_id": "2026_16_TEN_LV",
+            "player": "Brock Bowers",
+            "player_id": "00-0039338",
+            "espn_athlete_id": "4432665",
+            "team": "LV",
+            "market": "anytime_td",
+            "side": "over",
+            "line": 0.5,
+            "regular": 0.3297,
+            "ml": null,
+            "edge": 0.3297,
+            "probability_model": 0.3297,
+            "market_implied_probability": 0.5454545454545454,
+            "price": -120.0,
+            "forecast_at": "2026-12-27T16:06:08.166289+00:00",
+            "quote_updated_at": "2026-12-27T17:05:59+00:00",
+            "quote_observed_at": "2026-12-27T17:18:32.457710+00:00"
+          }
+        ],
+        "top": {
+          "probability": 0.161084,
+          "independent": 0.133965,
+          "distribution": [
+            0.12218674045514395,
+            0.1060089653662295,
+            0.16452166969076723,
+            0.12772465523391524,
+            0.08943921561735055,
+            0.10475854189165151,
+            0.12427599190696882,
+            0.1610842198379732
+          ],
+          "training_games": 48,
+          "effective_support": 42.33,
+          "marginal": [
+            0.491166,
+            0.544638,
+            0.500791
+          ],
+          "legs": [
+            {
+              "game_id": "2026_16_TEN_LV",
+              "player": "Jalen Nailor",
+              "team": "LV",
+              "market": "receiving_yards",
+              "side": "over",
+              "regular": 20.5,
+              "ml": 25.6,
+              "line": 14.5,
+              "edge": 0.3,
+              "player_id": "00-0037291",
+              "quote_observed_at": "2026-12-27T17:18:32.457710+00:00",
+              "quote_updated_at": "2026-12-27T17:04:23Z",
+              "price": -110
+            },
+            {
+              "game_id": "2026_16_TEN_LV",
+              "player": "Jack Bech",
+              "team": "LV",
+              "market": "receiving_yards",
+              "side": "over",
+              "regular": 31.5,
+              "ml": 35.1,
+              "line": 22.5,
+              "edge": 0.45,
+              "player_id": "00-0040729",
+              "quote_observed_at": "2026-12-27T17:18:32.457710+00:00",
+              "quote_updated_at": "2026-12-27T17:09:02Z",
+              "price": -114
+            },
+            {
+              "game_id": "2026_16_TEN_LV",
+              "player": "Calvin Ridley",
+              "team": "TEN",
+              "market": "receiving_yards",
+              "side": "under",
+              "regular": 14.6,
+              "ml": 18.2,
+              "line": 27.5,
+              "edge": 0.465,
+              "player_id": "00-0034837",
+              "quote_observed_at": "2026-12-27T17:18:32.457710+00:00",
+              "quote_updated_at": "2026-12-27T17:11:05Z",
+              "price": -115
+            }
+          ]
+        }
+      },
+      {
+        "game_id": "2026_16_SF_KC",
+        "kickoff": "2026-12-27T21:25:00+00:00",
+        "home": "KC",
+        "away": "SF",
+        "eligible_legs": 9,
+        "scoring_candidates": [
+          {
+            "game_id": "2026_16_SF_KC",
+            "player": "GAME:game_winner",
+            "team": "SF",
+            "market": "game_winner",
+            "side": "under",
+            "regular": -2.67,
+            "ml": -0.9913,
+            "line": 0,
+            "edge": 0.1416,
+            "quote_updated_at": "2026-12-27T17:18:11+00:00",
+            "quote_observed_at": "2026-12-27T17:18:26.551985+00:00",
+            "price": -147.0,
+            "forecast_at": "2026-12-27T16:06:06.700343+00:00"
+          },
+          {
+            "game_id": "2026_16_SF_KC",
+            "player": "GAME:game_total",
+            "team": "GAME",
+            "market": "game_total",
+            "side": "under",
+            "regular": 47.05,
+            "ml": 43.002,
+            "line": 47.5,
+            "edge": 0.045,
+            "quote_updated_at": "2026-12-27T17:18:11+00:00",
+            "quote_observed_at": "2026-12-27T17:18:26.551985+00:00",
+            "price": -109.0,
+            "forecast_at": "2026-12-27T16:06:06.700343+00:00"
+          },
+          {
+            "game_id": "2026_16_SF_KC",
+            "player": "Emmett Johnson",
+            "player_id": "00-0041013",
+            "espn_athlete_id": "4832955",
+            "team": "KC",
+            "market": "anytime_td",
+            "side": "over",
+            "line": 0.5,
+            "regular": 0.2592,
+            "ml": null,
+            "edge": 0.2592,
+            "probability_model": 0.2592,
+            "market_implied_probability": 0.125,
+            "price": 700.0,
+            "forecast_at": "2026-12-27T16:06:08.166289+00:00",
+            "quote_updated_at": "2026-12-27T16:55:33+00:00",
+            "quote_observed_at": "2026-12-27T17:18:32.457710+00:00"
+          },
+          {
+            "game_id": "2026_16_SF_KC",
+            "player": "Josh Downs",
+            "player_id": "00-0038997",
+            "espn_athlete_id": "4688813",
+            "team": "KC",
+            "market": "anytime_td",
+            "side": "over",
+            "line": 0.5,
+            "regular": 0.1813,
+            "ml": null,
+            "edge": 0.1813,
+            "probability_model": 0.1813,
+            "market_implied_probability": 0.23809523809523808,
+            "price": 320.0,
+            "forecast_at": "2026-12-27T16:06:08.166289+00:00",
+            "quote_updated_at": "2026-12-27T17:01:44+00:00",
+            "quote_observed_at": "2026-12-27T17:18:32.457710+00:00"
+          },
+          {
+            "game_id": "2026_16_SF_KC",
+            "player": "Brandin Cooks",
+            "player_id": "00-0031236",
+            "espn_athlete_id": "16731",
+            "team": "SF",
+            "market": "anytime_td",
+            "side": "over",
+            "line": 0.5,
+            "regular": 0.0952,
+            "ml": null,
+            "edge": 0.0952,
+            "probability_model": 0.0952,
+            "market_implied_probability": 0.0625,
+            "price": 1500.0,
+            "forecast_at": "2026-12-27T16:06:08.166289+00:00",
+            "quote_updated_at": "2026-12-27T16:49:18+00:00",
+            "quote_observed_at": "2026-12-27T17:18:32.457710+00:00"
+          }
+        ],
+        "top": {
+          "probability": 0.114428,
+          "independent": 0.111369,
+          "distribution": [
+            0.1508033113355078,
+            0.1065575287777881,
+            0.17908545554626346,
+            0.09044057988067987,
+            0.06232194240135426,
+            0.1640676944687655,
+            0.13229516475494363,
+            0.11442832283469748
+          ],
+          "training_games": 35,
+          "effective_support": 26.47,
+          "marginal": [
+            0.479291,
+            0.467582,
+            0.496945
+          ],
+          "legs": [
+            {
+              "game_id": "2026_16_SF_KC",
+              "player": "Brandin Cooks",
+              "team": "SF",
+              "market": "receiving_yards",
+              "side": "over",
+              "regular": 16.0,
+              "ml": 17.2,
+              "line": 2.5,
+              "edge": 0.675,
+              "player_id": "00-0031236",
+              "quote_observed_at": "2026-12-27T17:18:32.457710+00:00",
+              "quote_updated_at": "2026-12-27T17:14:53Z",
+              "price": -110
+            },
+            {
+              "game_id": "2026_16_SF_KC",
+              "player": "Cyrus Allen",
+              "team": "KC",
+              "market": "receiving_yards",
+              "side": "under",
+              "regular": 17.8,
+              "ml": 16.5,
+              "line": 18.5,
+              "edge": 0.035,
+              "player_id": "00-0040890",
+              "quote_observed_at": "2026-12-27T17:18:32.457710+00:00",
+              "quote_updated_at": "2026-12-27T17:13:13Z",
+              "price": -110
+            },
+            {
+              "game_id": "2026_16_SF_KC",
+              "player": "Josh Downs",
+              "team": "KC",
+              "market": "receiving_yards",
+              "side": "under",
+              "regular": 31.7,
+              "ml": 35.6,
+              "line": 37.5,
+              "edge": 0.095,
+              "player_id": "00-0038997",
+              "quote_observed_at": "2026-12-27T17:18:32.457710+00:00",
+              "quote_updated_at": "2026-12-27T17:00:24Z",
+              "price": -114
+            }
+          ]
+        }
+      },
+      {
+        "game_id": "2026_16_JAX_DAL",
+        "kickoff": "2026-12-28T01:20:00+00:00",
+        "home": "DAL",
+        "away": "JAX",
+        "eligible_legs": 2,
+        "scoring_candidates": [
+          {
+            "game_id": "2026_16_JAX_DAL",
+            "player": "GAME:game_winner",
+            "team": "JAX",
+            "market": "game_winner",
+            "side": "under",
+            "regular": -1.15,
+            "ml": -3.6085,
+            "line": 0,
+            "edge": 0.1643,
+            "quote_updated_at": "2026-12-27T17:18:11+00:00",
+            "quote_observed_at": "2026-12-27T17:18:26.551985+00:00",
+            "price": -177.0,
+            "forecast_at": "2026-12-27T16:06:06.700343+00:00"
+          },
+          {
+            "game_id": "2026_16_JAX_DAL",
+            "player": "GAME:game_total",
+            "team": "GAME",
+            "market": "game_total",
+            "side": "under",
+            "regular": 46.29,
+            "ml": 45.579,
+            "line": 55.5,
+            "edge": 0.921,
+            "quote_updated_at": "2026-12-27T17:18:11+00:00",
+            "quote_observed_at": "2026-12-27T17:18:26.551985+00:00",
+            "price": -111.0,
+            "forecast_at": "2026-12-27T16:06:06.700343+00:00"
+          }
+        ],
+        "top": null
+      },
+      {
+        "game_id": "2026_16_NYG_DET",
+        "kickoff": "2026-12-29T01:15:00+00:00",
+        "home": "DET",
+        "away": "NYG",
+        "eligible_legs": 2,
+        "scoring_candidates": [
+          {
+            "game_id": "2026_16_NYG_DET",
+            "player": "GAME:game_winner",
+            "team": "DET",
+            "market": "game_winner",
+            "side": "over",
+            "regular": 6.11,
+            "ml": 11.4352,
+            "line": 0,
+            "edge": 0.8729,
+            "quote_updated_at": "2026-12-27T17:18:11+00:00",
+            "quote_observed_at": "2026-12-27T17:18:26.551985+00:00",
+            "price": -289.0,
+            "forecast_at": "2026-12-27T16:06:06.700343+00:00"
+          },
+          {
+            "game_id": "2026_16_NYG_DET",
+            "player": "GAME:game_total",
+            "team": "GAME",
+            "market": "game_total",
+            "side": "under",
+            "regular": 48.73,
+            "ml": 50.432,
+            "line": 50.5,
+            "edge": 0.0068,
+            "quote_updated_at": "2026-12-27T17:18:11+00:00",
+            "quote_observed_at": "2026-12-27T17:18:26.551985+00:00",
+            "price": -113.0,
+            "forecast_at": "2026-12-27T16:06:06.700343+00:00"
+          }
+        ],
+        "top": null
+      }
+    ],
+    "scoring_training": {
+      "anytime_td": 0,
+      "game_spread": 35,
+      "game_total": 48,
+      "game_winner": 50
+    },
+    "prospective": {
+      "frozen": 3,
+      "ranked": 2,
+      "graded": 0,
+      "hits": 0,
+      "brier": null,
+      "grades": []
+    }
   }
 }
