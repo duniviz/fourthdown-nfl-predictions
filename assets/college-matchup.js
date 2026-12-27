@@ -59,12 +59,29 @@
     return null;
   }
   const scoreGrids=new WeakMap();
+  const scorePreviews=new WeakMap();
+  const isClose=(g,model)=>Number.isFinite(g[model]?.home_margin)&&Math.abs(g[model].home_margin)<1;
   function updateScores(card,g,selector){
+    const byModel=Object.fromEntries(models.map(([key])=>[key,scoreFor(g,key,selector)]));
+    const preview=scorePreviews.get(card);
+    if(preview){
+      const badges=models.flatMap(([key])=>{
+        const score=byModel[key], name=key==="regular"?"Our model":"ML";
+        const winner=Number.isFinite(g[key]?.home_margin)?signs(g[key].home_margin,"home","away"):null;
+        const near=isClose(g,key)||simFor(g,key,"winner",g.picks?.[key]?.winner??winner)?.close;
+        if(!score&&!near)return [];
+        const label=score?score.away+"–"+score.home+(near?" · Too close to call":""):"Too close to call";
+        const chip=make("span",name+" "+label,"college-compact-score");
+        chip.title=score?g.away+" "+score.away+" · "+g.home+" "+score.home:name+": projected margin under one point";
+        return [chip];
+      });
+      preview.replaceChildren(...badges);
+    }
     const grid=scoreGrids.get(card);
     const tiles=models.map(([key,label])=>{
       const tile=make("div",undefined,"college-score college-score-"+key);
       tile.append(make("strong",label,"college-score-label"));
-      const score=scoreFor(g,key,selector), projected=g[key];
+      const score=byModel[key], projected=g[key];
       if(!score&&Number.isFinite(projected?.home_margin)&&Number.isFinite(projected?.total)){
         const m=projected.home_margin, lead=m>0?g.home:m<0?g.away:null;
         const row=(label,val)=>{
@@ -72,8 +89,8 @@
           r.append(make("span",label),make("b",val));return r;
         };
         const pts=n=>String(Math.round(n*100)/100);
-        tile.append(make("small","No matching whole-number score","college-score-kind"),
-          row("Projected margin",lead?lead+" by "+pts(Math.abs(m)):"Even"),
+        tile.append(make("small","No whole-number score fits the forecast","college-score-kind"),
+          row("Projected margin",isClose(g,key)?"Too close to call":lead?lead+" by "+pts(Math.abs(m)):"Even"),
           row("Projected total",pts(projected.total)));
         return tile;
       }
@@ -91,10 +108,10 @@
   }
   function displayPick(g,key,pick){
     const l=book(g), {spread,line}=limits(l);
-    if(key==="winner")return g[pick==="home"?"home":pick==="away"?"away":""]||"No pick";
+    if(key==="winner")return g[pick==="home"?"home":pick==="away"?"away":""]||"No lean";
     if(key==="spread"&&spread!==null&&(pick==="home"||pick==="away"))return g[pick]+" "+signed(pick==="home"?spread:-spread);
     if(key==="total"&&line!==null&&(pick==="over"||pick==="under"))return (pick==="over"?"Over ":"Under ")+line;
-    return "No pick";
+    return "No lean";
   }
   function quoteNote(l,key,now=Date.now()){
     const field=key==="winner"?"moneyline":key==="spread"?"home_spread":"total";
@@ -139,7 +156,9 @@
     if(!valid(counts?.[lean])||!valid(counts?.[other])||
        !valid(counts.push??0)||counts[lean]+counts[other]+(counts.push??0)!==s.draws)return null;
     const pct=side=>(100*counts[side]/s.draws).toFixed(1)+"%";
-    return {chance:pct(lean),other:counts[other]>counts[lean]?displayPick(g,key,other)+" "+pct(other):null};
+    const decisive=counts[lean]+counts[other];
+    return {chance:pct(lean),close:decisive>0&&Math.max(counts[lean],counts[other])<=.52*decisive,
+      other:counts[other]>counts[lean]?displayPick(g,key,other)+" "+pct(other):null};
   }
   function logosFor(g){
     const index=globalThis.FDCollegeLogoIds;
@@ -190,6 +209,9 @@
     const badge=make("span",g.final?"Final":locked?"Locked":"Upcoming",
       "fd-game-status-badge"+(g.final?" is-final":locked?" is-locked":""));
     title.append(badge);
+    const preview=make("span",undefined,"college-compact-scores");
+    scorePreviews.set(card,preview);
+    title.append(preview);
     const label=make("span",undefined,"college-matchup-label");
     const logos=logosFor(g);
     if(logos)label.append(logos);
@@ -201,30 +223,47 @@
     updateScores(card,g,selector);
     panel.append(scores);
     panel.append(make("h3","What the models predict"));
-    panel.append(make("p","Each pick is based on the projected score. The percentages show how often it happened in 10,000 simulations.","college-source-note"));
+    panel.append(make("p","The models can favor a side even if DraftKings hasn’t posted that market. Simulation percentages show how often each pick hit.","college-source-note"));
+    const l=book(g), now=Date.now();
+    const sourceNotes=Object.fromEntries(markets.map(([key])=>[key,marketQuote(g,l,key).length?quoteNote(l,key,now):null]));
+    const populated=Object.values(sourceNotes).filter(Boolean);
+    const commonNote=populated.length>1&&populated.every(note=>note===populated[0])?populated[0]:null;
+    if(commonNote)panel.append(make("p",commonNote,"college-source-note college-quote-time"));
     const table=make("table",undefined,"college-matchup-picks");
     const head=make("thead"), headerRow=make("tr");
     for(const label of ["Market","DraftKings","Our Model","ML"]){
       const th=make("th",label);th.scope="col";headerRow.append(th);
     }
     head.append(headerRow);table.append(head);
-    const l=book(g);
     const body=make("tbody");
     markets.forEach(([key,label])=>{
       const row=make("tr"), th=make("th",label);th.scope="row";
       const quote=make("td",undefined,"college-quote");
       const lines=marketQuote(g,l,key);
-      if(!lines.length)quote.append(make("span","—","college-quote-line"));
+      if(!lines.length)quote.append(make("span",key==="winner"?"No moneyline posted":"No line posted","college-quote-line college-quote-missing"));
       else{
         for(const line of lines)quote.append(make("span",line,"college-quote-line"));
-        quote.append(make("small",quoteNote(l,key),"college-quote-time"));
+        if(!commonNote)quote.append(make("small",sourceNotes[key],"college-quote-time"));
       }
       row.append(th,quote);
       for(const [model] of models){
         const lean=g.picks?.[model]?.[key];
         const cell=make("td");
-        cell.append(make("span",displayPick(g,key,lean),"college-model-lean"));
-        const sim=simFor(g,model,key,lean);
+        const projected=g[model],hasForecast=Number.isFinite(projected?.home_margin)&&Number.isFinite(projected?.total);
+        const winner=Number.isFinite(projected?.home_margin)?signs(projected.home_margin,"home","away"):null;
+        const winnerForecast=winner?g[winner]:null;
+        const forecastText=hasForecast?(key==="spread"?
+          (isClose(g,model)?"Too close to call":g[projected.home_margin>0?"home":"away"]+" by "+(Math.round(Math.abs(projected.home_margin)*10)/10)):
+          "Projected "+(Math.round(projected.total*10)/10)+" pts"):"Forecast unavailable";
+        const pick=displayPick(g,key,lean), sim=simFor(g,model,key,lean??(key==="winner"?winner:null));
+        const pointText=key==="winner"&&!lines.length?(winnerForecast?"Forecast: "+winnerForecast:
+          hasForecast?"Even forecast":"Forecast unavailable"):!lines.length&&key!=="winner"?forecastText:
+          pick==="No lean"&&!hasForecast?"Forecast unavailable":pick;
+        if((key==="winner"&&isClose(g,model))||sim?.close){
+          cell.append(make("span","Too close to call","college-model-lean"));
+          if(pointText!=="No lean"&&pointText!=="Too close to call")
+            cell.append(make("small",key==="winner"&&!lines.length?pointText:"Model leans "+pointText,"college-lean-chance"));
+        }else cell.append(make("span",pointText,"college-model-lean"));
         if(sim){
           cell.append(make("small",sim.chance+" simulated chance","college-lean-chance"));
           if(sim.other)cell.append(make("small","Simulation leans "+sim.other,"college-lean-disagrees"));
@@ -247,11 +286,11 @@
     const missingPrice=(Number.isFinite(l.home_spread)&&![l.home_spread_price,l.away_spread_price].some(validOdds))||
       (Number.isFinite(l.total)&&l.total>0&&![l.over_price,l.under_price].some(validOdds));
     if(missingPrice)panel.append(make("p","Some DraftKings lines don’t include a price.","college-source-note"));
-    const simulation=globalThis.collegeSim?.(g,{inline:true});
+    const simulation=globalThis.collegeSim?.(g,{summary:"See all 10,000 simulation results"});
     if(simulation)panel.append(simulation);
     else{
       const empty=make("div",undefined,"college-matchup-empty");
-      empty.append(make("h3","10,000 simulations"),make("p","Simulation stats aren’t available for this matchup."));
+      empty.append(make("p","Simulation results aren’t available for this matchup."));
       panel.append(empty);
     }
     card.append(panel);return card;
@@ -261,6 +300,7 @@
     const parts=Object.fromEntries(calendar.formatToParts(new Date(stamp)).map(p=>[p.type,p.value]));
     return parts.year+"-"+parts.month+"-"+parts.day;
   };
+  const dayLabel=new Intl.DateTimeFormat("en-US",{weekday:"long",month:"short",day:"numeric",timeZone:"America/Chicago"});
   const searchKey=value=>String(value??"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"")
     .toLocaleLowerCase("en-US").replace(/[^a-z0-9]/g,"");
   function setupFilters(games,{prefix,target,defaultRange="all",now=Date.now()}){
@@ -309,12 +349,37 @@
       pref?.write(prefix+":filters",{conference:selected,team:team?.value||"",range,from:start,through:end});
       count.textContent="Showing "+visible.length+" of "+games.length+" games"+
         (games.length&&!names.length?" · Conference labels are unavailable.":"");
-      const shown=visible.map(game=>{
+      const shown=[];
+      let previousDay=null;
+      for(const game of [...visible].sort((a,b)=>Date.parse(a.kickoff)-Date.parse(b.kickoff))){
+        const day=dateKey(game.kickoff);
+        if(day!==previousDay){
+          shown.push(make("h3",day===today?"Today · "+dayLabel.format(new Date(game.kickoff)):
+            dayLabel.format(new Date(game.kickoff)),"college-slate-day"));
+          previousDay=day;
+        }
         if(!cards.has(game))cards.set(game,render(game,selector,publicLeanUrls.get(prefix)));
-        return cards.get(game);
-      });
-      grid.replaceChildren(...(shown.length?shown:[make("p",games.length?
-        "No games match those filters. Try All dates, change your search or clear filters.":"No upcoming games with DraftKings lines yet.","empty")]));
+        shown.push(cards.get(game));
+      }
+      if(!shown.length){
+        const nextGame=matched.filter(g=>Date.parse(g.kickoff)>Date.now()).sort((a,b)=>Date.parse(a.kickoff)-Date.parse(b.kickoff))[0];
+        const empty=make("div",undefined,"college-slate-empty");
+        const shortRange=range==="today"||range==="week";
+        empty.append(make("p",!games.length?"No upcoming games have DraftKings lines yet.":!matched.length?"No games match those filters. Try changing your search or clearing filters.":
+          shortRange?(range==="today"?"No games with DraftKings lines today.":"No games with DraftKings lines in the next 7 days."):
+          "No games match those filters. Try All dates, change your search or clear filters."));
+        if(shortRange&&nextGame)
+          empty.append(make("p","Next up: "+nextGame.away+" at "+nextGame.home+" · "+date.format(new Date(nextGame.kickoff))));
+        const allButton=presets.find(([mode])=>mode==="all")?.[1];
+        if(shortRange&&allButton&&matched.length){
+          const button=make("button","Show all dates");
+          button.type="button";
+          button.addEventListener("click",()=>{range="all";from.value="";through.value="";apply();});
+          empty.append(button);
+        }
+        shown.push(empty);
+      }
+      grid.replaceChildren(...shown);
     }
     conference.addEventListener("change",apply);
     team?.addEventListener("input",apply);

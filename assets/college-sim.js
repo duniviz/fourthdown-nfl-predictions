@@ -6,9 +6,9 @@ globalThis.collegeSim = (game, options={}) => {
   const pct=n=>(100*n/s.draws).toFixed(1)+"%";
   const signed=n=>n>0?"+"+n:String(n);
   const details=el(options.inline?"div":"details");details.className="college-sim";
-  details.append(el(options.inline?"h3":"summary","10,000 simulations"));
+  details.append(el(options.inline?"h3":"summary",options.summary||"10,000 simulations"));
   const note=el("p","How often each outcome happened in the simulation. These are estimates, not guarantees.");note.className="college-sim-note";
-  details.append(note);
+  if(!options.summary)details.append(note);
   for(const text of options.notes||[]){
     const n=el("p",text); n.className="college-sim-note"; details.append(n);
   }
