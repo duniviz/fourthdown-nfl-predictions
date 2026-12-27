@@ -102,6 +102,8 @@ def receipt(lock, feed, now, ml_builder=None):
     result={"draws":DRAWS,"method":"nfl-matchup-panel-v1","forecast_at":forecast.isoformat(),
             "regular_simulated_at":sim_at.isoformat(),"saved_at":now.isoformat(),
             "quotes":matched,"models":{"regular":regular}}
+    if isinstance(r.get("score_draw_summary"),dict):
+        result["score_draw_summaries"]={"regular":r["score_draw_summary"]}
     if total_refreshed:
         result["total_simulated_at"] = now.isoformat()
     candidates=selected(lock,forecast,start,capture)
@@ -112,10 +114,12 @@ def receipt(lock, feed, now, ml_builder=None):
                 "line":line,"candidates":candidates,"now":int(now.timestamp()*1000)}
         try:
             ml=(ml_builder or build_ml)(inputs)
+            summary=ml.get("score_draw_summary")
             ml={k:counts for k in regular if (counts:=exact_counts(ml.get(k),k)) is not None}
             if ml:
                 result["models"]["ml"]=ml
                 result["ml_inputs"]=candidates
+                if isinstance(summary,dict): result.setdefault("score_draw_summaries",{})["ml"]=summary
         except (OSError, ValueError, subprocess.SubprocessError) as exc:
             print(f"NFL ML simulation receipt skipped: {type(exc).__name__}")
     return result

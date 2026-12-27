@@ -35,6 +35,7 @@ def preserve(feed, records, started, simulated):
                 if sim.get("line", {}).get(field) != quote["values"][0]:
                     continue
             models = {}
+            summaries = {}
             for name in ("regular", "ml"):
                 model = row.get(name, {})
                 if [model.get("home_margin"), model.get("total")] != lock.get("models", {}).get(name):
@@ -42,9 +43,11 @@ def preserve(feed, records, started, simulated):
                 value = exact_counts(sim.get("models", {}).get(name, {}).get(market), market)
                 if value is not None:
                     models[name] = value
+                    summary = sim.get("models", {}).get(name, {}).get("score_draw_summary")
+                    if isinstance(summary, dict): summaries[name] = summary
             if models:
                 lock["simulation"] = {
                     "draws":DRAWS, "method":sim.get("method"), "error_season":sim.get("error_season"),
                     "forecast_at":feed.get("generated_at"), "simulated_at":simulated.isoformat(),
-                    "models":models,
+                    "models":models, "score_draw_summaries":summaries,
                 }

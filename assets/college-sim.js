@@ -37,6 +37,9 @@ globalThis.collegeSim = (game, options={}) => {
       add("Over "+s.line.total,pct(x.total.over));add("Under "+s.line.total,pct(x.total.under));
       if(x.total.push)add("Total push",pct(x.total.push));
     }
+    const med=x.score_draw_summary?.median;
+    if(Number.isFinite(med?.total))add("Typical simulated total (median)",String(med.total));
+    if(Number.isFinite(med?.home)&&Number.isFinite(med?.away))add("Separate team medians",game.away+" "+med.away+" · "+game.home+" "+med.home);
     if(Array.isArray(x.total_range))add("Middle 80% of combined scores",x.total_range.join("–"));
     section.append(list);wrap.append(section);
   }
