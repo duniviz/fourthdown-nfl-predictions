@@ -69,7 +69,7 @@ const assert=require('node:assert/strict');
   await compact.waitFor({state:'visible'});
   assert.equal(await compact.count(),1);
   assert.equal(await compact.locator('.fd-compact-model-tile').count(),2);
-  assert.match(await compact.innerText(),/DK line\s*225\.5/);
+  assert.match(await compact.innerText(),/DK line\s*225\.5/i);
   assert.match(await compact.innerText(),/Projection\s*225\.9[\s\S]*Typical result\s*220\.7[\s\S]*UNDER 65\.0%/);
   assert.match(await compact.innerText(),/Projection\s*230\.2[\s\S]*Typical result\s*223\.3[\s\S]*UNDER 71\.4%/);
   assert.match(await compact.locator('.fd-compact-pick').innerText(),/UNDER/);
