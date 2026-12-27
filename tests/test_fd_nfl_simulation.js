@@ -116,3 +116,5 @@ assert.equal(photo({espn_athlete_id:'bad'},roster),'');
 assert.match(tileHtml,/fd-model-our/);
 assert.match(tile('ML Model',230.2,223.3,{over:48.5,under:51.5}),/fd-model-ml/);
 console.log('Player photo identity checks and model color classes passed');
+
+require('./test_fd_player_projection_why.js');
