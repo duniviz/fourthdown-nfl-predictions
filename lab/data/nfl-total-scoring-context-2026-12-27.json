@@ -1,0 +1,927 @@
+{
+  "method": "Strict prior-week NFLverse player-box aggregate and season scoring context, 2023-24 diagnostic and 2025-26 holdouts; fixed ridge alpha100. Historical lines only grade, not model inputs; not verified DK. Exact official frozen quote checks and finals separate. Player box aggregate counts approximate offensive opportunity; fixed dome indicator only; observed retractable roof position excluded from prediction; weather merely audit; no current injuries. Base is a research EPA proxy, not live V2.",
+  "historical": {
+    "2023": {
+      "base": {
+        "n": 272,
+        "mae": 10.737,
+        "bias": -1.807,
+        "hits": 137,
+        "misses": 133,
+        "pushes": 2,
+        "no_pick": 0
+      },
+      "season_environment": {
+        "n": 272,
+        "mae": 10.783,
+        "bias": -2.162,
+        "hits": 134,
+        "misses": 136,
+        "pushes": 2,
+        "no_pick": 0
+      },
+      "ridge_total": {
+        "n": 272,
+        "mae": 10.804,
+        "bias": 0.829,
+        "hits": 130,
+        "misses": 140,
+        "pushes": 2,
+        "no_pick": 0
+      },
+      "ridge_joint": {
+        "n": 272,
+        "mae": 10.84,
+        "bias": 0.883,
+        "hits": 128,
+        "misses": 142,
+        "pushes": 2,
+        "no_pick": 0
+      },
+      "ridge_residual": {
+        "n": 272,
+        "mae": 10.839,
+        "bias": 0.864,
+        "hits": 134,
+        "misses": 136,
+        "pushes": 2,
+        "no_pick": 0
+      },
+      "market_reference": {
+        "mae": 10.239
+      }
+    },
+    "2024": {
+      "base": {
+        "n": 272,
+        "mae": 9.913,
+        "bias": -1.096,
+        "hits": 142,
+        "misses": 127,
+        "pushes": 3,
+        "no_pick": 0
+      },
+      "season_environment": {
+        "n": 272,
+        "mae": 10.014,
+        "bias": -0.285,
+        "hits": 150,
+        "misses": 119,
+        "pushes": 3,
+        "no_pick": 0
+      },
+      "ridge_total": {
+        "n": 272,
+        "mae": 9.948,
+        "bias": -1.022,
+        "hits": 136,
+        "misses": 133,
+        "pushes": 3,
+        "no_pick": 0
+      },
+      "ridge_joint": {
+        "n": 272,
+        "mae": 9.895,
+        "bias": -0.526,
+        "hits": 145,
+        "misses": 124,
+        "pushes": 3,
+        "no_pick": 0
+      },
+      "ridge_residual": {
+        "n": 272,
+        "mae": 9.949,
+        "bias": -0.857,
+        "hits": 134,
+        "misses": 135,
+        "pushes": 3,
+        "no_pick": 0
+      },
+      "market_reference": {
+        "mae": 9.73
+      }
+    },
+    "2025": {
+      "base": {
+        "n": 272,
+        "mae": 10.656,
+        "bias": 0.066,
+        "hits": 134,
+        "misses": 138,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "season_environment": {
+        "n": 272,
+        "mae": 10.974,
+        "bias": 1.864,
+        "hits": 128,
+        "misses": 144,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "ridge_total": {
+        "n": 272,
+        "mae": 10.648,
+        "bias": -1.155,
+        "hits": 132,
+        "misses": 140,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "ridge_joint": {
+        "n": 272,
+        "mae": 10.6,
+        "bias": -0.686,
+        "hits": 126,
+        "misses": 146,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "ridge_residual": {
+        "n": 272,
+        "mae": 10.633,
+        "bias": -0.908,
+        "hits": 130,
+        "misses": 142,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "market_reference": {
+        "mae": 10.393
+      }
+    },
+    "2026": {
+      "base": {
+        "n": 230,
+        "mae": 11.157,
+        "bias": -1.097,
+        "hits": 114,
+        "misses": 116,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "season_environment": {
+        "n": 230,
+        "mae": 11.178,
+        "bias": 0.3,
+        "hits": 113,
+        "misses": 117,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "ridge_total": {
+        "n": 230,
+        "mae": 11.308,
+        "bias": -1.725,
+        "hits": 94,
+        "misses": 136,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "ridge_joint": {
+        "n": 230,
+        "mae": 11.254,
+        "bias": -1.405,
+        "hits": 98,
+        "misses": 132,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "ridge_residual": {
+        "n": 230,
+        "mae": 11.274,
+        "bias": -1.499,
+        "hits": 97,
+        "misses": 133,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "market_reference": {
+        "mae": 10.348
+      }
+    }
+  },
+  "official": {
+    "regular": {
+      "regular": {
+        "n": 67,
+        "mae": 11.68,
+        "bias": -1.567,
+        "hits": 25,
+        "misses": 42,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "market_mae": 10.187,
+      "line_bands": {
+        "<=42": {
+          "regular": {
+            "n": 26,
+            "mae": 11.789,
+            "bias": 4.626,
+            "hits": 11,
+            "misses": 15,
+            "pushes": 0,
+            "no_pick": 0
+          }
+        },
+        "42-47": {
+          "regular": {
+            "n": 21,
+            "mae": 10.366,
+            "bias": -5.18,
+            "hits": 9,
+            "misses": 12,
+            "pushes": 0,
+            "no_pick": 0
+          }
+        },
+        ">47": {
+          "regular": {
+            "n": 20,
+            "mae": 12.918,
+            "bias": -5.823,
+            "hits": 5,
+            "misses": 15,
+            "pushes": 0,
+            "no_pick": 0
+          }
+        }
+      },
+      "season_environment_overlay_0.25": {
+        "n": 67,
+        "mae": 11.692,
+        "bias": -1.148,
+        "hits": 26,
+        "misses": 41,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "season_environment_baseline_0.25": {
+        "n": 67,
+        "mae": 11.68,
+        "bias": -1.567,
+        "hits": 25,
+        "misses": 42,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "season_environment_overlay_0.5": {
+        "n": 67,
+        "mae": 11.705,
+        "bias": -0.729,
+        "hits": 27,
+        "misses": 40,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "season_environment_baseline_0.5": {
+        "n": 67,
+        "mae": 11.68,
+        "bias": -1.567,
+        "hits": 25,
+        "misses": 42,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "ridge_total_overlay_0.25": {
+        "n": 67,
+        "mae": 11.584,
+        "bias": -1.615,
+        "hits": 27,
+        "misses": 40,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "ridge_total_baseline_0.25": {
+        "n": 67,
+        "mae": 11.68,
+        "bias": -1.567,
+        "hits": 25,
+        "misses": 42,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "ridge_total_overlay_0.5": {
+        "n": 67,
+        "mae": 11.509,
+        "bias": -1.663,
+        "hits": 26,
+        "misses": 41,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "ridge_total_baseline_0.5": {
+        "n": 67,
+        "mae": 11.68,
+        "bias": -1.567,
+        "hits": 25,
+        "misses": 42,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "ridge_joint_overlay_0.25": {
+        "n": 67,
+        "mae": 11.586,
+        "bias": -1.58,
+        "hits": 28,
+        "misses": 39,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "ridge_joint_baseline_0.25": {
+        "n": 67,
+        "mae": 11.68,
+        "bias": -1.567,
+        "hits": 25,
+        "misses": 42,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "ridge_joint_overlay_0.5": {
+        "n": 67,
+        "mae": 11.513,
+        "bias": -1.593,
+        "hits": 29,
+        "misses": 38,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "ridge_joint_baseline_0.5": {
+        "n": 67,
+        "mae": 11.68,
+        "bias": -1.567,
+        "hits": 25,
+        "misses": 42,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "ridge_residual_overlay_0.25": {
+        "n": 67,
+        "mae": 11.571,
+        "bias": -1.574,
+        "hits": 25,
+        "misses": 42,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "ridge_residual_baseline_0.25": {
+        "n": 67,
+        "mae": 11.68,
+        "bias": -1.567,
+        "hits": 25,
+        "misses": 42,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "ridge_residual_overlay_0.5": {
+        "n": 67,
+        "mae": 11.484,
+        "bias": -1.581,
+        "hits": 26,
+        "misses": 41,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "ridge_residual_baseline_0.5": {
+        "n": 67,
+        "mae": 11.68,
+        "bias": -1.567,
+        "hits": 25,
+        "misses": 42,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "pace_bands": {
+        "<=62": {
+          "regular": {
+            "n": 10,
+            "mae": 10.378,
+            "bias": 5.72,
+            "hits": 4,
+            "misses": 6,
+            "pushes": 0,
+            "no_pick": 0
+          }
+        },
+        ">62": {
+          "regular": {
+            "n": 57,
+            "mae": 11.908,
+            "bias": -2.845,
+            "hits": 21,
+            "misses": 36,
+            "pushes": 0,
+            "no_pick": 0
+          }
+        }
+      },
+      "game_script_bands": {
+        "<=3 point prior scoring gap": {
+          "regular": {
+            "n": 44,
+            "mae": 13.666,
+            "bias": -2.48,
+            "hits": 14,
+            "misses": 30,
+            "pushes": 0,
+            "no_pick": 0
+          }
+        },
+        ">3 point gap": {
+          "regular": {
+            "n": 23,
+            "mae": 7.88,
+            "bias": 0.182,
+            "hits": 11,
+            "misses": 12,
+            "pushes": 0,
+            "no_pick": 0
+          }
+        }
+      },
+      "pregame_weather_bands": {
+        "rain_probability_50_plus": {
+          "regular": {
+            "n": 12,
+            "mae": 10.224,
+            "bias": 9.281,
+            "hits": 4,
+            "misses": 8,
+            "pushes": 0,
+            "no_pick": 0
+          }
+        },
+        "rain_probability_below_50": {
+          "regular": {
+            "n": 33,
+            "mae": 11.458,
+            "bias": -1.8,
+            "hits": 13,
+            "misses": 20,
+            "pushes": 0,
+            "no_pick": 0
+          }
+        },
+        "wind_15_plus": {
+          "regular": {
+            "n": 10,
+            "mae": 8.305,
+            "bias": 5.975,
+            "hits": 5,
+            "misses": 5,
+            "pushes": 0,
+            "no_pick": 0
+          }
+        },
+        "wind_below_15": {
+          "regular": {
+            "n": 35,
+            "mae": 11.936,
+            "bias": -0.223,
+            "hits": 12,
+            "misses": 23,
+            "pushes": 0,
+            "no_pick": 0
+          }
+        }
+      },
+      "roof_bands": {
+        "closed": {
+          "regular": {
+            "n": 6,
+            "mae": 18.778,
+            "bias": -7.615,
+            "hits": 1,
+            "misses": 5,
+            "pushes": 0,
+            "no_pick": 0
+          }
+        },
+        "dome": {
+          "regular": {
+            "n": 12,
+            "mae": 9.843,
+            "bias": -5.07,
+            "hits": 4,
+            "misses": 8,
+            "pushes": 0,
+            "no_pick": 0
+          }
+        },
+        "open": {
+          "regular": {
+            "n": 3,
+            "mae": 13.457,
+            "bias": -13.27,
+            "hits": 3,
+            "misses": 0,
+            "pushes": 0,
+            "no_pick": 0
+          }
+        },
+        "outdoors": {
+          "regular": {
+            "n": 46,
+            "mae": 11.117,
+            "bias": 0.9,
+            "hits": 17,
+            "misses": 29,
+            "pushes": 0,
+            "no_pick": 0
+          }
+        }
+      },
+      "50pct_quote_shrink": {
+        "n": 67,
+        "mae": 10.904,
+        "bias": -1.586,
+        "hits": 25,
+        "misses": 42,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "weeks14_16": {
+        "regular": {
+          "n": 34,
+          "mae": 11.059,
+          "bias": -1.242,
+          "hits": 14,
+          "misses": 20,
+          "pushes": 0,
+          "no_pick": 0
+        },
+        "ridge_joint_overlay_0.5": {
+          "n": 34,
+          "mae": 10.81,
+          "bias": -1.313,
+          "hits": 18,
+          "misses": 16,
+          "pushes": 0,
+          "no_pick": 0
+        }
+      }
+    },
+    "ml": {
+      "ml": {
+        "n": 48,
+        "mae": 11.456,
+        "bias": -0.264,
+        "hits": 19,
+        "misses": 29,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "market_mae": 10.188,
+      "line_bands": {
+        "<=42": {
+          "ml": {
+            "n": 18,
+            "mae": 13.167,
+            "bias": 6.861,
+            "hits": 7,
+            "misses": 11,
+            "pushes": 0,
+            "no_pick": 0
+          }
+        },
+        "42-47": {
+          "ml": {
+            "n": 17,
+            "mae": 9.968,
+            "bias": -3.367,
+            "hits": 7,
+            "misses": 10,
+            "pushes": 0,
+            "no_pick": 0
+          }
+        },
+        ">47": {
+          "ml": {
+            "n": 13,
+            "mae": 11.033,
+            "bias": -6.072,
+            "hits": 5,
+            "misses": 8,
+            "pushes": 0,
+            "no_pick": 0
+          }
+        }
+      },
+      "season_environment_overlay_0.25": {
+        "n": 48,
+        "mae": 11.468,
+        "bias": 0.138,
+        "hits": 20,
+        "misses": 28,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "season_environment_baseline_0.25": {
+        "n": 48,
+        "mae": 11.456,
+        "bias": -0.264,
+        "hits": 19,
+        "misses": 29,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "season_environment_overlay_0.5": {
+        "n": 48,
+        "mae": 11.48,
+        "bias": 0.541,
+        "hits": 19,
+        "misses": 29,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "season_environment_baseline_0.5": {
+        "n": 48,
+        "mae": 11.456,
+        "bias": -0.264,
+        "hits": 19,
+        "misses": 29,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "ridge_total_overlay_0.25": {
+        "n": 48,
+        "mae": 11.437,
+        "bias": -0.286,
+        "hits": 20,
+        "misses": 28,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "ridge_total_baseline_0.25": {
+        "n": 48,
+        "mae": 11.456,
+        "bias": -0.264,
+        "hits": 19,
+        "misses": 29,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "ridge_total_overlay_0.5": {
+        "n": 48,
+        "mae": 11.418,
+        "bias": -0.308,
+        "hits": 20,
+        "misses": 28,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "ridge_total_baseline_0.5": {
+        "n": 48,
+        "mae": 11.456,
+        "bias": -0.264,
+        "hits": 19,
+        "misses": 29,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "ridge_joint_overlay_0.25": {
+        "n": 48,
+        "mae": 11.402,
+        "bias": -0.261,
+        "hits": 19,
+        "misses": 29,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "ridge_joint_baseline_0.25": {
+        "n": 48,
+        "mae": 11.456,
+        "bias": -0.264,
+        "hits": 19,
+        "misses": 29,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "ridge_joint_overlay_0.5": {
+        "n": 48,
+        "mae": 11.347,
+        "bias": -0.258,
+        "hits": 20,
+        "misses": 28,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "ridge_joint_baseline_0.5": {
+        "n": 48,
+        "mae": 11.456,
+        "bias": -0.264,
+        "hits": 19,
+        "misses": 29,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "ridge_residual_overlay_0.25": {
+        "n": 48,
+        "mae": 11.41,
+        "bias": -0.249,
+        "hits": 20,
+        "misses": 28,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "ridge_residual_baseline_0.25": {
+        "n": 48,
+        "mae": 11.456,
+        "bias": -0.264,
+        "hits": 19,
+        "misses": 29,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "ridge_residual_overlay_0.5": {
+        "n": 48,
+        "mae": 11.364,
+        "bias": -0.234,
+        "hits": 22,
+        "misses": 26,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "ridge_residual_baseline_0.5": {
+        "n": 48,
+        "mae": 11.456,
+        "bias": -0.264,
+        "hits": 19,
+        "misses": 29,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "pace_bands": {
+        "<=62": {
+          "ml": {
+            "n": 5,
+            "mae": 16.98,
+            "bias": 9.343,
+            "hits": 1,
+            "misses": 4,
+            "pushes": 0,
+            "no_pick": 0
+          }
+        },
+        ">62": {
+          "ml": {
+            "n": 43,
+            "mae": 10.814,
+            "bias": -1.381,
+            "hits": 18,
+            "misses": 25,
+            "pushes": 0,
+            "no_pick": 0
+          }
+        }
+      },
+      "game_script_bands": {
+        "<=3 point prior scoring gap": {
+          "ml": {
+            "n": 32,
+            "mae": 14.333,
+            "bias": -0.845,
+            "hits": 10,
+            "misses": 22,
+            "pushes": 0,
+            "no_pick": 0
+          }
+        },
+        ">3 point gap": {
+          "ml": {
+            "n": 16,
+            "mae": 5.702,
+            "bias": 0.898,
+            "hits": 9,
+            "misses": 7,
+            "pushes": 0,
+            "no_pick": 0
+          }
+        }
+      },
+      "pregame_weather_bands": {
+        "rain_probability_50_plus": {
+          "ml": {
+            "n": 8,
+            "mae": 8.37,
+            "bias": 6.728,
+            "hits": 3,
+            "misses": 5,
+            "pushes": 0,
+            "no_pick": 0
+          }
+        },
+        "rain_probability_below_50": {
+          "ml": {
+            "n": 27,
+            "mae": 11.74,
+            "bias": -0.991,
+            "hits": 13,
+            "misses": 14,
+            "pushes": 0,
+            "no_pick": 0
+          }
+        },
+        "wind_15_plus": {
+          "ml": {
+            "n": 6,
+            "mae": 8.253,
+            "bias": 5.006,
+            "hits": 4,
+            "misses": 2,
+            "pushes": 0,
+            "no_pick": 0
+          }
+        },
+        "wind_below_15": {
+          "ml": {
+            "n": 29,
+            "mae": 11.532,
+            "bias": -0.102,
+            "hits": 12,
+            "misses": 17,
+            "pushes": 0,
+            "no_pick": 0
+          }
+        }
+      },
+      "roof_bands": {
+        "closed": {
+          "ml": {
+            "n": 3,
+            "mae": 15.473,
+            "bias": 2.745,
+            "hits": 1,
+            "misses": 2,
+            "pushes": 0,
+            "no_pick": 0
+          }
+        },
+        "dome": {
+          "ml": {
+            "n": 8,
+            "mae": 9.77,
+            "bias": -0.826,
+            "hits": 1,
+            "misses": 7,
+            "pushes": 0,
+            "no_pick": 0
+          }
+        },
+        "open": {
+          "ml": {
+            "n": 2,
+            "mae": 20.686,
+            "bias": -20.686,
+            "hits": 1,
+            "misses": 1,
+            "pushes": 0,
+            "no_pick": 0
+          }
+        },
+        "outdoors": {
+          "ml": {
+            "n": 35,
+            "mae": 10.97,
+            "bias": 0.774,
+            "hits": 16,
+            "misses": 19,
+            "pushes": 0,
+            "no_pick": 0
+          }
+        }
+      },
+      "50pct_quote_shrink": {
+        "n": 48,
+        "mae": 10.635,
+        "bias": -0.58,
+        "hits": 19,
+        "misses": 29,
+        "pushes": 0,
+        "no_pick": 0
+      },
+      "weeks14_16": {
+        "ml": {
+          "n": 34,
+          "mae": 11.746,
+          "bias": -0.329,
+          "hits": 12,
+          "misses": 22,
+          "pushes": 0,
+          "no_pick": 0
+        },
+        "ridge_joint_overlay_0.5": {
+          "n": 34,
+          "mae": 11.482,
+          "bias": -0.4,
+          "hits": 13,
+          "misses": 21,
+          "pushes": 0,
+          "no_pick": 0
+        }
+      }
+    }
+  }
+}
