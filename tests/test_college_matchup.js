@@ -46,7 +46,7 @@ const unknown=ctx.collegeMatchup.render({...g,away:"TBD",home:"constructor"},nul
 assert.equal(trees(unknown.children[0]).filter(x=>x.tag==="img").length,0);
 assert.notEqual(ctx.FDCollegeLogoIds.Miami,ctx.FDCollegeLogoIds["Miami (OH)"]);
 const content=texts(card.children[1]);
-assert.ok(content.includes("No matching whole-number score"),"rounding must not switch spread pick");
+assert.ok(content.includes("No whole-number score fits the forecast"),"rounding must not switch spread pick");
 assert.ok(content.includes("Projected Score"));
 assert.ok(!content.includes("Team stats that shape the projection"));
 assert.ok(content.includes("Army -3.5")&&content.includes("Navy +3.5")&&content.includes("Over 52.5"));
@@ -57,17 +57,26 @@ assert.ok(content.some(x=>x.startsWith("DK checked Sat, Oct 3, 2:00 PM CDT")));
 assert.ok(content.includes("44.2% simulated chance")&&content.includes("Simulation leans Navy +3.5 55.8%"));
 const changed=ctx.collegeMatchup.render({...g,lines:{...g.lines,home_spread:-4.5}},null);
 assert.ok(!texts(changed).some(x=>/simulated chance/.test(x)&&x.startsWith("44.2%")),"do not attach sim to a different DK line");
-assert.equal(content.filter(x=>x==="10,000 simulations").length,1);
+assert.equal(content.filter(x=>x==="See all 10,000 simulation results").length,1);
 assert.equal(content.filter(x=>x==="55.8%").length,2);
 assert.equal(content.filter(x=>x==="31–65").length,2);
-assert.equal(trees(card).filter(x=>x.tag==="details").length,1,"no extra tap needed for simulation stats");
+assert.equal(trees(card).filter(x=>x.tag==="details").length,2,"full simulation stats are optional");
+assert.ok(texts(card.children[0]).includes("ML 29–24"));
+const missingMarket=ctx.collegeMatchup.render({...g,lines:{total:52.5,observed_at:g.lines.observed_at},
+  regular:{...g.regular,home_margin:.4}, picks:{...g.picks,regular:{winner:"home",total:"over"}}},null);
+const missingText=texts(missingMarket);
+assert.ok(missingText.includes("Too close to call")&&missingText.includes("Model leans Army"));
+assert.ok(missingText.includes("No moneyline posted")&&missingText.includes("No line posted"));
+assert.ok(missingText.includes("Navy by 4.6"),"market absence does not hide the model margin");
+const sameTime=ctx.collegeMatchup.render({...g,lines:{...g.lines,home_spread_updated_at:undefined}},null);
+assert.equal(trees(sameTime).filter(n=>n.className?.split(" ").includes("college-quote-time")).length,1);
 const panel=card.children[1];
 card.open=true;
 ctx.collegeMatchup.updateScores(card,g,null);
 assert.equal(card.open,true);
 assert.equal(card.children[1],panel);
-assert.ok(texts(ctx.collegeMatchup.render({...g,simulation:null},null)).includes("Simulation stats aren’t available for this matchup."));
-console.log("Uniform cards: collapsed summary, inline paired simulations, preserved picks and truthful scores.");
+assert.ok(texts(ctx.collegeMatchup.render({...g,simulation:null},null)).includes("Simulation results aren’t available for this matchup."));
+console.log("Uniform cards: collapsed summary, compact simulations, preserved picks and truthful scores.");
 
 const displaysOnly={
   ...g,home:"Tennessee",away:"Iowa",kickoff:"2026-12-19T17:00:00Z",lines:{},simulation:null,
@@ -89,6 +98,6 @@ assert.ok(texts(example).includes("Projected Score"),"preserve compatible origin
 for(const variant of [
   {...displaysOnly,display_lines:{...displaysOnly.display_lines,observed_at:displaysOnly.kickoff}},
   {...displaysOnly,display_lines:{...displaysOnly.display_lines,source:"unknown"}}
-])assert.ok(texts(mlTile(ctx.collegeMatchup.render(variant,hist))).includes("No matching whole-number score"));
-assert.ok(texts(mlTile(ctx.collegeMatchup.render(displaysOnly,{choose:()=>({home:21,away:17})}))).includes("No matching whole-number score"));
+])assert.ok(texts(mlTile(ctx.collegeMatchup.render(variant,hist))).includes("No whole-number score fits the forecast"));
+assert.ok(texts(mlTile(ctx.collegeMatchup.render(displaysOnly,{choose:()=>({home:21,away:17})}))).includes("No whole-number score fits the forecast"));
 console.log("Iowa–Tennessee ESPN example preserves all picks: Tennessee "+homePoints+"–"+awayPoints);

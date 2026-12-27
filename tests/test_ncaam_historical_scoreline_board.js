@@ -31,7 +31,7 @@ function run(countsOK){
 function examples(n){return [n,...n.children.flatMap(examples)].filter(v=>v.title==="Plausible historical score pattern");}
 const proper=run(true), missing=run(false);
 setImmediate(()=>{
- const [yes,notEspn,noMatch,staleQuote]=proper["ncaam-games"].children;
+ const [yes,notEspn,noMatch,staleQuote]=proper["ncaam-games"].children.filter(e=>e.className==="college-matchup");
  const out=examples(yes);
  assert.equal(out.length,2);
  const findAll=(n,fn)=>[...(fn(n)?[n]:[]),...(n.children||[]).flatMap(x=>findAll(x,fn))];
@@ -51,7 +51,7 @@ setImmediate(()=>{
  assert.equal(examples(noMatch).length,0);
  assert.equal(examples(staleQuote).length,0);
  assert.equal(examples(missing["ncaam-games"]).length,0);
- assert.equal(missing["ncaam-games"].children.length,4);
+ assert.equal(missing["ncaam-games"].children.filter(e=>e.className==="college-matchup").length,4);
  const displayed=JSON.stringify(yes);
  assert.ok(!displayed.includes("68.95")&&!displayed.includes("75.35"));
  assert.ok(displayed.includes("145.5"));

@@ -32,8 +32,9 @@ async function render(games,counts=close){
   });
   await new Promise(resolve=>setImmediate(resolve));
   assert.equal(requested[1],"assets/fd-fbs-scoreline-counts.json");
-  assert.equal(store["cf-up"].children.length,games.length);
-  return store["cf-up"].children;
+  const cards=store["cf-up"].children.filter(e=>e.className==="college-matchup");
+  assert.equal(cards.length,games.length);
+  return cards;
 }
 const textOf=el=>[el.textContent,...el.children.flatMap(textOf)].filter(Boolean);
 const kinds=el=>[el.title,...el.children.flatMap(kinds)].filter(Boolean);
@@ -49,11 +50,11 @@ const kinds=el=>[el.title,...el.children.flatMap(kinds)].filter(Boolean);
   const [regular,ml]=tiles(good);
   assert.deepEqual(textOf(regular),["Our projection","Projected Score","Away One","20","Home One","24"]);
   assert.deepEqual(textOf(ml),["ML projection","Projected Score","Away One","24","Home One","20"]);
-  assert.ok(textOf(tiles(bad)[0]).includes("No matching whole-number score"),"inconsistent published pick does not get a plausible score");
+  assert.ok(textOf(tiles(bad)[0]).includes("No whole-number score fits the forecast"),"inconsistent published pick does not get a plausible score");
   for(const card of [display,staleCard,unverifiedCard]){
     assert.equal(kinds(card).filter(x=>x==="Plausible historical score pattern").length,0);
   }
-  assert.ok(textOf(tiles(pushCard)[0]).includes("No matching whole-number score"),"no integer exact-push candidate does not round silently");
+  assert.ok(textOf(tiles(pushCard)[0]).includes("No whole-number score fits the forecast"),"no integer exact-push candidate does not round silently");
   const [down]=await render([sample],null);
   assert.equal(kinds(down).filter(x=>x==="Rounded model average").length,2,"history being down does not stop the model card");
   console.log("FBS examples honor winner/verified sides, and fall back without fabricating a score.");
