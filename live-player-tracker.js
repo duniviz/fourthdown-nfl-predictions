@@ -157,8 +157,10 @@ function paintModalTotals(){
   // to the user. Do not substitute a refreshed quote in the live grading row.
   const cards=[...document.querySelectorAll('.fd-merged-player-props .fd-mobile-prop-card[data-fd-player][data-fd-market]')];
   const matchingCards=cards.filter(c=>samePlayer(c.dataset.fdPlayer,x.player)&&teamKey(c.dataset.fdTeam)===teamKey(x.team)&&c.dataset.fdMarket===x.market);
-  const visibleLine=matchingCards.length===1?matchingCards[0].querySelector('.fd-mobile-prop-numbers>div:nth-child(2) b')?.textContent?.trim():null;
-  const raw=visibleLine&&Number.isFinite(Number(visibleLine))?visibleLine:(stored?.dk_line??quote?.line);
+  const visibleCard=matchingCards.length===1?matchingCards[0]:null;
+  const compact=visibleCard?.classList.contains('fd-compact-player-card');
+  const visibleLine=compact?visibleCard.dataset.fdDkLine:visibleCard?.querySelector('.fd-mobile-prop-numbers>div:nth-child(2) b')?.textContent?.trim();
+  const raw=compact?visibleLine:(visibleLine&&Number.isFinite(Number(visibleLine))?visibleLine:(stored?.dk_line??quote?.line));
   const line=raw!==null&&raw!==undefined&&raw!==''?Number(raw):NaN;
   const projection=stored?.projection!==null&&stored?.projection!==undefined?Number(stored.projection):NaN;
   return {...x,line:Number.isFinite(line)&&line>0?line:null,projection:Number.isFinite(projection)&&projection>=0?projection:null};
@@ -195,7 +197,9 @@ function paintModalTotals(){
      match.remove();
     }
     card.hidden=false;card.style.display='';
-    // One compact summary, with all research retained behind a disclosure.
+    // New summary already contains all fields. Do not wrap it in a second disclosure.
+    if(card.classList.contains('fd-compact-player-card')){list.appendChild(card);continue;}
+    // Legacy cards retain the expandable research disclosure.
     let details=card.querySelector('.fd2-prop-more');
     if(!details){
      details=document.createElement('details');
@@ -285,6 +289,7 @@ function showCardActual(card,record){
  cell.querySelector('small').textContent=final?'ESPN Final':'ESPN Live';
  cell.querySelector('b').textContent=String(record.actual);
  cell.setAttribute('aria-label',(final?'ESPN final':'ESPN live')+' actual: '+record.actual);
+ if(card.classList.contains('fd-compact-player-card'))cell.title='ESPN box score · '+(record.game_status||'')+' · Checked '+(state.updated?state.updated.toLocaleTimeString('en-US',{timeZone:'America/Chicago',timeZoneName:'short'}):'—');
  card.querySelector('.fd2-actual-result')?.remove();
 }
 function paintPropRows(){
@@ -311,6 +316,7 @@ function paintCards(){
    if(!match){card.querySelector('.fd-live-final-bar')?.remove();card.querySelector('.fd2-actual-result')?.remove();const metrics=card.querySelector('.fd-mobile-prop-numbers');if(metrics){let cell=metrics.querySelector('.fd-live-stat-cell');if(!cell){cell=document.createElement('div');cell.className='fd-live-stat-cell';cell.innerHTML='<small>ESPN Pending</small><b>—</b>';metrics.appendChild(cell);}cell.querySelector('small').textContent=card.dataset.fdGameState==='pre'?'ESPN Pregame':'ESPN Pending';cell.querySelector('b').textContent='—';cell.removeAttribute('aria-label');}slot?.remove();return;}
    const r=match;
    showCardActual(card,r);
+   if(card.classList.contains('fd-compact-player-card')){slot?.remove();return;}
    if(!slot){slot=document.createElement('div');slot.className='fd-live-inline';const target=card.querySelector('.fd-mobile-prop-numbers');if(target)target.after(slot);else card.appendChild(slot);}
    slot.textContent='ESPN box score · '+(state.finalIds.has(String(r.game_id))?'Final':'Live');
    updateLiveBar(card,r);const sub=document.createElement('small');sub.textContent=(r.game_status||'In progress')+' · Checked '+(state.updated?state.updated.toLocaleTimeString('en-US',{timeZone:'America/Chicago',timeZoneName:'short'}):'—');slot.appendChild(sub);

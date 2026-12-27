@@ -5,3 +5,18 @@
 .fd-merged-player-props .fd-mobile-prop-numbers .fd-live-stat-cell b{color:#baff25!important}
 .fd-merged-player-props .fd-live-inline{font-size:10px!important;padding:4px 2px!important;margin:4px 0!important;color:#a9c2b4!important;background:transparent!important;border:0!important}
 @media(max-width:480px){.fd-merged-player-props .fd-mobile-prop-numbers{gap:4px!important}.fd-merged-player-props .fd-mobile-prop-numbers>div{padding:8px 2px!important}.fd-merged-player-props .fd-mobile-prop-numbers small{font-size:9px!important;white-space:normal;line-height:1.25}.fd-merged-player-props .fd-mobile-prop-numbers b{font-size:clamp(14px,4.2vw,20px)!important}}
+
+/* Compact projection and actual cards: same two models, distinct yards and simulation leans. */
+.fd-merged-player-props .fd-compact-player-card .fd-mobile-prop-numbers{grid-template-columns:repeat(2,minmax(0,1fr))!important;margin:10px 0!important;border:1px solid #40545f!important;border-radius:10px!important;background:#0c1721!important}
+.fd-merged-player-props .fd-compact-player-card .fd-mobile-prop-numbers>div{padding:8px 10px!important}
+.fd-compact-model-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.fd-compact-model-tile{border:1px solid #314551;border-radius:11px;background:#0d1b26;color:#f1f5f9;padding:9px 8px;min-width:0}
+.fd-compact-model-title{display:block;text-align:center;font-size:clamp(12px,3vw,15px);font-weight:850;color:#c4d2df;margin-bottom:8px}
+.fd-compact-model-tile>div{display:flex;align-items:center;justify-content:space-between;gap:4px;margin:4px 0}
+.fd-compact-model-tile small{font-size:clamp(9px,2.5vw,12px);color:#a8bac8;line-height:1.18}
+.fd-compact-model-tile b{font-variant-numeric:tabular-nums;font-size:clamp(14px,3.8vw,20px);font-weight:850;white-space:nowrap}
+.fd-compact-model-tile .fd-compact-lean{display:block;border-top:1px solid #314551;padding-top:8px;margin-top:8px;text-align:center;white-space:nowrap;font-size:clamp(12px,3vw,16px);font-weight:900;font-variant-numeric:tabular-nums}
+.fd-compact-lean-over{color:#b9ef61!important}.fd-compact-lean-under{color:#68c9ff!important}.fd-compact-lean-even,.fd-compact-lean-unknown{color:#c3ced8!important}
+.fd-compact-pick{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding:9px 12px;border:1px solid #3c5766;border-radius:9px;background:#142832;color:#e1e6ed}
+.fd-compact-pick span{font-size:10px;font-weight:800;letter-spacing:.06em;color:#b4c7d5}.fd-compact-pick strong{font-size:18px;font-weight:900}
+.fd-compact-prop-note{font-size:11px;color:#c6d1da;margin:8px 0 0}
