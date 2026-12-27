@@ -19,6 +19,8 @@ vm.runInNewContext(fs.readFileSync('assets/projection-changes.js','utf8'),contex
  assert.match(d.player({game_id:'G',player_id:'4',stat_key:'receptions',projection:3}),/2.0 → 3.0/);
  assert.equal(d.player({game_id:'G',player_id:'5',stat_key:'carries',projection:8}),'','A first snapshot is not a change');
  assert.match(d.game({game_id:'G',home:'BUF',away:'MIN',projected_home_score:21,projected_away_score:18}),/MIN 17.0 · BUF 20.0 → MIN 18.0 · BUF 21.0/);
- assert.equal(d.game({game_id:'H',home:'BUF',away:'MIN',projected_home_score:20.5,projected_away_score:17.5}),'','Sub-point score movements should be hidden');
+ assert.match(d.game({game_id:'H',home:'BUF',away:'MIN',projected_home_score:20.5,projected_away_score:17.5}),/MIN 17.0 · BUF 20.0 → MIN 17.5 · BUF 20.5/);
+ assert.match(d.game({game_id:'G',home:'BUF',away:'MIN',projected_home_score:21,projected_away_score:18}),/Combined points[^<]*<\/strong> 37.0 → 39.0/);
+ assert.match(d.game({game_id:'G',home:'BUF',away:'MIN',projected_home_score:22,projected_away_score:18}),/does not yet match a saved comparison snapshot/);
  console.log('Projection change display passed');
 })().catch(e=>{console.error(e);process.exit(1)});
