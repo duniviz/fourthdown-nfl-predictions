@@ -54,6 +54,7 @@ const assert=require('node:assert/strict');
   assert.match(await page.locator('#fd-modal .fd-prediction-model.is-regular').innerText(),/Model total: 42\.0/);
   assert.equal(await page.locator('#fd-modal .fd-score-hero').count(),0,'Do not repeat the Regular score above both models');
   assert.equal(await page.locator('#fd-modal .fd-preview-analysis,#fd-modal .fd-game-top-picks').count(),0,'Preview and standings are not duplicated');
+  assert.equal(await page.locator('#fd-modal .fd-detail-more:not(.fd-detail-props)').count(),0,'Redundant AI analysis and injury accordion stays off the matchup card');
   const picks=page.locator('#fd-modal .fd-matchup-picks');
   assert.match(await picks.locator('[data-market="winner"]').innerText(),/NYG[\s\S]*WAS/);
   assert.match(await picks.locator('[data-market="spread"]').innerText(),/NYG \+3\.5[\s\S]*WAS -3\.5/);
