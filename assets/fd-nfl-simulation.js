@@ -6,6 +6,52 @@
  const eq=(a,b)=>value(a)!==null&&value(b)!==null&&Math.abs(Number(a)-Number(b))<.0001;
  const stamp=x=>Date.parse(x||"");
  const positive=x=>value(x)!==null&&Number(x)>=0;
+ const marketKeys={winner:["home","away","push"],spread:["home","away","push"],total:["over","under","push"]};
+ function exactCounts(raw,key){
+   const keys=marketKeys[key];
+   if(!keys||!raw||keys.some(k=>!Number.isInteger(raw[k])||raw[k]<0)||keys.reduce((sum,k)=>sum+raw[k],0)!==DRAWS)return null;
+   return Object.fromEntries(keys.map(k=>[k,raw[k]]));
+ }
+ function sameGame(lock,game,canonical){
+   return !!lock?.game_id&&stamp(lock.kickoff_utc)===stamp(game?.date)&&canonical(lock.home)===canonical(game?.home?.abbr)&&canonical(lock.away)===canonical(game?.away?.abbr);
+ }
+ // Render only immutable, quote-matched counts. A started game is never resimulated.
+ function fromLock(lock,game,canonical,now){
+   if(!sameGame(lock,game,canonical)||lock.lock_status!=="official")return null;
+   const k=stamp(lock.kickoff_utc), f=stamp(lock.forecast_at_utc), cap=stamp(lock.captured_at_utc);
+   const ev=lock.pregame_simulation, s=stamp(ev?.regular_simulated_at), saved=stamp(ev?.saved_at);
+   if(ev?.draws!==DRAWS||ev.method!=="nfl-matchup-panel-v1"||stamp(ev.forecast_at)!==f||!(f<=s&&s<=saved&&f<=cap&&cap<=saved&&saved<k&&saved<=now))return null;
+   const models={},line={};
+   const validQuote=(key,field)=>{
+     const q=ev.quotes?.[key], quoted=stamp(q?.quoted), observed=stamp(q?.observed);
+     const qtime=stamp(lock[field+"_updated_at_utc"]||lock.dk_at_utc), otime=stamp(lock[field+"_observed_at_utc"]||lock.dk_at_utc);
+     return eq(q?.value,lock[field])&&quoted===qtime&&observed===otime&&quoted<=observed&&observed<=cap;
+   };
+   for(const name of ["regular","ml"]){
+     if(name==="ml"){
+       // Verify the saved model evidence belongs to this exact locked forecast.
+       const valid=["game_margin_home","game_total"].every(key=>{
+         const i=ev.ml_inputs?.[key], e=lock.game_ml_card_evidence?.[key];
+         return i&&e&&i.model===e.selected?.model&&typeof i.source_commit==="string"&&i.source_commit.length>0&&i.source_commit===e.source_commit&&e.game_id===lock.game_id&&e.player_id==="GAME"&&e.market===key&&
+           stamp(e.kickoff_utc)===k&&stamp(e.source_forecast_at_utc)===f&&f<=stamp(e.generated_at_utc)&&stamp(e.generated_at_utc)<=stamp(e.published_at_utc)&&stamp(e.published_at_utc)<=cap&&
+           eq(i.candidate,e.predictions?.[i.model]);
+       });
+       if(!valid)continue;
+     }
+     const v=ev.models?.[name], winner=exactCounts(v?.winner,"winner");
+     if(!winner)continue;
+     const m={winner};
+     for(const [market,field,target] of [["spread","dk_home_spread","home_spread"],["total","dk_total","total"]]){
+       const c=exactCounts(v?.[market],market);
+       if(c&&validQuote(market,field)){m[market]=c;line[target]=Number(lock[field]);}
+     }
+     models[name]=m;
+   }
+   if(!models.regular)return null;
+   const name=x=>x.name||x.abbr;
+   return {home:name(game.home),away:name(game.away),simulation:{draws:DRAWS,line,models},hasMl:!!models.ml,
+     missingLine:line.home_spread===undefined||line.total===undefined,locked:true};
+ }
  const counts=(positive,negative,push,names)=>{
    const vals=[positive,negative,push].map(value);
    if(vals.some(x=>x===null||x<0||x>100)||Math.abs(vals.reduce((a,b)=>a+b)-100)>.151)return null;
@@ -54,23 +100,24 @@
    r.total_range=[ts[Math.floor(.1*(DRAWS-1))],ts[Math.floor(.9*(DRAWS-1))]];
    return r;
  }
- function build({projection,game,row,simulationAt,forecastAt,line,candidates,canonical=x=>x,now=Date.now()}){
+ function build({projection,game,row,simulationAt,forecastAt,line,candidates,lock,canonical=x=>x,now=Date.now()}){
+   if(now>=stamp(game?.date)||["in","post"].includes(game?.state))return fromLock(lock,game,canonical,now);
    if(!projection||!game||!row||row.game_id!==projection.game_id||row.simulations!==DRAWS)return null;
    const k=stamp(projection.kickoff_utc),g=stamp(game.date),s=stamp(simulationAt),f=stamp(forecastAt);
    if(![k,g,s,f].every(Number.isFinite)||k!==g||f>s||s>=k||s>now)return null;
    if(canonical(row.home)!==canonical(game.home.abbr)||canonical(row.away)!==canonical(game.away.abbr))return null;
    const market={}, regular={};
-   regular.winner=counts(row.home_win_pct,row.away_win_pct,row.tie_pct,["home","away","push"]);
+   regular.winner=exactCounts(row.raw_counts?.winner,"winner")||counts(row.home_win_pct,row.away_win_pct,row.tie_pct,["home","away","push"]);
    if(!regular.winner)return null;
    if(positive(row.total_p10)&&positive(row.total_p90)&&Number(row.total_p10)<=Number(row.total_p90)){
      regular.total_range=[Number(row.total_p10),Number(row.total_p90)];
    }
    if(eq(row.dk_home_spread,line?.home_spread)){
-     const spread=counts(row.home_cover_pct,row.away_cover_pct,row.spread_push_pct,["home","away","push"]);
+     const spread=exactCounts(row.raw_counts?.spread,"spread")||counts(row.home_cover_pct,row.away_cover_pct,row.spread_push_pct,["home","away","push"]);
      if(spread){regular.spread=spread;market.home_spread=Number(line.home_spread);}
    }
    if(eq(row.dk_total,line?.total)){
-     const total=counts(row.over_cover_pct,row.under_cover_pct,row.total_push_pct,["over","under","push"]);
+     const total=exactCounts(row.raw_counts?.total,"total")||counts(row.over_cover_pct,row.under_cover_pct,row.total_push_pct,["over","under","push"]);
      if(total){regular.total=total;market.total=Number(line.total);}
    }
    if(row.score_draw_summary)regular.score_draw_summary=row.score_draw_summary;
@@ -86,9 +133,9 @@
  }
  function render(input,result=build(input)){
    if(!result||!root.collegeSim)return null;
-   const notes=["Regular uses the saved NFL simulation. ML uses the same scoring variability around its own forecast."];
-   if(!result.hasMl)notes.push("A complete ML score projection is not available for this panel.");
-   if(result.missingLine)notes.push("Spread and total chances appear only when the simulation matches the saved DraftKings line.");
+   const notes=[result.locked?"Saved before kickoff. These chances do not change during the game.":"Regular uses the saved NFL simulation. ML uses the same scoring variability around its own forecast."];
+   if(!result.hasMl)notes.push(result.locked?"No verified ML simulation was saved for this game.":"A complete ML score projection is not available for this panel.");
+   if(result.missingLine)notes.push(result.locked?"Only chances saved against the locked DraftKings lines are shown; other markets were not saved.":"Spread and total chances appear only when the simulation matches the saved DraftKings line.");
    return root.collegeSim(result,{allowPartial:true,winnerPushLabel:"Game tie",notes});
  }
  root.FDNFLGameSimulation={build,render,selected};
