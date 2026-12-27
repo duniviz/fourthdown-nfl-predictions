@@ -16,4 +16,4 @@ jobs:
         with:
           python-version: '3.12'
       - name: Validate existing published projections
-        run: python tools/validate_prediction_refresh.py
+        run: python -m tools.validate_prediction_refresh
