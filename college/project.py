@@ -7,12 +7,14 @@ import math
 import os
 import re
 import tempfile
+import time
 import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from collections import defaultdict, deque
 from dataclasses import dataclass, replace
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
@@ -222,6 +224,32 @@ def supplement_postseason(primary, payload, season, now):
 def get(url, headers=None):
     with urlopen(Request(url, headers=headers or {}), timeout=30) as res:
         return res.read().decode("utf-8-sig")
+
+
+def schedule_text(year):
+    """Retry transient errors on the free primary schedule, never use stale data."""
+    url = SCHEDULE.format(season=year)
+    for attempt in range(3):
+        try:
+            return get(url)
+        except (HTTPError, URLError, TimeoutError) as exc:
+            if isinstance(exc, HTTPError) and exc.code not in (500, 502, 503, 504):
+                raise
+            if attempt == 2:
+                raise
+            delay = (2, 5)[attempt]
+            # Honor a short explicit retry delay. A longer or date-form
+            # Retry-After is not safe inside the pregame capture window.
+            retry_after = exc.headers.get("Retry-After") if isinstance(exc, HTTPError) and exc.headers else None
+            if retry_after:
+                try:
+                    delay = max(delay, int(retry_after))
+                except ValueError:
+                    raise exc
+                if delay > 15:
+                    raise
+            print(f"FBS schedule {year}: transient {type(exc).__name__}; retrying in {delay}s")
+            time.sleep(delay)
 
 
 def load_advanced(seasons):
@@ -643,7 +671,7 @@ def main():
         old.update(locks=saved.get("legacy_locks",old.get("locks",{})),
                    results=saved.get("legacy_results",old.get("results",[])))
     def season_games(year):
-        raw=(args.input_dir/f"{year}.csv").read_text() if args.input_dir else get(SCHEDULE.format(season=year))
+        raw=(args.input_dir/f"{year}.csv").read_text() if args.input_dir else schedule_text(year)
         block=load_games(raw,year)
         if not block:
             raise ValueError(f"Missing FBS games in schedule for {year}")
