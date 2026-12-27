@@ -1,0 +1,19 @@
+.fd-score-ticker{box-sizing:border-box;min-width:0;width:100%;margin:7px 0 14px;padding:7px 10px;border:1px solid #30465b;border-radius:10px;background:#111f30;color:#eaf3fa;font:500 13px/1.25 system-ui,sans-serif}
+.fd-ticker-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 5px}
+.fd-ticker-head strong{font-weight:800;white-space:nowrap}
+.fd-ticker-note{color:#aec4d6;font-size:10px;line-height:1.3;flex:1 1 130px}
+.fd-ticker-controls{display:flex;align-items:center;gap:4px;margin-left:auto}
+.fd-ticker-controls[hidden],.fd-ticker-controls button[hidden]{display:none}
+.fd-ticker-controls button{margin:0;min-width:25px;padding:3px 7px;color:#eaf3fa;background:#1a3145;border:1px solid #476179;border-radius:5px;font:700 11px/1.3 system-ui,sans-serif;cursor:pointer}
+.fd-ticker-controls button:disabled{opacity:.45;cursor:default}
+.fd-ticker-rail{display:flex;align-items:stretch;gap:6px;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-color:#486379 transparent;scrollbar-width:thin;max-width:100%;min-width:0;padding-bottom:3px}
+.fd-ticker-game{display:flex;flex-direction:column;gap:3px;flex:0 0 152px;box-sizing:border-box;padding:6px 7px;text-decoration:none;border:1px solid #30465b;border-radius:7px;color:#eaf3fa!important;background:#13283a;min-width:0}
+.fd-ticker-game:hover{border-color:#9bc85b;background:#19344a}
+.fd-ticker-game:focus-visible,.fd-ticker-controls button:focus-visible,.fd-ticker-rail:focus-visible{outline:2px solid #c6ff39;outline-offset:-2px}
+.fd-ticker-state{font:650 10px/1.2 system-ui,sans-serif;color:#aec4d6;min-height:23px;display:flex;align-items:center}
+.fd-ticker-state.is-live{color:#ffb6a3}
+.fd-ticker-team{display:flex;align-items:center;justify-content:space-between;gap:4px;font:700 12px/1.18 system-ui,sans-serif}
+.fd-ticker-team span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fd-ticker-team b{font-variant-numeric:tabular-nums;color:#fff}
+.fd-ticker-empty{display:block;color:#aec4d6;padding:8px 1px}
+@media(max-width:550px){.fd-score-ticker{margin:4px 0 10px;padding:6px 8px}.fd-ticker-head{gap:4px}.fd-ticker-head strong{font-size:12px}.fd-ticker-game{flex-basis:137px}.fd-ticker-note{font-size:9px}}
