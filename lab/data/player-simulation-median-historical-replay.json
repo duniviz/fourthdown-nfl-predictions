@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "research_only": true,
+  "as_of": "2026-12-27",
+  "title": "Archived Week 16 yardage simulation replay",
+  "games": [
+    "2026_16_BUF_DEN",
+    "2026_16_CIN_IND",
+    "2026_16_GB_CHI",
+    "2026_16_HOU_PHI",
+    "2026_16_LA_SEA",
+    "2026_16_WAS_MIN"
+  ],
+  "commits": [
+    "3b1b286ea870ae945121cdff712ffe6f077e0e96",
+    "fe726e763585dee80b571c6b743cbbcb3b6aa586",
+    "65ecbf35fbe75efc9990950b3036c6d8c9bf12fd",
+    "4ffa84ce0a57f9ee8391cb788aa941781ed1265f",
+    "cafe0708da217f7004e5593e4d299d410752f308",
+    "9f9fc17d76d5be090d7736baebf90bdb903d45ac"
+  ],
+  "method": "Read existing simulations.json and player-research.json at immutable commits published before exact kickoff. Match canonical game/player/stat identity, player feed date to captured snapshot date, simulation generated_at and commit timestamp before kickoff, exact archived DK line with provider and observed timestamps before saved_at; verify projected point values against official_lock weekly-card-comparison details. Use verified final game records and player actual keyed by stable game/player/stat ID. No recreated simulations or rewritten pregame snapshots. Historical simulation feeds did not yet contain explicit player-source metadata; same-tree source date/value matching is retrospective evidence, not a prospective receipt.",
+  "limitations": "Six games, yardage only. No saved exact raw line tally matched. Approximate simulation-majority results from the 501-point compressed quantile grids agreed with every decisive median; these are not exact 10,000-draw percentages. Counts and mode not evaluated; no promotion inference.",
+  "models": [
+    {
+      "model": "regular",
+      "paired": 84,
+      "point": {
+        "hits": 45,
+        "misses": 39,
+        "no_pick": 0
+      },
+      "median": {
+        "hits": 43,
+        "misses": 40,
+        "no_pick": 1
+      },
+      "common_decisive": {
+        "paired": 83,
+        "point_hits": 44,
+        "median_hits": 43
+      },
+      "disagreed": {
+        "paired": 21,
+        "point_hits": 11,
+        "median_hits": 10
+      },
+      "approx_majority": {
+        "decisive": 83,
+        "hits": 43,
+        "same_decisive_hits": 43
+      },
+      "markets": [
+        {
+          "market": "passing_yards",
+          "paired": 10,
+          "point_hits": 5,
+          "median_hits": 4,
+          "point_mae": 70.11,
+          "median_mae": 69.83
+        },
+        {
+          "market": "rushing_yards",
+          "paired": 19,
+          "point_hits": 9,
+          "median_hits": 8,
+          "point_mae": 25.53,
+          "median_mae": 26.42
+        },
+        {
+          "market": "receiving_yards",
+          "paired": 55,
+          "point_hits": 31,
+          "median_hits": 31,
+          "median_no_pick": 1,
+          "point_mae": 18.78,
+          "median_mae": 18.24
+        }
+      ]
+    },
+    {
+      "model": "ml",
+      "paired": 84,
+      "point": {
+        "hits": 43,
+        "misses": 37,
+        "no_pick": 4
+      },
+      "median": {
+        "hits": 44,
+        "misses": 40,
+        "no_pick": 0
+      },
+      "common_decisive": {
+        "paired": 80,
+        "point_hits": 43,
+        "median_hits": 42
+      },
+      "disagreed": {
+        "paired": 23,
+        "point_hits": 12,
+        "median_hits": 11
+      },
+      "approx_majority": {
+        "decisive": 84,
+        "hits": 44,
+        "same_decisive_hits": 42
+      },
+      "markets": [
+        {
+          "market": "passing_yards",
+          "paired": 10,
+          "point_hits": 4,
+          "point_no_pick": 1,
+          "median_hits": 5,
+          "point_mae": 60.23,
+          "median_mae": 59.58
+        },
+        {
+          "market": "rushing_yards",
+          "paired": 19,
+          "point_hits": 11,
+          "median_hits": 11,
+          "point_mae": 25.84,
+          "median_mae": 25.56
+        },
+        {
+          "market": "receiving_yards",
+          "paired": 55,
+          "point_hits": 28,
+          "point_no_pick": 3,
+          "median_hits": 28,
+          "point_mae": 19.01,
+          "median_mae": 18.15
+        }
+      ]
+    }
+  ]
+}
