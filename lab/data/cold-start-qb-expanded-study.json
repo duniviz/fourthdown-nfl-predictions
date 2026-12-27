@@ -1,0 +1,516 @@
+{
+  "study": "cold-start QB passing yards",
+  "status": "research_only",
+  "cutoff": "2026-12-27 (exclusive)",
+  "data": "nflverse free schedule, weekly player stats, roster rookie year; DK pregame archive and official final game IDs",
+  "training_count": 134,
+  "tune": "2024",
+  "holdout": [
+    2025,
+    2026
+  ],
+  "selection": "opponent_raw",
+  "splits": {
+    "2024": {
+      "league": {
+        "n": 21,
+        "mae": 66.03,
+        "bias": -6.587
+      },
+      "team25": {
+        "n": 21,
+        "mae": 65.488,
+        "bias": -5.596
+      },
+      "team50": {
+        "n": 21,
+        "mae": 65.155,
+        "bias": -4.606
+      },
+      "team_opp": {
+        "n": 21,
+        "mae": 64.487,
+        "bias": -1.927
+      },
+      "team_opp_player": {
+        "n": 21,
+        "mae": 64.678,
+        "bias": -3.413
+      },
+      "opponent_raw": {
+        "n": 21,
+        "mae": 58.786,
+        "bias": 19.881
+      },
+      "opponent25": {
+        "n": 21,
+        "mae": 65.318,
+        "bias": -8.837
+      },
+      "opponent50": {
+        "n": 21,
+        "mae": 64.607,
+        "bias": -11.087
+      },
+      "opponent100": {
+        "n": 21,
+        "mae": 63.246,
+        "bias": -15.588
+      },
+      "opponent_blend50": {
+        "n": 21,
+        "mae": 59.559,
+        "bias": 6.647
+      },
+      "team_raw": {
+        "n": 21,
+        "mae": 68.363,
+        "bias": -0.744
+      },
+      "draft_hierarchy": {
+        "n": 21,
+        "mae": 62.345,
+        "bias": -0.82
+      },
+      "draft_opp": {
+        "n": 21,
+        "mae": 61.634,
+        "bias": -3.071
+      },
+      "pace_defense": {
+        "n": 21,
+        "mae": 64.789,
+        "bias": -2.938
+      },
+      "cohorts": {
+        "first_start_no_prior_attempts": {
+          "league": {
+            "n": 5,
+            "mae": 57.463,
+            "bias": 24.304
+          },
+          "opponent_raw": {
+            "n": 5,
+            "mae": 68.375,
+            "bias": 68.375
+          }
+        },
+        "first_start_prior_attempts": {
+          "league": {
+            "n": 4,
+            "mae": 76.206,
+            "bias": -8.737
+          },
+          "opponent_raw": {
+            "n": 4,
+            "mae": 61.688,
+            "bias": 20.125
+          }
+        },
+        "second_or_third_start": {
+          "league": {
+            "n": 12,
+            "mae": 66.207,
+            "bias": -18.741
+          },
+          "opponent_raw": {
+            "n": 12,
+            "mae": 53.823,
+            "bias": -0.406
+          }
+        }
+      }
+    },
+    "2025": {
+      "league": {
+        "n": 27,
+        "mae": 62.723,
+        "bias": 24.374
+      },
+      "team25": {
+        "n": 27,
+        "mae": 64.476,
+        "bias": 27.214
+      },
+      "team50": {
+        "n": 27,
+        "mae": 67.046,
+        "bias": 30.054
+      },
+      "team_opp": {
+        "n": 27,
+        "mae": 65.746,
+        "bias": 33.282
+      },
+      "team_opp_player": {
+        "n": 27,
+        "mae": 65.31,
+        "bias": 31.957
+      },
+      "opponent_raw": {
+        "n": 27,
+        "mae": 79.644,
+        "bias": 60.153
+      },
+      "opponent25": {
+        "n": 27,
+        "mae": 62.745,
+        "bias": 24.292
+      },
+      "opponent50": {
+        "n": 27,
+        "mae": 63.522,
+        "bias": 24.21
+      },
+      "opponent100": {
+        "n": 27,
+        "mae": 66.247,
+        "bias": 24.047
+      },
+      "opponent_blend50": {
+        "n": 27,
+        "mae": 69.049,
+        "bias": 42.263
+      },
+      "team_raw": {
+        "n": 27,
+        "mae": 76.681,
+        "bias": 35.532
+      },
+      "draft_hierarchy": {
+        "n": 27,
+        "mae": 65.354,
+        "bias": 23.071
+      },
+      "draft_opp": {
+        "n": 27,
+        "mae": 65.203,
+        "bias": 22.99
+      },
+      "pace_defense": {
+        "n": 27,
+        "mae": 63.041,
+        "bias": 30.277
+      },
+      "cohorts": {
+        "first_start_no_prior_attempts": {
+          "league": {
+            "n": 3,
+            "mae": 78.9,
+            "bias": 78.9
+          },
+          "opponent_raw": {
+            "n": 3,
+            "mae": 129.208,
+            "bias": 129.208
+          }
+        },
+        "first_start_prior_attempts": {
+          "league": {
+            "n": 8,
+            "mae": 48.503,
+            "bias": -1.187
+          },
+          "opponent_raw": {
+            "n": 8,
+            "mae": 61.688,
+            "bias": 42.781
+          }
+        },
+        "second_or_third_start": {
+          "league": {
+            "n": 16,
+            "mae": 66.8,
+            "bias": 26.93
+          },
+          "opponent_raw": {
+            "n": 16,
+            "mae": 79.328,
+            "bias": 55.891
+          }
+        }
+      }
+    },
+    "2026": {
+      "league": {
+        "n": 14,
+        "mae": 50.094,
+        "bias": 16.845
+      },
+      "team25": {
+        "n": 14,
+        "mae": 53.149,
+        "bias": 21.709
+      },
+      "team50": {
+        "n": 14,
+        "mae": 56.25,
+        "bias": 26.573
+      },
+      "team_opp": {
+        "n": 14,
+        "mae": 56.046,
+        "bias": 28.285
+      },
+      "team_opp_player": {
+        "n": 14,
+        "mae": 56.071,
+        "bias": 27.106
+      },
+      "opponent_raw": {
+        "n": 14,
+        "mae": 65.411,
+        "bias": 55.929
+      },
+      "opponent25": {
+        "n": 14,
+        "mae": 48.971,
+        "bias": 17.109
+      },
+      "opponent50": {
+        "n": 14,
+        "mae": 47.893,
+        "bias": 17.373
+      },
+      "opponent100": {
+        "n": 14,
+        "mae": 51.498,
+        "bias": 17.9
+      },
+      "opponent_blend50": {
+        "n": 14,
+        "mae": 56.748,
+        "bias": 36.387
+      },
+      "team_raw": {
+        "n": 14,
+        "mae": 65.205,
+        "bias": 40.348
+      },
+      "draft_hierarchy": {
+        "n": 14,
+        "mae": 51.024,
+        "bias": 16.271
+      },
+      "draft_opp": {
+        "n": 14,
+        "mae": 49.946,
+        "bias": 16.535
+      },
+      "pace_defense": {
+        "n": 14,
+        "mae": 53.031,
+        "bias": 23.516
+      },
+      "cohorts": {
+        "first_start_no_prior_attempts": {
+          "league": {
+            "n": 1,
+            "mae": 13.75,
+            "bias": -13.75
+          },
+          "opponent_raw": {
+            "n": 1,
+            "mae": 18.625,
+            "bias": 18.625
+          }
+        },
+        "first_start_prior_attempts": {
+          "league": {
+            "n": 5,
+            "mae": 64.967,
+            "bias": 13.131
+          },
+          "opponent_raw": {
+            "n": 5,
+            "mae": 84.55,
+            "bias": 64.65
+          }
+        },
+        "second_or_third_start": {
+          "league": {
+            "n": 8,
+            "mae": 45.342,
+            "bias": 22.991
+          },
+          "opponent_raw": {
+            "n": 8,
+            "mae": 59.297,
+            "bias": 55.141
+          }
+        }
+      }
+    }
+  },
+  "uncertainty": {
+    "training_residual_p10": -161.65,
+    "training_residual_p90": 60.44,
+    "holdout_coverage": 0.829
+  },
+  "prospective_league_candidate": {
+    "status": "candidate_only_no_live_forecast",
+    "method": "For a future verified regular-season starter with limited history, use the cohort prior pass attempts times the cohort passing yards per attempt shrunk toward 6.4, using only prior completed weeks. Never use current-game or postkickoff data.",
+    "same_cohort_minimum": 10,
+    "minimum_prior_cold_start_records": 12,
+    "ypa_shrink_attempts": 100,
+    "ypa_shrink_prior": 6.4,
+    "interval": "Add training-only residual P10/P90 to the estimate; floor yards at zero. Empirical range is not a guaranteed coverage interval.",
+    "training_residual_n": 134,
+    "p10_yards": -110.55,
+    "p90_yards": 107.06,
+    "historical_holdout_coverage": 0.829,
+    "eligibility": "Exact future kickoff, verified pregame player/team QB1 identity, timestamped pregame source and regular-season history only; skip if identity or completeness is uncertain.",
+    "publication": "In Lab only, stamp prior data cutoff and candidate generation before kickoff. No recommendation, confidence badge, official lock, grading, or production forecast. No retroactive candidate creation."
+  },
+  "verified_dk_replay": {
+    "n": 10,
+    "nonpush": 10,
+    "league": {
+      "hits": 7,
+      "abstain": 0
+    },
+    "team25": {
+      "hits": 5,
+      "abstain": 0
+    },
+    "team50": {
+      "hits": 5,
+      "abstain": 0
+    },
+    "team_opp": {
+      "hits": 5,
+      "abstain": 0
+    },
+    "team_opp_player": {
+      "hits": 5,
+      "abstain": 0
+    },
+    "opponent_raw": {
+      "hits": 6,
+      "abstain": 0
+    },
+    "opponent25": {
+      "hits": 7,
+      "abstain": 0
+    },
+    "opponent50": {
+      "hits": 8,
+      "abstain": 0
+    },
+    "opponent100": {
+      "hits": 8,
+      "abstain": 0
+    },
+    "opponent_blend50": {
+      "hits": 6,
+      "abstain": 0
+    },
+    "team_raw": {
+      "hits": 6,
+      "abstain": 0
+    },
+    "draft_hierarchy": {
+      "hits": 7,
+      "abstain": 0
+    },
+    "draft_opp": {
+      "hits": 7,
+      "abstain": 0
+    },
+    "pace_defense": {
+      "hits": 5,
+      "abstain": 0
+    }
+  },
+  "matched_examples": [
+    {
+      "game_id": "2026_09_NYG_PHI",
+      "player": "Joe Milton III",
+      "line": 183.5,
+      "actual": 169,
+      "league": 198.14594524367516,
+      "opponent_raw": 186
+    },
+    {
+      "game_id": "2026_10_MIA_IND",
+      "player": "Kyle McCord",
+      "line": 157.5,
+      "actual": 209,
+      "league": 195.25042634133544,
+      "opponent_raw": 227.625
+    },
+    {
+      "game_id": "2026_10_SEA_LV",
+      "player": "Fernando Mendoza",
+      "line": 181.5,
+      "actual": 143,
+      "league": 180.33582530001968,
+      "opponent_raw": 167.625
+    },
+    {
+      "game_id": "2026_11_MIA_BUF",
+      "player": "Kyle McCord",
+      "line": 185.5,
+      "actual": 102,
+      "league": 197.90307704384,
+      "opponent_raw": 254.125
+    },
+    {
+      "game_id": "2026_11_LV_DEN",
+      "player": "Fernando Mendoza",
+      "line": 172.5,
+      "actual": 267,
+      "league": 197.90307704384,
+      "opponent_raw": 258.125
+    },
+    {
+      "game_id": "2026_12_NYJ_MIA",
+      "player": "Kyle McCord",
+      "line": 165.5,
+      "actual": 218,
+      "league": 197.6921661906293,
+      "opponent_raw": 210.25
+    },
+    {
+      "game_id": "2026_12_NE_LAC",
+      "player": "DJ Uiagalelei",
+      "line": 150.5,
+      "actual": 180,
+      "league": 179.6820168425541,
+      "opponent_raw": 272.375
+    },
+    {
+      "game_id": "2026_12_LV_CLE",
+      "player": "Fernando Mendoza",
+      "line": 180.5,
+      "actual": 174,
+      "league": 197.6921661906293,
+      "opponent_raw": 220.75
+    },
+    {
+      "game_id": "2026_13_PHI_ARI",
+      "player": "Kedon Slovis",
+      "line": 177.5,
+      "actual": 309,
+      "league": 179.7298709280885,
+      "opponent_raw": 259.25
+    },
+    {
+      "game_id": "2026_15_NYJ_ARI",
+      "player": "Kedon Slovis",
+      "line": 200.5,
+      "actual": 117,
+      "league": 197.65517107149236,
+      "opponent_raw": 223.875
+    }
+  ],
+  "missing_target_rows": 3,
+  "caveats": [
+    "Retrospective regular-season starter identity, not independent pregame confirmation",
+    "Only passing yards; weekly source has REG/POST only; roster has stable draft-round and rookie year, not college/preseason performance",
+    "First-start cohort excludes players entering before 2018; prior attempt history excludes postseason",
+    "Cold-start prior models, not production regular/ML comparators",
+    "No historical forecasts reconstructed for production or grading",
+    "DK replay is descriptive only, not frozen pregame model prediction; second experiment reuses already-inspected holdout years"
+  ]
+}
