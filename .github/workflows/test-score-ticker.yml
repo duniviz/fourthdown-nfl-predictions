@@ -8,6 +8,7 @@ on:
       - 'college-football.html'
       - 'college-basketball.html'
       - 'tests/test_score_ticker.js'
+      - 'tests/test_score_ticker_browser.js'
       - '.github/workflows/test-score-ticker.yml'
 permissions:
   contents: read
@@ -20,3 +21,7 @@ jobs:
         with:
           node-version: '20'
       - run: node tests/test_score_ticker.js
+      - run: npm install --no-save playwright
+      - run: |
+          python -m http.server 8123 --bind 127.0.0.1 >/tmp/fd-ticker-server.log 2>&1 &
+          node tests/test_score_ticker_browser.js
