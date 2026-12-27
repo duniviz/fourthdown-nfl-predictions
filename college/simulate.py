@@ -5,6 +5,7 @@ import json
 import math
 from pathlib import Path
 from random import Random
+from college.score_draw_summary import summary
 
 DRAWS=10000
 MODELS=("regular","ml")
@@ -70,7 +71,7 @@ def simulate(row,cal,sport,draws=DRAWS):
         totals=sorted(h+a for h,a in scores)
         margins=sorted(h-a for h,a in scores)
         bounds=lambda x:[x[int((draws-1)*.1)],x[int((draws-1)*.9)]]
-        out={"winner":market_counts(scores,0,"winner"),"total_range":bounds(totals),
+        out={"winner":market_counts(scores,0,"winner"),"score_draw_summary":summary(scores),"total_range":bounds(totals),
              "margin_range":bounds(margins)}
         if "home_spread" in fields:out["spread"]=market_counts(scores,fields["home_spread"],"spread")
         if "total" in fields:out["total"]=market_counts(scores,fields["total"],"total")

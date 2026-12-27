@@ -29,7 +29,7 @@
  function mlSimulation(key,margin,total,market){
    const rng=seed(key);
    const normal=()=>Math.sqrt(-2*Math.log(1-rng()))*Math.cos(2*Math.PI*rng());
-   const home=(total+margin)/2,away=(total-margin)/2,ts=[];
+   const home=(total+margin)/2,away=(total-margin)/2,ts=[],hs=[],as=[],ms=[],pairs=new Map();
    const r={winner:{home:0,away:0,push:0}};
    if(market.home_spread!==undefined)r.spread={home:0,away:0,push:0};
    if(market.total!==undefined)r.total={over:0,under:0,push:0};
@@ -39,12 +39,18 @@
      const h=Math.max(0,Math.round(home+pace+10*normal()));
      const a=Math.max(0,Math.round(away+pace+10*normal()));
      const t=h+a, m=h-a;
-     ts.push(t);
+     ts.push(t);hs.push(h);as.push(a);ms.push(m);const key=h+","+a;pairs.set(key,(pairs.get(key)||0)+1);
      r.winner[m>0?"home":m<0?"away":"push"]++;
      if(r.spread){const d=m+market.home_spread;r.spread[d>0?"home":d<0?"away":"push"]++;}
      if(r.total){const d=t-market.total;r.total[d>0?"over":d<0?"under":"push"]++;}
    }
-   ts.sort((a,b)=>a-b);
+   const mode=map=>{const max=Math.max(...map.values());const top=[...map].filter(x=>x[1]===max);return top.length===1?top[0][0]:null;};
+   const med={},modes={};
+   for(const [k,vals] of Object.entries({home:hs,away:as,margin:ms,total:ts})){
+     vals.sort((a,b)=>a-b);med[k]=(vals[DRAWS/2-1]+vals[DRAWS/2])/2;
+     const freq=new Map();for(const v of vals)freq.set(v,(freq.get(v)||0)+1);modes[k]=mode(freq);
+   }
+   const pair=mode(pairs);r.score_draw_summary={median:med,mode:modes,score_pair_mode:pair===null?null:pair.split(",").map(Number)};
    r.total_range=[ts[Math.floor(.1*(DRAWS-1))],ts[Math.floor(.9*(DRAWS-1))]];
    return r;
  }
@@ -67,6 +73,7 @@
      const total=counts(row.over_cover_pct,row.under_cover_pct,row.total_push_pct,["over","under","push"]);
      if(total){regular.total=total;market.total=Number(line.total);}
    }
+   if(row.score_draw_summary)regular.score_draw_summary=row.score_draw_summary;
    const models={regular};
    const m=value(candidates?.game_margin_home?.candidate),t=value(candidates?.game_total?.candidate);
    const pregame=now<k&&!["in","post"].includes(game.state);

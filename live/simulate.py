@@ -9,6 +9,7 @@ import random
 import hashlib
 from datetime import datetime, timezone
 from pathlib import Path
+from college.score_draw_summary import summary
 
 DRAWS=10000
 # Keep all draws for simulation statistics, but publish a compact empirical
@@ -126,7 +127,7 @@ def simulate_games(games, odds=()):
                                                   quote.get("observed_at_utc") or quote.get("updated_at_utc"))
         output.append(dict(game_id=game["game_id"],home=game["home"],away=game["away"],
             kickoff_utc=game.get("kickoff_utc"),forecast_points=[home,away],raw_counts=raw_counts,
-            simulations=DRAWS,home_win_pct=round(wins/DRAWS*100,1),
+            simulations=DRAWS,score_draw_summary=summary(list(zip(home_scores,away_scores))),home_win_pct=round(wins/DRAWS*100,1),
             away_win_pct=round((DRAWS-wins-ties)/DRAWS*100,1),
             tie_pct=round(ties/DRAWS*100,1),
             home_score_median=quantile(home_scores,.5),away_score_median=quantile(away_scores,.5),

@@ -1,0 +1,46 @@
+name: Team simulation median and mode research
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 15 * * *'
+  push:
+    branches: [main]
+    paths: ['tools/review_team_simulation_summary.py','.github/workflows/team-simulation-summary.yml']
+  pull_request:
+    paths: ['tools/review_team_simulation_summary.py','college/score_draw_summary.py','college/simulate.py','college/simulation_receipts.py','live/simulate.py','live/game_simulation_receipts.py','assets/fd-nfl-simulation.js','assets/college-sim.js','tests/test_team_simulation_summary.py','lab/team-simulation-summary.html','lab/team-simulation-summary.js','.github/workflows/team-simulation-summary.yml']
+permissions:
+  contents: read
+concurrency:
+  group: team-simulation-summary
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: python -m unittest discover -s tests -p test_team_simulation_summary.py -v
+      - run: python -m unittest discover -s tests -p test_simulation_receipts.py -v
+      - run: python -m unittest discover -s tests -p test_college_simulate.py -v
+      - run: node tests/test_fd_nfl_simulation.js && node --check lab/team-simulation-summary.js
+      - run: python -m tools.review_team_simulation_summary
+  publish:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m tools.review_team_simulation_summary
+      - run: bash scripts/publish_data.sh "Refresh team simulation summary research" lab/data/team-simulation-summary.json
