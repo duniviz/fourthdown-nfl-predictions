@@ -1,7 +1,158 @@
 {
-  "generated_at_utc": "2026-12-27T18:44:04.465023+00:00",
+  "generated_at_utc": "2026-12-28T23:56:02.126401+00:00",
   "research_only": true,
-  "pending": 0,
-  "groups": [],
+  "pending": 14,
+  "groups": [
+    {
+      "model": "ml",
+      "comparison": "median",
+      "market": "passing_yards",
+      "paired": 2,
+      "point": {
+        "mae": 68.75,
+        "hit": 1,
+        "miss": 1,
+        "push": 0,
+        "no_pick": 0
+      },
+      "median": {
+        "mae": 68.85,
+        "hit": 1,
+        "miss": 1,
+        "push": 0,
+        "no_pick": 0
+      },
+      "disagree": {
+        "paired": 0,
+        "point_hits": 0,
+        "alternative_hits": 0
+      }
+    },
+    {
+      "model": "ml",
+      "comparison": "median",
+      "market": "receiving_yards",
+      "paired": 13,
+      "point": {
+        "mae": 22.246,
+        "hit": 7,
+        "miss": 6,
+        "push": 0,
+        "no_pick": 0
+      },
+      "median": {
+        "mae": 20.654,
+        "hit": 5,
+        "miss": 8,
+        "push": 0,
+        "no_pick": 0
+      },
+      "disagree": {
+        "paired": 4,
+        "point_hits": 3,
+        "alternative_hits": 1
+      }
+    },
+    {
+      "model": "ml",
+      "comparison": "median",
+      "market": "rushing_yards",
+      "paired": 6,
+      "point": {
+        "mae": 18.667,
+        "hit": 2,
+        "miss": 4,
+        "push": 0,
+        "no_pick": 0
+      },
+      "median": {
+        "mae": 17.117,
+        "hit": 4,
+        "miss": 2,
+        "push": 0,
+        "no_pick": 0
+      },
+      "disagree": {
+        "paired": 2,
+        "point_hits": 0,
+        "alternative_hits": 2
+      }
+    },
+    {
+      "model": "regular",
+      "comparison": "median",
+      "market": "passing_yards",
+      "paired": 2,
+      "point": {
+        "mae": 88.4,
+        "hit": 0,
+        "miss": 2,
+        "push": 0,
+        "no_pick": 0
+      },
+      "median": {
+        "mae": 88.85,
+        "hit": 1,
+        "miss": 1,
+        "push": 0,
+        "no_pick": 0
+      },
+      "disagree": {
+        "paired": 1,
+        "point_hits": 0,
+        "alternative_hits": 1
+      }
+    },
+    {
+      "model": "regular",
+      "comparison": "median",
+      "market": "receiving_yards",
+      "paired": 13,
+      "point": {
+        "mae": 22.431,
+        "hit": 4,
+        "miss": 9,
+        "push": 0,
+        "no_pick": 0
+      },
+      "median": {
+        "mae": 20.446,
+        "hit": 6,
+        "miss": 7,
+        "push": 0,
+        "no_pick": 0
+      },
+      "disagree": {
+        "paired": 4,
+        "point_hits": 1,
+        "alternative_hits": 3
+      }
+    },
+    {
+      "model": "regular",
+      "comparison": "median",
+      "market": "rushing_yards",
+      "paired": 6,
+      "point": {
+        "mae": 16.8,
+        "hit": 4,
+        "miss": 2,
+        "push": 0,
+        "no_pick": 0
+      },
+      "median": {
+        "mae": 15.25,
+        "hit": 3,
+        "miss": 3,
+        "push": 0,
+        "no_pick": 0
+      },
+      "disagree": {
+        "paired": 1,
+        "point_hits": 1,
+        "alternative_hits": 0
+      }
+    }
+  ],
   "note": "Same verified frozen quote and actual for both methods. ML coverage only when its displayed candidate matches the simulation. Mode uses unique exact integer mode; no continuous yardage mode. Touchdown/INT outcomes not yet in verified player grade source."
 }
