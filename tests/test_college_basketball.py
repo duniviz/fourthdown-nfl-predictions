@@ -1,5 +1,5 @@
 import unittest
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 
 from college_basketball import project as basketball
 
@@ -23,6 +23,17 @@ class WeekdayOddsRefreshTests(unittest.TestCase):
 
 
 class CollegeBasketballHistoryTests(unittest.TestCase):
+    def test_recent_context_matches_espn_ids_and_does_not_include_later_games(self):
+        tip=datetime(2026,12,30,tzinfo=timezone.utc)
+        old=basketball.Game("1",2027,tip-timedelta(days=3),"A","B",False,(65,72),"1","2")
+        wrong=basketball.Game("2",2027,tip-timedelta(days=4),"A","B",False,(150,10),"9","8")
+        target=basketball.Game("3",2027,tip,"B","A",False,None,"2","1")
+        context=basketball.recent_contexts([old,wrong,target],[target],tip-timedelta(hours=1),basketball.GUARD,
+                         kickoff=lambda g:g.date,source="Completed ESPN college basketball schedule games")["3"]
+        self.assertEqual(context["home"]["last_games"][0]["scored"],72)
+        self.assertEqual(context["away"]["last_games"][0]["allowed"],72)
+        self.assertEqual(context["away"]["season_games"],1)
+
     def test_kaggle_day_zero_date_format_is_accepted(self):
         self.assertEqual(
             basketball.dt("10/29/1984"),

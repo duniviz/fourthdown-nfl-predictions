@@ -100,8 +100,55 @@ function nflFacts(p,options={}){
  const personnel=availability(p,options);if(personnel)facts.push(personnel);
  return facts;
 }
+// Actual recent results, captured with the forecast rather than fetched after kickoff.
+function collegeRecent(g,sport){
+ const c=g?.matchup_context,at=Date.parse(c?.as_of),kick=Date.parse(g?.kickoff);
+ const source=sport==="ncaaf"?"Completed FBS vs FBS schedule games":"Completed ESPN college basketball schedule games";
+ if(!c||c.source!==source||String(c.game_id)!==String(g.id)||Date.parse(c.kickoff)!==kick||!(at<kick))return null;
+ const sides=["away","home"].map(side=>{
+   const team=c[side],rows=team?.last_games;
+   if(team?.team!==g[side]||!Array.isArray(rows)||rows.length<1||rows.length>5||
+      !Number.isInteger(team.season_games)||team.season_games<rows.length||
+      new Set(rows.map(r=>r.id)).size!==rows.length||rows.some(r=>!r.id||String(r.id)===String(g.id)||!(Date.parse(r.kickoff)+8*3600000<=at)||
+      !Number.isInteger(r.scored)||r.scored<0||!Number.isInteger(r.allowed)||r.allowed<0))return null;
+   return {team:g[side],rows,n:rows.length,wins:rows.filter(r=>r.scored>r.allowed).length,
+     scored:rows.reduce((sum,r)=>sum+r.scored,0)/rows.length,allowed:rows.reduce((sum,r)=>sum+r.allowed,0)/rows.length};
+ });
+ return sides.every(Boolean)?sides:null;
+}
+function recentMatchupFacts(g,sport){
+ const r=collegeRecent(g,sport);
+ if(!r)return [];
+ const [a,h]=r,note=sport==="ncaaf"?"Against FBS opponents in the current season.":"Current-season completed games.";
+ const recap=x=>x.team+" went "+x.wins+"–"+(x.n-x.wins)+" in "+x.n+" games, averaging "+fmt(x.scored)+" scored and "+fmt(x.allowed)+" allowed.";
+ const gap=h.allowed-a.allowed,meaningful=sport==="ncaaf"?5:6;
+ let heading="Recent scoring and defense",text=recap(a)+" "+recap(h);
+ if(a.n>=3&&h.n>=3&&Math.abs(gap)>=meaningful){
+   const weaker=gap>0?h:a,other=gap>0?a:h;
+   heading=possessive(weaker.team)+" recent defensive struggles";
+   text=weaker.team+" went "+weaker.wins+"–"+(weaker.n-weaker.wins)+" in its last "+weaker.n+" games, allowing "+fmt(weaker.allowed)+" points per game. "+other.team+" averaged "+fmt(other.scored)+" points over its last "+other.n+" and allowed "+fmt(other.allowed)+". "+other.team+" could benefit if "+weaker.team+" continues to give up points at that rate.";
+ }
+ const facts=[{label:heading,text,source:note}];
+ const line=g?.lines,total=line?.total;
+ if(finite(total)&&total>0&&/^DraftKings/.test(line?.source||"")){
+   const count=x=>x.rows.filter(r=>r.scored+r.allowed>total).length;
+   const low=x=>x.rows.filter(r=>r.scored+r.allowed<total).length;
+   const highA=count(a),highH=count(h),lowA=low(a),lowH=low(h);
+   const totals=[g.regular?.total,g.ml?.total],valid=totals.every(positive);
+   const heading="Scoring outlook";
+   let text;
+   if(a.n>=3&&h.n>=3&&highA/a.n>=.6&&highH/h.n>=.6)
+      text=highA+" of "+possessive(a.team)+" last "+a.n+" games and "+highH+" of "+possessive(h.team)+" last "+h.n+" finished above the saved "+fmt(total)+"-point line.";
+   else if(a.n>=3&&h.n>=3&&lowA/a.n>=.6&&lowH/h.n>=.6)
+      text=lowA+" of "+possessive(a.team)+" last "+a.n+" games and "+lowH+" of "+possessive(h.team)+" last "+h.n+" finished below the saved "+fmt(total)+"-point line.";
+   else text="Compared with the saved "+fmt(total)+"-point line, "+highA+" of "+possessive(a.team)+" last "+a.n+" games and "+highH+" of "+possessive(h.team)+" last "+h.n+" finished higher.";
+   if(valid)text+=" Our Model projects "+fmt(totals[0])+" combined points; ML projects "+fmt(totals[1])+".";
+   facts.push({label:heading,text,source:"Past final scores compared with this game's saved line, not past betting results."});
+ }
+ return facts;
+}
 function collegeFacts(g,sport){
- const a=g?.advanced?.away,h=g?.advanced?.home,away=String(g?.away||"Away"),home=String(g?.home||"Home"),facts=[];
+ const a=g?.advanced?.away,h=g?.advanced?.home,away=String(g?.away||"Away"),home=String(g?.home||"Home"),facts=recentMatchupFacts(g,sport),hasRecent=facts.length>0;
  if(sport==="ncaaf"){
    const ok=x=>x?.available===true;
    const rate=x=>finite(x)&&x>=0&&x<=1;
@@ -113,7 +160,7 @@ function collegeFacts(g,sport){
       return Math.abs(diff)<threshold?null:diff>0?away:home;
    };
    const rates=both&&[a.off_success,h.off_success,a.def_success,h.def_success].every(rate);
-   if(rates){
+   if(rates&&!hasRecent){
      const offense=compare("off_success"),defense=compare("def_success",true);
      const headline=offense&&defense&&offense!==defense?offense+" moves the ball more consistently; "+defense+" stops opponents more often":offense&&defense===offense?offense+" has been more consistent on both sides":offense?offense+" has moved the ball more consistently":defense?defense+" has been better at limiting offensive gains":"Neither team has a clear consistency edge";
      const text=possessive(away)+" offense makes useful gains on "+pct(a.off_success)+" of plays, compared with "+pct(h.off_success)+" for "+home+". "+possessive(home)+" defense allows useful gains on "+pct(h.def_success)+" of plays versus "+pct(a.def_success)+" for "+away+".";
@@ -123,7 +170,7 @@ function collegeFacts(g,sport){
      const offense=compare("off_epa",false,.04),defense=compare("def_epa",true,.04);
      // Avoid restating the same conclusion when the two efficiency measures agree.
      const same=rates&&offense===compare("off_success")&&defense===compare("def_success",true);
-     if(!same&&(offense||defense)){
+     if(!hasRecent&&!same&&(offense||defense)){
        const offenseText=offense?possessive(offense)+" offense has done more to improve its scoring chances on each play.":"The offenses have gained similar scoring value per play.";
        const defenseText=defense?possessive(defense)+" defense has done a better job limiting opponents' scoring chances.":"The defenses have allowed similar scoring value per play.";
        facts.push({label:"Creating scoring chances",text:offenseText+" "+defenseText});
@@ -131,7 +178,11 @@ function collegeFacts(g,sport){
    }
    const styles=[[away,a],[home,h]].filter(([t,x])=>ok(x)&&finite(x.pass_epa)&&finite(x.rush_epa));
    const distinct=styles.filter(([t,x])=>Math.abs(x.rush_epa-x.pass_epa)>=.05);
-   if(distinct.length)facts.push({label:"How the offenses move the ball",text:distinct.map(([t,x])=>possessive(t)+" offense has been more effective "+(x.rush_epa>x.pass_epa?"running":"passing")+" the ball than "+(x.rush_epa>x.pass_epa?"passing":"running")+" it.").join(" "),source:"We don’t have the opponent’s separate run and pass defense stats."});
+   if(distinct.length)facts.push({label:"What to watch on offense",text:distinct.map(([t,x])=>{
+      const opp=t===away?home:away,def=t===away?h:a,run=x.rush_epa>x.pass_epa;
+      const base=possessive(t)+" strongest offensive approach has been "+(run?"running":"passing")+".";
+      return base+(rates?" The "+opp+" defense allowed useful gains on "+pct(def.def_success)+" of plays. Watch whether "+t+" can sustain drives using its strength.":"");
+   }).join(" "),source:"Overall defense only; separate run/pass defense results aren't available."});
 
  }else if(sport==="ncaam"){
    const ok=x=>Number.isInteger(x?.games)&&x.games>0;
@@ -139,7 +190,7 @@ function collegeFacts(g,sport){
    const percent=x=>positive(x)&&x<=100;
    const pair=key=>both&&positive(a[key])&&positive(h[key]);
    const lead=(key,lower=false)=>((a[key]-h[key])*(lower?-1:1)>0?away:home);
-   if(pair("off_efficiency")&&pair("def_efficiency")){
+   if(pair("off_efficiency")&&pair("def_efficiency")&&!hasRecent){
      const off=Math.abs(a.off_efficiency-h.off_efficiency)>=3?lead("off_efficiency"):null;
      const def=Math.abs(a.def_efficiency-h.def_efficiency)>=3?lead("def_efficiency",true):null;
      const heading=off&&def&&off!==def?off+" scores more efficiently; "+def+" defends better":off&&def===off?off+" has been more efficient on both ends":off?off+" has scored more efficiently":def?def+" has defended better":"Similar scoring efficiency";
@@ -155,12 +206,12 @@ function collegeFacts(g,sport){
  }
  const line=g?.display_lines?.display_only?g.display_lines:g?.lines;
  const outlook=scoringOutlook(g?.regular?.total,g?.ml?.total,line);
- if(outlook&&/^DraftKings/.test(line?.source||""))facts.push(outlook);
+ if(outlook&&/^DraftKings/.test(line?.source||"")&&!facts.some(f=>f.label==="Scoring outlook"))facts.push(outlook);
  return facts;
 }
 function analysisHtml(facts,options={}){
  const rows=(facts||[]).map(f=>'<article class="fd-preview-analysis-item"><strong>'+esc(f.label)+'</strong><p>'+esc(f.text)+'</p>'+(f.source?'<small>'+esc(f.source)+'</small>':'')+'</article>').join("");
- return '<details class="fd-preview-analysis"'+(options.open?' open':'')+'><summary>Matchup Analysis</summary><div class="fd-preview-analysis-body">'+(rows||'<p>Comparable pregame team statistics are unavailable for this matchup.</p>')+'<p class="fd-preview-analysis-note">Based on previous games, not a guarantee or a breakdown of model weights.</p></div></details>';
+ return '<details class="fd-preview-analysis"'+(options.open?' open':'')+'><summary>Matchup Analysis</summary><div class="fd-preview-analysis-body">'+(rows||'<p>Comparable pregame team statistics are unavailable for this matchup.</p>')+'<p class="fd-preview-analysis-note">Matchup context from earlier games, not a promise or an explanation of every model weight.</p></div></details>';
 }
 function selectLine(p,odds,history,now=Date.now()){
  const kick=Date.parse(p?.kickoff_utc);if(!Number.isFinite(kick))return null;

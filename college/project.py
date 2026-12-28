@@ -19,6 +19,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 from college import pace as fbs_pace
+from college.matchup_context import recent_contexts
 from college import market_trial as trial
 from college import simulate as sim
 from college.simulation_receipts import preserve as save_simulations
@@ -594,6 +595,8 @@ def publish(games, now, season, old, markets, odds_state, allow_lock=True, advan
     locks = {i:lock for i,lock in prior.get("locks",{}).items()
              if i in past and stamp(lock["kickoff"])==past[i].time and stamp(lock["locked_at"])<past[i].time}
     lookup = resolver([g for g in games if g.season == season])
+    recent_scores = recent_contexts(games, [g for g, _, _ in slate], now, FINAL_GUARD,
+                                    kickoff=lambda g: g.time, source="Completed FBS vs FBS schedule games")
     upcoming = []
     candidates = []
     for g, vector, reg in slate:
@@ -611,6 +614,8 @@ def publish(games, now, season, old, markets, odds_state, allow_lock=True, advan
                      "pass_epa":vector[16],"rush_epa":vector[17],"available":bool(vector[18])},
             "away": {"off_epa":vector[19],"def_epa":vector[20],"off_success":vector[21],"def_success":vector[22],
                      "pass_epa":vector[23],"rush_epa":vector[24],"available":bool(vector[25])}}
+        if g.id in recent_scores:
+            row["matchup_context"] = recent_scores[g.id]
         row["picks"] = {name:picks(p,lines) for name,p in versions.items()}
         if g.id not in locks and allow_lock and LOCK_END <= g.time-now <= LOCK_START:
             locks[g.id] = dict(row, locked_at=now.isoformat())

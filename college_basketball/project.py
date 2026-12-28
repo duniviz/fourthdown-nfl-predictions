@@ -11,6 +11,7 @@ from zipfile import BadZipFile
 from urllib.request import Request, urlopen
 
 from college import market_trial as trial
+from college.matchup_context import recent_contexts
 from college import simulate as sim
 from college.simulation_receipts import preserve as save_simulations
 from college_basketball import postseason as post
@@ -483,6 +484,8 @@ def publish(now, live=None, records=None, clock=None, display=None):
         lines=[]
         state="unavailable"
     observed=clock() if clock else now
+    recent_scores = recent_contexts(live, [g for g, _, _ in recent], now, GUARD,
+                                    kickoff=lambda g: g.date, source="Completed ESPN college basketball schedule games")
     upcoming=[]
     mismatch_margin=os.environ.get("FOURTHDOWN_NCAAM_TRANK_MISMATCH","").strip().lower() not in {"off","false","0"}
     for row,ml in zip(recent,predict(model,recent)):
@@ -504,6 +507,7 @@ def publish(now, live=None, records=None, clock=None, display=None):
                     "pace":round(x[6],1),"games":int(n)}
         upcoming.append({"id":g.id,"home":g.home,"away":g.away,"home_conference":g.home_conference,"away_conference":g.away_conference,"neutral":g.neutral,"postseason_label":g.postseason_label,"kickoff":g.date.isoformat(),"lines":market,"regular":regular,"ml":mlscore,"regular_input":regular_input,
                          **ml_extra,"advanced":{"home":display_stats(12),"away":display_stats(20)},
+                         **({"matchup_context":recent_scores[g.id]} if g.id in recent_scores else {}),
                          "picks":{"regular":pick(regular,market),"ml":pick(mlscore,market)}})
     upcoming=[r for r in upcoming if dt(r["kickoff"])>observed]
     # One sportsbook event cannot validate two schedule rows.

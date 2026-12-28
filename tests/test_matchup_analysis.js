@@ -8,7 +8,7 @@ const fixture={home:"DAL",away:"JAX",kickoff_utc:"2026-12-28T01:20:00Z",analysis
  {label:"Red-zone TD rate",home_offense:{rank:2,value:74.5},away_defense:{rank:4,value:46.9}}]}};
 const facts=a.nflFacts(fixture),html=a.analysisHtml(facts);
 for(const phrase of ["Matchup Analysis","Jaguars won 3 of the last 5","Cowboys won 1 of the last 5","Jaguars average 26.9","Cowboys allow 29.8","Jaguars&#39; running game opportunity","Jaguars&#39; passing game opportunity","Jaguars rank 1 at defending it","Both units are among the league&#39;s best","74.5%"]){assert.ok(html.includes(phrase),phrase);}
-assert.ok(html.includes("not a guarantee or a breakdown of model weights"));
+assert.ok(html.includes("not a promise or an explanation of every model weight"));
 const sim={draws:10000,models:{regular:{winner:{away:5111,home:4593,push:296}},ml:{winner:{away:5905,home:3817,push:278}}}};
 const band=a.scoreBand(fixture,{regular:{away:24,home:23},ml:{away:24,home:20}},sim,{totals:{regular:46.29,ml:45.579}});
 for(const x of ["Score Prediction","Our Model","ML","51.1% win","45.9% win","38.2% win",">24<",">23<",">20<","46.3 points"]){assert.ok(band.includes(x),x);}
@@ -41,8 +41,23 @@ const armyFacts=a.collegeFacts(army,"ncaaf");
 assert.equal(armyFacts.length,2,"Do not repeat the same offense/defense insight using EPA");
 assert.equal(armyFacts[0].label,"Army moves the ball more consistently; Virginia Tech stops opponents more often");
 assert.match(armyFacts[0].text,/48%.*42%.*40%.*46%/);
-assert.match(armyFacts[1].text,/Army's offense has been more effective running/);
-assert.doesNotMatch(armyFacts[1].text,/Virginia Tech/,"Do not infer Virginia Tech's run defense");
+assert.match(armyFacts[1].text,/Army's strongest offensive approach has been running/);
+assert.match(armyFacts[1].text,/Virginia Tech defense allowed useful gains on 40%/);
+assert.match(armyFacts[1].source,/Overall defense only/);
 assert.doesNotMatch(a.analysisHtml(armyFacts),/EPA|expected points added/);
 const invalid=structuredClone(army);invalid.advanced.home.def_success=1.1;invalid.advanced.home.def_epa=null;invalid.advanced.away.rush_epa=null;
 assert.equal(a.collegeFacts(invalid,"ncaaf").length,0);
+
+const actual={...army,id:"401874423",kickoff:"2026-12-28T19:00:00Z",regular:{total:53.13},ml:{total:51.74},lines:{total:44.5,source:"DraftKings via ParlayAPI"}};
+const five=(t,scores)=>({team:t,season_games:11,last_games:scores.map((x,i)=>({id:t+i,kickoff:new Date(Date.UTC(2026,10,1+i*7)).toISOString(),opponent:"Opponent",scored:x[0],allowed:x[1]}))});
+actual.matchup_context={game_id:actual.id,kickoff:actual.kickoff,as_of:"2026-12-27T21:50:59Z",source:"Completed FBS vs FBS schedule games",season:2026,
+away:five("Army",[[22,49],[21,24],[6,10],[35,17],[27,24]]),home:five("Virginia Tech",[[20,16],[28,51],[22,40],[20,28],[13,37]])};
+let actualFacts=a.collegeFacts(actual,"ncaaf");
+assert.equal(actualFacts[0].label,"Virginia Tech's recent defensive struggles");
+assert.match(actualFacts[0].text,/1–4.*34.4 points.*22.2 points/);
+assert.match(actualFacts[1].text,/4 of Army's last 5 games and 4 of Virginia Tech's last 5.*44.5-point line.*53.1 combined points; ML projects 51.7/);
+assert.equal(actualFacts.filter(f=>f.label==="Scoring outlook").length,1);
+const bad=structuredClone(actual);bad.matchup_context.home.last_games[0].kickoff=actual.kickoff;
+assert.ok(!a.collegeFacts(bad,"ncaaf").some(f=>f.label==="Virginia Tech's recent defensive struggles"));
+const bad2=structuredClone(actual);bad2.matchup_context.as_of=actual.kickoff;
+assert.ok(!a.collegeFacts(bad2,"ncaaf").some(f=>f.label==="Scoring outlook"));
