@@ -1,0 +1,415 @@
+{
+  "research_only": true,
+  "production_changed": false,
+  "method": "Season-forward direct logistic winner plus separate Ridge margin/total. 2022\u201323 select by Brier; 2024\u201326 untouched. Paired sample. Prior-week primary QB proxy; no current target QB. Schedule historical spread is expected home margin, not verified DK receipt. Competitive plays WP 10\u201390%; \u226520 plays and \u22655 pass/rush. Raw/adjusted team ratings season reversion and conservative QB EPA prior. Source PBP reconciled to final scores.",
+  "sources": {
+    "schedule": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
+    "pbp": "https://github.com/nflverse/nflverse-data/releases/tag/pbp",
+    "license": "CC BY 4.0"
+  },
+  "source_sha256": {
+    "schedule.csv": "86a32061e0b2cb529b0c5530517e670d5199e42dd648c6d5183ca8059d3a5169",
+    "pbp-2018.parquet": "f7094b6b7e823a7fbd77702200a96596ca8ae838764eb43237df2b4f2f3006dc",
+    "pbp-2019.parquet": "c336c366cdbc64eed18ada671a8dbe916051ea975f87ca2c454827633ed5353d",
+    "pbp-2020.parquet": "05542194fdf3eed4b99d52847bba784bea3bea77448efa3b3acd6b640b5ab554",
+    "pbp-2021.parquet": "4fa691f7e5db3c4ddb61b244f221e993779380166ed6cd20da7673a5bf3cc176",
+    "pbp-2022.parquet": "0016adff5a7aa07463042cabea026fd2e002d2fa013f54ee7a4650b90181e59f",
+    "pbp-2023.parquet": "9e829a9dc15d240de5254e4c1dc965507a980bc30db59ec80293505c09c0005f",
+    "pbp-2024.parquet": "21965d501d33380e2f20a0b3330be18317c0111eb22e0b58e06f58c8dbc628d9",
+    "pbp-2025.parquet": "2630195f81ef6ddbcc163fd9167eff2ea7a6a0a2bfc38fefbaaa59e7f5897321",
+    "pbp-2026.parquet": "c44cb1be824c7fb4e5596af51c8429508f6d2a8b90bb5ff53902e29291bb7e51"
+  },
+  "coverage": {
+    "2018": {
+      "complete_games": 256,
+      "plays": 31881,
+      "competitive_plays": 23716
+    },
+    "2019": {
+      "complete_games": 256,
+      "plays": 32157,
+      "competitive_plays": 24379
+    },
+    "2020": {
+      "complete_games": 256,
+      "plays": 32575,
+      "competitive_plays": 24695
+    },
+    "2021": {
+      "complete_games": 272,
+      "plays": 34139,
+      "competitive_plays": 25565
+    },
+    "2022": {
+      "complete_games": 271,
+      "plays": 33768,
+      "competitive_plays": 26709
+    },
+    "2023": {
+      "complete_games": 272,
+      "plays": 33963,
+      "competitive_plays": 26159
+    },
+    "2024": {
+      "complete_games": 272,
+      "plays": 33470,
+      "competitive_plays": 25854
+    },
+    "2025": {
+      "complete_games": 272,
+      "plays": 32941,
+      "competitive_plays": 25515
+    },
+    "2026": {
+      "complete_games": 239,
+      "plays": 29339,
+      "competitive_plays": 22957
+    }
+  },
+  "rows": 1877,
+  "selected_on_tune": "qb_power",
+  "years": {
+    "2022": {
+      "baseline": {
+        "games": 219,
+        "decisive": 218,
+        "winner_hits": 144,
+        "brier": 0.21711832094334785,
+        "margin_mae": 9.005244667366048,
+        "total_mae": 11.230882783506212,
+        "ats_n": 211,
+        "ats_hits": 119,
+        "ou_n": 217,
+        "ou_hits": 96
+      },
+      "qb_power": {
+        "games": 219,
+        "decisive": 218,
+        "winner_hits": 145,
+        "brier": 0.21838466220325797,
+        "margin_mae": 8.944794460139013,
+        "total_mae": 11.129493483987556,
+        "ats_n": 211,
+        "ats_hits": 115,
+        "ou_n": 217,
+        "ou_hits": 99
+      },
+      "competitive": {
+        "games": 219,
+        "decisive": 218,
+        "winner_hits": 142,
+        "brier": 0.22126956513945079,
+        "margin_mae": 9.0670389400522,
+        "total_mae": 11.226852368843621,
+        "ats_n": 211,
+        "ats_hits": 120,
+        "ou_n": 217,
+        "ou_hits": 100
+      },
+      "both": {
+        "games": 219,
+        "decisive": 218,
+        "winner_hits": 145,
+        "brier": 0.22269093593798972,
+        "margin_mae": 9.003323318616468,
+        "total_mae": 11.122374748328173,
+        "ats_n": 211,
+        "ats_hits": 117,
+        "ou_n": 217,
+        "ou_hits": 102
+      }
+    },
+    "2023": {
+      "baseline": {
+        "games": 218,
+        "decisive": 218,
+        "winner_hits": 137,
+        "brier": 0.24249738097661486,
+        "margin_mae": 10.268088477071089,
+        "total_mae": 10.813200069296768,
+        "ats_n": 208,
+        "ats_hits": 103,
+        "ou_n": 216,
+        "ou_hits": 116
+      },
+      "qb_power": {
+        "games": 218,
+        "decisive": 218,
+        "winner_hits": 132,
+        "brier": 0.23973292484630435,
+        "margin_mae": 10.184849523655442,
+        "total_mae": 10.830108927250288,
+        "ats_n": 208,
+        "ats_hits": 100,
+        "ou_n": 216,
+        "ou_hits": 120
+      },
+      "competitive": {
+        "games": 218,
+        "decisive": 218,
+        "winner_hits": 134,
+        "brier": 0.24459713646336959,
+        "margin_mae": 10.294064986488165,
+        "total_mae": 10.81249528219151,
+        "ats_n": 208,
+        "ats_hits": 100,
+        "ou_n": 216,
+        "ou_hits": 121
+      },
+      "both": {
+        "games": 218,
+        "decisive": 218,
+        "winner_hits": 129,
+        "brier": 0.2422308888602319,
+        "margin_mae": 10.219270843681443,
+        "total_mae": 10.813237539204689,
+        "ats_n": 208,
+        "ats_hits": 103,
+        "ou_n": 216,
+        "ou_hits": 115
+      }
+    },
+    "2024": {
+      "baseline": {
+        "games": 216,
+        "decisive": 216,
+        "winner_hits": 146,
+        "brier": 0.2039745993172598,
+        "margin_mae": 9.935683316660722,
+        "total_mae": 10.168985158217957,
+        "ats_n": 213,
+        "ats_hits": 104,
+        "ou_n": 213,
+        "ou_hits": 109
+      },
+      "qb_power": {
+        "games": 216,
+        "decisive": 216,
+        "winner_hits": 149,
+        "brier": 0.20273146485505414,
+        "margin_mae": 9.952372908237889,
+        "total_mae": 10.283052976818274,
+        "ats_n": 213,
+        "ats_hits": 104,
+        "ou_n": 213,
+        "ou_hits": 105
+      },
+      "competitive": {
+        "games": 216,
+        "decisive": 216,
+        "winner_hits": 145,
+        "brier": 0.20462328718791037,
+        "margin_mae": 9.965231351990964,
+        "total_mae": 10.142366972690448,
+        "ats_n": 213,
+        "ats_hits": 103,
+        "ou_n": 213,
+        "ou_hits": 109
+      },
+      "both": {
+        "games": 216,
+        "decisive": 216,
+        "winner_hits": 147,
+        "brier": 0.20272374941592639,
+        "margin_mae": 9.950787994154249,
+        "total_mae": 10.273564995190487,
+        "ats_n": 213,
+        "ats_hits": 109,
+        "ou_n": 213,
+        "ou_hits": 103
+      }
+    },
+    "2025": {
+      "baseline": {
+        "games": 218,
+        "decisive": 217,
+        "winner_hits": 126,
+        "brier": 0.23422104248434752,
+        "margin_mae": 10.610654440081664,
+        "total_mae": 10.639761592905911,
+        "ats_n": 217,
+        "ats_hits": 100,
+        "ou_n": 218,
+        "ou_hits": 103
+      },
+      "qb_power": {
+        "games": 218,
+        "decisive": 217,
+        "winner_hits": 131,
+        "brier": 0.23576662259038852,
+        "margin_mae": 10.605023246242547,
+        "total_mae": 10.628172993174486,
+        "ats_n": 217,
+        "ats_hits": 107,
+        "ou_n": 218,
+        "ou_hits": 113
+      },
+      "competitive": {
+        "games": 218,
+        "decisive": 217,
+        "winner_hits": 128,
+        "brier": 0.2336841546665036,
+        "margin_mae": 10.592817032331478,
+        "total_mae": 10.643688747684374,
+        "ats_n": 217,
+        "ats_hits": 107,
+        "ou_n": 218,
+        "ou_hits": 104
+      },
+      "both": {
+        "games": 218,
+        "decisive": 217,
+        "winner_hits": 129,
+        "brier": 0.235249509877186,
+        "margin_mae": 10.608773465215977,
+        "total_mae": 10.676804483062474,
+        "ats_n": 217,
+        "ats_hits": 103,
+        "ou_n": 218,
+        "ou_hits": 113
+      }
+    },
+    "2026": {
+      "baseline": {
+        "games": 187,
+        "decisive": 185,
+        "winner_hits": 123,
+        "brier": 0.2090374536101338,
+        "margin_mae": 9.234212465694775,
+        "total_mae": 11.308087666934824,
+        "ats_n": 182,
+        "ats_hits": 91,
+        "ou_n": 187,
+        "ou_hits": 85
+      },
+      "qb_power": {
+        "games": 187,
+        "decisive": 185,
+        "winner_hits": 122,
+        "brier": 0.2084837924348307,
+        "margin_mae": 9.17994765533137,
+        "total_mae": 11.29876785609989,
+        "ats_n": 182,
+        "ats_hits": 93,
+        "ou_n": 187,
+        "ou_hits": 85
+      },
+      "competitive": {
+        "games": 187,
+        "decisive": 185,
+        "winner_hits": 126,
+        "brier": 0.20779685142835838,
+        "margin_mae": 9.240782014571213,
+        "total_mae": 11.325312568894708,
+        "ats_n": 182,
+        "ats_hits": 94,
+        "ou_n": 187,
+        "ou_hits": 81
+      },
+      "both": {
+        "games": 187,
+        "decisive": 185,
+        "winner_hits": 127,
+        "brier": 0.20768556426003298,
+        "margin_mae": 9.178695132176355,
+        "total_mae": 11.313959091545783,
+        "ats_n": 182,
+        "ats_hits": 96,
+        "ou_n": 187,
+        "ou_hits": 85
+      }
+    }
+  },
+  "official_archive_delta_replay": {
+    "qb_power": {
+      "regular": {
+        "games": 68,
+        "winner_n": 67,
+        "winner_base": 45,
+        "winner_candidate": 45,
+        "margin_mae_base": 9.33985294117647,
+        "margin_mae_candidate": 9.427651031768715,
+        "ats_n": 67,
+        "ats_base": 34,
+        "ats_candidate": 32,
+        "probability_n": 27,
+        "brier_base": 0.20601805662746958,
+        "brier_candidate": 0.21744778877910165
+      },
+      "ml": {
+        "games": 51,
+        "winner_n": 50,
+        "winner_base": 28,
+        "winner_candidate": 29,
+        "margin_mae_base": 10.174209803921567,
+        "margin_mae_candidate": 10.165525947859447,
+        "ats_n": 50,
+        "ats_base": 23,
+        "ats_candidate": 23,
+        "probability_n": 27,
+        "brier_base": 0.249014527889915,
+        "brier_candidate": 0.2587216186424566
+      }
+    },
+    "competitive": {
+      "regular": {
+        "games": 68,
+        "winner_n": 67,
+        "winner_base": 45,
+        "winner_candidate": 44,
+        "margin_mae_base": 9.33985294117647,
+        "margin_mae_candidate": 9.344557317857687,
+        "ats_n": 67,
+        "ats_base": 34,
+        "ats_candidate": 34,
+        "probability_n": 27,
+        "brier_base": 0.20601805662746958,
+        "brier_candidate": 0.20123929647860186
+      },
+      "ml": {
+        "games": 51,
+        "winner_n": 50,
+        "winner_base": 28,
+        "winner_candidate": 28,
+        "margin_mae_base": 10.174209803921567,
+        "margin_mae_candidate": 10.182553765894848,
+        "ats_n": 50,
+        "ats_base": 23,
+        "ats_candidate": 21,
+        "probability_n": 27,
+        "brier_base": 0.249014527889915,
+        "brier_candidate": 0.2434321814775056
+      }
+    },
+    "both": {
+      "regular": {
+        "games": 68,
+        "winner_n": 67,
+        "winner_base": 45,
+        "winner_candidate": 43,
+        "margin_mae_base": 9.33985294117647,
+        "margin_mae_candidate": 9.451929170853054,
+        "ats_n": 67,
+        "ats_base": 34,
+        "ats_candidate": 32,
+        "probability_n": 27,
+        "brier_base": 0.20601805662746958,
+        "brier_candidate": 0.2135866850994495
+      },
+      "ml": {
+        "games": 51,
+        "winner_n": 50,
+        "winner_base": 28,
+        "winner_candidate": 28,
+        "margin_mae_base": 10.174209803921567,
+        "margin_mae_candidate": 10.159565140310587,
+        "ats_n": 50,
+        "ats_base": 23,
+        "ats_candidate": 24,
+        "probability_n": 27,
+        "brier_base": 0.249014527889915,
+        "brier_candidate": 0.2540323124072969
+      }
+    }
+  }
+}
