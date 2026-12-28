@@ -31,6 +31,20 @@ try{for(const width of [320,360,390,430,1440]){
  assert.match(story,/DaRon Bland \(CB, Injured Reserve\)/);
  assert.match(story,/Both project less scoring than the line/);
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+ if(width===390||width===1440){
+  assert.ok(await page.getByText("Detailed team statistics",{exact:true}).count()===1);
+  await page.goto("http://127.0.0.1:8123/index.html");
+  const fixture={id:"test-nfl-matchup",date:kickoff,state:"pre",status:"Scheduled",away:{abbr:"JAX",name:"Jacksonville Jaguars",score:null},home:{abbr:"DAL",name:"Dallas Cowboys",score:null}};
+  await page.waitForFunction(g=>!!window.fdScoreboardProjection?.(g)?.projection,fixture,{timeout:20000});
+  await page.evaluate(g=>window.dispatchEvent(new CustomEvent("fd-open-matchup",{detail:g})),fixture);
+  const modal=page.locator("#fd-modal.open");await modal.waitFor();
+  const section=modal.locator(".fd-preview-analysis");await section.locator("summary").click();
+  const short=await section.innerText();
+  assert.match(short,/Cowboys won 1 of the last 5/);
+  assert.match(short,/Jaguars' passing game opportunity/);
+  assert.ok(await section.locator(".fd-preview-analysis-item").count()<=3);
+  assert.ok(await section.evaluate(e=>e.scrollWidth<=e.clientWidth+2));
+ }
  for(const sport of ["football","basketball"]){await page.goto("http://127.0.0.1:8123/college-"+sport+".html");const card=page.locator(".college-matchup");await card.locator(":scope > summary").click();
   await card.getByRole("heading",{name:"Score Prediction",exact:true}).waitFor();
   assert.ok((await card.locator(".college-score-grid").innerText()).includes("60.0% win"));

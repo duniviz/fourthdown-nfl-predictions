@@ -7,7 +7,7 @@ const fixture={home:"DAL",away:"JAX",kickoff_utc:"2026-12-28T01:20:00Z",analysis
  matchup_metrics:[{label:"EPA / rush",away_offense:{rank:12,value:.02},home_defense:{rank:32,value:.06},home_offense:{rank:4,value:.07},away_defense:{rank:1,value:-.11}}, {label:"EPA / pass",away_offense:{rank:10,value:.1},home_defense:{rank:31,value:.18},home_offense:{rank:4,value:.15},away_defense:{rank:1,value:-.12}}, {label:"Points / game",away_offense:{value:26.86},home_defense:{value:29.79},home_offense:{value:29.14},away_defense:{value:16.64}},
  {label:"Red-zone TD rate",home_offense:{rank:2,value:74.5},away_defense:{rank:4,value:46.9}}]}};
 const facts=a.nflFacts(fixture),html=a.analysisHtml(facts);
-for(const phrase of ["Matchup Analysis","Jaguars won 3 of the last 5","Cowboys won 1 of the last 5","Jaguars average 26.9","Cowboys allow 29.8","Jaguars&#39; running game opportunity","Jaguars&#39; passing game opportunity","Jaguars rank 1 at defending it","Both units are among the league&#39;s best","74.5%"]){assert.ok(html.includes(phrase),phrase);}
+for(const phrase of ["Matchup Analysis","Jaguars won 3 of the last 5","Cowboys won 1 of the last 5","21.4 points a game","36.2 points per game","Jaguars&#39; running game opportunity","Jaguars&#39; passing game opportunity","scoring value per play","74.5%"]){assert.ok(html.includes(phrase),phrase);}
 assert.ok(html.includes("not a promise or an explanation of every model weight"));
 const sim={draws:10000,models:{regular:{winner:{away:5111,home:4593,push:296}},ml:{winner:{away:5905,home:3817,push:278}}}};
 const band=a.scoreBand(fixture,{regular:{away:24,home:23},ml:{away:24,home:20}},sim,{totals:{regular:46.29,ml:45.579}});
@@ -61,3 +61,19 @@ const bad=structuredClone(actual);bad.matchup_context.home.last_games[0].kickoff
 assert.ok(!a.collegeFacts(bad,"ncaaf").some(f=>f.label==="Virginia Tech's recent defensive struggles"));
 const bad2=structuredClone(actual);bad2.matchup_context.as_of=actual.kickoff;
 assert.ok(!a.collegeFacts(bad2,"ncaaf").some(f=>f.label==="Scoring outlook"));
+
+const det={home:"DET",away:"NYG",week:16,kickoff_utc:"2026-12-29T01:15:00Z",projected_total:52.9,analysis:{
+ home:{team:"DET",recent_form:{games:5,wins:4,avg_points_for:28.8,avg_points_against:24.0,results:[[31,21],[35,39],[20,12],[31,24],[27,24]].map((r,i)=>({week:11+i,points_for:r[0],points_against:r[1]}))}},
+ away:{team:"NYG",recent_form:{games:5,wins:3,avg_points_for:22.2,avg_points_against:26.4,results:[[23,18],[34,30],[23,33],[10,38],[21,13]].map((r,i)=>({week:11+i,points_for:r[0],points_against:r[1]}))}},
+ matchup_metrics:[{label:"Sacks / game",away_offense:{rank:26,value:2.93},home_defense:{rank:1,value:3.71},home_offense:{rank:9,value:1.93},away_defense:{rank:28,value:1.93}},{label:"EPA / pass",away_offense:{rank:17,value:.04},home_defense:{rank:22,value:.05},home_offense:{rank:2,value:.19},away_defense:{rank:18,value:.04}},{label:"Red-zone TD rate",away_offense:{rank:9,value:61.4},home_defense:{rank:27,value:66},home_offense:{rank:5,value:64.8},away_defense:{rank:24,value:63.6}}]}};
+const detOpts={line:{total:50.5},ml:{game_total:{candidate:50.432}},compact:true};
+const detFacts=a.nflFacts(det,detOpts);
+assert.equal(detFacts.length,3);
+assert.match(detFacts[0].text,/28.8 points a game.*26.4 points per game/);
+assert.match(detFacts[1].text,/3.7 sacks a game.*2.9.*#26/);
+assert.match(detFacts[2].text,/2 of the Giants' last 5.*4 of the Lions' last 5.*50.5-point line.*52.9.*50.4.*essentially at the line/);
+const detFull=a.nflFacts(det,{...detOpts,compact:false});
+assert.ok(detFull.some(f=>f.label==="Lions' passing game opportunity"));
+const badDet=structuredClone(det);badDet.analysis.home.recent_form.results[0].week=16;
+assert.ok(!a.nflFacts(badDet,detOpts).some(f=>f.label==="Scoring outlook"),"Do not summarize target week");
+assert.ok(!a.nflFacts(det,{...detOpts,line:null}).some(f=>f.label==="Scoring outlook"));

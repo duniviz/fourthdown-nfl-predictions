@@ -59,45 +59,92 @@ function nflFacts(p,options={}){
  if(!identity(a,p.away)||!identity(h,p.home))return [];
  const metrics=Array.isArray(p.analysis?.matchup_metrics)?p.analysis.matchup_metrics:[];
  const rank=x=>Number.isInteger(x)&&x>=1&&x<=32;
- const sides=[[away,home,"away_offense","home_defense"],[home,away,"home_offense","away_defense"]];
- const matchup=(label,subject)=>{
-   const metric=metrics.find(x=>x.label===label);
-   const pairs=sides.flatMap(([team,opp,off,def])=>{
-     const o=metric?.[off],d=metric?.[def];if(!finite(o?.value)||!finite(d?.value)||!rank(o.rank)||!rank(d.rank))return [];
-     return [{team,opp,o,d,gap:d.rank-o.rank}];
-   });
-   if(!pairs.length)return null;
-   pairs.sort((x,y)=>y.gap-x.gap);
-   const lead=pairs[0],other=pairs[1],heading=lead.gap>=12?possessive(lead.team)+" "+subject+" opportunity":lead.o.rank<=8&&lead.d.rank<=8?possessive(lead.team)+" "+subject+" test":"The "+subject+" matchup";
-   const describe=x=>{
-     const ranks=x.team+" rank "+x.o.rank+" of 32 in "+subject+" efficiency; "+x.opp+" rank "+x.d.rank+" at defending it.";
-     if(x.gap>=12)return ranks+" That is a potential advantage for "+x.team+".";
-     if(x.gap<=-12)return ranks+" That is a tougher matchup for "+x.team+".";
-     if(x.o.rank<=8&&x.d.rank<=8)return ranks+" Both units are among the league's best.";
-     return ranks;
-   };
-   return {label:heading,text:[describe(lead),other?describe(other):null].filter(Boolean).join(" ")};
+ const sides=[[away,home,"away_offense","home_defense",a,h],[home,away,"home_offense","away_defense",h,a]];
+ const metric=label=>metrics.find(x=>x.label===label);
+ const pair=(label,off,def)=>{const m=metric(label),o=m?.[off],d=m?.[def];return finite(o?.value)&&finite(d?.value)&&rank(o.rank)&&rank(d.rank)?{o,d}:null;};
+ const recent=x=>{const r=x?.recent_form;
+   return Number.isInteger(r?.games)&&r.games>=1&&r.games<=5&&Number.isInteger(r.wins)&&r.wins>=0&&r.wins<=r.games&&positive(r.avg_points_for)&&positive(r.avg_points_against)?r:null;
  };
- const rushing=matchup("EPA / rush","running game"),passing=matchup("EPA / pass","passing game");
- if(rushing)facts.push(rushing);if(passing)facts.push(passing);
- const red=metrics.find(x=>x.label==="Red-zone TD rate"),third=metrics.find(x=>x.label==="3rd down conversion");
- const percentage=(r,key)=>finite(r?.[key]?.value)&&r[key].value>=0&&r[key].value<=100;
- const relevant=sides.filter(([team,opp,off,def])=>percentage(red,off)&&percentage(red,def)).sort((x,y)=>(red[y[2]].rank<=8&&red[y[3]].rank<=8)-(red[x[2]].rank<=8&&red[x[3]].rank<=8));
- if(relevant.length){
-   const [team,opp,off,def]=relevant[0];
-   let txt=team+" turn "+fmt(red[off].value)+"% of trips inside the 20-yard line into touchdowns. "+opp+" allow touchdowns on "+fmt(red[def].value)+"% of those trips.";
-   if(percentage(third,off)&&percentage(third,def))txt+=" "+team+" convert "+fmt(third[off].value)+"% of third downs; "+opp+" allow "+fmt(third[def].value)+"%.";
-   facts.push({label:"Finishing drives",text:txt});
+ const recentA=recent(a),recentH=recent(h);
+ const recentPairs=sides.flatMap(([team,opp,off,def,x,y])=>{
+   const r=recent(x),d=recent(y);return r&&d?[{team,opp,r,d,strength:r.avg_points_for+d.avg_points_against}]:[];
+ }).sort((x,y)=>y.strength-x.strength);
+ if(recentPairs.length){
+   const lead=recentPairs[0],other=recentPairs[1];
+   const text="The "+lead.team+" won "+lead.r.wins+" of the last "+lead.r.games+", scoring "+fmt(lead.r.avg_points_for)+" points a game. The "+lead.opp+" allowed "+fmt(lead.d.avg_points_against)+" points per game over their last "+lead.d.games+". "+
+     (other?"The "+other.team+" won "+other.r.wins+" of the last "+other.r.games+", averaging "+fmt(other.r.avg_points_for)+" points per game; the "+other.opp+" have recently allowed "+fmt(other.d.avg_points_against)+".":"");
+   facts.push({label:"Recent scoring form",text});
+ }else{
+   const points=metric("Points / game");
+   const parts=sides.flatMap(([team,opp,off,def])=>positive(points?.[off]?.value)&&positive(points?.[def]?.value)?[team+" average "+fmt(points[off].value)+" points a game; "+opp+" allow "+fmt(points[def].value)+"."]:[]);
+   if(parts.length)facts.push({label:"Scoring backdrop",text:parts.join(" ")});
  }
- const recap=(x,n)=>{const r=x?.recent_form;if(!Number.isInteger(r?.games)||r.games<1||!Number.isInteger(r.wins)||r.wins<0||r.wins>r.games)return null;return n+" won "+r.wins+" of the last "+r.games+(positive(r.avg_points_for)&&positive(r.avg_points_against)?" (averaged "+fmt(r.avg_points_for)+" scored and "+fmt(r.avg_points_against)+" allowed)":"");};
- const rec=[recap(a,away),recap(h,home)].filter(Boolean);
- const points=metrics.find(x=>x.label==="Points / game");
- const scoring=sides.flatMap(([team,opp,off,def])=>positive(points?.[off]?.value)&&positive(points?.[def]?.value)?[team+" average "+fmt(points[off].value)+" points a game; "+opp+" allow "+fmt(points[def].value)]:[]);
- const ranks=sides.flatMap(([team,opp,off,def])=>{const o=team===away?a:h,d=team===away?h:a;return rank(o?.offense_rank)&&rank(d?.defense_rank)?[team+" rank #"+o.offense_rank+" on offense; "+opp+" rank #"+d.defense_rank+" on defense"]:[];});
- if(rec.length||scoring.length)facts.push({label:"Recent scoring form",text:[rec.length?rec.join("; ")+".":null,scoring.length?scoring.join(". ")+".":null].filter(Boolean).join(" "),source:null});
- if(!rushing&&!passing&&ranks.length)facts.push({label:"Team efficiency",text:ranks.join(". ")+".",source:null});
- const outlook=scoringOutlook(p.projected_total,options.ml?.game_total?.candidate,options.line);if(outlook)facts.push(outlook);
- const personnel=availability(p,options);if(personnel)facts.push(personnel);
+ // Select genuine mismatches rather than printing every ranking. Sacks and
+ // turnovers use their opposite rank directions correctly: #1 defense creates
+ // the most, while #1 offense gives up the fewest.
+ const angles=[];
+ for(const [team,opp,off,def] of sides){
+   const sacks=pair("Sacks / game",off,def);
+   if(sacks&&positive(sacks.o.value)&&positive(sacks.d.value)&&sacks.o.rank-sacks.d.rank>=12&&sacks.d.rank<=10){
+     angles.push({priority:sacks.o.rank-sacks.d.rank+3,kind:"protection",label:possessive(opp)+" pass rush could cause problems",
+       text:"The "+opp+" average "+fmt(sacks.d.value)+" sacks a game (#"+sacks.d.rank+" in the NFL). The "+team+" give up "+fmt(sacks.o.value)+" (#"+sacks.o.rank+" for fewest sacks allowed). Keeping the quarterback upright will be important for the "+team+"."});
+   }
+   const turn=pair("Turnovers / game",off,def);
+   if(turn&&positive(turn.o.value)&&positive(turn.d.value)&&turn.o.rank-turn.d.rank>=12&&turn.d.rank<=10){
+     angles.push({priority:turn.o.rank-turn.d.rank,kind:"turnovers",label:opp+" could capitalize on mistakes",
+       text:team+" give the ball away "+fmt(turn.o.value)+" times per game, while "+opp+" force "+fmt(turn.d.value)+". Protecting the ball could be crucial to "+possessive(team)+" chances."});
+   }
+   for(const [stat,subject,verb] of [["EPA / pass","passing game","passing"],["EPA / rush","running game","running"]]){
+     const q=pair(stat,off,def);if(!q)continue;
+     const gap=q.d.rank-q.o.rank;
+     if(Math.abs(gap)<12&&!(q.o.rank<=8&&q.d.rank<=8))continue;
+     const advantage=gap>=12,defense=gap<=-12;
+     const label=advantage?possessive(team)+" "+subject+" opportunity":defense?possessive(opp)+" defense may limit the "+subject:possessive(team)+" "+subject+" faces a strong defense";
+     const text=team+" rank #"+q.o.rank+" in "+verb+" efficiency (scoring value per play), while "+opp+" rank #"+q.d.rank+" at defending it. "+
+          (advantage?"That gives "+team+" a potential way to move the ball consistently.":defense?team+" may have trouble creating scoring chances this way.":"A strength-on-strength matchup to watch.");
+     angles.push({priority:Math.abs(gap)+(advantage&&q.o.rank<=8?2:0),kind:verb,label,text});
+   }
+   const red=pair("Red-zone TD rate",off,def);
+   if(red&&[red.o.value,red.d.value].every(x=>positive(x)&&x<=100)&&(Math.abs(red.d.rank-red.o.rank)>=12||red.o.rank<=8&&red.d.rank<=8)){
+     angles.push({priority:Math.abs(red.d.rank-red.o.rank),kind:"finishing",label:"Finishing drives: "+team+" vs. "+opp,
+       text:team+" score touchdowns on "+fmt(red.o.value)+"% of trips inside the 20; "+opp+" allow touchdowns on "+fmt(red.d.value)+"% of such trips. Whether "+team+" finish those drives with touchdowns instead of field goals could affect the score."});
+   }
+ }
+ // Prefer a distinct topic on each card; keep full preview concise.
+ const picked=new Set(),keyAngles=[];
+ for(const angle of angles.sort((x,y)=>y.priority-x.priority)){
+   if(picked.has(angle.kind))continue;
+   picked.add(angle.kind);keyAngles.push({label:angle.label,text:angle.text});
+   if(keyAngles.length===3)break;
+ }
+ if(!keyAngles.length){
+   const red=metric("Red-zone TD rate");
+   const candidates=sides.flatMap(([team,opp,off,def])=>{
+      const o=red?.[off]?.value,d=red?.[def]?.value;
+      return [o,d].every(x=>positive(x)&&x<=100)?[{team,opp,o,d}]:[];
+   });
+   if(candidates.length){const x=candidates.sort((a,b)=>b.o+b.d-a.o-a.d)[0];keyAngles.push({label:"Finishing drives",text:x.team+" turn "+fmt(x.o)+"% of trips inside the 20 into touchdowns; "+x.opp+" allow touchdowns on "+fmt(x.d)+"% of those trips."});}
+ }
+ facts.push(...(options.compact?keyAngles.slice(0,1):keyAngles));
+ const line=options.line,total=finite(line?.total)&&line.total>0?line.total:null;
+ const currentWeek=Number(p.week);
+ const countAbove=(r)=>{
+   if(!r||!Array.isArray(r.results)||r.results.length!==r.games||!Number.isInteger(currentWeek)||
+      new Set(r.results.map(x=>x.week)).size!==r.games||r.results.some(x=>!Number.isInteger(x.week)||x.week<1||x.week>=currentWeek||!positive(x.points_for)||!positive(x.points_against)))return null;
+   return r.results.filter(x=>x.points_for+x.points_against>total).length;
+ };
+ if(total!==null){
+   const ca=countAbove(recentA),ch=countAbove(recentH);
+   const outlook=scoringOutlook(p.projected_total,options.ml?.game_total?.candidate,line);
+   if(ca!==null&&ch!==null){
+      const aTotal=p.projected_total,mTotal=options.ml?.game_total?.candidate;
+      const summary=[finite(aTotal)?"Our Model projects "+fmt(aTotal):null,finite(mTotal)?"ML projects "+fmt(mTotal):null].filter(Boolean).join("; ");
+      const relation=finite(aTotal)&&finite(mTotal)&&Math.abs(mTotal-total)<1&&Math.abs(aTotal-total)>=1?" The ML forecast is essentially at the line.":finite(aTotal)&&finite(mTotal)&&Math.abs(aTotal-total)<1&&Math.abs(mTotal-total)>=1?" Our Model is essentially at the line.":"";
+      const text=ca+" of the "+possessive(away)+" last "+recentA.games+" games and "+ch+" of the "+possessive(home)+" last "+recentH.games+" finished above the saved "+fmt(total)+"-point line."+(summary?" "+summary+" combined points."+relation:"");
+      facts.push({label:"Scoring outlook",text:text.trim(),source:"Past final scores compared with this game's saved line, not past betting results."});
+   }else if(outlook&&!options.compact)facts.push(outlook);
+ }
+ if(!options.compact){const personnel=availability(p,options);if(personnel)facts.push(personnel);}
  return facts;
 }
 // Actual recent results, captured with the forecast rather than fetched after kickoff.
