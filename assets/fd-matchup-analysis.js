@@ -60,7 +60,7 @@ function nflFacts(p,options={}){
  const metrics=Array.isArray(p.analysis?.matchup_metrics)?p.analysis.matchup_metrics:[];
  const rank=x=>Number.isInteger(x)&&x>=1&&x<=32;
  const sides=[[away,home,"away_offense","home_defense"],[home,away,"home_offense","away_defense"]];
- const matchup=(label,subject,unit)=>{
+ const matchup=(label,subject)=>{
    const metric=metrics.find(x=>x.label===label);
    const pairs=sides.flatMap(([team,opp,off,def])=>{
      const o=metric?.[off],d=metric?.[def];if(!finite(o?.value)||!finite(d?.value)||!rank(o.rank)||!rank(d.rank))return [];
@@ -69,29 +69,33 @@ function nflFacts(p,options={}){
    if(!pairs.length)return null;
    pairs.sort((x,y)=>y.gap-x.gap);
    const lead=pairs[0],other=pairs[1],heading=lead.gap>=12?possessive(lead.team)+" "+subject+" opportunity":lead.o.rank<=8&&lead.d.rank<=8?possessive(lead.team)+" "+subject+" test":"The "+subject+" matchup";
-   const view=x=>x.team+" average "+fmt(x.o.value,2)+" "+unit+" (#"+x.o.rank+"); "+x.opp+" allow "+fmt(x.d.value,2)+" (#"+x.d.rank+")";
-   let text=view(lead)+".";
-   if(other)text+=" "+(other.o.rank<=8&&other.d.rank<=8?"The reverse matchup pits a top-eight offense against a top-eight defense: ":"Going the other way, ")+view(other)+".";
-   return {label:heading,text,source:"EPA = expected points added; higher on offense, lower allowed on defense."};
+   const describe=x=>{
+     const ranks=x.team+" rank "+x.o.rank+" of 32 in "+subject+" efficiency; "+x.opp+" rank "+x.d.rank+" at defending it.";
+     if(x.gap>=12)return ranks+" That is a potential advantage for "+x.team+".";
+     if(x.gap<=-12)return ranks+" That is a tougher matchup for "+x.team+".";
+     if(x.o.rank<=8&&x.d.rank<=8)return ranks+" Both units are among the league's best.";
+     return ranks;
+   };
+   return {label:heading,text:[describe(lead),other?describe(other):null].filter(Boolean).join(" ")};
  };
- const rushing=matchup("EPA / rush","running game","EPA/rush"),passing=matchup("EPA / pass","passing game","EPA/pass");
+ const rushing=matchup("EPA / rush","running game"),passing=matchup("EPA / pass","passing game");
  if(rushing)facts.push(rushing);if(passing)facts.push(passing);
  const red=metrics.find(x=>x.label==="Red-zone TD rate"),third=metrics.find(x=>x.label==="3rd down conversion");
  const percentage=(r,key)=>finite(r?.[key]?.value)&&r[key].value>=0&&r[key].value<=100;
  const relevant=sides.filter(([team,opp,off,def])=>percentage(red,off)&&percentage(red,def)).sort((x,y)=>(red[y[2]].rank<=8&&red[y[3]].rank<=8)-(red[x[2]].rank<=8&&red[x[3]].rank<=8));
  if(relevant.length){
    const [team,opp,off,def]=relevant[0];
-   let txt=team+" score touchdowns on "+fmt(red[off].value)+"% of red-zone trips; "+opp+" allow them on "+fmt(red[def].value)+"%.";
+   let txt=team+" turn "+fmt(red[off].value)+"% of trips inside the 20-yard line into touchdowns. "+opp+" allow touchdowns on "+fmt(red[def].value)+"% of those trips.";
    if(percentage(third,off)&&percentage(third,def))txt+=" "+team+" convert "+fmt(third[off].value)+"% of third downs; "+opp+" allow "+fmt(third[def].value)+"%.";
-   facts.push({label:possessive(team)+" test on money downs",text:txt,source:"Prior completed games; a matchup to watch, not a causal forecast claim"});
+   facts.push({label:"Finishing drives",text:txt});
  }
  const recap=(x,n)=>{const r=x?.recent_form;if(!Number.isInteger(r?.games)||r.games<1||!Number.isInteger(r.wins)||r.wins<0||r.wins>r.games)return null;return n+" won "+r.wins+" of the last "+r.games+(positive(r.avg_points_for)&&positive(r.avg_points_against)?" (averaged "+fmt(r.avg_points_for)+" scored and "+fmt(r.avg_points_against)+" allowed)":"");};
  const rec=[recap(a,away),recap(h,home)].filter(Boolean);
  const points=metrics.find(x=>x.label==="Points / game");
  const scoring=sides.flatMap(([team,opp,off,def])=>positive(points?.[off]?.value)&&positive(points?.[def]?.value)?[team+" average "+fmt(points[off].value)+" points a game; "+opp+" allow "+fmt(points[def].value)]:[]);
  const ranks=sides.flatMap(([team,opp,off,def])=>{const o=team===away?a:h,d=team===away?h:a;return rank(o?.offense_rank)&&rank(d?.defense_rank)?[team+" rank #"+o.offense_rank+" on offense; "+opp+" rank #"+d.defense_rank+" on defense"]:[];});
- if(rec.length||scoring.length)facts.push({label:"Recent scoring form",text:[rec.length?rec.join("; ")+".":null,scoring.length?scoring.join(". ")+".":null].filter(Boolean).join(" "),source:"Completed games only"});
- if(!rushing&&!passing&&ranks.length)facts.push({label:"Team efficiency",text:ranks.join(". ")+".",source:"FourthDown model efficiency ranks"});
+ if(rec.length||scoring.length)facts.push({label:"Recent scoring form",text:[rec.length?rec.join("; ")+".":null,scoring.length?scoring.join(". ")+".":null].filter(Boolean).join(" "),source:null});
+ if(!rushing&&!passing&&ranks.length)facts.push({label:"Team efficiency",text:ranks.join(". ")+".",source:null});
  const outlook=scoringOutlook(p.projected_total,options.ml?.game_total?.candidate,options.line);if(outlook)facts.push(outlook);
  const personnel=availability(p,options);if(personnel)facts.push(personnel);
  return facts;
@@ -100,31 +104,54 @@ function collegeFacts(g,sport){
  const a=g?.advanced?.away,h=g?.advanced?.home,away=String(g?.away||"Away"),home=String(g?.home||"Home"),facts=[];
  if(sport==="ncaaf"){
    const ok=x=>x?.available===true;
-   const success=(team,opp,off,def)=>ok(off)&&ok(def)&&finite(off.off_success)&&off.off_success>=0&&off.off_success<=1&&finite(def.def_success)&&def.def_success>=0&&def.def_success<=1?
-      team+" succeeds on "+fmt(off.off_success*100)+"% of offensive plays; "+opp+" allows successful plays on "+fmt(def.def_success*100)+"%":null;
-   const su=[success(away,home,a,h),success(home,away,h,a)].filter(Boolean);
-   if(su.length)facts.push({label:"Staying on schedule",text:su.join(". ")+".",source:"Successful play rates from prior games"});
-   const value=(team,opp,off,def)=>ok(off)&&ok(def)&&finite(off.off_epa)&&finite(def.def_epa)?team+" averages "+fmt(off.off_epa,2)+" expected points added per play; "+opp+" allows "+fmt(def.def_epa,2):null;
-   const eff=[value(away,home,a,h),value(home,away,h,a)].filter(Boolean);
-   if(eff.length)facts.push({label:"Can the defenses stop efficient drives?",text:eff.join(". ")+".",source:"Overall EPA/play; defensive pass and run splits unavailable"});
+   const rate=x=>finite(x)&&x>=0&&x<=1;
+   const pct=x=>fmt(x*100,0)+"%";
+   const both=ok(a)&&ok(h);
+   const compare=(key,lower=false,threshold=.025)=>{
+      if(!both||!finite(a[key])||!finite(h[key]))return null;
+      const diff=(a[key]-h[key])*(lower?-1:1);
+      return Math.abs(diff)<threshold?null:diff>0?away:home;
+   };
+   const rates=both&&[a.off_success,h.off_success,a.def_success,h.def_success].every(rate);
+   if(rates){
+     const offense=compare("off_success"),defense=compare("def_success",true);
+     const headline=offense&&defense&&offense!==defense?offense+" moves the ball more consistently; "+defense+" stops opponents more often":offense&&defense===offense?offense+" has been more consistent on both sides":offense?offense+" has moved the ball more consistently":defense?defense+" has been better at limiting offensive gains":"Neither team has a clear consistency edge";
+     const text=possessive(away)+" offense makes useful gains on "+pct(a.off_success)+" of plays, compared with "+pct(h.off_success)+" for "+home+". "+possessive(home)+" defense allows useful gains on "+pct(h.def_success)+" of plays versus "+pct(a.def_success)+" for "+away+".";
+     facts.push({label:headline,text,source:"A useful gain is a play that keeps the offense on track for a first down."});
+   }
+   if(both&&[a.off_epa,h.off_epa,a.def_epa,h.def_epa].every(finite)){
+     const offense=compare("off_epa",false,.04),defense=compare("def_epa",true,.04);
+     // Avoid restating the same conclusion when the two efficiency measures agree.
+     const same=rates&&offense===compare("off_success")&&defense===compare("def_success",true);
+     if(!same&&(offense||defense)){
+       const offenseText=offense?possessive(offense)+" offense has done more to improve its scoring chances on each play.":"The offenses have gained similar scoring value per play.";
+       const defenseText=defense?possessive(defense)+" defense has done a better job limiting opponents' scoring chances.":"The defenses have allowed similar scoring value per play.";
+       facts.push({label:"Creating scoring chances",text:offenseText+" "+defenseText});
+     }
+   }
    const styles=[[away,a],[home,h]].filter(([t,x])=>ok(x)&&finite(x.pass_epa)&&finite(x.rush_epa));
-   if(styles.length)facts.push({label:"Ground or air?",text:styles.map(([t,x])=>t+" averages "+fmt(x.rush_epa,2)+" EPA per rush and "+fmt(x.pass_epa,2)+" per pass").join("; ")+".",source:"Offensive play efficiency; not an opponent-specific run/pass defense split"});
+   const distinct=styles.filter(([t,x])=>Math.abs(x.rush_epa-x.pass_epa)>=.05);
+   if(distinct.length)facts.push({label:"How the offenses move the ball",text:distinct.map(([t,x])=>possessive(t)+" offense has been more effective "+(x.rush_epa>x.pass_epa?"running":"passing")+" the ball than "+(x.rush_epa>x.pass_epa?"passing":"running")+" it.").join(" "),source:"We don’t have the opponent’s separate run and pass defense stats."});
+
  }else if(sport==="ncaam"){
    const ok=x=>Number.isInteger(x?.games)&&x.games>0;
-   const efficiency=(team,opp,off,def)=>ok(off)&&ok(def)&&positive(off.off_efficiency)&&positive(def.def_efficiency)?team+" scores "+fmt(off.off_efficiency)+" points per 100 possessions; "+opp+" allows "+fmt(def.def_efficiency):null;
-   const v=[efficiency(away,home,a,h),efficiency(home,away,h,a)].filter(Boolean);
-   if(v.length)facts.push({label:"Who has the scoring advantage?",text:v.join(". ")+".",source:"Prior completed games"});
-   const pace=(team,x)=>ok(x)&&positive(x.pace)?team+" averages "+fmt(x.pace)+" possessions per game":null;
-   const pcs=[pace(away,a),pace(home,h)].filter(Boolean);
-   if(pcs.length)facts.push({label:pcs.length===2&&Math.abs(a.pace-h.pace)>=4?"A clash of tempos":"Tempo to watch",text:pcs.join("; ")+".",source:"Recent sample, not projected possessions"});
+   const both=ok(a)&&ok(h);
    const percent=x=>positive(x)&&x<=100;
-   const shot=(team,x)=>ok(x)&&percent(x.efg_pct)?team+" has "+fmt(x.efg_pct)+"% effective field-goal percentage":null;
-   const shots=[shot(away,a),shot(home,h)].filter(Boolean);
-   if(shots.length)facts.push({label:"Shot-making",text:shots.join("; ")+".",source:"Effective FG% incorporates the extra point from threes"});
-   const possession=(team,x)=>ok(x)&&percent(x.turnover_pct)&&percent(x.off_rebound_pct)?team+" turns it over on "+fmt(x.turnover_pct)+"% of possessions and collects "+fmt(x.off_rebound_pct)+"% of available offensive rebounds":null;
-   const pos=[possession(away,a),possession(home,h)].filter(Boolean);
-   if(pos.length)facts.push({label:"Winning extra possessions",text:pos.join("; ")+".",source:"Own-team turnover and offensive rebounding rates"});
-   if([a,h].some(x=>ok(x)&&x.games<5)&&facts.length)facts.push({label:"Small-sample caution",text:"One team has fewer than five games in this statistical sample. Read these comparisons with extra caution."});
+   const pair=key=>both&&positive(a[key])&&positive(h[key]);
+   const lead=(key,lower=false)=>((a[key]-h[key])*(lower?-1:1)>0?away:home);
+   if(pair("off_efficiency")&&pair("def_efficiency")){
+     const off=Math.abs(a.off_efficiency-h.off_efficiency)>=3?lead("off_efficiency"):null;
+     const def=Math.abs(a.def_efficiency-h.def_efficiency)>=3?lead("def_efficiency",true):null;
+     const heading=off&&def&&off!==def?off+" scores more efficiently; "+def+" defends better":off&&def===off?off+" has been more efficient on both ends":off?off+" has scored more efficiently":def?def+" has defended better":"Similar scoring efficiency";
+     facts.push({label:heading,text:"Over 100 possessions, "+away+" scores "+fmt(a.off_efficiency,0)+" points and gives up "+fmt(a.def_efficiency,0)+". "+home+" scores "+fmt(h.off_efficiency,0)+" and gives up "+fmt(h.def_efficiency,0)+". That compares scoring at the same pace."});
+   }
+   if(pair("pace")&&Math.abs(a.pace-h.pace)>=4)facts.push({label:lead("pace")+" plays at a faster pace",text:away+" averages "+fmt(a.pace,0)+" possessions per game versus "+fmt(h.pace,0)+" for "+home+". More possessions usually mean more scoring opportunities."});
+   if(both&&percent(a.efg_pct)&&percent(h.efg_pct)&&Math.abs(a.efg_pct-h.efg_pct)>=2)facts.push({label:lead("efg_pct")+" has been shooting better",text:away+" has "+fmt(a.efg_pct)+"% shooting efficiency versus "+fmt(h.efg_pct)+"% for "+home+" when giving threes extra credit."});
+   const advantages=[];
+   if(both&&percent(a.turnover_pct)&&percent(h.turnover_pct)&&Math.abs(a.turnover_pct-h.turnover_pct)>=2)advantages.push(possessive(lead("turnover_pct",true))+" offense gives the ball away less often ("+away+" "+fmt(a.turnover_pct)+"%, "+home+" "+fmt(h.turnover_pct)+"% of possessions).");
+   if(both&&percent(a.off_rebound_pct)&&percent(h.off_rebound_pct)&&Math.abs(a.off_rebound_pct-h.off_rebound_pct)>=3)advantages.push(possessive(lead("off_rebound_pct"))+" offense creates more second chances by grabbing a higher share of missed shots ("+away+" "+fmt(a.off_rebound_pct)+"%, "+home+" "+fmt(h.off_rebound_pct)+"%).");
+   if(advantages.length)facts.push({label:"Extra scoring chances",text:advantages.join(" ")});
+   if([a,h].some(x=>ok(x)&&x.games<5)&&facts.length)facts.push({label:"Limited history",text:"One team has fewer than five games in this sample."});
  }
  const line=g?.display_lines?.display_only?g.display_lines:g?.lines;
  const outlook=scoringOutlook(g?.regular?.total,g?.ml?.total,line);
@@ -133,7 +160,7 @@ function collegeFacts(g,sport){
 }
 function analysisHtml(facts,options={}){
  const rows=(facts||[]).map(f=>'<article class="fd-preview-analysis-item"><strong>'+esc(f.label)+'</strong><p>'+esc(f.text)+'</p>'+(f.source?'<small>'+esc(f.source)+'</small>':'')+'</article>').join("");
- return '<details class="fd-preview-analysis"'+(options.open?' open':'')+'><summary>Matchup Analysis</summary><div class="fd-preview-analysis-body">'+(rows||'<p>Comparable pregame team statistics are unavailable for this matchup.</p>')+'<p class="fd-preview-analysis-note">Context from available pregame team data; these statistics do not independently explain a model’s prediction or guarantee a result.</p></div></details>';
+ return '<details class="fd-preview-analysis"'+(options.open?' open':'')+'><summary>Matchup Analysis</summary><div class="fd-preview-analysis-body">'+(rows||'<p>Comparable pregame team statistics are unavailable for this matchup.</p>')+'<p class="fd-preview-analysis-note">Based on previous games, not a guarantee or a breakdown of model weights.</p></div></details>';
 }
 function selectLine(p,odds,history,now=Date.now()){
  const kick=Date.parse(p?.kickoff_utc);if(!Number.isFinite(kick))return null;

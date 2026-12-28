@@ -46,7 +46,7 @@ try{for(const width of [320,360,390,430,1440]){
    await sim.locator(':scope > summary').click();
   }
   await card.getByText("Matchup Analysis",{exact:true}).click();
-  assert.match(await card.locator(".fd-preview-analysis").innerText(),sport==="football"?/Wisconsin succeeds on 47.0%/:/Wisconsin scores 112.5 points per 100 possessions/);
+  assert.match(await card.locator(".fd-preview-analysis").innerText(),sport==="football"?/Wisconsin.s offense makes useful gains on 47%/:/Wisconsin scores 113 points and gives up 107/);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
  }
  await page.close();
