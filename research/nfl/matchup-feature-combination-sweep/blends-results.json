@@ -1,0 +1,640 @@
+{
+  "pool": [
+    "019-light",
+    "020-light",
+    "023-heavy",
+    "023-medium",
+    "031-medium",
+    "033-heavy",
+    "033-light",
+    "033-medium",
+    "038-light",
+    "039-light",
+    "054-medium",
+    "055-light",
+    "055-medium",
+    "080-light",
+    "082-medium",
+    "098-light",
+    "114-blend",
+    "114-medium",
+    "115-medium"
+  ],
+  "variants": 532,
+  "new_pairwise_blends": 513,
+  "selected": {
+    "winner_hits": "023-medium|115-medium|0.75",
+    "brier": "033-heavy|055-light|0.75",
+    "ats_hits": "023-medium|080-light|0.25",
+    "ou_hits": "098-light",
+    "margin_mae": "033-heavy|055-light|0.25",
+    "total_mae": "039-light|114-blend|0.50"
+  },
+  "baseline": "031-medium",
+  "tune": {
+    "033-heavy|055-light|0.25": {
+      "games": 437,
+      "decisive": 436,
+      "winner_hits": 274,
+      "ats_n": 419,
+      "ats_hits": 216,
+      "ou_n": 433,
+      "ou_hits": 213,
+      "brier": 0.22526588828712976,
+      "margin_mae": 9.505927388044388,
+      "total_mae": 10.910914716000763
+    },
+    "033-heavy|055-light|0.75": {
+      "games": 437,
+      "decisive": 436,
+      "winner_hits": 273,
+      "ats_n": 419,
+      "ats_hits": 203,
+      "ou_n": 433,
+      "ou_hits": 217,
+      "brier": 0.22401266961734123,
+      "margin_mae": 9.550926294099092,
+      "total_mae": 11.067948547750047
+    },
+    "039-light|114-blend|0.50": {
+      "games": 437,
+      "decisive": 436,
+      "winner_hits": 271,
+      "ats_n": 419,
+      "ats_hits": 221,
+      "ou_n": 433,
+      "ou_hits": 222,
+      "brier": 0.22712212693622366,
+      "margin_mae": 9.562375889785798,
+      "total_mae": 10.75238346201881
+    },
+    "023-medium|115-medium|0.75": {
+      "games": 437,
+      "decisive": 436,
+      "winner_hits": 288,
+      "ats_n": 419,
+      "ats_hits": 224,
+      "ou_n": 433,
+      "ou_hits": 217,
+      "brier": 0.22777844551856838,
+      "margin_mae": 9.566812888266991,
+      "total_mae": 10.891440895679343
+    },
+    "023-medium|080-light|0.25": {
+      "games": 437,
+      "decisive": 436,
+      "winner_hits": 279,
+      "ats_n": 419,
+      "ats_hits": 235,
+      "ou_n": 433,
+      "ou_hits": 212,
+      "brier": 0.233704414360768,
+      "margin_mae": 9.752558605888261,
+      "total_mae": 11.012194404073409
+    },
+    "031-medium": {
+      "games": 437,
+      "decisive": 436,
+      "winner_hits": 281,
+      "ats_n": 419,
+      "ats_hits": 222,
+      "ou_n": 433,
+      "ou_hits": 212,
+      "brier": 0.22980785095998138,
+      "margin_mae": 9.635221670834467,
+      "total_mae": 11.022519324243838
+    },
+    "098-light": {
+      "games": 437,
+      "decisive": 436,
+      "winner_hits": 277,
+      "ats_n": 419,
+      "ats_hits": 220,
+      "ou_n": 433,
+      "ou_hits": 235,
+      "brier": 0.22887809310312004,
+      "margin_mae": 9.581000008948976,
+      "total_mae": 10.82337124578668
+    }
+  },
+  "holdout_years": {
+    "2024": {
+      "033-heavy|055-light|0.25": {
+        "games": 216,
+        "decisive": 216,
+        "winner_hits": 151,
+        "brier": 0.20341325684409475,
+        "margin_mae": 9.925528571116859,
+        "total_mae": 10.231618076521125,
+        "ats_n": 213,
+        "ats_hits": 99,
+        "ou_n": 213,
+        "ou_hits": 103
+      },
+      "033-heavy|055-light|0.75": {
+        "games": 216,
+        "decisive": 216,
+        "winner_hits": 151,
+        "brier": 0.20681646466978906,
+        "margin_mae": 9.865488600885438,
+        "total_mae": 10.10377208185901,
+        "ats_n": 213,
+        "ats_hits": 100,
+        "ou_n": 213,
+        "ou_hits": 110
+      },
+      "039-light|114-blend|0.50": {
+        "games": 216,
+        "decisive": 216,
+        "winner_hits": 150,
+        "brier": 0.20311709826003155,
+        "margin_mae": 9.835033767015327,
+        "total_mae": 10.286763276683928,
+        "ats_n": 213,
+        "ats_hits": 106,
+        "ou_n": 213,
+        "ou_hits": 109
+      },
+      "023-medium|115-medium|0.75": {
+        "games": 216,
+        "decisive": 216,
+        "winner_hits": 148,
+        "brier": 0.20221910883451888,
+        "margin_mae": 9.91076656763041,
+        "total_mae": 10.038355647704453,
+        "ats_n": 213,
+        "ats_hits": 103,
+        "ou_n": 213,
+        "ou_hits": 116
+      },
+      "023-medium|080-light|0.25": {
+        "games": 216,
+        "decisive": 216,
+        "winner_hits": 143,
+        "brier": 0.2104905357260363,
+        "margin_mae": 10.049605714658762,
+        "total_mae": 9.944052443960882,
+        "ats_n": 213,
+        "ats_hits": 103,
+        "ou_n": 213,
+        "ou_hits": 110
+      },
+      "031-medium": {
+        "games": 216,
+        "decisive": 216,
+        "winner_hits": 146,
+        "brier": 0.2039745993172598,
+        "margin_mae": 9.935683316660723,
+        "total_mae": 10.168985158217959,
+        "ats_n": 213,
+        "ats_hits": 104,
+        "ou_n": 213,
+        "ou_hits": 109
+      },
+      "098-light": {
+        "games": 216,
+        "decisive": 216,
+        "winner_hits": 148,
+        "brier": 0.20825428120581743,
+        "margin_mae": 9.93124858952143,
+        "total_mae": 10.24375261138501,
+        "ats_n": 213,
+        "ats_hits": 104,
+        "ou_n": 213,
+        "ou_hits": 107
+      }
+    },
+    "2025": {
+      "033-heavy|055-light|0.25": {
+        "games": 218,
+        "decisive": 217,
+        "winner_hits": 129,
+        "brier": 0.23628116939111563,
+        "margin_mae": 10.60205700819666,
+        "total_mae": 10.68877834695772,
+        "ats_n": 217,
+        "ats_hits": 101,
+        "ou_n": 218,
+        "ou_hits": 106
+      },
+      "033-heavy|055-light|0.75": {
+        "games": 218,
+        "decisive": 217,
+        "winner_hits": 124,
+        "brier": 0.23372532194183943,
+        "margin_mae": 10.56566276137067,
+        "total_mae": 10.613875715682553,
+        "ats_n": 217,
+        "ats_hits": 106,
+        "ou_n": 218,
+        "ou_hits": 109
+      },
+      "039-light|114-blend|0.50": {
+        "games": 218,
+        "decisive": 217,
+        "winner_hits": 129,
+        "brier": 0.23149405020692165,
+        "margin_mae": 10.4112764613962,
+        "total_mae": 10.66429978273484,
+        "ats_n": 217,
+        "ats_hits": 106,
+        "ou_n": 218,
+        "ou_hits": 110
+      },
+      "023-medium|115-medium|0.75": {
+        "games": 218,
+        "decisive": 217,
+        "winner_hits": 127,
+        "brier": 0.23425269113881692,
+        "margin_mae": 10.59744277429188,
+        "total_mae": 10.660342973176117,
+        "ats_n": 217,
+        "ats_hits": 102,
+        "ou_n": 218,
+        "ou_hits": 105
+      },
+      "023-medium|080-light|0.25": {
+        "games": 218,
+        "decisive": 217,
+        "winner_hits": 130,
+        "brier": 0.2264892075934663,
+        "margin_mae": 10.36060508915993,
+        "total_mae": 10.648783453634573,
+        "ats_n": 217,
+        "ats_hits": 111,
+        "ou_n": 218,
+        "ou_hits": 103
+      },
+      "031-medium": {
+        "games": 218,
+        "decisive": 217,
+        "winner_hits": 126,
+        "brier": 0.23422104248434752,
+        "margin_mae": 10.610654440081666,
+        "total_mae": 10.639761592905915,
+        "ats_n": 217,
+        "ats_hits": 100,
+        "ou_n": 218,
+        "ou_hits": 103
+      },
+      "098-light": {
+        "games": 218,
+        "decisive": 217,
+        "winner_hits": 128,
+        "brier": 0.23100343154811498,
+        "margin_mae": 10.495580901277425,
+        "total_mae": 10.783357423666388,
+        "ats_n": 217,
+        "ats_hits": 110,
+        "ou_n": 218,
+        "ou_hits": 108
+      }
+    },
+    "2026": {
+      "033-heavy|055-light|0.25": {
+        "games": 187,
+        "decisive": 185,
+        "winner_hits": 129,
+        "brier": 0.2077722196972201,
+        "margin_mae": 9.136660468924148,
+        "total_mae": 11.272284298518723,
+        "ats_n": 182,
+        "ats_hits": 88,
+        "ou_n": 187,
+        "ou_hits": 81
+      },
+      "033-heavy|055-light|0.75": {
+        "games": 187,
+        "decisive": 185,
+        "winner_hits": 123,
+        "brier": 0.2070642000056633,
+        "margin_mae": 9.18209961477932,
+        "total_mae": 11.312498595744877,
+        "ats_n": 182,
+        "ats_hits": 88,
+        "ou_n": 187,
+        "ou_hits": 82
+      },
+      "039-light|114-blend|0.50": {
+        "games": 187,
+        "decisive": 185,
+        "winner_hits": 129,
+        "brier": 0.2085841700751406,
+        "margin_mae": 9.17768333265564,
+        "total_mae": 11.287354621161526,
+        "ats_n": 182,
+        "ats_hits": 89,
+        "ou_n": 187,
+        "ou_hits": 80
+      },
+      "023-medium|115-medium|0.75": {
+        "games": 187,
+        "decisive": 185,
+        "winner_hits": 127,
+        "brier": 0.20768328838197322,
+        "margin_mae": 9.181996291766223,
+        "total_mae": 11.29484660102467,
+        "ats_n": 182,
+        "ats_hits": 91,
+        "ou_n": 187,
+        "ou_hits": 84
+      },
+      "023-medium|080-light|0.25": {
+        "games": 187,
+        "decisive": 185,
+        "winner_hits": 123,
+        "brier": 0.21590598251470666,
+        "margin_mae": 9.411898998162537,
+        "total_mae": 11.368093396115244,
+        "ats_n": 182,
+        "ats_hits": 91,
+        "ou_n": 187,
+        "ou_hits": 85
+      },
+      "031-medium": {
+        "games": 187,
+        "decisive": 185,
+        "winner_hits": 123,
+        "brier": 0.2090374536101338,
+        "margin_mae": 9.234212465694775,
+        "total_mae": 11.308087666934824,
+        "ats_n": 182,
+        "ats_hits": 91,
+        "ou_n": 187,
+        "ou_hits": 85
+      },
+      "098-light": {
+        "games": 187,
+        "decisive": 185,
+        "winner_hits": 123,
+        "brier": 0.21423008529058854,
+        "margin_mae": 9.199332236915469,
+        "total_mae": 11.347230811234903,
+        "ats_n": 182,
+        "ats_hits": 100,
+        "ou_n": 187,
+        "ou_hits": 83
+      }
+    }
+  },
+  "holdout_aggregate": {
+    "033-heavy|055-light|0.25": {
+      "games": 621,
+      "decisive": 618,
+      "winner_hits": 409,
+      "ats_n": 612,
+      "ats_hits": 288,
+      "ou_n": 618,
+      "ou_hits": 290,
+      "brier": 0.21625912278346646,
+      "margin_mae": 9.925471991685876,
+      "total_mae": 10.705475600625359
+    },
+    "033-heavy|055-light|0.75": {
+      "games": 621,
+      "decisive": 618,
+      "winner_hits": 398,
+      "ats_n": 612,
+      "ats_hits": 294,
+      "ou_n": 618,
+      "ou_hits": 301,
+      "brier": 0.2163392042574455,
+      "margin_mae": 9.905495406978734,
+      "total_mae": 10.646822726416481
+    },
+    "039-light|114-blend|0.50": {
+      "games": 621,
+      "decisive": 618,
+      "winner_hits": 408,
+      "ats_n": 612,
+      "ats_hits": 301,
+      "ou_n": 618,
+      "ou_hits": 299,
+      "brier": 0.21471775660674727,
+      "margin_mae": 9.839375757594665,
+      "total_mae": 10.720601504922913
+    },
+    "023-medium|115-medium|0.75": {
+      "games": 621,
+      "decisive": 618,
+      "winner_hits": 402,
+      "ats_n": 612,
+      "ats_hits": 296,
+      "ou_n": 618,
+      "ou_hits": 305,
+      "brier": 0.21510286381236957,
+      "margin_mae": 9.932369420232016,
+      "total_mae": 10.635065865455989
+    },
+    "023-medium|080-light|0.25": {
+      "games": 621,
+      "decisive": 618,
+      "winner_hits": 396,
+      "ats_n": 612,
+      "ats_hits": 305,
+      "ou_n": 618,
+      "ou_hits": 298,
+      "brier": 0.21772932124567435,
+      "margin_mae": 9.966750171432452,
+      "total_mae": 10.620263423287339
+    },
+    "031-medium": {
+      "games": 621,
+      "decisive": 618,
+      "winner_hits": 395,
+      "ats_n": 612,
+      "ats_hits": 295,
+      "ou_n": 618,
+      "ou_hits": 297,
+      "brier": 0.21611069351052795,
+      "margin_mae": 9.96139773819878,
+      "total_mae": 10.677264436627024
+    },
+    "098-light": {
+      "games": 621,
+      "decisive": 618,
+      "winner_hits": 399,
+      "ats_n": 612,
+      "ats_hits": 314,
+      "ou_n": 618,
+      "ou_hits": 298,
+      "brier": 0.21803112486271262,
+      "margin_mae": 9.908955652364412,
+      "total_mae": 10.765466415651145
+    }
+  },
+  "official_archive_replay": {
+    "winner_hits": {
+      "regular": {
+        "n": 68,
+        "mae_base": 9.33985294117647,
+        "mae_candidate": 9.407439753428262,
+        "decisions": 67,
+        "market_base": 34,
+        "market_candidate": 31,
+        "winner_n": 67,
+        "winner_base": 45,
+        "winner_candidate": 45,
+        "probability_n": 27,
+        "brier_base": 0.20601805662746958,
+        "brier_candidate": 0.21403616470816544,
+        "probability_winner_base": 20,
+        "probability_winner_candidate": 19
+      },
+      "ml": {
+        "n": 51,
+        "mae_base": 10.174209803921567,
+        "mae_candidate": 10.240514164835217,
+        "decisions": 50,
+        "market_base": 23,
+        "market_candidate": 22,
+        "winner_n": 50,
+        "winner_base": 28,
+        "winner_candidate": 30,
+        "probability_n": 27,
+        "brier_base": 0.249014527889915,
+        "brier_candidate": 0.25616624954071443,
+        "probability_winner_base": 16,
+        "probability_winner_candidate": 15
+      }
+    },
+    "brier": {
+      "regular": {
+        "n": 68,
+        "mae_base": 9.33985294117647,
+        "mae_candidate": 9.97481031346943,
+        "decisions": 67,
+        "market_base": 34,
+        "market_candidate": 27,
+        "winner_n": 67,
+        "winner_base": 45,
+        "winner_candidate": 40,
+        "probability_n": 27,
+        "brier_base": 0.20601805662746958,
+        "brier_candidate": 0.22710129735860246,
+        "probability_winner_base": 20,
+        "probability_winner_candidate": 18
+      },
+      "ml": {
+        "n": 51,
+        "mae_base": 10.174209803921567,
+        "mae_candidate": 10.512154497027637,
+        "decisions": 50,
+        "market_base": 23,
+        "market_candidate": 17,
+        "winner_n": 50,
+        "winner_base": 28,
+        "winner_candidate": 25,
+        "probability_n": 27,
+        "brier_base": 0.249014527889915,
+        "brier_candidate": 0.2650522632447668,
+        "probability_winner_base": 16,
+        "probability_winner_candidate": 14
+      }
+    },
+    "ats_hits": {
+      "regular": {
+        "n": 68,
+        "mae_base": 9.33985294117647,
+        "mae_candidate": 9.794940488511841,
+        "decisions": 67,
+        "market_base": 34,
+        "market_candidate": 34,
+        "winner_n": 67,
+        "winner_base": 45,
+        "winner_candidate": 42,
+        "probability_n": 27,
+        "brier_base": 0.20601805662746958,
+        "brier_candidate": 0.21672445143961439,
+        "probability_winner_base": 20,
+        "probability_winner_candidate": 19
+      },
+      "ml": {
+        "n": 51,
+        "mae_base": 10.174209803921567,
+        "mae_candidate": 10.533036834760624,
+        "decisions": 50,
+        "market_base": 23,
+        "market_candidate": 25,
+        "winner_n": 50,
+        "winner_base": 28,
+        "winner_candidate": 25,
+        "probability_n": 27,
+        "brier_base": 0.249014527889915,
+        "brier_candidate": 0.26014842597241095,
+        "probability_winner_base": 16,
+        "probability_winner_candidate": 14
+      }
+    },
+    "margin_mae": {
+      "regular": {
+        "n": 68,
+        "mae_base": 9.33985294117647,
+        "mae_candidate": 9.574495216647085,
+        "decisions": 67,
+        "market_base": 34,
+        "market_candidate": 29,
+        "winner_n": 67,
+        "winner_base": 45,
+        "winner_candidate": 44,
+        "probability_n": 27,
+        "brier_base": 0.20601805662746958,
+        "brier_candidate": 0.22743971900648893,
+        "probability_winner_base": 20,
+        "probability_winner_candidate": 19
+      },
+      "ml": {
+        "n": 51,
+        "mae_base": 10.174209803921567,
+        "mae_candidate": 10.304333733344922,
+        "decisions": 50,
+        "market_base": 23,
+        "market_candidate": 21,
+        "winner_n": 50,
+        "winner_base": 28,
+        "winner_candidate": 29,
+        "probability_n": 27,
+        "brier_base": 0.249014527889915,
+        "brier_candidate": 0.268271394810451,
+        "probability_winner_base": 16,
+        "probability_winner_candidate": 16
+      }
+    },
+    "ou_hits": {
+      "regular": {
+        "n": 68,
+        "mae_base": 11.948823529411763,
+        "mae_candidate": 11.985149647626086,
+        "decisions": 68,
+        "market_base": 25,
+        "market_candidate": 24
+      },
+      "ml": {
+        "n": 51,
+        "mae_base": 11.837117647058825,
+        "mae_candidate": 11.839797515083669,
+        "decisions": 51,
+        "market_base": 19,
+        "market_candidate": 20
+      }
+    },
+    "total_mae": {
+      "regular": {
+        "n": 68,
+        "mae_base": 11.948823529411763,
+        "mae_candidate": 11.920062199445008,
+        "decisions": 68,
+        "market_base": 25,
+        "market_candidate": 25
+      },
+      "ml": {
+        "n": 51,
+        "mae_base": 11.837117647058825,
+        "mae_candidate": 11.753602283060632,
+        "decisions": 51,
+        "market_base": 19,
+        "market_candidate": 23
+      }
+    }
+  }
+}
