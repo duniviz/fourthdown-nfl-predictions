@@ -24,6 +24,20 @@ def event(at, swapped=False):
 
 
 class CollegeForecast(unittest.TestCase):
+    def test_recent_context_is_asof_same_season_and_does_not_use_future(self):
+        old=game("old",T-timedelta(days=7),(31,28))
+        too_recent=game("near",T-timedelta(hours=4),(70,0))
+        target=game()
+        past_season=p.replace(old,id="past",season=2025)
+        future=game("future",T+timedelta(days=1),(80,0))
+        now=T-timedelta(hours=1)
+        context=p.recent_contexts([old,too_recent,target,past_season,future],[target],now,p.FINAL_GUARD,
+                                  kickoff=lambda g:g.time,source="Completed FBS vs FBS schedule games")["1"]
+        self.assertEqual(context["home"]["last_games"][0]["id"],"old")
+        self.assertEqual(context["home"]["season_games"],1)
+        self.assertEqual(context["away"]["last_games"][0]["scored"],28)
+        self.assertEqual(context["away"]["last_games"][0]["allowed"],31)
+
     def test_schedule_retry_recovers_transient_503(self):
         error = HTTPError("https://example.invalid",503,"Backend.max_conn reached",{},None)
         with patch.object(p,"get",side_effect=[error,"fresh schedule"]) as fetch, patch.object(p.time,"sleep") as wait:
