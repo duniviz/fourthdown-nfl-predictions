@@ -657,6 +657,79 @@
           }
         ]
       }
+    },
+    {
+      "game_id": "2026_16_NYG_DET",
+      "kickoff": "2026-12-29T01:15:00+00:00",
+      "captured_at": "2026-12-28T06:51:04.563753+00:00",
+      "top": {
+        "probability": 0.137053,
+        "independent": 0.133405,
+        "distribution": [
+          0.12450856481770534,
+          0.09566060735212449,
+          0.18036199527676172,
+          0.06934323261687327,
+          0.16533374707902307,
+          0.09215141501722444,
+          0.1355874114932038,
+          0.13705302634708394
+        ],
+        "training_games": 14,
+        "effective_support": 11.68,
+        "marginal": [
+          0.508005,
+          0.531917,
+          0.493698
+        ],
+        "legs": [
+          {
+            "game_id": "2026_16_NYG_DET",
+            "player": "Jared Goff",
+            "team": "DET",
+            "market": "passing_yards",
+            "side": "under",
+            "regular": 228.5,
+            "ml": 233.9,
+            "line": 258.5,
+            "edge": 0.615,
+            "player_id": "00-0033106",
+            "quote_observed_at": "2026-12-28T02:46:04.232326+00:00",
+            "quote_updated_at": "2026-12-28T02:34:07Z",
+            "price": -112
+          },
+          {
+            "game_id": "2026_16_NYG_DET",
+            "player": "Malachi Fields",
+            "team": "NYG",
+            "market": "receiving_yards",
+            "side": "over",
+            "regular": 41.4,
+            "ml": 45.9,
+            "line": 37.5,
+            "edge": 0.195,
+            "player_id": "00-0041042",
+            "quote_observed_at": "2026-12-28T02:46:04.232326+00:00",
+            "quote_updated_at": "2026-12-28T02:22:36Z",
+            "price": -115
+          },
+          {
+            "game_id": "2026_16_NYG_DET",
+            "player": "Isaiah Likely",
+            "team": "NYG",
+            "market": "receiving_yards",
+            "side": "under",
+            "regular": 51.5,
+            "ml": 51.3,
+            "line": 55.5,
+            "edge": 0.2,
+            "player_id": "00-0037838",
+            "quote_observed_at": "2026-12-28T02:46:04.232326+00:00",
+            "quote_updated_at": "2026-12-28T02:22:36Z",
+            "price": -112
+          }
+        ]
+      }
     }
   ],
   "expanded_records": [
@@ -912,6 +985,14 @@
             "price": -115
           }
         ]
+      },
+      "td_results": {
+        "event_id": "401873152",
+        "actuals": {
+          "00-0035261": 1,
+          "00-0040122": 1,
+          "00-0039338": 0
+        }
       }
     },
     {
@@ -1136,6 +1217,13 @@
             "price": -114
           }
         ]
+      },
+      "td_results": {
+        "event_id": "401873153",
+        "actuals": {
+          "00-0041013": 0,
+          "00-0038997": 0
+        }
       }
     },
     {
@@ -1177,6 +1265,215 @@
         }
       ],
       "top": null
+    },
+    {
+      "game_id": "2026_16_NYG_DET",
+      "kickoff": "2026-12-29T01:15:00+00:00",
+      "home": "DET",
+      "away": "NYG",
+      "captured_at": "2026-12-28T06:51:04.563753+00:00",
+      "legs": [
+        {
+          "game_id": "2026_16_NYG_DET",
+          "player": "Jared Goff",
+          "team": "DET",
+          "market": "passing_yards",
+          "side": "under",
+          "regular": 228.5,
+          "ml": 233.9,
+          "line": 258.5,
+          "edge": 0.615,
+          "player_id": "00-0033106",
+          "quote_observed_at": "2026-12-28T02:46:04.232326+00:00",
+          "quote_updated_at": "2026-12-28T02:34:07Z",
+          "price": -112
+        },
+        {
+          "game_id": "2026_16_NYG_DET",
+          "player": "J.J. McCarthy",
+          "team": "NYG",
+          "market": "passing_yards",
+          "side": "under",
+          "regular": 221.3,
+          "ml": 218.6,
+          "line": 223.5,
+          "edge": 0.055,
+          "player_id": "00-0039923",
+          "quote_observed_at": "2026-12-28T02:46:04.232326+00:00",
+          "quote_updated_at": "2026-12-28T02:34:07Z",
+          "price": -113
+        },
+        {
+          "game_id": "2026_16_NYG_DET",
+          "player": "Malik Nabers",
+          "team": "NYG",
+          "market": "receiving_yards",
+          "side": "under",
+          "regular": 69.1,
+          "ml": 62.7,
+          "line": 69.5,
+          "edge": 0.02,
+          "player_id": "00-0039337",
+          "quote_observed_at": "2026-12-28T02:46:04.232326+00:00",
+          "quote_updated_at": "2026-12-28T02:34:58Z",
+          "price": -111
+        },
+        {
+          "game_id": "2026_16_NYG_DET",
+          "player": "Isaiah Likely",
+          "team": "NYG",
+          "market": "receiving_yards",
+          "side": "under",
+          "regular": 51.5,
+          "ml": 51.3,
+          "line": 55.5,
+          "edge": 0.2,
+          "player_id": "00-0037838",
+          "quote_observed_at": "2026-12-28T02:46:04.232326+00:00",
+          "quote_updated_at": "2026-12-28T02:22:36Z",
+          "price": -112
+        },
+        {
+          "game_id": "2026_16_NYG_DET",
+          "player": "GAME:game_winner",
+          "team": "DET",
+          "market": "game_winner",
+          "side": "over",
+          "regular": 6.11,
+          "ml": 11.4352,
+          "line": 0,
+          "edge": 0.8729,
+          "quote_updated_at": "2026-12-28T02:45:59+00:00",
+          "quote_observed_at": "2026-12-28T02:46:02.930220+00:00",
+          "price": -322.0,
+          "forecast_at": "2026-12-28T02:47:24.630058+00:00"
+        },
+        {
+          "game_id": "2026_16_NYG_DET",
+          "player": "Jahmyr Gibbs",
+          "player_id": "00-0039139",
+          "espn_athlete_id": "4429795",
+          "team": "DET",
+          "market": "anytime_td",
+          "side": "over",
+          "line": 0.5,
+          "regular": 0.6687,
+          "ml": null,
+          "edge": 0.6687,
+          "probability_model": 0.6687,
+          "market_implied_probability": 0.7777777777777778,
+          "price": -350.0,
+          "forecast_at": "2026-12-28T02:47:26.625753+00:00",
+          "quote_updated_at": "2026-12-28T02:41:46+00:00",
+          "quote_observed_at": "2026-12-28T02:46:04.232326+00:00"
+        },
+        {
+          "game_id": "2026_16_NYG_DET",
+          "player": "Isaiah Likely",
+          "player_id": "00-0037838",
+          "espn_athlete_id": "4361050",
+          "team": "NYG",
+          "market": "anytime_td",
+          "side": "over",
+          "line": 0.5,
+          "regular": 0.4488,
+          "ml": null,
+          "edge": 0.4488,
+          "probability_model": 0.4488,
+          "market_implied_probability": 0.38461538461538464,
+          "price": 160.0,
+          "forecast_at": "2026-12-28T02:47:26.625753+00:00",
+          "quote_updated_at": "2026-12-28T02:34:30+00:00",
+          "quote_observed_at": "2026-12-28T02:46:04.232326+00:00"
+        },
+        {
+          "game_id": "2026_16_NYG_DET",
+          "player": "Tyrone Tracy Jr.",
+          "player_id": "00-0039384",
+          "espn_athlete_id": "4360516",
+          "team": "NYG",
+          "market": "anytime_td",
+          "side": "over",
+          "line": 0.5,
+          "regular": 0.3277,
+          "ml": null,
+          "edge": 0.3277,
+          "probability_model": 0.3277,
+          "market_implied_probability": 0.20833333333333334,
+          "price": 380.0,
+          "forecast_at": "2026-12-28T02:47:26.625753+00:00",
+          "quote_updated_at": "2026-12-28T02:34:30+00:00",
+          "quote_observed_at": "2026-12-28T02:46:04.232326+00:00"
+        }
+      ],
+      "top": {
+        "probability": 0.163453,
+        "independent": 0.147223,
+        "distribution": [
+          0.06082055101811954,
+          0.1887050712903242,
+          0.13194599164398035,
+          0.13403501430959233,
+          0.10285354923318028,
+          0.16488178381158797,
+          0.05330458668846792,
+          0.16345345200474723
+        ],
+        "training_games": 10,
+        "effective_support": 7.47,
+        "marginal": [
+          0.629957,
+          0.473935,
+          0.493113
+        ],
+        "legs": [
+          {
+            "game_id": "2026_16_NYG_DET",
+            "player": "GAME:game_winner",
+            "team": "DET",
+            "market": "game_winner",
+            "side": "over",
+            "regular": 6.11,
+            "ml": 11.4352,
+            "line": 0,
+            "edge": 0.8729,
+            "quote_updated_at": "2026-12-28T02:45:59+00:00",
+            "quote_observed_at": "2026-12-28T02:46:02.930220+00:00",
+            "price": -322.0,
+            "forecast_at": "2026-12-28T02:47:24.630058+00:00"
+          },
+          {
+            "game_id": "2026_16_NYG_DET",
+            "player": "Malik Nabers",
+            "team": "NYG",
+            "market": "receiving_yards",
+            "side": "under",
+            "regular": 69.1,
+            "ml": 62.7,
+            "line": 69.5,
+            "edge": 0.02,
+            "player_id": "00-0039337",
+            "quote_observed_at": "2026-12-28T02:46:04.232326+00:00",
+            "quote_updated_at": "2026-12-28T02:34:58Z",
+            "price": -111
+          },
+          {
+            "game_id": "2026_16_NYG_DET",
+            "player": "Isaiah Likely",
+            "team": "NYG",
+            "market": "receiving_yards",
+            "side": "under",
+            "regular": 51.5,
+            "ml": 51.3,
+            "line": 55.5,
+            "edge": 0.2,
+            "player_id": "00-0037838",
+            "quote_observed_at": "2026-12-28T02:46:04.232326+00:00",
+            "quote_updated_at": "2026-12-28T02:22:36Z",
+            "price": -112
+          }
+        ]
+      }
     }
   ]
 }
