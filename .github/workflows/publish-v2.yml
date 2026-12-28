@@ -6,6 +6,10 @@ name: Publish weekly v2 forecasts
         description: Wait until 80–150 minutes before kickoff instead of publishing immediately
         type: boolean
         default: false
+      recover_failed_forecast:
+        description: One bounded recovery of an uncovered pregame forecast after a failure
+        type: boolean
+        default: false
   workflow_call: {}
   workflow_run:
     workflows: [Daily DraftKings player prop refresh, FOURTHDOWN unified weekly ML cycle, Publish ESPN scoreboard backup]
@@ -31,7 +35,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 350
     concurrency:
-      group: pregame-forecast-arm
+      # A sleeping normal arm must never hold an urgent recovery hostage.
+      group: ${{ inputs.recover_failed_forecast && 'pregame-forecast-recovery-arm' || 'pregame-forecast-arm' }}
       cancel-in-progress: false
     outputs:
       run: ${{ steps.arm.outputs.run }}
@@ -52,7 +57,16 @@ jobs:
           WORKFLOW_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
           WORKFLOW_RUN_ID: ${{ github.event.workflow_run.id }}
           ARM_WAIT: ${{ github.event.inputs.wait_for_window }}
+          RECOVER_FAILED_FORECAST: ${{ inputs.recover_failed_forecast }}
         run: |
+          if [[ "$RECOVER_FAILED_FORECAST" == "true" ]]; then
+            if python -m scripts.check_pregame_forecast_window --recover-uncovered; then
+              echo "run=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "run=false" >> "$GITHUB_OUTPUT"
+            fi
+            exit 0
+          fi
           if [[ "${EVENT_NAME}" == "workflow_run" && "${WORKFLOW_NAME}" == "FOURTHDOWN unified weekly ML cycle" ]]; then
             # A completed green workflow may have skipped all evaluation work.
             # Only a fresh, committed receipt for the actual upstream run qualifies.
@@ -88,7 +102,18 @@ jobs:
         shell: bash
         env:
           WORKFLOW_RUN_ID: ${{ github.event.workflow_run.id }}
+          RECOVER_FAILED_FORECAST: ${{ inputs.recover_failed_forecast }}
         run: |
+          if [[ "$RECOVER_FAILED_FORECAST" == "true" ]]; then
+            # Recheck fresh main after waiting for the shared writer. Never
+            # run a late or duplicate recovery on a now-covered slate.
+            if python -m scripts.check_pregame_forecast_window --recover-uncovered; then
+              echo "run=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "run=false" >> "$GITHUB_OUTPUT"
+            fi
+            exit 0
+          fi
           if [[ "${{ github.event_name }}" == "workflow_run" ]]; then
             if [[ "${{ github.event.workflow_run.conclusion }}" != "success" ]]; then
               echo "run=false" >> "$GITHUB_OUTPUT"
@@ -307,4 +332,29 @@ jobs:
           EVENT_NAME: schedule
         run: python -m scripts.pregame_window_wait --role forecast --follow-up
 
-
+  recover_failed_forecast:
+    needs: forecast
+    # A recovery run cannot re-dispatch itself. A skipped/green/cancelled
+    # forecast must never trigger this job.
+    if: ${{ !cancelled() && needs.forecast.result == 'failure' && github.ref == 'refs/heads/main' && inputs.recover_failed_forecast != true }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: pregame-forecast-recovery
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Dispatch one guarded current-main forecast recovery
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if python -m scripts.check_pregame_forecast_window --recover-uncovered; then
+            gh workflow run publish-v2.yml --ref main -f recover_failed_forecast=true
+          else
+            echo "Forecast failed, but no safe uncovered kickoff remains; no retry."
+          fi
