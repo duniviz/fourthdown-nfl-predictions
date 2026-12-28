@@ -3,7 +3,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from scripts.daily_forecast_refresh_window import daily_run_allowed
-from scripts.check_pregame_forecast_window import FORECAST_FRESH, due, due_games_covered, recently_refreshed
+from scripts.check_pregame_forecast_window import FORECAST_FRESH, due, due_games_covered, recently_refreshed, failed_forecast_recovery_due
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -71,6 +71,29 @@ class ForecastRefreshScheduleTests(unittest.TestCase):
         self.assertTrue(due_games_covered(games, fresh, now))
         self.assertFalse(due_games_covered(games, kickoff - timedelta(minutes=121), now))
 
+    def test_failed_forecast_recovery_replays_afternoon_outage(self):
+        now = datetime(2026, 12, 27, 19, 48, tzinfo=timezone.utc)
+        kickoff = datetime(2026, 12, 27, 21, 5, tzinfo=timezone.utc)
+        games = [{"kickoff_utc": k.isoformat()} for k in
+                 (kickoff, kickoff+timedelta(minutes=20))]
+        stale = datetime(2026, 12, 27, 16, 6, tzinfo=timezone.utc)
+        self.assertTrue(failed_forecast_recovery_due(games, stale, now))
+        self.assertFalse(failed_forecast_recovery_due(games, now, now))
+        self.assertFalse(failed_forecast_recovery_due(games, stale, kickoff-timedelta(minutes=69)))
+        self.assertFalse(failed_forecast_recovery_due(games, stale, kickoff-timedelta(minutes=141)))
+        self.assertFalse(failed_forecast_recovery_due(games, stale, kickoff+timedelta(minutes=21)))
+        self.assertFalse(failed_forecast_recovery_due(games, now+timedelta(seconds=1), now))
+        self.assertFalse(failed_forecast_recovery_due(games, None, now))
+        self.assertFalse(failed_forecast_recovery_due([{}], stale, now))
+
+    def test_failed_forecast_recovery_is_bounded_and_rechecks_writer(self):
+        source = WORKFLOW.read_text()
+        self.assertEqual(source.count("scripts.check_pregame_forecast_window --recover-uncovered"), 3)
+        self.assertIn("needs.forecast.result == 'failure'", source)
+        self.assertIn("inputs.recover_failed_forecast != true", source)
+        self.assertIn("gh workflow run publish-v2.yml --ref main -f recover_failed_forecast=true", source)
+        self.assertIn("group: pregame-forecast-recovery", source)
+
     def test_recent_forecast_suppresses_duplicate_refreshes_for_45_minutes(self):
         now = datetime(2026, 11, 17, 0, 0, tzinfo=timezone.utc)
         self.assertTrue(recently_refreshed({"generated_at_utc": (now - timedelta(minutes=5)).isoformat()}, now))
@@ -84,7 +107,8 @@ class ForecastRefreshScheduleTests(unittest.TestCase):
         self.assertNotIn("cron: '*/5 * * * *'", source)
         self.assertIn("scripts.pregame_window_wait", source)
         self.assertIn("group: pregame-pipeline", source)
-        self.assertIn("group: pregame-forecast-arm", source)
+        self.assertIn("pregame-forecast-arm", source)
+        self.assertIn("pregame-forecast-recovery-arm", source)
         arm = source.split("forecast:", 1)[0]
         self.assertNotIn("pregame-pipeline", arm)
         self.assertIn("scripts.check_pregame_forecast_window", source)
