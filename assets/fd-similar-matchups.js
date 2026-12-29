@@ -8,7 +8,7 @@
   const n=x=>typeof x==='number'&&Number.isFinite(x);
   const fmt=x=>n(x)?x.toFixed(1).replace(/\.0$/,''):'';
   const mk=x=>marketAlias[x]||x;
-  const validSample=x=>x&&Number.isInteger(x.games)&&x.games>=3&&x.games<=5&&n(x.average)&&Array.isArray(x.examples)&&x.examples.length===x.games&&x.examples.every(e=>n(e.value));
+  const validSample=(x,week)=>x&&Number.isInteger(x.games)&&x.games>=3&&x.games<=5&&n(x.average)&&Array.isArray(x.examples)&&x.examples.length===x.games&&x.examples.every(e=>n(e.value)&&Number.isInteger(e.week)&&e.week>0&&e.week<week)&&Math.abs(x.average-x.examples.reduce((a,e)=>a+e.value,0)/x.games)<.11;
   function match(report,p,g,now=Date.now()){
     if(!report||report.schema_version!==1||report.source!=='nflverse'||!p||g?.state!=='pre')return null;
     const r=report.games?.[p.game_id],t=Date.parse(p.kickoff_utc||g.date),rt=Date.parse(r?.kickoff_utc),gt=Date.parse(g.date),generated=Date.parse(report.generated_at_utc);
@@ -20,26 +20,31 @@
     const player=r?.players?.[String(x?.player_id||'')];
     if(!player||canon(player.team)!==canon(x.team))return null;
     const market=mk(x.stat_key||x.market_key),context=player.markets?.[market];
-    if(!labels[market]||!context||(!validSample(context.similar_defenses)&&!validSample(context.similar_players)))return null;
+    if(!labels[market]||!context||(!validSample(context.similar_defenses,r.week)&&!validSample(context.similar_players,r.week)))return null;
     return {player,market,context};
   }
-  function playerText(record,r){
+  function playerText(record,r,line){
     if(!record)return '';
     const {player,market,context}=record,opp=canon(player.team)===canon(r.home)?canon(r.away):canon(r.home);
     const own=context.similar_defenses,peers=context.similar_players;
     const parts=[];
-    if(validSample(own))parts.push('averaged '+fmt(own.average)+' '+labels[market]+' in '+own.games+' games vs similar defenses');
-    if(validSample(peers))parts.push((parts.length?'similar':'Similar')+' '+player.position+'s averaged '+fmt(peers.average)+' '+labels[market]+' vs '+opp+' ('+peers.games+' games)');
+    if(validSample(own,r.week)){
+      let phrase=player.name+" averaged "+fmt(own.average)+" "+labels[market]+" in "+own.games+" games vs similar defenses";
+      if(n(line))phrase+=" ("+own.examples.filter(e=>e.value>line).length+" above, "+own.examples.filter(e=>e.value<line).length+" below the saved "+fmt(line)+" line"+(own.examples.some(e=>e.value===line)?", "+own.examples.filter(e=>e.value===line).length+" equal":"")+")";
+      parts.push(phrase);
+    }
+    if(validSample(peers,r.week))parts.push((parts.length?'similar':'Similar')+' '+({RB:'running backs',QB:'quarterbacks',WR:'wide receivers',TE:'tight ends',FB:'fullbacks'}[player.position]||'players')+' averaged '+fmt(peers.average)+' '+labels[market]+' vs '+opp+' ('+peers.games+' games)');
     return parts.join('; ')+'.';
   }
   function renderPlayer(r,x){
     const rec=playerRecord(r,x);if(!rec)return '';
     const c=rec.context,own=c.similar_defenses,peer=c.similar_players;
     const evidence=[];
-    if(validSample(own))evidence.push('Own matchups: '+own.examples.map(e=>esc('W'+e.week+' '+e.opponent+' '+fmt(e.value))).join(' · '));
-    if(validSample(peer))evidence.push('Comparable players: '+peer.examples.map(e=>esc(e.player+' '+fmt(e.value)+' (W'+e.week+')')).join(' · '));
-    const copy=playerText(rec,r);
-    return '<div class="fd-similar-player"><strong>Similar matchups</strong><p>'+esc(copy.charAt(0).toUpperCase()+copy.slice(1))+'</p><small>'+evidence.join('<br>')+'</small></div>';
+    if(validSample(own,r.week))evidence.push('Own matchups: '+own.examples.map(e=>esc('W'+e.week+' '+e.opponent+' '+fmt(e.value))).join(' · '));
+    if(validSample(peer,r.week))evidence.push('Comparable players: '+peer.examples.map(e=>esc(e.player+' '+fmt(e.value)+' (W'+e.week+')')).join(' · '));
+    const line=x?.dk_line!==null&&x?.dk_line!==undefined&&x.dk_line!==""&&Number.isFinite(Number(x.dk_line))?Number(x.dk_line):null;
+    const copy=playerText(rec,r,line);
+    return '<div class="fd-similar-player"><strong>Similar matchups</strong><p>'+esc(copy.charAt(0).toUpperCase()+copy.slice(1))+'</p><details><summary>Comparable games</summary><small>'+evidence.join('<br>')+'</small></details></div>';
   }
   function render(r,props=[],options={}){
     if(!r)return '';
@@ -64,7 +69,7 @@
     if(!rows.length&&!picks.length)return '';
     const playerBars=x=>{
       const opp=canon(x.player.team)===canon(r.home)?canon(r.away):canon(r.home);
-      const samples=[['Vs similar defenses',x.context.similar_defenses],['Similar '+x.player.position+'s vs '+opp,x.context.similar_players]].filter(([,v])=>validSample(v));
+      const samples=[['Vs similar defenses',x.context.similar_defenses],['Similar '+x.player.position+'s vs '+opp,x.context.similar_players]].filter(([,v])=>validSample(v,r.week));
       const max=Math.max(1,...samples.map(([,v])=>Math.max(0,v.average)));
       return '<article class="fd-similar-athlete"><div class="fd-similar-athlete-title"><b>'+esc(x.player.name)+'</b><small>'+esc(labels[x.market])+' / game</small></div>'+samples.map(([label,v],i)=>'<div class="fd-similar-bar"><span>'+esc(label)+' <small>('+v.games+')</small></span><b>'+fmt(v.average)+'</b><i aria-hidden="true"><em class="'+(i?'fd-similar-peer':'')+'" style="width:'+Math.max(0,Math.min(100,100*v.average/max)).toFixed(1)+'%"></em></i></div>').join('')+'</article>';
     };

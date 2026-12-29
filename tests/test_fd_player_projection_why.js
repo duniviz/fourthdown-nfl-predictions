@@ -42,3 +42,11 @@ assert.match(api.render({...live,row:defenseRow,supplement:null,defensiveFeed:df
 assert.doesNotMatch(api.render({...live,row:defenseRow,supplement:null,defensiveFeed:{...df,generated_at_utc:game.date}}),/243\.8 passing yards/);
 assert.doesNotMatch(api.render({...live,row:defenseRow,supplement:null,defensiveFeed:{...df,contexts:{"2026|16|NO|QB|passing_yards":row.opponent_position_context}}}),/243\.8 passing yards/);
 console.log("Player projection context: model inputs, recent stats, archived identity, pregame sources, count factors, and ML attribution verified.");
+const skattebo={...row,player:"Cam Skattebo",position:"RB",stat_key:"receiving_yards",market_key:"player_rec_yds",projection:15.1,dk_line:8.5,last_5:[44,14,10,7,5],last_5_avg:16,opponent_position_context:{position:"RB",stat_key:"receiving_yards",rank:31,ranked_teams:32,season_allowed_per_game:41.8,last_5_allowed_per_game:65.8,games:14,last_5_games:5}};
+const scout=api.build({...input,row:skattebo});
+assert.match(scout.scouting[0],/second-most receiving yards to running backs \(41.8 per game\).*65.8 per game/);
+assert.match(scout.scouting[1],/3 of 5 recent games.*less in 2/);
+assert.doesNotMatch(api.render({...input,row:{...skattebo,opponent_position_context:{...skattebo.opponent_position_context,ranked_teams:12,rank:11}}}),/second-most/);
+const runner={...row,stat_key:"rushing_yards",market_key:"player_rush_yds",last_5:[-1,4,0,6,10],dk_line:4,projection:5};
+assert.deepEqual(api.build({...input,row:runner}).recent.values,[-1,4,0,6,10]);
+assert.match(api.render({...input,row:runner}),/2 of 5 recent games and less in 2; 1 exactly matched it/);

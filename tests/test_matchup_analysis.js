@@ -77,3 +77,8 @@ assert.ok(detFull.some(f=>f.label==="Lions' passing game opportunity"));
 const badDet=structuredClone(det);badDet.analysis.home.recent_form.results[0].week=16;
 assert.ok(!a.nflFacts(badDet,detOpts).some(f=>f.label==="Scoring outlook"),"Do not summarize target week");
 assert.ok(!a.nflFacts(det,{...detOpts,line:null}).some(f=>f.label==="Scoring outlook"));
+const playFixture=structuredClone(det);
+playFixture.analysis.matchup_metrics.push({label:"Yards / play",home_offense:{rank:2,value:6.2},away_defense:{rank:18,value:5.49},away_offense:{rank:21,value:5.23},home_defense:{rank:7,value:5.09}});
+assert.match(a.analysisHtml(a.nflFacts(playFixture,detOpts)),/Lions average 6\.2 yards per offensive play, while Giants allow 5\.5/);
+const malformed=structuredClone(playFixture);malformed.analysis.matchup_metrics.at(-1).home_offense.value=999;
+assert.ok(!a.nflFacts(malformed,detOpts).some(f=>f.label==="Moving the chains"));
