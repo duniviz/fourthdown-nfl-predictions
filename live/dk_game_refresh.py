@@ -16,6 +16,8 @@ from live.game_schedule_match import match_scheduled_game
 
 OUT=Path("data/dk-game-odds.json")
 HISTORY=Path("data/dk-game-line-history.json")
+from live import parlay_budget as budget
+
 BASE="https://parlay-api.com/v1/sports/americanfootball_nfl/odds"
 
 def finite(value):
@@ -182,18 +184,19 @@ def main():
         raise RuntimeError("PARLAY_API_KEY missing; cannot refresh DraftKings game odds")
     params=urllib.parse.urlencode({"bookmakers":"draftkings","regions":"us",
         "markets":"spreads,totals,h2h","oddsFormat":"american","dateFormat":"iso"})
-    req=urllib.request.Request(BASE+"?"+params,headers={"X-API-Key":key,"Accept":"application/json"})
-    with urllib.request.urlopen(req,timeout=35) as response:
-        # These headers are included in the existing paid response; no extra request.
-        headers=response.headers
-        diagnostic_headers=("x-markets-served","x-markets-unservable",
-                            "x-markets-served-elsewhere","x-requests-remaining",
-                            "x-requests-used","x-credits-remaining")
-        for name in diagnostic_headers:
-            value=headers.get(name)
-            if value is not None:
-                print(f"DK provider header {name}: {value}")
-        payload=json.load(response)
+    try:
+        payload,headers=budget.request_json(BASE+"?"+params,key=key,sport="nfl",kind="game",slots=budget.nfl_slots(budget.utcnow()))
+    except budget.BudgetDenied as e:
+        print(f"NFL DraftKings game refresh skipped: {e}")
+        return
+    # Existing provider headers, no additional paid call.
+    diagnostic_headers=("x-markets-served","x-markets-unservable",
+                        "x-markets-served-elsewhere","x-requests-remaining",
+                        "x-requests-used","x-credits-remaining")
+    for name in diagnostic_headers:
+        value=headers.get(name)
+        if value is not None:
+            print(f"DK provider header {name}: {value}")
     now=datetime.now(timezone.utc)
     response_diagnostics(payload,now)
     if isinstance(payload,list) and not payload:

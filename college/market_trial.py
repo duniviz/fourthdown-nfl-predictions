@@ -228,3 +228,36 @@ def coverage(upcoming, events, state):
     return {"status": state, "scheduled": len(upcoming), "with_lines": sum(bool(r["lines"]) for r in upcoming),
             "draftkings_events": len(dk), "matched_events": len(ids & matched),
             "unmatched_events": len(ids - matched)}
+
+
+def saved_display_quote(record, game, kickoff, now):
+    """Last genuine pregame quote, display only. Never feed it into capture."""
+    if (not isinstance(record,dict) or timestamp(record.get("kickoff"))!=kickoff
+            or record.get("teams")!=[game.home_id,game.away_id] or kickoff<=now):
+        return {}
+    candidates={}
+    for market,(field,keys) in FIELDS.items():
+        for q in (record.get("early",{}).get(market),record.get("markets",{}).get(market,{}).get("quote")):
+            if not isinstance(q,dict) or not q.get("event_id"):
+                continue
+            seen,quoted=timestamp(q.get("observed")),timestamp(q.get("quoted"))
+            values=q.get("values",[])
+            if not (seen and quoted and seen-MAX_QUOTE_AGE<=quoted<=seen<=now<kickoff
+                    and len(values)==len(keys) and all(type(v) in (int,float) and math.isfinite(v) for v in values)):
+                continue
+            if (market=="winner" and not all(abs(v)>=100 for v in values)) or (market=="total" and values[0]<=0):
+                continue
+            event=q["event_id"]
+            by_market=candidates.setdefault(event,{})
+            if market not in by_market or seen>by_market[market][0]:
+                by_market[market]=(seen,quoted,values)
+    if not candidates:
+        return {}
+    event, quotes=max(candidates.items(),key=lambda x:max(q[0] for q in x[1].values()))
+    result={"display_only":True,"source":"DraftKings last saved quote","observed_at":min(q[0] for q in quotes.values()).isoformat(),
+            "event_id":event}
+    for market,(seen,quoted,values) in quotes.items():
+        field,keys=FIELDS[market]
+        result.update(zip(keys,values))
+        result[field+"_updated_at"]=quoted.isoformat()
+    return result

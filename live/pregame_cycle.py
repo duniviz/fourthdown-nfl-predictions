@@ -11,6 +11,7 @@ from zoneinfo import ZoneInfo
 
 from live import game_official_pregame_locks as locks, game_pregame_observations as observations
 from live import line_history
+from live import parlay_budget as budget
 from live.dk_archive import archive
 from live.dk_identity import QuoteIndex, market
 from live.pregame_capture_guard import (LOCK_LEAD, cycle_due, due_refresh, evening_key, lock_wait_seconds, slates,
@@ -177,9 +178,29 @@ def refresh(keys,games,stamp):
             publish(f"Save pregame {category} refresh")
         else:
             print(f"::warning::{category} refresh failed verification; saved data will be retried once after ten minutes")
-    run_primary("game_odds",["-m","live.dk_game_refresh"],("dk-game-odds","snapshot_date_utc"))
-    run_primary("player_props",["-m","tools.refresh_parlayapi_odds","--props-only"],("dk-odds","generated_at_utc"))
-    if attempted and backup_needed(games,keys,now()):
+    # Keep the free backup available during the paid-credit hold.
+    # Only the actual due kickoff group is allowed to reserve primary credit.
+    previous_slots=os.environ.get("PARLAY_BUDGET_SLOTS")
+    os.environ["PARLAY_BUDGET_SLOTS"]=json.dumps(keys)
+    try:
+        if not budget.hold(stamp):
+            run_primary("game_odds",["-m","live.dk_game_refresh"],("dk-game-odds","snapshot_date_utc"))
+            run_primary("player_props",["-m","tools.refresh_parlayapi_odds","--props-only"],("dk-odds","generated_at_utc"))
+        else:
+            print("ParlayAPI budget hold; use available free backup")
+    finally:
+        if previous_slots is None:
+            os.environ.pop("PARLAY_BUDGET_SLOTS",None)
+        else:
+            os.environ["PARLAY_BUDGET_SLOTS"]=previous_slots
+    hold_slots=state.setdefault("budget_hold_free_backup",{}) if budget.hold(stamp) else {}
+    hold_due=budget.hold(stamp) and any(k not in hold_slots for k in keys)
+    if (attempted or hold_due) and backup_needed(games,keys,now()):
+        if hold_due:
+            for k in keys:
+                hold_slots.setdefault(k,now().isoformat())
+            save("dk-slate-refreshes",state)
+            publish("Reserve December free odds fallback")
         try:
             subprocess.run([sys.executable,"-m","tools.refresh_sportsgameodds_backup"],check=True)
         except (OSError,subprocess.CalledProcessError) as exc:

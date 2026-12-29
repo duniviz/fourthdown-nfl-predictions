@@ -13,7 +13,7 @@ globalThis.collegeSim = (game, options={}) => {
     const n=el("p",text); n.className="college-sim-note"; details.append(n);
   }
   if(game.display_lines?.display_only){
-    const source=el("p","Spread and total use the DraftKings line shown via ESPN.");source.className="college-sim-note";
+    const source=el("p",game.display_lines.source==="DraftKings last saved quote"?"Spread and total use the last saved DraftKings line, not a current lock.":"Spread and total use the DraftKings line shown via ESPN.");source.className="college-sim-note";
     details.append(source);
   }
   const wrap=el("div");wrap.className="college-sim-grid";

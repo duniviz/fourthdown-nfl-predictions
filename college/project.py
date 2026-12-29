@@ -18,6 +18,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
+from live import parlay_budget as budget
 from college import pace as fbs_pace
 from college.matchup_context import recent_contexts
 from college import market_trial as trial
@@ -549,12 +550,12 @@ def line_for(g, events, identify, now):
     return lines
 
 
-def get_odds(key):
+def get_odds(key, slots=None):
     if not key:
         return []
     query = urlencode(dict(regions="us", bookmakers="draftkings", markets="h2h,spreads,totals",
                            oddsFormat="american", dateFormat="iso", include="normalized,verification"))
-    raw = json.loads(get(ODDS+"?"+query, {"X-API-Key": key}))
+    raw, _ = budget.request_json(ODDS+"?"+query, key=key, sport="ncaaf", kind="game", slots=slots or [])
     if not isinstance(raw, list):
         raise ValueError("Unexpected ParlayAPI payload shape")
     return raw
@@ -631,6 +632,13 @@ def publish(games, now, season, old, markets, odds_state, allow_lock=True, advan
             active["picks"] = {name:picks(active[name],shown) for name in ("regular","ml")}
         upcoming[-1] = active
     comparison = trial.capture(records if records is not None else {},candidates,list(past.values()),now,lambda g:g.time,clock) if allow_lock else {}
+    for row in upcoming:
+        if not row.get("lines") and not row.get("display_lines"):
+            g=past[row["id"]]
+            fallback=trial.saved_display_quote((records or {}).get(g.id),g,g.time,now)
+            if fallback:
+                row["display_lines"]=fallback
+                row["picks"]={name:picks(row[name],fallback) for name in ("regular","ml")}
     results = []
     for k, lock in locks.items():
         g=past[k]
@@ -653,7 +661,8 @@ def publish(games, now, season, old, markets, odds_state, allow_lock=True, advan
             "locks":locks,"results":results,"backtest":backtest,"market_trial":comparison,
             "odds_coverage":{**trial.coverage(candidates,markets,odds_state),
                              "postseason_projections":sum(postseason(r[0]) for r in slate),
-                             "espn_display_only":sum("display_lines" in g for g in upcoming)}}
+                             "espn_display_only":sum(g.get("display_lines",{}).get("source")=="DraftKings via ESPN" for g in upcoming),
+                             "saved_display_only":sum(g.get("display_lines",{}).get("source")=="DraftKings last saved quote" for g in upcoming)}}
 
 
 def main():
@@ -703,7 +712,7 @@ def main():
     new_final=any(g.id in old_locks and g.id not in graded and g.scores is not None for g in current)
     prev=stamp(prior.get("generated_at"))
     daily=prev is None or started-prev >= timedelta(hours=22)
-    trial_due=trial.picks_due(current,records,started,lambda g:g.time)
+    trial_due=trial.picks_due(current,records,started,lambda g:g.time,include_early=False)
     trial_final=trial.finals_due(current,records,lambda g:g.time)
     if args.scheduled and not (soon or new_final or daily or trial_due or trial_final):
         print("No college capture, final, or daily refresh due")
@@ -719,14 +728,18 @@ def main():
     state="not_requested"
     odds=[]
     if key and not args.no_odds:
-        # One game-lines call, only when a relevant kickoff is approaching.
-        if args.check_odds or soon or trial_due or (daily and any(
-                (postseason(g) and on_slate(g,started)) or
-                (g.scores is None and started<g.time<=started+timedelta(hours=36)) for g in current)):
+        # No extra paid calls for earlier quote research, model-only rebuilds
+        # or final-result jobs. The shared budget deduplicates daily and
+        # overlapping kickoff groups even when GitHub retries a run.
+        slots=budget.college_slots(current,datetime.now(timezone.utc),lambda g:g.time,records)
+        if slots:
             try:
-                odds=get_odds(key)
+                odds=get_odds(key,slots)
                 state="checked"
                 print(f"College odds response: {len(odds)} events (before matchup and DraftKings verification)")
+            except budget.BudgetDenied as e:
+                state="budget_skipped"
+                print(f"College DraftKings refresh skipped: {e}")
             except (OSError, ValueError) as e:
                 print(f"College DraftKings feed unavailable ({type(e).__name__}); no lines invented")
                 state="unavailable"
