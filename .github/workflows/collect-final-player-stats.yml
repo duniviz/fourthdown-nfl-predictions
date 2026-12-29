@@ -5,6 +5,15 @@ on:
     paths:
       - '.github/workflows/collect-final-player-stats.yml'
       - 'scripts/collect_final_player_stats.py'
+      - 'scripts/pending_player_grades.py'
+      - 'live/player_results.py'
+  pull_request:
+    paths:
+      - '.github/workflows/collect-final-player-stats.yml'
+      - 'scripts/collect_final_player_stats.py'
+      - 'scripts/pending_player_grades.py'
+      - 'live/player_results.py'
+      - 'tests/test_postgame_player_grading.py'
   workflow_dispatch:
   schedule:
     - cron: '15,45 0-8 * * 0,1,2'
@@ -12,13 +21,28 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: nfl-final-player-stats
+  group: ${{ github.event_name == 'pull_request' && format('nfl-final-player-stats-pr-{0}', github.event.pull_request.number) || 'nfl-final-player-stats' }}
   cancel-in-progress: false
 jobs:
-  finals:
+  test:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements-backtest.txt
+      - run: python -m unittest discover -s tests -p 'test_postgame_player_grading.py' -v
+  finals:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      pending: ${{ steps.pending.outputs.pending }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -33,3 +57,62 @@ jobs:
             git commit -m "data: update final NFL player box scores"
             bash scripts/publish_with_retry.sh origin main
           fi
+      - name: Check for eligible recent finals awaiting grading
+        id: pending
+        run: echo "pending=$(python -m scripts.pending_player_grades)" >> "$GITHUB_OUTPUT"
+  grade:
+    needs: finals
+    if: github.event_name != 'pull_request' && needs.finals.outputs.pending == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    # Do not occupy or cancel a pending pregame lock/forecast job. Concurrent
+    # result publication conflicts fail closed and are retried by the next collector.
+    outputs:
+      changed: ${{ steps.save.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Recheck pending finals on current main
+        id: pending
+        run: echo "pending=$(python -m scripts.pending_player_grades)" >> "$GITHUB_OUTPUT"
+      - name: Install grading dependencies
+        if: steps.pending.outputs.pending == 'true'
+        run: python -m pip install -r requirements-backtest.txt
+      - name: Grade only missing verified pregame observations
+        if: steps.pending.outputs.pending == 'true'
+        run: python -m live.player_results --postgame
+      - name: Publish new grades only
+        id: save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/player-results.json
+          if ! git diff --cached --quiet; then
+            git commit -m "data: grade newly completed NFL player forecasts"
+            bash scripts/publish_with_retry.sh origin main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+  compare:
+    needs: grade
+    if: github.event_name != 'pull_request' && needs.grade.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: weekly-card-comparison
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build matched weekly results
+        run: python -m tools.weekly_card_comparison
+      - name: Publish matched weekly results
+        run: bash scripts/publish_data.sh 'data: publish newly graded NFL card results' data/weekly-card-comparison.json

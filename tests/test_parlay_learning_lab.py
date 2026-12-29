@@ -4,7 +4,7 @@ from tempfile import TemporaryDirectory
 from pathlib import Path
 import json
 from datetime import datetime, timezone, timedelta
-from tools.parlay_learning_lab import leg, combos, Learner, replay, signature, run
+from tools.parlay_learning_lab import leg, combos, Learner, replay, signature, run, grade_frozen
 from tools.parlay_scoring_markets import scoring_leg, td_box_results, price
 
 def rows(i, actual=20):
@@ -49,7 +49,7 @@ class TestParlayLearning(unittest.TestCase):
         hist=games(8)
         l=rows(12)
         for x in l:
-            del x["actual"];del x["hit"]
+            del x["actual"];del x["hit"];x["player_id"]=x["player"]
         gid=l[0]["game_id"]
         kickoff=now+timedelta(hours=2)
         current={gid:{"kickoff":kickoff.isoformat(),"home":"PHI","away":"HOU","legs":l}}
@@ -61,10 +61,48 @@ class TestParlayLearning(unittest.TestCase):
                 archive=(root/"lab/data/parlay-learning-snapshots.json").read_text()
                 run(root,now+timedelta(minutes=1))
                 self.assertEqual((root/"lab/data/parlay-learning-snapshots.json").read_text(),archive)
-            actual={(gid,x["player"],x["market"]):20 for x in l}
-            with patch("tools.parlay_learning_lab.historic",return_value=(hist,actual)),patch("tools.parlay_learning_lab.live",return_value={}):
+            (root/"data").mkdir()
+            (root/"data/game-official-results.json").write_text(json.dumps({"rows":[{
+                "game_id":gid,"kickoff_utc":kickoff.isoformat(),"home":"PHI","away":"HOU",
+                "home_score":21,"away_score":14}]}))
+            (root/"data/player-results.json").write_text(json.dumps({"rows":[{
+                "game_id":gid,"player_id":x["player_id"],"team":x["team"],
+                "stat_key":x["market"],"actual":20} for x in l]}))
+            with patch("tools.parlay_learning_lab.historic",return_value=(hist,{})),patch("tools.parlay_learning_lab.live",return_value={}),patch("tools.parlay_learning_lab.paired_team_history"),patch("tools.parlay_learning_lab.scoring_candidates",return_value={}):
                 self.assertEqual(run(root,kickoff+timedelta(hours=1))["prospective"]["graded"],0)
                 self.assertEqual(run(root,kickoff+timedelta(hours=9))["prospective"]["hits"],1)
+
+    def test_legacy_frozen_grade_exact_identity_and_original_line(self):
+        gid="2026_16_LA_SEA"
+        kick=datetime(2026,12,26,1,15,tzinfo=timezone.utc)
+        legs=[dict(game_id=gid,player=name,player_id=pid,team=team,market=market,
+                   line=line,side="over") for name,pid,team,market,line in (
+            ("Stafford","a","LA","passing_yards",197.5),
+            ("Atwell","b","LA","receiving_yards",9.5),
+            ("Kupp","c","SEA","receiving_yards",20.5))]
+        record=dict(game_id=gid,kickoff=kick.isoformat(),captured_at=(kick-timedelta(hours=3)).isoformat(),
+                    top=dict(legs=legs,probability=.2))
+        f=dict(game_id=gid,home="SEA",away="LA",kickoff_utc=kick.isoformat(),home_score=20,away_score=21)
+        actuals=[dict(game_id=gid,player="different display",player_id=l["player_id"],team=l["team"],
+                      stat_key=l["market"],actual=v,dk_line=0,recommendation_result="hit")
+                 for l,v in zip(legs,[191,15,12])]
+        settle=lambda rs=[record],fs=[f],ps=actuals,now=kick+timedelta(hours=9):grade_frozen(rs,fs,ps,now)
+        grades,settled=settle()
+        self.assertEqual(grades,[dict(game_id=gid,outcome=0,probability=.2)])
+        self.assertEqual([l["status"] for l in settled[0]["legs"]],["miss","hit","miss"])
+        self.assertEqual(settle(now=kick+timedelta(hours=8))[1][0]["status"],"pending")
+        self.assertEqual(settle(fs=[])[1][0]["status"],"pending")
+        self.assertEqual(settle(fs=[dict(f,away="LAR")])[1][0]["status"],"ambiguous")
+        self.assertEqual(settle(fs=[dict(f,kickoff_utc=(kick+timedelta(minutes=1)).isoformat())])[1][0]["status"],"ambiguous")
+        self.assertEqual(settle(rs=[dict(record,captured_at=kick.isoformat())])[1][0]["status"],"invalid")
+        self.assertEqual(settle(ps=actuals[:-1])[1][0]["status"],"missing")
+        self.assertEqual(settle(ps=actuals[:-1]+[dict(actuals[-1],team="LA")])[1][0]["status"],"missing")
+        self.assertEqual(settle(ps=actuals+[dict(actuals[-1],actual=13)])[1][0]["status"],"ambiguous")
+        self.assertEqual(settle(ps=actuals[:-1]+[dict(actuals[-1],actual=None)])[1][0]["status"],"missing")
+        self.assertEqual(settle(ps=actuals[:-1]+[dict(actuals[-1],actual_status="void",actual=None)])[1][0]["status"],"void")
+        self.assertEqual(settle(ps=actuals[:-1]+[dict(actuals[-1],actual=20.5)])[1][0]["status"],"push")
+        self.assertEqual(settle(ps=actuals[:-1]+[dict(actuals[-1],actual=0)])[1][0]["legs"][-1]["actual"],0)
+
 
 class TestScoringMarkets(unittest.TestCase):
     def test_spread_and_total_sides(self):

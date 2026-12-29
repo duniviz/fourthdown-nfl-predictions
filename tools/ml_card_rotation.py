@@ -3,11 +3,11 @@
 Research display only: never edits production predictions or picks. A batch is
 frozen at least 15 minutes before kickoff and evaluated only on verified finals.
 """
-import csv, gzip, hashlib, json, math, zlib
+import argparse, csv, gzip, hashlib, json, math, zlib
 from collections import defaultdict
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
-from tools.count_prop_lineage import count_row_hash
+from tools.count_prop_lineage import count_row_hash, publication_window_open, same_rotation_source
 from research.select_expanded_margin import apply as select_expanded, valid_selection, EFFICIENCY
 import numpy as np
 from scripts.freeze_game_ml_predictions import train as train_games
@@ -214,6 +214,91 @@ def count_models(history,results,target):
         trained[market]=models
     return trained
 
+def count_candidates(counts,games_by_id,models,target,now):
+    """Generate candidates only from the exact count producer feed."""
+    rows=[]
+    source=stamp(counts.get('generated_at_utc'))
+    if (counts.get('season'),counts.get('week'))!=target or not source or source>now:
+        return rows
+    groups=defaultdict(list)
+    for p in counts.get('players',[]):
+        gid=str(p.get('game_id'));pid=str(p.get('player_id') or '');market=p.get('market_key')
+        base=number(p.get('projection'));g=games_by_id.get(gid)
+        if not g or not pid or market not in models or base is None or base<0:continue
+        kick=stamp(g.get('kickoff_utc'))
+        if not kick or now>=kick:continue
+        groups[market].append((gid,pid,kick,[base,float(target[1])],count_row_hash(p)))
+    for market,group in groups.items():
+        scored=predict_batch(models[market],[r[3] for r in group])
+        if scored is None:continue
+        for i,(gid,pid,kick,_,digest) in enumerate(group):
+            rows.append({'game_id':gid,'player_id':pid,'market':market,
+                'predictions':{n:round(max(0,float(scored[n][i])),3) for n in NAMES},
+                'generated_at_utc':now.isoformat(),'kickoff_utc':kick.isoformat(),
+                'source_forecast_at_utc':counts['generated_at_utc'],'count_source_sha256':digest,
+                'model_version':'same-refresh-v1','training_archive_sha256':None})
+    return rows
+
+
+def archive_batches(history,prior,stored):
+    archive={}
+    for row in history+prior+list(stored.values()):
+        generated=stamp(row.get('generated_at_utc'));kickoff=stamp(row.get('kickoff_utc'))
+        if not generated or not kickoff or generated>=kickoff:continue
+        # Preserve conflicting rows too; a grader must reject ambiguity.
+        key=(row.get('game_id'),row.get('player_id'),row.get('market'),
+             row.get('generated_at_utc'),json.dumps(row,sort_keys=True))
+        archive[key]=row
+    return list(archive.values())
+
+
+def write_batches(out,stored,history):
+    for name,obj in [('ml-card-rotation.json',out),('ml-card-batches.json',{'schema_version':1,'rows':list(stored.values())}),('ml-card-batch-history.json',{'schema_version':1,'rows':history})]:
+        path=DATA/name;tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(obj,indent=2)+'\n');tmp.replace(path)
+
+
+def run_counts(now=None):
+    """Refresh only count ML evidence as part of the count publisher commit."""
+    realtime=now is None;now=now or datetime.now(timezone.utc)
+    live=read('live-v2.json',{});counts=read('count-projections.json',{})
+    target=(int(live['season']),int(live['week']))
+    source=stamp(counts.get('generated_at_utc'));forecast=stamp(live.get('generated_at_utc'))
+    if (counts.get('season'),counts.get('week'))!=target or not source or source>now or not forecast or forecast>now:
+        raise ValueError('Count feed does not match current slate/timestamps')
+    if not publication_window_open(live,now):
+        print('Count refresh deferred inside the capture window');return False
+    rotation=read('ml-card-rotation.json',{})
+    if not same_rotation_source(live,rotation):
+        raise ValueError('Count refresh cannot replace a mismatched game/player rotation')
+    prior=read('ml-card-batches.json',{}).get('rows',[])
+    history=read('ml-card-batch-history.json',{}).get('rows',[])
+    results=read('player-results.json',{}).get('rows',[])
+    decisions={m:d for m,d in select(prior,actuals(results,[]),target).items() if m in COUNT_MAP}
+    models=count_models(read('weekly-shadow-forecasts.json',{}).get('rows',[]),results,target)
+    candidates=count_candidates(counts,{str(g.get('game_id')):g for g in live.get('games',[])},models,target,now)
+    finished=datetime.now(timezone.utc) if realtime else now
+    if not publication_window_open(live,finished):
+        print('Count refresh finished inside the capture window; prior evidence retained');return False
+    identities=defaultdict(int)
+    for row in candidates:identities[(row['game_id'],row['player_id'],row['market'])]+=1
+    stored={(r['game_id'],r['player_id'],r['market']):r for r in prior}
+    display=[]
+    for row in candidates:
+        key=(row['game_id'],row['player_id'],row['market']);kick=stamp(row['kickoff_utc'])
+        if identities[key]!=1 or finished>=kick:continue
+        if finished<=kick-timedelta(minutes=15):
+            row['generated_at_utc']=finished.isoformat();row['selected']=decisions.get(row['market'])
+            stored[key]=row;display.append(row)
+        # A frozen old source must not be displayed alongside a new count source.
+    out=rotation.copy()
+    out.update({'generated_at_utc':finished.isoformat(),'count_generated_at_utc':counts['generated_at_utc'],
+        'decisions':{**{m:d for m,d in rotation.get('decisions',{}).items() if m not in COUNT_MAP},**decisions},
+        'candidates':[r for r in rotation.get('candidates',[]) if r.get('market') not in COUNT_MAP]+display})
+    write_batches(out,stored,archive_batches(history,prior,stored))
+    print('Matching count ML batch:',len(display),'candidates;',len(decisions),'weekly selections')
+    return True
+
+
 def run(now=None):
     import nflreadpy as nfl
     realtime=now is None
@@ -289,18 +374,7 @@ def run(now=None):
                 values.update({n+'_form':float(form[n][i]) for n in NAMES})
                 values.update({n+'_form_recent':float(form_recent[n][i]) for n in NAMES})
             add(gid,pid,market,values,stamp(g.get('kickoff_utc')),incumbent)
-    if (counts.get('season'),counts.get('week'))==target and stamp(counts.get('generated_at_utc')) and stamp(counts['generated_at_utc'])<=now:
-        count_groups=defaultdict(list)
-        for p in counts.get('players',[]):
-            gid=str(p.get('game_id'));pid=str(p.get('player_id') or '');market=p.get('market_key');base=number(p.get('projection'));g=games_by_id.get(gid)
-            if not g or not pid or market not in count or base is None or base<0:continue
-            count_groups[market].append((gid,pid,g,[base,float(week)],count_row_hash(p)))
-        for market,group in count_groups.items():
-            scored=predict_batch(count[market],[r[3] for r in group])
-            if scored is None:continue
-            for i,(gid,pid,g,_,digest) in enumerate(group):
-                add(gid,pid,market,{n:float(scored[n][i]) for n in NAMES},stamp(g.get('kickoff_utc')),
-                    count_source={'source_forecast_at_utc':counts['generated_at_utc'],'count_source_sha256':digest})
+    candidates.extend(count_candidates(counts,games_by_id,count,target,now))
     # Use the actual completion time, not the time before model training began.
     finished=datetime.now(timezone.utc) if realtime else now
     candidates=[r for r in candidates if finished<stamp(r['kickoff_utc'])]
@@ -324,25 +398,16 @@ def run(now=None):
         elif key in stored and stored[key].get('model_version') in ('same-refresh-v1','same-refresh-v2'):
             display.append(stored[key])
     candidates=display
-    # Preserve every published pregame version so later refreshes cannot erase
-    # the model and selection that accompanied an earlier projection lock.
-    archive={}
-    for row in history+prior+list(stored.values()):
-        generated=stamp(row.get('generated_at_utc'))
-        kickoff=stamp(row.get('kickoff_utc'))
-        if not generated or not kickoff or generated>=kickoff:continue
-        # Preserve conflicting rows too. The grader rejects ambiguous versions
-        # instead of aborting publication or silently choosing a winner.
-        key=(row.get('game_id'),row.get('player_id'),row.get('market'),
-             row.get('generated_at_utc'),json.dumps(row,sort_keys=True))
-        archive[key]=row
     out={'schema_version':1,'research_only':True,'season':season,'week':week,
          'generated_at_utc':finished.isoformat(),'forecast_generated_at_utc':live.get('generated_at_utc'),
          'player_generated_at_utc':players.get('generated_at_utc'),
          'count_generated_at_utc':counts.get('generated_at_utc'),
          'training_coverage':{'player_yards':yard_coverage},
          'decisions':decisions,'candidates':candidates}
-    for name,obj in [('ml-card-rotation.json',out),('ml-card-batches.json',{'schema_version':1,'rows':list(stored.values())}),('ml-card-batch-history.json',{'schema_version':1,'rows':list(archive.values())})]:
-        path=DATA/name;tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(obj,indent=2)+'\n');tmp.replace(path)
+    write_batches(out,stored,archive_batches(history,prior,stored))
     print('ML card batch:',len(candidates),'candidates;',len(decisions),'weekly selections')
-if __name__=='__main__':run()
+if __name__=='__main__':
+    parser=argparse.ArgumentParser();parser.add_argument('--counts-only',action='store_true')
+    if parser.parse_args().counts_only:
+        if not run_counts():raise SystemExit(2)
+    else:run()

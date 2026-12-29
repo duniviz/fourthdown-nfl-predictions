@@ -9,6 +9,10 @@ on:
       - '.github/workflows/publish-count-props.yml'
       - 'tools/publish_count_prop_projections.py'
       - 'tests/test_count_feed_sync.py'
+      - 'tools/ml_card_rotation.py'
+      - 'tools/count_prop_lineage.py'
+      - 'scripts/publish_with_retry.sh'
+      - 'tests/test_ml_card_rotation.py'
   push:
     branches: [main]
     paths:
@@ -20,7 +24,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: count-props-publish
+  group: ${{ github.event_name == 'pull_request' && format('count-props-publish-pr-{0}', github.event.pull_request.number) || 'count-props-publish' }}
   cancel-in-progress: false
 jobs:
   test:
@@ -37,6 +41,10 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_count_feed_sync.py' -v
       - name: Test rate-limit and authentication fallback safeguards
         run: python -m unittest discover -s tests -p 'test_gameweek_automation_reliability.py' -v
+      - name: Test exact same-refresh count ML lineage
+        run: |
+          python -m pip install -r requirements-backtest.txt
+          python -m unittest discover -s tests -p 'test_ml_card_rotation.py' -v
       - name: Validate next-week count generation with current data
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -64,8 +72,9 @@ jobs:
         run: |
           python - <<'PY'
           import json,os
-          from datetime import datetime
+          from datetime import datetime,timezone
           from pathlib import Path
+          from tools.count_prop_lineage import publication_window_open
           live=json.loads(Path('data/live-v2.json').read_text())
           path=Path('data/count-projections.json')
           counts=json.loads(path.read_text()) if path.exists() else {}
@@ -75,7 +84,7 @@ jobs:
           a,b=stamp(live.get('generated_at_utc')),stamp(counts.get('generated_at_utc'))
           same=(counts.get('season'),counts.get('week'))==(live.get('season'),live.get('week'))
           event=os.environ.get('GITHUB_EVENT_NAME')
-          should_run=event!='workflow_run' or not (same and a and b and b>=a)
+          should_run=publication_window_open(live,datetime.now(timezone.utc)) and (event!='workflow_run' or not (same and a and b and b>=a))
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('run='+str(should_run).lower()+'\n')
           print('Count refresh needed:',should_run,'forecast',live.get('season'),live.get('week'))
           PY
@@ -104,15 +113,34 @@ jobs:
           read -r SEASON WEEK <<< "$(python -c 'import json;d=json.load(open("data/live-v2.json"));print(d["season"],d["week"])')"
           python tools/publish_count_prop_projections.py --weekly-csv staging/player_stats.csv --schedule-csv staging/games.csv --season "$SEASON" --week "$WEEK" --output data/count-projections.json
           python -c 'import json;from pathlib import Path;p=json.loads(Path("data/count-projections.json").read_text());assert len(p["players"])>0'
-      - name: Commit published projections
+      - name: Generate matching ML count candidates before publication
+        id: rotation
         if: steps.freshness.outputs.run == 'true'
+        timeout-minutes: 5
+        run: |
+          python -m pip install -r requirements-backtest.txt
+          status=0
+          python -m tools.ml_card_rotation --counts-only || status=$?
+          if [ "$status" -eq 2 ]; then
+            echo 'publish=false' >> "$GITHUB_OUTPUT"
+            exit 0
+          elif [ "$status" -ne 0 ]; then
+            exit "$status"
+          fi
+          echo 'publish=true' >> "$GITHUB_OUTPUT"
+      - name: Commit published projections and matching ML evidence
+        if: steps.rotation.outputs.publish == 'true'
         run: |
           set -euo pipefail
+          status=0
+          python -m tools.count_prop_lineage || status=$?
+          if [ "$status" -eq 2 ]; then exit 0; fi
+          if [ "$status" -ne 0 ]; then exit "$status"; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/count-projections.json
+          git add data/count-projections.json data/ml-card-rotation.json data/ml-card-batches.json data/ml-card-batch-history.json
           if ! git diff --cached --quiet; then
             git commit -m "Refresh count-prop player projections"
-            bash scripts/publish_with_retry.sh origin main
+            COUNT_PUBLICATION_GUARD=1 bash scripts/publish_with_retry.sh origin main
           fi
 

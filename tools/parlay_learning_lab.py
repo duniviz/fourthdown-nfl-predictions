@@ -232,6 +232,91 @@ def live(root,now):
         out[gid].append(l)
     return {gid:dict(kickoff=g["kickoff_utc"],home=g["home"],away=g["away"],legs=out.get(gid,[])) for gid,g in games.items() if dt(g.get("kickoff_utc")) and now<dt(g["kickoff_utc"])<=now+timedelta(days=7)}
 
+def grade_frozen(records, final_rows, player_rows, now):
+    """Settle the frozen research picks, independent of the official pick report.
+
+    Official-lock eligibility is a forecast property, not a condition for using
+    verified actual statistics to settle a separate, pregame Lab receipt.
+    Never re-grade against a newer line or resolve by display name.
+    """
+    finals=defaultdict(list)
+    players=defaultdict(list)
+    record_counts=defaultdict(int)
+    for f in final_rows:
+        finals[f.get("game_id")].append(f)
+    for p in player_rows:
+        if p.get("player_id"):
+            players[(p.get("game_id"),p["player_id"],p.get("team"),p.get("stat_key"))].append(p)
+    for r in records:
+        record_counts[r.get("game_id")]+=1
+
+    grades=[]; settlements=[]
+    for r in records:
+        gid=r.get("game_id")
+        settlement=dict(game_id=gid,status="pending",legs=[])
+        settlements.append(settlement)
+        def stop(status, reason):
+            settlement.update(status=status,reason=reason)
+
+        kick=dt(r.get("kickoff")); captured=dt(r.get("captured_at"))
+        top=r.get("top") or {}
+        legs=top.get("legs")
+        probability=top.get("probability")
+        teams=gid.split("_")[-2:] if isinstance(gid,str) and len(gid.split("_"))==4 else []
+        if record_counts[gid]!=1:
+            stop("ambiguous","multiple frozen receipts for game");continue
+        if not (kick and captured and captured<kick and len(teams)==2 and teams[0]!=teams[1]
+                and isinstance(legs,list) and len(legs)==3
+                and num(probability) and 0<=probability<=1):
+            stop("invalid","invalid frozen receipt");continue
+        if any(not isinstance(l,dict) or l.get("game_id")!=gid or not l.get("player_id")
+               or l.get("team") not in teams or l.get("market") not in MARKETS
+               or l.get("side") not in ("over","under") or not num(l.get("line"))
+               for l in legs) or len({l["player_id"] for l in legs})!=3:
+            stop("invalid","invalid or duplicated frozen leg identity");continue
+        if now<=kick+timedelta(hours=8):
+            stop("pending","awaiting eight-hour final-stat delay");continue
+        fs=finals.get(gid,[])
+        if not fs:
+            stop("pending","verified final not yet available");continue
+        if len(fs)!=1:
+            stop("ambiguous","multiple final game rows");continue
+        f=fs[0]
+        if dt(f.get("kickoff_utc"))!=kick or (f.get("away"),f.get("home"))!=tuple(teams):
+            stop("ambiguous","final game identity does not match frozen game");continue
+        if not all(num(f.get(k)) for k in ("home_score","away_score")):
+            stop("pending","verified final score not yet available");continue
+
+        for l in legs:
+            key=(gid,l["player_id"],l["team"],l["market"])
+            candidates=players.get(key,[])
+            item={k:l[k] for k in ("player_id","team","market","side","line")}
+            settlement["legs"].append(item)
+            if len(candidates)>1:
+                item.update(status="ambiguous",reason="multiple exact player-stat rows");continue
+            if not candidates:
+                item.update(status="missing",reason="no exact final player-stat row");continue
+            row=candidates[0]
+            # An explicitly void source statistic is separate from a missing
+            # row. A missing value is not evidence of inactivity or zero yards.
+            if row.get("actual_status")=="void":
+                item.update(status="void",reason="source marks actual void");continue
+            value=row.get("actual")
+            if not num(value):
+                item.update(status="missing",reason="no numeric final actual");continue
+            item.update(actual=value,status=("push" if value==l["line"] else
+                    "hit" if (value>l["line"])==(l["side"]=="over") else "miss"))
+        statuses={l["status"] for l in settlement["legs"]}
+        if statuses<= {"hit","miss"}:
+            outcome=int(statuses=={"hit"})
+            settlement.update(status="hit" if outcome else "miss")
+            grades.append(dict(game_id=gid,outcome=outcome,probability=probability))
+        else:
+            for status in ("ambiguous","missing","void","push"):
+                if status in statuses:
+                    stop(status,"one or more legs not eligible for a binary three-leg grade");break
+    return grades,settlements
+
 def run(root,now,collect_td=False):
     history,actuals=historic(root)
     training={gid:g for gid,g in history.items() if g["kickoff"]+timedelta(hours=8)<now}
@@ -246,20 +331,18 @@ def run(root,now,collect_td=False):
         upcoming.append(dict(game_id=gid,kickoff=g["kickoff"],home=g["home"],away=g["away"],eligible_legs=len(g["legs"]),top=ranked[0] if ranked else None))
         if ranked and gid not in frozen and timedelta(0)<dt(g["kickoff"])-now<=timedelta(hours=24):
             records.append(dict(game_id=gid,kickoff=g["kickoff"],captured_at=now.isoformat(),top=ranked[0]))
-    grades=[]
-    for r in records:
-        if not (dt(r["captured_at"]) and dt(r["kickoff"]) and dt(r["captured_at"])<dt(r["kickoff"]) and dt(r["kickoff"])+timedelta(hours=8)<now):continue
-        ls=r["top"]["legs"]; values=[actuals.get((r["game_id"],l["player"],l["market"])) for l in ls]
-        if not all(num(x) for x in values):continue
-        outcome=int(all((x-l["line"])*(1 if l["side"]=="over" else -1)>0 for l,x in zip(ls,values)))
-        grades.append(dict(game_id=r["game_id"],outcome=outcome,probability=r["top"]["probability"]))
+    final_file=root/"data/game-official-results.json"
+    player_file=root/"data/player-results.json"
+    grades,settlements=grade_frozen(records,
+        read(root,"data/game-official-results.json")["rows"] if final_file.exists() else [],
+        read(root,"data/player-results.json")["rows"] if player_file.exists() else [],now)
     n=len(grades)
     out=dict(schema_version=1,research_only=True,production_changed=False,generated_at_utc=now.isoformat(),
              method="same-game historical outcome analogues, shrunk toward learned independent rates",
              training_games=len(training),replay=replay(training),upcoming=upcoming,
              prospective=dict(frozen=len(records),graded=n,hits=sum(g["outcome"] for g in grades),
                               brier=round(sum((g["probability"]-g["outcome"])**2 for g in grades)/n,6) if n else None,
-                              grades=grades))
+                              grades=grades,settlements=settlements))
     if (root/"data/game-official-results.json").exists():
         expanded_history=deepcopy(training)
         expanded_actuals=dict(actuals)
