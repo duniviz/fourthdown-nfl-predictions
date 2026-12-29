@@ -97,8 +97,11 @@ def simulate_games(games, odds=()):
         # Restore the post-band and then pre-band score centers. The sum of
         # both common shifts uses the original integer-margin draw stream.
         from live.publish_regular_qbr import unshift
-        post_band_total,post_band_home,post_band_away,qbr_delta=unshift(game) if game.get("regular_qbr_calibration") is not None else (game.get("projected_total"),home,away,0.0)
-        base_home,base_away,shift=post_band_home,post_band_away,qbr_delta/2
+        from live.publish_regular_ppp import unshift as unshift_ppp
+        qbr_total,qbr_home,qbr_away,ppp_delta=unshift_ppp(game) if game.get("regular_ppp_calibration") is not None else (game.get("projected_total"),home,away,0.0)
+        pre_ppp={**game,"projected_total":qbr_total,"projected_home_score":qbr_home,"projected_away_score":qbr_away}
+        post_band_total,post_band_home,post_band_away,qbr_delta=unshift(pre_ppp) if game.get("regular_qbr_calibration") is not None else (qbr_total,qbr_home,qbr_away,0.0)
+        base_home,base_away,shift=post_band_home,post_band_away,(qbr_delta+ppp_delta)/2
         meta=game.get("regular_total_calibration")
         if isinstance(meta,dict) and meta.get("version")=="regular-total-band-v1":
             bh,ba,delta,total=(meta.get(k) for k in ("base_home_score","base_away_score","delta","base_total"))
@@ -107,7 +110,7 @@ def simulate_games(games, odds=()):
                     and abs(post_band_home-round(bh+delta/2,1))<1e-8
                     and abs(post_band_away-round(ba+delta/2,1))<1e-8
                     and abs(post_band_total-(total+delta))<0.011):
-                base_home,base_away,shift=bh,ba,(delta+qbr_delta)/2
+                base_home,base_away,shift=bh,ba,(delta+qbr_delta+ppp_delta)/2
             else:
                 raise ValueError("Invalid Regular total calibration evidence for "+str(game.get("game_id")))
         # Independent stochastic round of the common score shift; the original

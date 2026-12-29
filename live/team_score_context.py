@@ -79,6 +79,15 @@ def preview_forecast(root,now):
         return {},locks
     data=copy.deepcopy(data)
     try:
+        # The PPP study was approved for team totals only. Preserve the
+        # incumbent team score context used by player models on both the
+        # early forecast and the later count-prop publication paths.
+        from live.publish_regular_ppp import unshift as unshift_ppp
+        for game in data.get("games",[]):
+            if game.get("regular_ppp_calibration") is not None:
+                total,home,away,_=unshift_ppp(game)
+                game.update(projected_total=total,projected_home_score=home,projected_away_score=away)
+                game.pop("regular_ppp_calibration",None)
         apply_margin(data,{"games":[]},locks,now,os.environ.get("FOURTHDOWN_REGULAR_MARGIN_WEIGHTING")!="off")
         if os.environ.get("FOURTHDOWN_REGULAR_TOTAL_CALIBRATION")!="off":
             finals=json.loads((root/"game-official-results.json").read_text())["rows"]

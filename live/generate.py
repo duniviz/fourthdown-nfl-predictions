@@ -340,6 +340,24 @@ def main():
                 # Optional source cannot block the existing approved forecast.
                 for game in data.get("games",[]):game.pop("regular_qbr_input",None)
                 print(f"Regular QBR source unavailable ({type(exc).__name__}); retaining incumbent")
+        # Pace × points-per-play uses the already loaded PBP. In early weeks,
+        # load last season as well so the same last-12 rule is available.
+        from live.publish_regular_ppp import prepare as prepare_ppp, enabled as ppp_enabled, PBP_COLUMNS as PPP_COLUMNS
+        if ppp_enabled() and set(PPP_COLUMNS).issubset(pbp.columns):
+            try:
+                locks=json.loads(Path("data/game-official-pregame-locks.json").read_text())["records"]
+                rows=pbp.select(PPP_COLUMNS).to_dicts()
+                ppp_schedules=schedules
+                if data["week"]<=13:
+                    previous=nfl.load_pbp([season-1])
+                    if not set(PPP_COLUMNS).issubset(previous.columns):raise ValueError("Previous PBP incomplete")
+                    rows+=previous.select(PPP_COLUMNS).to_dicts()
+                    ppp_schedules=nfl.load_schedules([season-1]).to_dicts()+schedules
+                count=prepare_ppp(data,ppp_schedules,rows,locks,datetime.now(timezone.utc))
+                print(f"Regular PPP totals source receipts: {count}")
+            except Exception as exc:
+                for game in data.get("games",[]):game.pop("regular_ppp_input",None)
+                print(f"Regular PPP source unavailable ({type(exc).__name__}); retaining incumbent")
     dest=Path("data/live-v2.json")
     dest.parent.mkdir(parents=True,exist_ok=True)
     # The first workflow pass only discovers this week's slate for the

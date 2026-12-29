@@ -42,6 +42,13 @@ def training(locks, finals, season, week):
         recorded = row.get("projected_total")
         # Keep the band's historical target independent of the newer QBR overlay.
         # A malformed QBR receipt cannot be treated as an unadjusted baseline.
+        if row.get("regular_ppp_calibration") is not None:
+            from live.publish_regular_ppp import unshift as unshift_ppp
+            try:
+                recorded,bh,ba,_=unshift_ppp(row)
+                row={**row,"projected_total":recorded,"projected_home_score":bh,"projected_away_score":ba}
+            except ValueError:
+                continue
         if row.get("regular_qbr_calibration") is not None:
             from live.publish_regular_qbr import unshift
             try:
