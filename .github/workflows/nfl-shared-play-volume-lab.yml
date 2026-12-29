@@ -1,0 +1,58 @@
+name: NFL shared play volume challenger (Lab only)
+on:
+  workflow_run:
+    workflows: [Capture pregame projections and DraftKings lines, Collect final NFL player stats, Publish weekly v2 forecasts]
+    types: [completed]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 13 * * 2'
+  pull_request:
+    paths:
+      - 'tools/nfl_play_volume_challenger.py'
+      - 'tests/test_nfl_play_volume_challenger.py'
+      - '.github/workflows/nfl-shared-play-volume-lab.yml'
+permissions:
+  contents: read
+concurrency:
+  group: nfl-play-volume-lab-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  test:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas pyarrow
+      - run: python -m unittest discover -s tests -p test_nfl_play_volume_challenger.py -v
+  research:
+    if: github.event_name != 'pull_request' && (github.event_name != 'workflow_run' || github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas pyarrow
+      - run: python -m unittest discover -s tests -p test_nfl_play_volume_challenger.py -v
+      - run: |
+          git pull --ff-only origin main
+          python -m tools.nfl_play_volume_challenger
+          python -m tools.nfl_play_volume_challenger --before-publish
+      - name: Publish research evidence only
+        run: |
+          # Single guarded publish. A conflicting or delayed run fails rather than
+          # rewriting a later ledger or backfilling an elapsed window.
+          python -m tools.nfl_play_volume_challenger --before-publish
+          git add lab/data/nfl-play-volume-challenger.json
+          git diff --cached --quiet && exit 0
+          git -c user.name=github-actions -c user.email=github-actions[bot]@users.noreply.github.com commit -m "Save prospective play-volume research [skip ci]"
+          git push origin HEAD:main
