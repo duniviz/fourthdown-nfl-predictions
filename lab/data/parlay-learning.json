@@ -2,7 +2,7 @@
   "schema_version": 1,
   "research_only": true,
   "production_changed": false,
-  "generated_at_utc": "2026-12-29T07:18:22.539975+00:00",
+  "generated_at_utc": "2026-12-29T16:17:34.643163+00:00",
   "method": "same-game historical outcome analogues, shrunk toward learned independent rates",
   "training_games": 80,
   "replay": {
@@ -607,10 +607,25 @@
   "upcoming": [],
   "prospective": {
     "frozen": 10,
-    "graded": 3,
+    "graded": 6,
     "hits": 0,
-    "brier": 0.032313,
+    "brier": 0.033366,
     "grades": [
+      {
+        "game_id": "2026_16_LA_SEA",
+        "outcome": 0,
+        "probability": 0.222643
+      },
+      {
+        "game_id": "2026_16_CIN_IND",
+        "outcome": 0,
+        "probability": 0.174263
+      },
+      {
+        "game_id": "2026_16_CLE_BAL",
+        "outcome": 0,
+        "probability": 0.152699
+      },
       {
         "game_id": "2026_16_LAC_MIA",
         "outcome": 0,
@@ -626,10 +641,346 @@
         "outcome": 0,
         "probability": 0.195077
       }
+    ],
+    "settlements": [
+      {
+        "game_id": "2026_16_HOU_PHI",
+        "status": "missing",
+        "legs": [
+          {
+            "player_id": "00-0036980",
+            "team": "PHI",
+            "market": "receiving_yards",
+            "side": "over",
+            "line": 8.5,
+            "actual": 0.0,
+            "status": "miss"
+          },
+          {
+            "player_id": "00-0036912",
+            "team": "PHI",
+            "market": "receiving_yards",
+            "side": "over",
+            "line": 55.5,
+            "actual": 44.0,
+            "status": "miss"
+          },
+          {
+            "player_id": "00-0038608",
+            "team": "HOU",
+            "market": "receiving_yards",
+            "side": "over",
+            "line": 14.5,
+            "status": "missing",
+            "reason": "no exact final player-stat row"
+          }
+        ],
+        "reason": "one or more legs not eligible for a binary three-leg grade"
+      },
+      {
+        "game_id": "2026_16_LA_SEA",
+        "status": "miss",
+        "legs": [
+          {
+            "player_id": "00-0026498",
+            "team": "LA",
+            "market": "passing_yards",
+            "side": "over",
+            "line": 197.5,
+            "actual": 191.0,
+            "status": "miss"
+          },
+          {
+            "player_id": "00-0036849",
+            "team": "LA",
+            "market": "receiving_yards",
+            "side": "over",
+            "line": 9.5,
+            "actual": 15.0,
+            "status": "hit"
+          },
+          {
+            "player_id": "00-0033908",
+            "team": "SEA",
+            "market": "receiving_yards",
+            "side": "over",
+            "line": 20.5,
+            "actual": 12.0,
+            "status": "miss"
+          }
+        ]
+      },
+      {
+        "game_id": "2026_16_CIN_IND",
+        "status": "miss",
+        "legs": [
+          {
+            "player_id": "00-0040785",
+            "team": "CIN",
+            "market": "receiving_yards",
+            "side": "over",
+            "line": 7.5,
+            "actual": 2.0,
+            "status": "miss"
+          },
+          {
+            "player_id": "00-0039816",
+            "team": "IND",
+            "market": "receiving_yards",
+            "side": "under",
+            "line": 32.5,
+            "actual": 53.0,
+            "status": "miss"
+          },
+          {
+            "player_id": "00-0036900",
+            "team": "CIN",
+            "market": "receiving_yards",
+            "side": "under",
+            "line": 97.5,
+            "actual": 30.0,
+            "status": "hit"
+          }
+        ]
+      },
+      {
+        "game_id": "2026_16_TB_ATL",
+        "status": "missing",
+        "legs": [
+          {
+            "player_id": "00-0038129",
+            "team": "TB",
+            "market": "receiving_yards",
+            "side": "over",
+            "line": 25.5,
+            "actual": 26.0,
+            "status": "hit"
+          },
+          {
+            "player_id": "00-0040237",
+            "team": "TB",
+            "market": "receiving_yards",
+            "side": "over",
+            "line": 5.5,
+            "actual": -4.0,
+            "status": "miss"
+          },
+          {
+            "player_id": "00-0039855",
+            "team": "TB",
+            "market": "receiving_yards",
+            "side": "under",
+            "line": 27.5,
+            "status": "missing",
+            "reason": "no exact final player-stat row"
+          }
+        ],
+        "reason": "one or more legs not eligible for a binary three-leg grade"
+      },
+      {
+        "game_id": "2026_16_CLE_BAL",
+        "status": "miss",
+        "legs": [
+          {
+            "player_id": "00-0041547",
+            "team": "CLE",
+            "market": "receiving_yards",
+            "side": "over",
+            "line": 46.5,
+            "actual": 25.0,
+            "status": "miss"
+          },
+          {
+            "player_id": "00-0036407",
+            "team": "CLE",
+            "market": "receiving_yards",
+            "side": "over",
+            "line": 18.5,
+            "actual": 12.0,
+            "status": "miss"
+          },
+          {
+            "player_id": "00-0041037",
+            "team": "CLE",
+            "market": "receiving_yards",
+            "side": "under",
+            "line": 36.5,
+            "actual": 79.0,
+            "status": "miss"
+          }
+        ]
+      },
+      {
+        "game_id": "2026_16_LAC_MIA",
+        "status": "miss",
+        "legs": [
+          {
+            "player_id": "00-0036355",
+            "team": "LAC",
+            "market": "passing_yards",
+            "side": "over",
+            "line": 222.5,
+            "actual": 213.0,
+            "status": "miss"
+          },
+          {
+            "player_id": "00-0041529",
+            "team": "MIA",
+            "market": "receiving_yards",
+            "side": "over",
+            "line": 12.5,
+            "actual": 9.0,
+            "status": "miss"
+          },
+          {
+            "player_id": "00-0041525",
+            "team": "MIA",
+            "market": "receiving_yards",
+            "side": "under",
+            "line": 28.5,
+            "actual": 32.0,
+            "status": "miss"
+          }
+        ]
+      },
+      {
+        "game_id": "2026_16_TEN_LV",
+        "status": "miss",
+        "legs": [
+          {
+            "player_id": "00-0039338",
+            "team": "LV",
+            "market": "receiving_yards",
+            "side": "under",
+            "line": 79.5,
+            "actual": 99.0,
+            "status": "miss"
+          },
+          {
+            "player_id": "00-0040170",
+            "team": "TEN",
+            "market": "receiving_yards",
+            "side": "under",
+            "line": 53.5,
+            "actual": 42.0,
+            "status": "hit"
+          },
+          {
+            "player_id": "00-0040522",
+            "team": "TEN",
+            "market": "receiving_yards",
+            "side": "under",
+            "line": 51.5,
+            "actual": 30.0,
+            "status": "hit"
+          }
+        ]
+      },
+      {
+        "game_id": "2026_16_SF_KC",
+        "status": "missing",
+        "legs": [
+          {
+            "player_id": "00-0032775",
+            "team": "SF",
+            "market": "receiving_yards",
+            "side": "over",
+            "line": 17.5,
+            "actual": 74.0,
+            "status": "hit"
+          },
+          {
+            "player_id": "00-0031236",
+            "team": "SF",
+            "market": "receiving_yards",
+            "side": "over",
+            "line": 8.5,
+            "status": "missing",
+            "reason": "no exact final player-stat row"
+          },
+          {
+            "player_id": "00-0038997",
+            "team": "KC",
+            "market": "receiving_yards",
+            "side": "under",
+            "line": 36.5,
+            "actual": 42.0,
+            "status": "miss"
+          }
+        ],
+        "reason": "one or more legs not eligible for a binary three-leg grade"
+      },
+      {
+        "game_id": "2026_16_JAX_DAL",
+        "status": "miss",
+        "legs": [
+          {
+            "player_id": "00-0039530",
+            "team": "DAL",
+            "market": "receiving_yards",
+            "side": "over",
+            "line": 16.5,
+            "actual": 93.0,
+            "status": "hit"
+          },
+          {
+            "player_id": "00-0038935",
+            "team": "JAX",
+            "market": "receiving_yards",
+            "side": "under",
+            "line": 29.5,
+            "actual": 40.0,
+            "status": "miss"
+          },
+          {
+            "player_id": "00-0036358",
+            "team": "DAL",
+            "market": "receiving_yards",
+            "side": "under",
+            "line": 92.5,
+            "actual": 72.0,
+            "status": "hit"
+          }
+        ]
+      },
+      {
+        "game_id": "2026_16_NYG_DET",
+        "status": "missing",
+        "legs": [
+          {
+            "player_id": "00-0033106",
+            "team": "DET",
+            "market": "passing_yards",
+            "side": "under",
+            "line": 258.5,
+            "status": "missing",
+            "reason": "no exact final player-stat row"
+          },
+          {
+            "player_id": "00-0041042",
+            "team": "NYG",
+            "market": "receiving_yards",
+            "side": "over",
+            "line": 37.5,
+            "status": "missing",
+            "reason": "no exact final player-stat row"
+          },
+          {
+            "player_id": "00-0037838",
+            "team": "NYG",
+            "market": "receiving_yards",
+            "side": "under",
+            "line": 55.5,
+            "status": "missing",
+            "reason": "no exact final player-stat row"
+          }
+        ],
+        "reason": "one or more legs not eligible for a binary three-leg grade"
+      }
     ]
   },
   "expanded": {
-    "training_games": 80,
+    "training_games": 81,
     "replay": {
       "games": 59,
       "hits": 8,
@@ -1231,10 +1582,10 @@
     },
     "upcoming": [],
     "scoring_training": {
-      "anytime_td": 2,
+      "anytime_td": 3,
       "game_spread": 37,
       "game_total": 55,
-      "game_winner": 53
+      "game_winner": 54
     },
     "prospective": {
       "frozen": 4,
