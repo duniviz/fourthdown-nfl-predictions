@@ -137,6 +137,8 @@ def freeze(live, observations, old, now, card_batches=()):
             row["regular_total_calibration"]=g["regular_total_calibration"]
         if isinstance(g.get("regular_qbr_calibration"),dict):
             row["regular_qbr_calibration"]=g["regular_qbr_calibration"]
+        if isinstance(g.get("regular_ppp_calibration"),dict):
+            row["regular_ppp_calibration"]=g["regular_ppp_calibration"]
         cards=published_game_cards(g,stamp,now,kickoff,card_batches)
         if cards:
             row["game_ml_card_evidence"]=cards

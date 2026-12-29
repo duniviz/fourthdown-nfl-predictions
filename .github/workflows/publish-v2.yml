@@ -215,6 +215,7 @@ jobs:
         if: steps.schedule_guard.outputs.run == 'true'
         env:
           FOURTHDOWN_REGULAR_QBR_TOTAL: ${{ vars.FOURTHDOWN_REGULAR_QBR_TOTAL }}
+          FOURTHDOWN_REGULAR_PPP_TOTAL: ${{ vars.FOURTHDOWN_REGULAR_PPP_TOTAL }}
         run: python -m live.generate
       - name: Learn from completed games and validate before applying corrections
         if: steps.schedule_guard.outputs.run == 'true'
@@ -266,6 +267,11 @@ jobs:
         env:
           FOURTHDOWN_REGULAR_QBR_TOTAL: ${{ vars.FOURTHDOWN_REGULAR_QBR_TOTAL }}
         run: python -m live.publish_regular_qbr
+      - name: Apply approved Regular NFL play-volume total blend
+        if: steps.schedule_guard.outputs.run == 'true'
+        env:
+          FOURTHDOWN_REGULAR_PPP_TOTAL: ${{ vars.FOURTHDOWN_REGULAR_PPP_TOTAL }}
+        run: python -m live.publish_regular_ppp
       - name: Refresh free game previews from final forecasts
         if: steps.schedule_guard.outputs.run == 'true'
         run: python tools/generate_free_game_previews.py
