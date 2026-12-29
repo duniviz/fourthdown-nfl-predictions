@@ -79,6 +79,16 @@ function nflFacts(p,options={}){
    const parts=sides.flatMap(([team,opp,off,def])=>positive(points?.[off]?.value)&&positive(points?.[def]?.value)?[team+" average "+fmt(points[off].value)+" points a game; "+opp+" allow "+fmt(points[def].value)+"."]:[]);
    if(parts.length)facts.push({label:"Scoring backdrop",text:parts.join(" ")});
  }
+ // Add a concrete yardage-versus-defense read to the season/scoring context,
+ // but do not pretend the two averages are an estimated matchup outcome.
+ const yards=sides.flatMap(([team,opp,off,def])=>{
+   const q=pair("Yards / play",off,def);
+   return q&&positive(q.o.value)&&positive(q.d.value)&&q.o.value<=15&&q.d.value<=15?[{team,opp,...q}]:[];
+ }).sort((x,y)=>Math.abs(y.o.value-y.d.value)-Math.abs(x.o.value-x.d.value));
+ if(yards.length&&Math.abs(yards[0].o.value-yards[0].d.value)>=.5){
+   const x=yards[0];
+   facts.push({label:"Moving the chains",text: x.team+" average "+fmt(x.o.value)+" yards per offensive play, while "+x.opp+" allow "+fmt(x.d.value)+". "+(x.o.rank<=8&&x.d.rank>=17?"That is a productive offense against a defense that has allowed more yardage.":x.d.rank<=8&&x.o.rank>=17?"That defense could make sustained drives harder.":"Watch whether the offense can maintain its usual efficiency."),source:"Season averages, not a forecast of tonight's yards per play."});
+ }
  // Select genuine mismatches rather than printing every ranking. Sacks and
  // turnovers use their opposite rank directions correctly: #1 defense creates
  // the most, while #1 offense gives up the fewest.
