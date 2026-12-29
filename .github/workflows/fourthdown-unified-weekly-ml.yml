@@ -102,7 +102,16 @@ jobs:
           for decision in j['decisions'].values(): decision['active']=True
           p.write_text(json.dumps(j))
           p=Path('data/live-v2.json'); j=json.loads(p.read_text())
-          for game in j['games']: game.pop('weekly_learning',None)
+          # Verify the real published score-calibration receipts before creating
+          # a synthetic, forcibly active legacy ML fixture. That fixture changes
+          # the score centers, so its inherited Regular receipts would be false.
+          from live.simulate import simulate_games
+          simulate_games(j['games'])
+          for game in j['games']:
+              game.pop('weekly_learning',None)
+              for key in ('regular_total_calibration','regular_qbr_calibration','regular_qbr_input',
+                          'regular_ppp_calibration','regular_ppp_input'):
+                  game.pop(key,None)
           p.write_text(json.dumps(j))
           PYTEST
           python -m live.weekly_learning
