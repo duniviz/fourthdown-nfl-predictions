@@ -44,7 +44,7 @@
     if(validSample(peer,r.week))evidence.push('Comparable players: '+peer.examples.map(e=>esc(e.player+' '+fmt(e.value)+' (W'+e.week+')')).join(' · '));
     const line=x?.dk_line!==null&&x?.dk_line!==undefined&&x.dk_line!==""&&Number.isFinite(Number(x.dk_line))?Number(x.dk_line):null;
     const copy=playerText(rec,r,line);
-    return '<div class="fd-similar-player"><strong>Similar matchups</strong><p>'+esc(copy.charAt(0).toUpperCase()+copy.slice(1))+'</p><details><summary>Comparable games</summary><small>'+evidence.join('<br>')+'</small></details></div>';
+    return '<div class="fd-similar-player"><strong>Similar matchups</strong><p>'+esc(copy.charAt(0).toUpperCase()+copy.slice(1))+'</p><small>'+evidence.join('<br>')+'</small></div>';
   }
   function render(r,props=[],options={}){
     if(!r)return '';

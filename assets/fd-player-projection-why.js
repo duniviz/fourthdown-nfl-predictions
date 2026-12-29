@@ -160,7 +160,7 @@
     if(d.scouting.length)html+=b("What stands out",d.scouting.map(s=>'<p>'+esc(s)+'</p>').join(""));
     if(d.recent)html+=b(d.recent.label,'<div class="fd-why-values" aria-label="'+esc(d.recent.label)+': '+d.recent.values.map(fmt).join(", ")+'">'+d.recent.values.map(v=>'<b>'+fmt(v)+'</b>').join("")+'</div><p>'+esc(d.recent.sentence)+'</p><small>'+esc(d.recent.source)+'</small>');
     if(d.model.length)html+=b("How Our Model got there",d.model.map(s=>'<p>'+esc(s)+'</p>').join(""));
-    if(d.defense)html+='<details class="fd-why-block"><summary>Opponent data and source</summary><p>'+esc(d.defense.sentence)+(d.defense.recent?' '+esc(d.defense.recent):'')+'</p><small>'+esc(d.defense.source)+'; this is matchup context, not a separately measured effect.</small></details>';
+    if(d.defense)html+=b("Opponent data and source",'<p>'+esc(d.defense.sentence)+(d.defense.recent?' '+esc(d.defense.recent):'')+'</p><small>'+esc(d.defense.source)+'; this is matchup context, not a separately measured effect.</small>');
     if(d.ml)html+=b("Machine learning",'<p>'+esc(d.ml)+'</p>');
     return '<details class="fd-prop-why"><summary>Why this projection?</summary>'+html+'</details>';
   }
