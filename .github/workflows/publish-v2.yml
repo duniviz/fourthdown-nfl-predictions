@@ -233,6 +233,13 @@ jobs:
         timeout-minutes: 5
         continue-on-error: true
         run: python -m tools.ml_card_rotation
+      - name: Apply approved Regular rushing-drive context after ML candidate generation
+        if: steps.schedule_guard.outputs.run == 'true'
+        timeout-minutes: 4
+        continue-on-error: true
+        env:
+          FOURTHDOWN_REGULAR_RUSH_DRIVE: ${{ vars.FOURTHDOWN_REGULAR_RUSH_DRIVE }}
+        run: python -m live.regular_rush_drive
       - name: Diagnose QB passing yard forecasts and saved snapshot
         if: steps.schedule_guard.outputs.run == 'true'
         run: |
