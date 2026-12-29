@@ -7,15 +7,15 @@
         {
           "name": "Regular NFL margin",
           "status": "live",
-          "note": "EPA margin v2 applies to eligible unlocked games. It does not change the Regular model’s projected total, player props, or previous game locks.",
+          "note": "EPA margin v2 applies to eligible unlocked games. It does not change the Regular model\u2019s projected total, player props, or previous game locks.",
           "weights": [
             {
               "label": "Offensive EPA coefficient",
-              "value": "1.4× prior"
+              "value": "1.4\u00d7 prior"
             },
             {
               "label": "Defensive EPA coefficient",
-              "value": "0.8× prior"
+              "value": "0.8\u00d7 prior"
             },
             {
               "label": "Recency half-life",
@@ -26,7 +26,7 @@
         {
           "name": "NFL ML comparison",
           "status": "live",
-          "note": "Shown to fans alongside Regular. Showing a challenger is not the same as making it the model that drives production. Check each market’s published active status for that distinction."
+          "note": "Shown to fans alongside Regular. Showing a challenger is not the same as making it the model that drives production. Check each market\u2019s published active status for that distinction."
         },
         {
           "name": "DraftKings baseline and equal blend",
@@ -56,8 +56,8 @@
           "title": "DraftKings as a score benchmark",
           "status": "research",
           "date": "2026-12-12",
-          "finding": "On the same 19 games, mean final-margin error was 8.00 points for the saved line, 9.95 for Regular, and 10.37 for ML. Fixed 50/50 blends missed by 8.65–8.86. Neither model produced positive realized returns for winners, spreads or totals on those saved prices. This small replay is a benchmark, not proof of an edge.",
-          "sample": "19 paired pregame locks with independently verified finals, Nov 22–Dec 10 CT",
+          "finding": "On the same 19 games, mean final-margin error was 8.00 points for the saved line, 9.95 for Regular, and 10.37 for ML. Fixed 50/50 blends missed by 8.65\u20138.86. Neither model produced positive realized returns for winners, spreads or totals on those saved prices. This small replay is a benchmark, not proof of an edge.",
+          "sample": "19 paired pregame locks with independently verified finals, Nov 22\u2013Dec 10 CT",
           "stage": "archive",
           "cadence": "manual",
           "evidence_type": "verified saved-line replay"
@@ -157,7 +157,7 @@
           "status": "research",
           "date": "2026-12-27",
           "finding": "Direct logistic model 501/771 winners vs 498/771 score-derived; Brier 0.21809 vs 0.21831. Historical market 525/771, Brier 0.20776. No replacement.",
-          "sample": "2024–26 chronological holdout, not frozen live picks",
+          "sample": "2024\u201326 chronological holdout, not frozen live picks",
           "source": "./win-probability-research.html",
           "stage": "awaiting-validation",
           "cadence": "manual",
@@ -167,7 +167,7 @@
           "title": "Win confidence calibration",
           "status": "research",
           "date": "2026-12-27",
-          "finding": "Regular Brier 0.18176 → 0.17552; ML 0.22937 → 0.23420. Small holdout; wait for repeatable results. Weekly research review configured; new evidence only from qualifying frozen games.",
+          "finding": "Regular Brier 0.18176 \u2192 0.17552; ML 0.22937 \u2192 0.23420. Small holdout; wait for repeatable results. Weekly research review configured; new evidence only from qualifying frozen games.",
           "sample": "6 frozen held-out decisions; 20 exact graded decisions overall",
           "source": "./win-probability-research.html",
           "stage": "active",
@@ -190,8 +190,8 @@
           "title": "Pregame player absence and prior snap usage",
           "status": "research",
           "date": "2026-12-27",
-          "finding": "Baseline 154/224 → 157/224 winners; Brier 0.20802 → 0.20478. Injury-heavy games 19/38 → 21/38. 2025–26 injury archives lack timestamps; a new prospective capture is needed.",
-          "sample": "2024 holdout; 2019–23 earlier timestamped reports",
+          "finding": "Baseline 154/224 \u2192 157/224 winners; Brier 0.20802 \u2192 0.20478. Injury-heavy games 19/38 \u2192 21/38. 2025\u201326 injury archives lack timestamps; a new prospective capture is needed.",
+          "sample": "2024 holdout; 2019\u201323 earlier timestamped reports",
           "source": "./win-probability-research.html",
           "stage": "awaiting-validation",
           "cadence": "manual",
@@ -201,7 +201,7 @@
           "title": "Weather, pace and drive scoring totals",
           "status": "not promoted",
           "date": "2026-12-24",
-          "finding": "The rainy-game replay reduced total error but lost an over/under hit; drive × points per drive did not beat the market. Keep for further testing when more eligible evidence exists.",
+          "finding": "The rainy-game replay reduced total error but lost an over/under hit; drive \u00d7 points per drive did not beat the market. Keep for further testing when more eligible evidence exists.",
           "sample": "7 rainy-game holdout; larger historical drive replay",
           "source": null,
           "stage": "archive",
@@ -236,7 +236,7 @@
           "cadence": "manual",
           "title": "NFL total scoring context and joint scores",
           "status": "not promoted",
-          "finding": "Recent exact-line replay: joint-score correction increased Regular total hits 25→29/67, ML 19→20/48; errors fell slightly. In 2025–26 historical holdouts the joint model hit fewer totals than the EPA proxy (224 vs 248/502). No live change.",
+          "finding": "Recent exact-line replay: joint-score correction increased Regular total hits 25\u219229/67, ML 19\u219220/48; errors fell slightly. In 2025\u201326 historical holdouts the joint model hit fewer totals than the EPA proxy (224 vs 248/502). No live change.",
           "sample": "67 Regular and 48 ML official saved-line games; 502 held-out historical games",
           "source": "./nfl-total-scoring-context-2026-12-27.html",
           "evidence_type": "chronological historical and timestamp-matched saved-line replay"
@@ -258,7 +258,7 @@
           "cadence": "manual",
           "title": "NFL touchdown scoring opportunities",
           "status": "research",
-          "finding": "2+ passing-TD Brier and separate offensive team TD counts improved in 2025–26 holdouts; receiving/rushing/anytime TD probability gains came with worse count error. Exact archived TD forecast/quote pairs remain insufficient for live promotion.",
+          "finding": "2+ passing-TD Brier and separate offensive team TD counts improved in 2025\u201326 holdouts; receiving/rushing/anytime TD probability gains came with worse count error. Exact archived TD forecast/quote pairs remain insufficient for live promotion.",
           "sample": "75,728 reconstructed forecasts across 1,216 players; 757 passing-TD holdout estimates",
           "source": "./nfl-td-scoring-opportunity-2026-12-27.html",
           "evidence_type": "chronological prior-week play-by-play research; no saved DK TD hit test"
@@ -269,8 +269,8 @@
           "cadence": "manual",
           "title": "NFL field position and drive finishing",
           "status": "not promoted",
-          "finding": "25% finishing overlay worsened 2025 error and lost a hit; improved 2026 error slightly and gained four hits. On exact-line replay, Regular remained 23/61, ML 17→18/44, but both MAE worsened. No live change.",
-          "sample": "544 tuning games (2023–24), 502 held-out games (2025–26)",
+          "finding": "25% finishing overlay worsened 2025 error and lost a hit; improved 2026 error slightly and gained four hits. On exact-line replay, Regular remained 23/61, ML 17\u219218/44, but both MAE worsened. No live change.",
+          "sample": "544 tuning games (2023\u201324), 502 held-out games (2025\u201326)",
           "source": "./nfl-drive-finishing-2026-12-27.html",
           "evidence_type": "chronological prior-week play-by-play comparison and retrospective saved-line overlay"
         },
@@ -278,7 +278,7 @@
           "title": "NFL scoring-band total calibration",
           "status": "promoted",
           "date": "2026-12-27",
-          "finding": "User-approved half-strength Regular adjustment: 20→24/48 O/U hits, error 11.18→10.85; later 34-game slice 14→15. Exploratory archive thresholds, four weeks; hit-rate interval includes zero. Exact winner/spread draws preserved. ML unchanged; prospective tracking required.",
+          "finding": "User-approved half-strength Regular adjustment: 20\u219224/48 O/U hits, error 11.18\u219210.85; later 34-game slice 14\u219215. Exploratory archive thresholds, four weeks; hit-rate interval includes zero. Exact winner/spread draws preserved. ML unchanged; prospective tracking required.",
           "sample": "67 official Regular matches; 48 prior-week replay forecasts (four weeks)",
           "source": "./nfl-total-band-calibration-2026-12-27.html",
           "stage": "archive",
@@ -324,7 +324,7 @@
           "cadence": "manual",
           "title": "NFL player production to team scores",
           "status": "research",
-          "finding": "25% independent player aggregate total blend improved 297→304/627 O/U hits against richer team baseline; simpler points-history model 310/627. Archived Regular one additional matched hit, ML unchanged. No promotion.",
+          "finding": "25% independent player aggregate total blend improved 297\u2192304/627 O/U hits against richer team baseline; simpler points-history model 310/627. Archived Regular one additional matched hit, ML unchanged. No promotion.",
           "sample": "630 held-out games; 67 Regular and 48 ML official scoring centers",
           "source": "./nfl-player-to-team-score-study.html",
           "evidence_type": "prior-week independent player aggregate and saved-point-center retrospective replay"
@@ -334,7 +334,7 @@
           "status": "research",
           "date": "2026-12-27",
           "finding": "Pace and injury adjustments mixed; timestamped weather overlay gained one hit per model in a small reconstructed replay. Keep in Lab.",
-          "sample": "2025–26 holdouts and exact archived weather/line receipts",
+          "sample": "2025\u201326 holdouts and exact archived weather/line receipts",
           "source": "./nfl-contextual-totals-2026-12-27.html",
           "stage": "archive",
           "cadence": "manual",
@@ -355,7 +355,7 @@
           "title": "NFL field-goal opportunities and kicker range",
           "status": "research",
           "date": "2026-12-27",
-          "finding": "Modern kicker context improved 361→376/771 reconstructed O/U picks, but recency variant was explored after holdouts and did not beat QBR on combined exact lines. Prospective research only.",
+          "finding": "Modern kicker context improved 361\u2192376/771 reconstructed O/U picks, but recency variant was explored after holdouts and did not beat QBR on combined exact lines. Prospective research only.",
           "sample": "2,357 games; 9,081 distance-coded attempts; exact Regular 67 and ML 48 locks",
           "source": "./nfl-field-goal-context-2026-12-27.html",
           "stage": "archive",
@@ -377,7 +377,7 @@
           "title": "NFL QB efficiency and expected dropbacks",
           "status": "research",
           "date": "2026-12-27",
-          "finding": "QBR improved held-out totals 291→304/590 across 2024–26; archived Regular 23→26/60, ML 17/43 unchanged. Expected-pass features mixed. Regular production integration separately tested.",
+          "finding": "QBR improved held-out totals 291\u2192304/590 across 2024\u201326; archived Regular 23\u219226/60, ML 17/43 unchanged. Expected-pass features mixed. Regular production integration separately tested.",
           "sample": "1,830 eligible historical games; 4,729 stable-ID qualifying QB rows; 60 Regular and 43 ML saved locks",
           "source": "./qbr-xpass-totals-2026-12-27.html",
           "stage": "archive",
@@ -394,6 +394,17 @@
           "stage": "archive",
           "cadence": "manual",
           "evidence_type": "chronological held-out and retrospective archived-line study"
+        },
+        {
+          "title": "NFL shared offensive play volume",
+          "date": "2026-12-28",
+          "status": "research",
+          "stage": "awaiting-validation",
+          "cadence": "manual",
+          "finding": "Opponent-aware pace lowered plays error each holdout season; no scoring MAE gain. Regular receiving yards and receptions improved by 4/743 and 5/314 on same-decision official-line replay. ML mixed. Prospective validation needed; no production change.",
+          "sample": "780 unseen games, 2024\u201326; paired official prop replay",
+          "source": "./nfl-shared-play-volume-2026-12-28.html",
+          "evidence_type": "prior-week historical proxy and exact-line counterfactual; no active challenger yet"
         }
       ]
     },
@@ -464,7 +475,7 @@
           "status": "research",
           "date": "2026-12-22",
           "finding": "Historical FPI/FEI blends improved some margin accuracy but not the four verified playoff picks. Publication timing and source rights need verification before ongoing deployment.",
-          "sample": "1,001 matched 2025–26 blend games; 4 verified playoff locks",
+          "sample": "1,001 matched 2025\u201326 blend games; 4 verified playoff locks",
           "source": null,
           "stage": "awaiting-validation",
           "cadence": "manual",
@@ -509,7 +520,7 @@
       "id": "ncaam",
       "models": [
         {
-          "name": "Regular men’s basketball",
+          "name": "Regular men\u2019s basketball",
           "status": "live",
           "note": "Uses opponent-adjusted form and blends dated Bart Torvik ratings when eligible. Games without an eligible snapshot fall back to the internal baseline.",
           "weights": [
@@ -524,7 +535,7 @@
           ]
         },
         {
-          "name": "Men’s basketball ML",
+          "name": "Men\u2019s basketball ML",
           "status": "live",
           "note": "Separate margin and total forecasts. These are independently shown on the matchup card.",
           "weights": [
@@ -571,7 +582,7 @@
           "status": "research",
           "date": "2026-12-12",
           "finding": "The Regular and ML margins averaged 10.24 and 7.72 points of error; totals averaged 12.48 and 12.73. Both totals were within 10 points four times. The sample cannot establish a performance edge.",
-          "sample": "9 paired completed games, Dec 8–10 CT",
+          "sample": "9 paired completed games, Dec 8\u201310 CT",
           "stage": "archive",
           "cadence": "manual",
           "evidence_type": "verified short replay"
@@ -610,7 +621,7 @@
           "evidence_type": "historical replay"
         },
         {
-          "title": "Men’s basketball earlier-line blend",
+          "title": "Men\u2019s basketball earlier-line blend",
           "status": "research",
           "date": "2026-12-27",
           "finding": "Paired all-model winner trial: Our 215/288, ML 213/288, earlier-line blend 221/288, DK 222/288. These are not every eligible verified result; retain separate comparison.",
@@ -626,7 +637,7 @@
           "cadence": "each refresh",
           "title": "Basketball ML scoring context (totals only)",
           "status": "promoted",
-          "finding": "Across four holdout seasons, ML total and team-score errors improved. On 322 exact archived DK comparisons point O/U hit 173→183 and reconstructed 10k simulation majority hit 173→185. ML margin, winners, ATS, Regular forecasts and historical locks remain unchanged.",
+          "finding": "Across four holdout seasons, ML total and team-score errors improved. On 322 exact archived DK comparisons point O/U hit 173\u2192183 and reconstructed 10k simulation majority hit 173\u2192185. ML margin, winners, ATS, Regular forecasts and historical locks remain unchanged.",
           "sample": "16,210 chronological holdout games; 322 verified archived-line replay games",
           "source": "./ncaa-scoring-context-2026-12-27.html",
           "evidence_type": "chronological prior-game replay and exact archived-line comparisons; live totals-only selection"

@@ -1,0 +1,741 @@
+{
+  "method": "2018 warm-up; team ridge trained through 2022, 2023 tuning, untouched 2024\u201326; player prior appearances >=3, evaluated only when recorded opportunity. PBP defined scrimmage plays, includes kneels/spikes. No confirmed starter or odds assumptions. Team baseline is point/EPA/YPP proxy, not deployed model.",
+  "team_blend": 0,
+  "teams": {
+    "2023": {
+      "n": 272,
+      "own_play_mae": 6.946,
+      "play_mae": 6.749,
+      "pass_mae": 6.025,
+      "rush_mae": 5.929,
+      "metrics": {
+        "base_pred": {
+          "team_mae": 7.64,
+          "total_mae": 10.495,
+          "winner_hits": 160,
+          "winner_n": 272,
+          "overunder_hits": 127,
+          "ou_n": 270
+        },
+        "vol_pred": {
+          "team_mae": 7.721,
+          "total_mae": 10.564,
+          "winner_hits": 163,
+          "winner_n": 272,
+          "overunder_hits": 134,
+          "ou_n": 270
+        },
+        "chosen": {
+          "team_mae": 7.64,
+          "total_mae": 10.495,
+          "winner_hits": 160,
+          "winner_n": 272,
+          "overunder_hits": 127,
+          "ou_n": 270
+        }
+      }
+    },
+    "2024": {
+      "n": 272,
+      "own_play_mae": 6.904,
+      "play_mae": 6.74,
+      "pass_mae": 6.192,
+      "rush_mae": 5.766,
+      "metrics": {
+        "base_pred": {
+          "team_mae": 7.306,
+          "total_mae": 9.888,
+          "winner_hits": 185,
+          "winner_n": 272,
+          "overunder_hits": 137,
+          "ou_n": 269
+        },
+        "vol_pred": {
+          "team_mae": 7.33,
+          "total_mae": 10.024,
+          "winner_hits": 188,
+          "winner_n": 272,
+          "overunder_hits": 139,
+          "ou_n": 269
+        },
+        "chosen": {
+          "team_mae": 7.306,
+          "total_mae": 9.888,
+          "winner_hits": 185,
+          "winner_n": 272,
+          "overunder_hits": 137,
+          "ou_n": 269
+        }
+      }
+    },
+    "2025": {
+      "n": 272,
+      "own_play_mae": 7.003,
+      "play_mae": 6.798,
+      "pass_mae": 6.117,
+      "rush_mae": 5.766,
+      "metrics": {
+        "base_pred": {
+          "team_mae": 7.464,
+          "total_mae": 10.726,
+          "winner_hits": 171,
+          "winner_n": 271,
+          "overunder_hits": 128,
+          "ou_n": 272
+        },
+        "vol_pred": {
+          "team_mae": 7.511,
+          "total_mae": 10.764,
+          "winner_hits": 176,
+          "winner_n": 271,
+          "overunder_hits": 131,
+          "ou_n": 272
+        },
+        "chosen": {
+          "team_mae": 7.464,
+          "total_mae": 10.726,
+          "winner_hits": 171,
+          "winner_n": 271,
+          "overunder_hits": 128,
+          "ou_n": 272
+        }
+      }
+    },
+    "2026": {
+      "n": 236,
+      "own_play_mae": 6.883,
+      "play_mae": 6.556,
+      "pass_mae": 6.323,
+      "rush_mae": 5.829,
+      "metrics": {
+        "base_pred": {
+          "team_mae": 7.629,
+          "total_mae": 11.238,
+          "winner_hits": 153,
+          "winner_n": 234,
+          "overunder_hits": 107,
+          "ou_n": 236
+        },
+        "vol_pred": {
+          "team_mae": 7.697,
+          "total_mae": 11.223,
+          "winner_hits": 153,
+          "winner_n": 234,
+          "overunder_hits": 105,
+          "ou_n": 236
+        },
+        "chosen": {
+          "team_mae": 7.629,
+          "total_mae": 11.238,
+          "winner_hits": 153,
+          "winner_n": 234,
+          "overunder_hits": 107,
+          "ou_n": 236
+        }
+      }
+    }
+  },
+  "players": {
+    "attempts": {
+      "blend": 0.5,
+      "metrics": {
+        "2023": {
+          "n": 617,
+          "base": 7.8947,
+          "matchup_volume": 7.8979,
+          "own_volume": 8.0102,
+          "selected": 7.8438
+        },
+        "2024": {
+          "n": 615,
+          "base": 8.3139,
+          "matchup_volume": 8.1445,
+          "own_volume": 8.2545,
+          "selected": 8.1755
+        },
+        "2025": {
+          "n": 598,
+          "base": 8.1204,
+          "matchup_volume": 7.8648,
+          "own_volume": 8.0518,
+          "selected": 7.9521
+        },
+        "2026": {
+          "n": 514,
+          "base": 8.4618,
+          "matchup_volume": 8.1278,
+          "own_volume": 8.4635,
+          "selected": 8.2495
+        }
+      }
+    },
+    "carries": {
+      "blend": 1,
+      "metrics": {
+        "2023": {
+          "n": 2064,
+          "base": 2.8416,
+          "matchup_volume": 2.7913,
+          "own_volume": 2.8318,
+          "selected": 2.7913
+        },
+        "2024": {
+          "n": 2061,
+          "base": 2.7732,
+          "matchup_volume": 2.764,
+          "own_volume": 2.7813,
+          "selected": 2.764
+        },
+        "2025": {
+          "n": 2021,
+          "base": 2.7209,
+          "matchup_volume": 2.6995,
+          "own_volume": 2.7109,
+          "selected": 2.6995
+        },
+        "2026": {
+          "n": 1717,
+          "base": 2.8426,
+          "matchup_volume": 2.8297,
+          "own_volume": 2.8607,
+          "selected": 2.8297
+        }
+      }
+    },
+    "completions": {
+      "blend": 0.75,
+      "metrics": {
+        "2023": {
+          "n": 617,
+          "base": 5.4785,
+          "matchup_volume": 5.4372,
+          "own_volume": 5.5338,
+          "selected": 5.4236
+        },
+        "2024": {
+          "n": 615,
+          "base": 5.5851,
+          "matchup_volume": 5.5258,
+          "own_volume": 5.5687,
+          "selected": 5.5167
+        },
+        "2025": {
+          "n": 598,
+          "base": 5.5432,
+          "matchup_volume": 5.4169,
+          "own_volume": 5.5183,
+          "selected": 5.4226
+        },
+        "2026": {
+          "n": 514,
+          "base": 5.5561,
+          "matchup_volume": 5.4723,
+          "own_volume": 5.5741,
+          "selected": 5.4655
+        }
+      }
+    },
+    "passing_tds": {
+      "blend": 0,
+      "metrics": {
+        "2023": {
+          "n": 617,
+          "base": 0.8089,
+          "matchup_volume": 0.8167,
+          "own_volume": 0.8161,
+          "selected": 0.8089
+        },
+        "2024": {
+          "n": 615,
+          "base": 0.8798,
+          "matchup_volume": 0.8818,
+          "own_volume": 0.8785,
+          "selected": 0.8798
+        },
+        "2025": {
+          "n": 598,
+          "base": 0.9466,
+          "matchup_volume": 0.9484,
+          "own_volume": 0.9458,
+          "selected": 0.9466
+        },
+        "2026": {
+          "n": 514,
+          "base": 0.9313,
+          "matchup_volume": 0.9341,
+          "own_volume": 0.9356,
+          "selected": 0.9313
+        }
+      }
+    },
+    "passing_yards": {
+      "blend": 0.25,
+      "metrics": {
+        "2023": {
+          "n": 617,
+          "base": 66.999,
+          "matchup_volume": 67.3574,
+          "own_volume": 68.1361,
+          "selected": 66.9073
+        },
+        "2024": {
+          "n": 615,
+          "base": 67.3065,
+          "matchup_volume": 66.5644,
+          "own_volume": 67.1751,
+          "selected": 66.8324
+        },
+        "2025": {
+          "n": 598,
+          "base": 66.6031,
+          "matchup_volume": 65.5281,
+          "own_volume": 66.6334,
+          "selected": 66.0565
+        },
+        "2026": {
+          "n": 514,
+          "base": 68.7339,
+          "matchup_volume": 67.5693,
+          "own_volume": 68.8294,
+          "selected": 68.2299
+        }
+      }
+    },
+    "receiving_tds": {
+      "blend": 1,
+      "metrics": {
+        "2023": {
+          "n": 4086,
+          "base": 0.2698,
+          "matchup_volume": 0.2689,
+          "own_volume": 0.2689,
+          "selected": 0.2689
+        },
+        "2024": {
+          "n": 3991,
+          "base": 0.2838,
+          "matchup_volume": 0.2828,
+          "own_volume": 0.2824,
+          "selected": 0.2828
+        },
+        "2025": {
+          "n": 4026,
+          "base": 0.293,
+          "matchup_volume": 0.2926,
+          "own_volume": 0.292,
+          "selected": 0.2926
+        },
+        "2026": {
+          "n": 3499,
+          "base": 0.2939,
+          "matchup_volume": 0.2932,
+          "own_volume": 0.2931,
+          "selected": 0.2932
+        }
+      }
+    },
+    "receiving_yards": {
+      "blend": 1,
+      "metrics": {
+        "2023": {
+          "n": 4086,
+          "base": 19.173,
+          "matchup_volume": 19.1037,
+          "own_volume": 19.1371,
+          "selected": 19.1037
+        },
+        "2024": {
+          "n": 3991,
+          "base": 19.1396,
+          "matchup_volume": 19.035,
+          "own_volume": 19.0548,
+          "selected": 19.035
+        },
+        "2025": {
+          "n": 4026,
+          "base": 18.7731,
+          "matchup_volume": 18.6878,
+          "own_volume": 18.6899,
+          "selected": 18.6878
+        },
+        "2026": {
+          "n": 3499,
+          "base": 19.2363,
+          "matchup_volume": 19.1382,
+          "own_volume": 19.2148,
+          "selected": 19.1382
+        }
+      }
+    },
+    "receptions": {
+      "blend": 0.75,
+      "metrics": {
+        "2023": {
+          "n": 4086,
+          "base": 1.3805,
+          "matchup_volume": 1.3752,
+          "own_volume": 1.3798,
+          "selected": 1.375
+        },
+        "2024": {
+          "n": 3991,
+          "base": 1.4101,
+          "matchup_volume": 1.3974,
+          "own_volume": 1.3998,
+          "selected": 1.3987
+        },
+        "2025": {
+          "n": 4026,
+          "base": 1.3619,
+          "matchup_volume": 1.3482,
+          "own_volume": 1.3514,
+          "selected": 1.35
+        },
+        "2026": {
+          "n": 3499,
+          "base": 1.3761,
+          "matchup_volume": 1.3647,
+          "own_volume": 1.3727,
+          "selected": 1.3659
+        }
+      }
+    },
+    "rushing_tds": {
+      "blend": 1,
+      "metrics": {
+        "2023": {
+          "n": 2064,
+          "base": 0.3005,
+          "matchup_volume": 0.2989,
+          "own_volume": 0.299,
+          "selected": 0.2989
+        },
+        "2024": {
+          "n": 2061,
+          "base": 0.3166,
+          "matchup_volume": 0.3158,
+          "own_volume": 0.3157,
+          "selected": 0.3158
+        },
+        "2025": {
+          "n": 2021,
+          "base": 0.3418,
+          "matchup_volume": 0.3402,
+          "own_volume": 0.3407,
+          "selected": 0.3402
+        },
+        "2026": {
+          "n": 1717,
+          "base": 0.3333,
+          "matchup_volume": 0.3325,
+          "own_volume": 0.3331,
+          "selected": 0.3325
+        }
+      }
+    },
+    "rushing_yards": {
+      "blend": 1,
+      "metrics": {
+        "2023": {
+          "n": 2064,
+          "base": 17.024,
+          "matchup_volume": 16.7296,
+          "own_volume": 16.927,
+          "selected": 16.7296
+        },
+        "2024": {
+          "n": 2061,
+          "base": 17.9561,
+          "matchup_volume": 17.869,
+          "own_volume": 17.9518,
+          "selected": 17.869
+        },
+        "2025": {
+          "n": 2021,
+          "base": 17.656,
+          "matchup_volume": 17.4834,
+          "own_volume": 17.6055,
+          "selected": 17.4834
+        },
+        "2026": {
+          "n": 1717,
+          "base": 17.6231,
+          "matchup_volume": 17.4669,
+          "own_volume": 17.6501,
+          "selected": 17.4669
+        }
+      }
+    },
+    "targets": {
+      "blend": 0.75,
+      "metrics": {
+        "2023": {
+          "n": 4086,
+          "base": 1.7291,
+          "matchup_volume": 1.7229,
+          "own_volume": 1.729,
+          "selected": 1.7218
+        },
+        "2024": {
+          "n": 3991,
+          "base": 1.7784,
+          "matchup_volume": 1.7563,
+          "own_volume": 1.7642,
+          "selected": 1.7588
+        },
+        "2025": {
+          "n": 4026,
+          "base": 1.728,
+          "matchup_volume": 1.7021,
+          "own_volume": 1.7164,
+          "selected": 1.7061
+        },
+        "2026": {
+          "n": 3499,
+          "base": 1.7554,
+          "matchup_volume": 1.7312,
+          "own_volume": 1.7479,
+          "selected": 1.734
+        }
+      }
+    }
+  },
+  "replay": {
+    "method": "Matched immutable official locks, unique roster display name and exact actual PBP equality; applies selected volume factor counterfactually to original regular/ML projections. Not a prospectively frozen challenger or all markets.",
+    "excluded": {
+      "no_opportunity_or_prior_history": 140,
+      "ambiguous_name": 79,
+      "actual_mismatch": 3
+    },
+    "markets": {
+      "carries": {
+        "n": 165,
+        "pushes": 0,
+        "results": {
+          "regular": {
+            "mae": 4.789,
+            "hits": 83,
+            "decisions": 164
+          },
+          "ml": {
+            "mae": 4.75,
+            "hits": 80,
+            "decisions": 165
+          },
+          "adjusted_regular": {
+            "mae": 4.761,
+            "hits": 74,
+            "decisions": 165
+          },
+          "adjusted_ml": {
+            "mae": 4.716,
+            "hits": 82,
+            "decisions": 165
+          }
+        },
+        "common_decisions": {
+          "regular": {
+            "n": 164,
+            "original_hits": 83,
+            "adjusted_hits": 73
+          },
+          "ml": {
+            "n": 165,
+            "original_hits": 80,
+            "adjusted_hits": 82
+          }
+        }
+      },
+      "completions": {
+        "n": 108,
+        "pushes": 0,
+        "results": {
+          "regular": {
+            "mae": 5.747,
+            "hits": 56,
+            "decisions": 107
+          },
+          "ml": {
+            "mae": 5.661,
+            "hits": 48,
+            "decisions": 108
+          },
+          "adjusted_regular": {
+            "mae": 5.585,
+            "hits": 55,
+            "decisions": 108
+          },
+          "adjusted_ml": {
+            "mae": 5.579,
+            "hits": 49,
+            "decisions": 108
+          }
+        },
+        "common_decisions": {
+          "regular": {
+            "n": 107,
+            "original_hits": 56,
+            "adjusted_hits": 54
+          },
+          "ml": {
+            "n": 108,
+            "original_hits": 48,
+            "adjusted_hits": 49
+          }
+        }
+      },
+      "passing_yards": {
+        "n": 122,
+        "pushes": 0,
+        "results": {
+          "regular": {
+            "mae": 58.673,
+            "hits": 65,
+            "decisions": 122
+          },
+          "ml": {
+            "mae": 55.081,
+            "hits": 61,
+            "decisions": 121
+          },
+          "adjusted_regular": {
+            "mae": 58.204,
+            "hits": 61,
+            "decisions": 122
+          },
+          "adjusted_ml": {
+            "mae": 54.707,
+            "hits": 61,
+            "decisions": 122
+          }
+        },
+        "common_decisions": {
+          "regular": {
+            "n": 122,
+            "original_hits": 65,
+            "adjusted_hits": 61
+          },
+          "ml": {
+            "n": 121,
+            "original_hits": 61,
+            "adjusted_hits": 60
+          }
+        }
+      },
+      "receiving_yards": {
+        "n": 748,
+        "pushes": 0,
+        "results": {
+          "regular": {
+            "mae": 19.931,
+            "hits": 394,
+            "decisions": 743
+          },
+          "ml": {
+            "mae": 19.94,
+            "hits": 410,
+            "decisions": 744
+          },
+          "adjusted_regular": {
+            "mae": 19.804,
+            "hits": 401,
+            "decisions": 748
+          },
+          "adjusted_ml": {
+            "mae": 19.839,
+            "hits": 411,
+            "decisions": 748
+          }
+        },
+        "common_decisions": {
+          "regular": {
+            "n": 743,
+            "original_hits": 394,
+            "adjusted_hits": 398
+          },
+          "ml": {
+            "n": 744,
+            "original_hits": 410,
+            "adjusted_hits": 409
+          }
+        }
+      },
+      "receptions": {
+        "n": 330,
+        "pushes": 0,
+        "results": {
+          "regular": {
+            "mae": 1.606,
+            "hits": 174,
+            "decisions": 314
+          },
+          "ml": {
+            "mae": 1.603,
+            "hits": 188,
+            "decisions": 329
+          },
+          "adjusted_regular": {
+            "mae": 1.588,
+            "hits": 189,
+            "decisions": 330
+          },
+          "adjusted_ml": {
+            "mae": 1.595,
+            "hits": 186,
+            "decisions": 330
+          }
+        },
+        "common_decisions": {
+          "regular": {
+            "n": 314,
+            "original_hits": 174,
+            "adjusted_hits": 179
+          },
+          "ml": {
+            "n": 329,
+            "original_hits": 188,
+            "adjusted_hits": 186
+          }
+        }
+      },
+      "rushing_yards": {
+        "n": 330,
+        "pushes": 0,
+        "results": {
+          "regular": {
+            "mae": 21.571,
+            "hits": 167,
+            "decisions": 327
+          },
+          "ml": {
+            "mae": 21.631,
+            "hits": 169,
+            "decisions": 325
+          },
+          "adjusted_regular": {
+            "mae": 21.691,
+            "hits": 171,
+            "decisions": 330
+          },
+          "adjusted_ml": {
+            "mae": 21.754,
+            "hits": 170,
+            "decisions": 330
+          }
+        },
+        "common_decisions": {
+          "regular": {
+            "n": 327,
+            "original_hits": 167,
+            "adjusted_hits": 169
+          },
+          "ml": {
+            "n": 325,
+            "original_hits": 169,
+            "adjusted_hits": 167
+          }
+        }
+      }
+    }
+  }
+}
