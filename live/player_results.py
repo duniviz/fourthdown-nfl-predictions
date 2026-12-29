@@ -1,5 +1,6 @@
 """Grade archived pregame player yardage forecasts against completed NFL games."""
 import json
+import sys
 import math
 import time
 from datetime import datetime,timedelta,timezone
@@ -7,6 +8,7 @@ from pathlib import Path
 import nflreadpy as nfl
 from live.player_research import METRICS
 from live import td_receipts
+from scripts.pending_player_grades import load_pending, identity
 
 def select_frozen_ml_pairs(observations):
     """Select the latest verified pair saved within 30 minutes before kickoff."""
@@ -32,13 +34,14 @@ def select_frozen_ml_pairs(observations):
     return found
 
 
-def main():
+def main(*, postgame=False):
     archive=Path("data/player-history.json")
     observations=json.loads(archive.read_text()).get("players",[])
     snapshots=Path("data/pregame-snapshots.json")
     td_rows=json.loads(snapshots.read_text()).get("td_research_receipts",[]) if snapshots.exists() else []
     previous_results=Path("data/player-results.json")
-    td_previous_doc=json.loads(previous_results.read_text()).get("td_research",{}) if previous_results.exists() else {}
+    previous_doc=json.loads(previous_results.read_text()) if previous_results.exists() else {}
+    td_previous_doc=previous_doc.get("td_research",{})
     td_previous=td_previous_doc.get("rows",[])
     # Historical observations remain append-only, but each player/game/market
     # contributes exactly one closest eligible pre-kickoff record to grading.
@@ -67,6 +70,16 @@ def main():
         if key not in latest or candidate>latest[key][0]:
             latest[key]=(candidate,row)
     rows=[entry[1] for entry in latest.values()]
+    if postgame:
+        pending=load_pending()
+        if not pending:
+            print("No verified recent finals awaiting official player stats")
+            return
+        previous_ids={identity(row) for row in previous_doc.get("rows",[])}
+        rows=[row for row in rows if row["game_id"] in pending and identity(row) not in previous_ids]
+        # TD receipts remain in the normal evaluation pipeline; this narrow
+        # catch-up adds missing player actuals only.
+        td_rows=[]
     print(f"Selected {len(rows)} official pregame snapshots from {len(observations)} observations")
     seasons=sorted({int(x["game_id"].split("_")[0]) for x in rows+td_rows if x.get("game_id")})
     actual={}
@@ -104,7 +117,7 @@ def main():
                 if game_id:
                     for stat, _, _ in METRICS:
                         val=r.get(stat)
-                        if val is not None:
+                        if val is not None and math.isfinite(float(val)):
                             actual[(game_id,str(r.get("player_id")),stat)]=float(val)
             except (TypeError,ValueError,KeyError):continue
     out=[]
@@ -147,6 +160,11 @@ def main():
             result["recommendation_result"]="push" if observed==line else (
                 "hit" if (observed>line)==(side=="over") else "miss")
         out.append(result)
+    if postgame:
+        if not out:
+            print("Final player statistics not yet available from nflverse; retry next collection")
+            return
+        out=previous_doc.get("rows",[])+out
     # Market-level bias is learned only from saved forecasts. It feeds the next
     # run and is applied by player_research only after a minimum sample is met.
     grouped={}
@@ -164,7 +182,9 @@ def main():
                         "note":"Residual bias is tracked after 40 forecasts. Probability calibration for betting recommendations is not established by residual MAE alone."})
     generated=datetime.now(timezone.utc).isoformat()
     result_doc={"generated_at_utc":generated,"note":"Only archived pregame projections; missing player stats and absent DK lines are not graded","rows":out}
-    if td_rows:
+    if postgame and "td_research" in previous_doc:
+        result_doc["td_research"]=td_previous_doc
+    elif td_rows:
         # Missing an earlier receipt indicates an incomplete snapshot archive;
         # preserve previous evidence rather than silently erasing graded rows.
         receipt_ids={td_receipts.identity(x) for x in td_rows}
@@ -177,10 +197,11 @@ def main():
     elif td_previous:
         result_doc["td_research"]=td_previous_doc
     Path("data/player-results.json").write_text(json.dumps(result_doc,indent=2)+"\n")
-    Path("data/player-calibration.json").write_text(json.dumps({
-        "generated_at_utc":generated,
-        "method":"Market-level mean residual from archived pregame forecasts. This is not probability calibration; recommendation probability gates remain off until separately validated.",
-        "markets":markets},indent=2)+"\n")
+    if not postgame:
+        Path("data/player-calibration.json").write_text(json.dumps({
+            "generated_at_utc":generated,
+            "method":"Market-level mean residual from archived pregame forecasts. This is not probability calibration; recommendation probability gates remain off until separately validated.",
+            "markets":markets},indent=2)+"\n")
     print(f"Graded {len(out)} archived player forecasts; no recommendations inferred")
-if __name__=="__main__":main()
+if __name__=="__main__":main(postgame="--postgame" in sys.argv[1:])
 

@@ -22,6 +22,12 @@ $("metrics").append(
  el("p",Number.isFinite(r.joint_brier)&&Number.isFinite(r.independent_brier)&&r.joint_brier<r.independent_brier?"Early research only: more unseen games are needed.":"The joint estimate has not established an advantage over the independence baseline. Research only."),
  el("p","Prospective frozen combinations: "+p.graded+"/"+p.frozen+" graded; "+p.hits+" hit. Brier: "+fmt(p.brier)+".")
 );
+if(Array.isArray(p.settlements)){
+ const counts={};for(const receipt of p.settlements)counts[receipt.status]=(counts[receipt.status]||0)+1;
+ const unresolved=Object.entries(counts).filter(([status])=>!["hit","miss"].includes(status)).map(([status,n])=>n+" "+({missing:"missing final player stats",ambiguous:"ambiguous match",pending:"pending",void:"void",push:"push",invalid:"invalid receipt"}[status]||status));
+ if(unresolved.length)$("metrics").append(el("p","Awaiting or excluded from three-leg hit rates: "+unresolved.join(" · ")+". Missing stats are not counted as misses or zero yards."));
+ $("metrics").append(el("p","Research results use the original saved lines and verified final player stats, independent of official pick grading."));
+}
 const now=Date.now(), fresh=(t)=>Number.isFinite(Date.parse(t))&&now-Date.parse(t)>=0&&now-Date.parse(t)<=12*3600000;
 const expanded=data.expanded;
 if(expanded){

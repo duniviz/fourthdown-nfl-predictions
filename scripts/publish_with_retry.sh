@@ -19,6 +19,18 @@ for attempt in $(seq 1 "$max_attempts"); do
     continue
   fi
 
+  # Count publisher must retain the previous committed source/evidence during
+  # capture, even if a concurrent writer caused the rebase to cross T-30.
+  if [ "${COUNT_PUBLICATION_GUARD:-0}" = 1 ]; then
+    guard_status=0
+    python -m tools.count_prop_lineage || guard_status=$?
+    if [ "$guard_status" -eq 2 ]; then
+      exit 0
+    elif [ "$guard_status" -ne 0 ]; then
+      exit "$guard_status"
+    fi
+  fi
+
   if git push "$remote" "HEAD:$target_branch"; then
     exit 0
   fi

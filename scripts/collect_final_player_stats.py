@@ -84,7 +84,11 @@ def main():
                                     "source":"ESPN final box score; verified participant, no category yards",
                                     "event_id":str(event["id"])}
                         print(f"Verified zero: {name} {stat} in {g['game_id']}")
-    output={"updated_at_utc":datetime.now(timezone.utc).isoformat(),"rows":sorted(saved.values(),key=lambda x:(x["game_id"],x["player"],x["stat_key"]))}
+    rows=sorted(saved.values(),key=lambda x:(x["game_id"],x["player"],x["stat_key"]))
+    if output.get("rows")==rows:
+        print("No changed final statistics")
+        return
+    output={"updated_at_utc":datetime.now(timezone.utc).isoformat(),"rows":rows}
     (DATA/"player-final-stats.json").write_text(json.dumps(output,indent=2)+"\n")
     print(f"Saved {len(saved)} verified player stat rows")
 if __name__=="__main__":main()

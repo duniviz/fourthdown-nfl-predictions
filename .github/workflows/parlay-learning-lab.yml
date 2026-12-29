@@ -11,7 +11,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: joint-props-research
+  group: ${{ github.event_name == 'pull_request' && format('joint-props-research-pr-{0}', github.event.pull_request.number) || 'joint-props-research' }}
   cancel-in-progress: false
 jobs:
   test:
