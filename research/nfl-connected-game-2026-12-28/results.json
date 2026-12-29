@@ -1,0 +1,976 @@
+{
+  "research_only": true,
+  "production_changed": false,
+  "draws": 10000,
+  "holdouts": [
+    2024,
+    2025,
+    2026
+  ],
+  "method": "Empirical drive bootstrap: prior 12 games offense and opponent defensive drives; common possession variation; allocate all opportunities and TDs using recent prior-week player workload. 50% blend predetermined. Independent baseline is simple historical prior average, not production. Game score includes defensive/special-team points recorded within drive; no explicit overtime model. All player rows conditional on an observed opportunity and >=3 prior appearances. Targets include untargeted passes in other bucket approximation. Results are counterfactual, not frozen forecasts.",
+  "team": {
+    "2024": {
+      "baseline": {
+        "team_mae": 7.4575,
+        "total": {
+          "mae": 9.921,
+          "n": 242,
+          "hits": 124,
+          "decisions": 240
+        },
+        "margin": {
+          "mae": 10.4789,
+          "n": 242,
+          "hits": 121,
+          "decisions": 239
+        },
+        "winner": {
+          "mae": 10.4789,
+          "n": 242,
+          "hits": 164,
+          "decisions": 242
+        }
+      },
+      "blended": {
+        "team_mae": 7.49,
+        "total": {
+          "mae": 9.9154,
+          "n": 242,
+          "hits": 122,
+          "decisions": 240
+        },
+        "margin": {
+          "mae": 10.5266,
+          "n": 242,
+          "hits": 119,
+          "decisions": 239
+        },
+        "winner": {
+          "mae": 10.5266,
+          "n": 242,
+          "hits": 163,
+          "decisions": 242
+        }
+      },
+      "connected": {
+        "team_mae": 7.5308,
+        "total": {
+          "mae": 9.9622,
+          "n": 242,
+          "hits": 125,
+          "decisions": 240
+        },
+        "margin": {
+          "mae": 10.598,
+          "n": 242,
+          "hits": 119,
+          "decisions": 239
+        },
+        "winner": {
+          "mae": 10.598,
+          "n": 242,
+          "hits": 162,
+          "decisions": 242
+        }
+      }
+    },
+    "2025": {
+      "baseline": {
+        "team_mae": 7.452,
+        "total": {
+          "mae": 10.6557,
+          "n": 247,
+          "hits": 128,
+          "decisions": 247
+        },
+        "margin": {
+          "mae": 10.3373,
+          "n": 247,
+          "hits": 122,
+          "decisions": 246
+        },
+        "winner": {
+          "mae": 10.3373,
+          "n": 247,
+          "hits": 151,
+          "decisions": 246
+        }
+      },
+      "blended": {
+        "team_mae": 7.4684,
+        "total": {
+          "mae": 10.6734,
+          "n": 247,
+          "hits": 126,
+          "decisions": 247
+        },
+        "margin": {
+          "mae": 10.393,
+          "n": 247,
+          "hits": 125,
+          "decisions": 246
+        },
+        "winner": {
+          "mae": 10.393,
+          "n": 247,
+          "hits": 157,
+          "decisions": 246
+        }
+      },
+      "connected": {
+        "team_mae": 7.5044,
+        "total": {
+          "mae": 10.7201,
+          "n": 247,
+          "hits": 124,
+          "decisions": 247
+        },
+        "margin": {
+          "mae": 10.4696,
+          "n": 247,
+          "hits": 122,
+          "decisions": 246
+        },
+        "winner": {
+          "mae": 10.4696,
+          "n": 247,
+          "hits": 162,
+          "decisions": 246
+        }
+      }
+    },
+    "2026": {
+      "baseline": {
+        "team_mae": 7.7518,
+        "total": {
+          "mae": 11.4526,
+          "n": 214,
+          "hits": 106,
+          "decisions": 214
+        },
+        "margin": {
+          "mae": 9.8381,
+          "n": 214,
+          "hits": 89,
+          "decisions": 206
+        },
+        "winner": {
+          "mae": 9.8381,
+          "n": 214,
+          "hits": 135,
+          "decisions": 212
+        }
+      },
+      "blended": {
+        "team_mae": 7.7416,
+        "total": {
+          "mae": 11.4751,
+          "n": 214,
+          "hits": 105,
+          "decisions": 214
+        },
+        "margin": {
+          "mae": 9.8529,
+          "n": 214,
+          "hits": 84,
+          "decisions": 206
+        },
+        "winner": {
+          "mae": 9.8529,
+          "n": 214,
+          "hits": 136,
+          "decisions": 212
+        }
+      },
+      "connected": {
+        "team_mae": 7.7621,
+        "total": {
+          "mae": 11.5175,
+          "n": 214,
+          "hits": 104,
+          "decisions": 214
+        },
+        "margin": {
+          "mae": 9.8981,
+          "n": 214,
+          "hits": 86,
+          "decisions": 206
+        },
+        "winner": {
+          "mae": 9.8981,
+          "n": 214,
+          "hits": 135,
+          "decisions": 212
+        }
+      }
+    }
+  },
+  "player": {
+    "attempts": {
+      "2024": {
+        "baseline": {
+          "mae": 8.0085,
+          "n": 412
+        },
+        "blended": {
+          "mae": 7.9228,
+          "n": 412
+        },
+        "connected": {
+          "mae": 8.4372,
+          "n": 412
+        }
+      },
+      "2025": {
+        "baseline": {
+          "mae": 7.5007,
+          "n": 423
+        },
+        "blended": {
+          "mae": 7.4099,
+          "n": 423
+        },
+        "connected": {
+          "mae": 8.0037,
+          "n": 423
+        }
+      },
+      "2026": {
+        "baseline": {
+          "mae": 8.1214,
+          "n": 367
+        },
+        "blended": {
+          "mae": 8.0023,
+          "n": 367
+        },
+        "connected": {
+          "mae": 8.5306,
+          "n": 367
+        }
+      }
+    },
+    "carries": {
+      "2024": {
+        "baseline": {
+          "mae": 3.1481,
+          "n": 1328
+        },
+        "blended": {
+          "mae": 3.0961,
+          "n": 1328
+        },
+        "connected": {
+          "mae": 3.152,
+          "n": 1328
+        }
+      },
+      "2025": {
+        "baseline": {
+          "mae": 3.0454,
+          "n": 1379
+        },
+        "blended": {
+          "mae": 2.9716,
+          "n": 1379
+        },
+        "connected": {
+          "mae": 3.031,
+          "n": 1379
+        }
+      },
+      "2026": {
+        "baseline": {
+          "mae": 3.1595,
+          "n": 1126
+        },
+        "blended": {
+          "mae": 3.1083,
+          "n": 1126
+        },
+        "connected": {
+          "mae": 3.1948,
+          "n": 1126
+        }
+      }
+    },
+    "completions": {
+      "2024": {
+        "baseline": {
+          "mae": 5.4818,
+          "n": 412
+        },
+        "blended": {
+          "mae": 5.3926,
+          "n": 412
+        },
+        "connected": {
+          "mae": 5.6641,
+          "n": 412
+        }
+      },
+      "2025": {
+        "baseline": {
+          "mae": 5.2788,
+          "n": 423
+        },
+        "blended": {
+          "mae": 5.1517,
+          "n": 423
+        },
+        "connected": {
+          "mae": 5.4073,
+          "n": 423
+        }
+      },
+      "2026": {
+        "baseline": {
+          "mae": 5.3868,
+          "n": 367
+        },
+        "blended": {
+          "mae": 5.3771,
+          "n": 367
+        },
+        "connected": {
+          "mae": 5.8206,
+          "n": 367
+        }
+      }
+    },
+    "passing_tds": {
+      "2024": {
+        "baseline": {
+          "mae": 0.9612,
+          "n": 412
+        },
+        "blended": {
+          "mae": 0.9298,
+          "n": 412
+        },
+        "connected": {
+          "mae": 0.9301,
+          "n": 412
+        }
+      },
+      "2025": {
+        "baseline": {
+          "mae": 0.9997,
+          "n": 423
+        },
+        "blended": {
+          "mae": 0.9582,
+          "n": 423
+        },
+        "connected": {
+          "mae": 0.9391,
+          "n": 423
+        }
+      },
+      "2026": {
+        "baseline": {
+          "mae": 0.991,
+          "n": 367
+        },
+        "blended": {
+          "mae": 0.9513,
+          "n": 367
+        },
+        "connected": {
+          "mae": 0.9477,
+          "n": 367
+        }
+      }
+    },
+    "passing_yards": {
+      "2024": {
+        "baseline": {
+          "mae": 64.9499,
+          "n": 412
+        },
+        "blended": {
+          "mae": 63.9915,
+          "n": 412
+        },
+        "connected": {
+          "mae": 66.7089,
+          "n": 412
+        }
+      },
+      "2025": {
+        "baseline": {
+          "mae": 62.8052,
+          "n": 423
+        },
+        "blended": {
+          "mae": 61.8039,
+          "n": 423
+        },
+        "connected": {
+          "mae": 64.6711,
+          "n": 423
+        }
+      },
+      "2026": {
+        "baseline": {
+          "mae": 68.2458,
+          "n": 367
+        },
+        "blended": {
+          "mae": 67.4719,
+          "n": 367
+        },
+        "connected": {
+          "mae": 71.622,
+          "n": 367
+        }
+      }
+    },
+    "receiving_tds": {
+      "2024": {
+        "baseline": {
+          "mae": 0.3019,
+          "n": 2782
+        },
+        "blended": {
+          "mae": 0.2973,
+          "n": 2782
+        },
+        "connected": {
+          "mae": 0.2933,
+          "n": 2782
+        }
+      },
+      "2025": {
+        "baseline": {
+          "mae": 0.3142,
+          "n": 2918
+        },
+        "blended": {
+          "mae": 0.3083,
+          "n": 2918
+        },
+        "connected": {
+          "mae": 0.3033,
+          "n": 2918
+        }
+      },
+      "2026": {
+        "baseline": {
+          "mae": 0.3109,
+          "n": 2467
+        },
+        "blended": {
+          "mae": 0.3059,
+          "n": 2467
+        },
+        "connected": {
+          "mae": 0.3014,
+          "n": 2467
+        }
+      }
+    },
+    "receiving_yards": {
+      "2024": {
+        "baseline": {
+          "mae": 20.4508,
+          "n": 2782
+        },
+        "blended": {
+          "mae": 19.9991,
+          "n": 2782
+        },
+        "connected": {
+          "mae": 19.8346,
+          "n": 2782
+        }
+      },
+      "2025": {
+        "baseline": {
+          "mae": 20.3169,
+          "n": 2918
+        },
+        "blended": {
+          "mae": 19.7979,
+          "n": 2918
+        },
+        "connected": {
+          "mae": 19.5863,
+          "n": 2918
+        }
+      },
+      "2026": {
+        "baseline": {
+          "mae": 20.9409,
+          "n": 2467
+        },
+        "blended": {
+          "mae": 20.4388,
+          "n": 2467
+        },
+        "connected": {
+          "mae": 20.2216,
+          "n": 2467
+        }
+      }
+    },
+    "receptions": {
+      "2024": {
+        "baseline": {
+          "mae": 1.5054,
+          "n": 2782
+        },
+        "blended": {
+          "mae": 1.4775,
+          "n": 2782
+        },
+        "connected": {
+          "mae": 1.4792,
+          "n": 2782
+        }
+      },
+      "2025": {
+        "baseline": {
+          "mae": 1.4531,
+          "n": 2918
+        },
+        "blended": {
+          "mae": 1.4217,
+          "n": 2918
+        },
+        "connected": {
+          "mae": 1.4209,
+          "n": 2918
+        }
+      },
+      "2026": {
+        "baseline": {
+          "mae": 1.4794,
+          "n": 2467
+        },
+        "blended": {
+          "mae": 1.4518,
+          "n": 2467
+        },
+        "connected": {
+          "mae": 1.4551,
+          "n": 2467
+        }
+      }
+    },
+    "rushing_tds": {
+      "2024": {
+        "baseline": {
+          "mae": 0.3565,
+          "n": 1328
+        },
+        "blended": {
+          "mae": 0.3472,
+          "n": 1328
+        },
+        "connected": {
+          "mae": 0.3435,
+          "n": 1328
+        }
+      },
+      "2025": {
+        "baseline": {
+          "mae": 0.3941,
+          "n": 1379
+        },
+        "blended": {
+          "mae": 0.383,
+          "n": 1379
+        },
+        "connected": {
+          "mae": 0.375,
+          "n": 1379
+        }
+      },
+      "2026": {
+        "baseline": {
+          "mae": 0.3848,
+          "n": 1126
+        },
+        "blended": {
+          "mae": 0.3745,
+          "n": 1126
+        },
+        "connected": {
+          "mae": 0.368,
+          "n": 1126
+        }
+      }
+    },
+    "rushing_yards": {
+      "2024": {
+        "baseline": {
+          "mae": 20.009,
+          "n": 1328
+        },
+        "blended": {
+          "mae": 19.4158,
+          "n": 1328
+        },
+        "connected": {
+          "mae": 19.2644,
+          "n": 1328
+        }
+      },
+      "2025": {
+        "baseline": {
+          "mae": 20.0261,
+          "n": 1379
+        },
+        "blended": {
+          "mae": 19.4136,
+          "n": 1379
+        },
+        "connected": {
+          "mae": 19.2405,
+          "n": 1379
+        }
+      },
+      "2026": {
+        "baseline": {
+          "mae": 19.381,
+          "n": 1126
+        },
+        "blended": {
+          "mae": 18.6259,
+          "n": 1126
+        },
+        "connected": {
+          "mae": 18.4451,
+          "n": 1126
+        }
+      }
+    },
+    "targets": {
+      "2024": {
+        "baseline": {
+          "mae": 1.8908,
+          "n": 2782
+        },
+        "blended": {
+          "mae": 1.8658,
+          "n": 2782
+        },
+        "connected": {
+          "mae": 1.8905,
+          "n": 2782
+        }
+      },
+      "2025": {
+        "baseline": {
+          "mae": 1.8152,
+          "n": 2918
+        },
+        "blended": {
+          "mae": 1.7782,
+          "n": 2918
+        },
+        "connected": {
+          "mae": 1.7988,
+          "n": 2918
+        }
+      },
+      "2026": {
+        "baseline": {
+          "mae": 1.8922,
+          "n": 2467
+        },
+        "blended": {
+          "mae": 1.8612,
+          "n": 2467
+        },
+        "connected": {
+          "mae": 1.8816,
+          "n": 2467
+        }
+      }
+    }
+  },
+  "saved_line_exclusions": {
+    "player_unmatched": 438,
+    "ambiguous_player": 79,
+    "game_not_matched": 14,
+    "player_actual_mismatch": 3
+  },
+  "saved_line": {
+    "carries": {
+      "paired_rows": 139,
+      "pushes": 0,
+      "regular": {
+        "mae": 4.7806,
+        "n": 139,
+        "hits": 72,
+        "decisions": 138
+      },
+      "ml": {
+        "mae": 4.7485,
+        "n": 139,
+        "hits": 67,
+        "decisions": 139
+      },
+      "blend_regular": {
+        "mae": 4.7722,
+        "n": 139,
+        "hits": 63,
+        "decisions": 139
+      },
+      "blend_ml": {
+        "mae": 4.8737,
+        "n": 139,
+        "hits": 68,
+        "decisions": 139
+      },
+      "connected": {
+        "mae": 5.0106,
+        "n": 139,
+        "hits": 65,
+        "decisions": 139
+      }
+    },
+    "completions": {
+      "paired_rows": 92,
+      "pushes": 0,
+      "regular": {
+        "mae": 5.5533,
+        "n": 92,
+        "hits": 49,
+        "decisions": 91
+      },
+      "ml": {
+        "mae": 5.6171,
+        "n": 92,
+        "hits": 39,
+        "decisions": 92
+      },
+      "blend_regular": {
+        "mae": 5.6906,
+        "n": 92,
+        "hits": 47,
+        "decisions": 92
+      },
+      "blend_ml": {
+        "mae": 6.0431,
+        "n": 92,
+        "hits": 46,
+        "decisions": 92
+      },
+      "connected": {
+        "mae": 6.1475,
+        "n": 92,
+        "hits": 43,
+        "decisions": 92
+      }
+    },
+    "game_margin_home": {
+      "paired_rows": 68,
+      "pushes": 1,
+      "regular": {
+        "mae": 9.5934,
+        "n": 67,
+        "hits": 34,
+        "decisions": 67
+      },
+      "ml": {
+        "mae": 10.4531,
+        "n": 67,
+        "hits": 28,
+        "decisions": 67
+      },
+      "blend_regular": {
+        "mae": 9.7103,
+        "n": 67,
+        "hits": 33,
+        "decisions": 67
+      },
+      "blend_ml": {
+        "mae": 10.4577,
+        "n": 67,
+        "hits": 28,
+        "decisions": 67
+      },
+      "connected": {
+        "mae": 10.2305,
+        "n": 67,
+        "hits": 27,
+        "decisions": 67
+      }
+    },
+    "game_total": {
+      "paired_rows": 68,
+      "pushes": 0,
+      "regular": {
+        "mae": 11.5266,
+        "n": 68,
+        "hits": 26,
+        "decisions": 68
+      },
+      "ml": {
+        "mae": 11.7301,
+        "n": 68,
+        "hits": 25,
+        "decisions": 68
+      },
+      "blend_regular": {
+        "mae": 11.7442,
+        "n": 68,
+        "hits": 27,
+        "decisions": 68
+      },
+      "blend_ml": {
+        "mae": 11.9293,
+        "n": 68,
+        "hits": 25,
+        "decisions": 68
+      },
+      "connected": {
+        "mae": 11.5154,
+        "n": 68,
+        "hits": 30,
+        "decisions": 68
+      }
+    },
+    "passing_yards": {
+      "paired_rows": 102,
+      "pushes": 0,
+      "regular": {
+        "mae": 61.3431,
+        "n": 102,
+        "hits": 53,
+        "decisions": 102
+      },
+      "ml": {
+        "mae": 57.052,
+        "n": 102,
+        "hits": 51,
+        "decisions": 101
+      },
+      "blend_regular": {
+        "mae": 63.1841,
+        "n": 102,
+        "hits": 50,
+        "decisions": 102
+      },
+      "blend_ml": {
+        "mae": 61.4599,
+        "n": 102,
+        "hits": 54,
+        "decisions": 102
+      },
+      "connected": {
+        "mae": 72.8422,
+        "n": 102,
+        "hits": 48,
+        "decisions": 102
+      }
+    },
+    "receiving_yards": {
+      "paired_rows": 628,
+      "pushes": 0,
+      "regular": {
+        "mae": 20.1798,
+        "n": 628,
+        "hits": 326,
+        "decisions": 623
+      },
+      "ml": {
+        "mae": 20.134,
+        "n": 628,
+        "hits": 340,
+        "decisions": 624
+      },
+      "blend_regular": {
+        "mae": 20.2464,
+        "n": 628,
+        "hits": 330,
+        "decisions": 628
+      },
+      "blend_ml": {
+        "mae": 20.1821,
+        "n": 628,
+        "hits": 320,
+        "decisions": 628
+      },
+      "connected": {
+        "mae": 20.5287,
+        "n": 628,
+        "hits": 311,
+        "decisions": 628
+      }
+    },
+    "receptions": {
+      "paired_rows": 284,
+      "pushes": 0,
+      "regular": {
+        "mae": 1.6004,
+        "n": 284,
+        "hits": 154,
+        "decisions": 269
+      },
+      "ml": {
+        "mae": 1.609,
+        "n": 284,
+        "hits": 166,
+        "decisions": 283
+      },
+      "blend_regular": {
+        "mae": 1.5988,
+        "n": 284,
+        "hits": 155,
+        "decisions": 284
+      },
+      "blend_ml": {
+        "mae": 1.6371,
+        "n": 284,
+        "hits": 159,
+        "decisions": 284
+      },
+      "connected": {
+        "mae": 1.5992,
+        "n": 284,
+        "hits": 168,
+        "decisions": 284
+      }
+    },
+    "rushing_yards": {
+      "paired_rows": 260,
+      "pushes": 0,
+      "regular": {
+        "mae": 21.31,
+        "n": 260,
+        "hits": 132,
+        "decisions": 258
+      },
+      "ml": {
+        "mae": 21.4154,
+        "n": 260,
+        "hits": 132,
+        "decisions": 256
+      },
+      "blend_regular": {
+        "mae": 21.4918,
+        "n": 260,
+        "hits": 139,
+        "decisions": 260
+      },
+      "blend_ml": {
+        "mae": 21.5274,
+        "n": 260,
+        "hits": 142,
+        "decisions": 260
+      },
+      "connected": {
+        "mae": 22.6641,
+        "n": 260,
+        "hits": 121,
+        "decisions": 260
+      }
+    }
+  },
+  "source_games": 1439,
+  "excluded_games": 159
+}
