@@ -69,6 +69,7 @@ def capture(existing,projections,quotes,games,now,weather_feed=None,count_batche
   weather_projection=adjusted_projection(str(market),projection,wx) if wx else None
   digest=p.get("count_source_sha256")
   score_context=p.get("team_scoring_context")
+  rush_context=p.get("regular_rush_drive_context")
   previous=records.get(key)
   # Never regress a captured projection, even when the feed is stale.
   if previous:
@@ -82,6 +83,7 @@ def capture(existing,projections,quotes,games,now,weather_feed=None,count_batche
     generated=prev_time
     digest=previous.get("count_source_sha256")
     score_context=previous.get("team_scoring_context")
+    rush_context=previous.get("regular_rush_drive_context")
    if prev_dk_time and (not next_dk_time or prev_dk_time>=next_dk_time):
     line=previous.get("dk_line")
     next_dk_time=prev_dk_time
@@ -106,6 +108,13 @@ def capture(existing,projections,quotes,games,now,weather_feed=None,count_batche
       and dt(score_context.get("kickoff_utc"))==kickoff
       and dt(score_context.get("source_forecast_at_utc")) and dt(score_context["source_forecast_at_utc"])<=generated):
    records[key]["team_scoring_context"]=score_context
+  if (isinstance(rush_context,dict) and rush_context.get("version")=="rushing-drive-context-v1"
+      and rush_context.get("adjusted_projection")==projection
+      and rush_context.get("game_id")==key[0] and rush_context.get("player_id")==key[1]
+      and dt(rush_context.get("kickoff_utc"))==kickoff
+      and dt(rush_context.get("source_forecast_at_utc"))==generated
+      and dt(rush_context.get("checked_at_utc")) and generated<=dt(rush_context["checked_at_utc"])<=now<kickoff):
+   records[key]["regular_rush_drive_context"]=rush_context
   if previous and previous.get("simulation_research_evidence"):
    proof=previous["simulation_research_evidence"]
    if all(proof.get(f)==records[key].get(f) for f in ("captured_at","dk_captured_at","dk_provider_updated_at_utc","dk_line","projection","kickoff")):
@@ -175,7 +184,7 @@ def collect(data, now, game_ids=None):
    "dk_provider_updated_at_utc":source.get("dk_provider_updated_at_utc"),
    "saved_at_utc":source.get("saved_at_utc"),
   }
-  for field in ("player_ml_shadow","qb_replacement_trial","team_scoring_context"):
+  for field in ("player_ml_shadow","qb_replacement_trial","team_scoring_context","regular_rush_drive_context"):
    if isinstance(source.get(field),dict):row[field]=source[field]
   return row
  def record_key(source):
@@ -187,7 +196,7 @@ def collect(data, now, game_ids=None):
                for field in fields)
  def material_values(source):
   return tuple(json.dumps(source.get(field),sort_keys=True,separators=(",",":"))
-               for field in ("projection","dk_line","recommended_side","player_ml_shadow","qb_replacement_trial","team_scoring_context"))
+               for field in ("projection","dk_line","recommended_side","player_ml_shadow","qb_replacement_trial","team_scoring_context","regular_rush_drive_context"))
  latest={}
  for previous in old_players:
   if not isinstance(previous,dict):continue
@@ -217,6 +226,7 @@ def collect(data, now, game_ids=None):
   for field in ("player_ml_shadow","qb_replacement_trial"):
    if isinstance(p.get(field),dict):candidate[field]=p[field]
   if isinstance(row.get("team_scoring_context"),dict):candidate["team_scoring_context"]=row["team_scoring_context"]
+  if isinstance(row.get("regular_rush_drive_context"),dict):candidate["regular_rush_drive_context"]=row["regular_rush_drive_context"]
   previous=latest.get(identity)
   if previous:
    cutoff=dt(candidate["kickoff_utc"])-datetime.timedelta(minutes=15)

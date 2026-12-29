@@ -416,6 +416,17 @@
           "sample": "703 held-out NFL games; 48,975 conditional player forecasts; 68 matched total decisions",
           "source": "./nfl-connected-game-2026-12-28.html",
           "evidence_type": "chronological historical replay and exact saved-line counterfactual, not frozen forecasts"
+        },
+        {
+          "title": "NFL drive context and rushing-yard correction",
+          "status": "promoted",
+          "date": "2026-12-28",
+          "stage": "archive",
+          "cadence": "manual",
+          "finding": "Prior drive starting position, red-zone usage, score situation, pressure and pass depth grid. Fixed Regular rush residual capped at six yards: 162→169/315 same-line hits; error 21.4622→21.4425. Both later seasons improved conditional rushing error. Other markets remain unchanged; not a frozen prospective test.",
+          "sample": "1,587 source games; 315 matched exact-line rushing decisions",
+          "source": "./nfl-drive-feature-grid-2026-12-28.html",
+          "evidence_type": "2024-selected chronological holdout and exact saved-line counterfactual"
         }
       ]
     },
