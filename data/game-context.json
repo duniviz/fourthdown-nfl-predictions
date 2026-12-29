@@ -1,7 +1,7 @@
 {
   "description": "Verified schedule and availability context. Missing feed data is intentionally left unavailable.",
   "games": {
-    "2026_16_NYG_DET": {
+    "2026_17_BAL_CIN": {
       "availability": {
         "source": "ESPN game summary",
         "status": "unavailable"
@@ -11,70 +11,629 @@
         "source": "ESPN team schedule",
         "status": "unavailable"
       },
-      "kickoff_utc": "2026-12-29T01:15:00+00:00",
+      "kickoff_utc": "2027-01-01T01:15:00+00:00",
       "model_metrics": {
         "away": {
-          "defense_epa_rating": 0.0232,
-          "defense_rank": 22,
-          "offense_epa_rating": 0.0226,
-          "offense_rank": 12,
+          "defense_epa_rating": -0.0062,
+          "defense_rank": 14,
+          "offense_epa_rating": -0.0476,
+          "offense_rank": 26,
           "recent_form": {
-            "avg_margin": -4.2,
-            "avg_points_against": 26.4,
-            "avg_points_for": 22.2,
+            "avg_margin": -0.6,
+            "avg_points_against": 25.4,
+            "avg_points_for": 24.8,
             "games": 5,
             "results": [
               {
-                "points_against": 18,
-                "points_for": 23,
-                "result": "W",
+                "points_against": 35,
+                "points_for": 33,
+                "result": "L",
                 "week": 11
               },
               {
-                "points_against": 30,
-                "points_for": 34,
-                "result": "W",
+                "points_against": 26,
+                "points_for": 23,
+                "result": "L",
                 "week": 12
               },
               {
                 "points_against": 33,
-                "points_for": 23,
-                "result": "L",
-                "week": 13
-              },
-              {
-                "points_against": 38,
-                "points_for": 10,
+                "points_for": 32,
                 "result": "L",
                 "week": 14
               },
               {
                 "points_against": 13,
-                "points_for": 21,
+                "points_for": 13,
+                "result": "T",
+                "week": 15
+              },
+              {
+                "points_against": 20,
+                "points_for": 23,
+                "result": "W",
+                "week": 16
+              }
+            ],
+            "wins": 1
+          }
+        },
+        "home": {
+          "defense_epa_rating": 0.0307,
+          "defense_rank": 25,
+          "offense_epa_rating": 0.0518,
+          "offense_rank": 5,
+          "recent_form": {
+            "avg_margin": -0.8,
+            "avg_points_against": 24.8,
+            "avg_points_for": 24.0,
+            "games": 5,
+            "results": [
+              {
+                "points_against": 9,
+                "points_for": 19,
+                "result": "W",
+                "week": 12
+              },
+              {
+                "points_against": 27,
+                "points_for": 10,
+                "result": "L",
+                "week": 13
+              },
+              {
+                "points_against": 20,
+                "points_for": 30,
+                "result": "W",
+                "week": 14
+              },
+              {
+                "points_against": 45,
+                "points_for": 20,
+                "result": "L",
+                "week": 15
+              },
+              {
+                "points_against": 23,
+                "points_for": 41,
+                "result": "W",
+                "week": 16
+              }
+            ],
+            "wins": 3
+          }
+        },
+        "scoring_edge_components": {
+          "away_offense_vs_home_defense": -0.76,
+          "away_qb_adjustment_points": 0.0,
+          "home_field_points": 1.5,
+          "home_offense_vs_away_defense": 2.05,
+          "home_qb_adjustment_points": 0.0
+        }
+      },
+      "quarterbacks": {
+        "BAL": {
+          "confirmed_out": [],
+          "expected_starter": null,
+          "source": "ESPN game summary",
+          "starter_verified": false,
+          "status": "unavailable"
+        },
+        "CIN": {
+          "confirmed_out": [],
+          "expected_starter": null,
+          "source": "ESPN game summary",
+          "starter_verified": false,
+          "status": "unavailable"
+        }
+      },
+      "recent": {
+        "away": {
+          "source": "ESPN team schedule",
+          "status": "unavailable"
+        },
+        "home": {
+          "source": "ESPN team schedule",
+          "status": "unavailable"
+        }
+      },
+      "rest": {
+        "away": {
+          "bye_week": false,
+          "days_since_last_game": 4,
+          "previous_game_utc": "2026-12-27T18:00:00Z",
+          "source": "ESPN team schedule",
+          "status": "verified"
+        },
+        "home": {
+          "bye_week": false,
+          "days_since_last_game": 5,
+          "previous_game_utc": "2026-12-26T21:30:00Z",
+          "source": "ESPN team schedule",
+          "status": "verified"
+        }
+      }
+    },
+    "2026_17_BUF_MIA": {
+      "availability": {
+        "event_id": "401873161",
+        "players": [
+          {
+            "detail": "Injured Reserve",
+            "player": "Jaylin Simpson",
+            "position": "S",
+            "status": "Injured Reserve",
+            "team": "MIA"
+          },
+          {
+            "detail": "Injured Reserve",
+            "player": "Malik Willis",
+            "position": "QB",
+            "status": "Injured Reserve",
+            "team": "MIA"
+          },
+          {
+            "detail": "questionable",
+            "player": "Jalen Reagor",
+            "position": "WR",
+            "status": "Questionable",
+            "team": "MIA"
+          },
+          {
+            "detail": "questionable",
+            "player": "Jonah Savaiinaea",
+            "position": "G",
+            "status": "Questionable",
+            "team": "MIA"
+          },
+          {
+            "detail": "questionable",
+            "player": "JuJu Brents",
+            "position": "CB",
+            "status": "Questionable",
+            "team": "MIA"
+          },
+          {
+            "detail": "questionable",
+            "player": "Keleki Latu",
+            "position": "TE",
+            "status": "Questionable",
+            "team": "BUF"
+          },
+          {
+            "detail": "questionable",
+            "player": "Landon Jackson",
+            "position": "DE",
+            "status": "Questionable",
+            "team": "BUF"
+          },
+          {
+            "detail": "questionable",
+            "player": "Dalton Kincaid",
+            "position": "TE",
+            "status": "Questionable",
+            "team": "BUF"
+          },
+          {
+            "detail": "questionable",
+            "player": "DJ Moore",
+            "position": "WR",
+            "status": "Questionable",
+            "team": "BUF"
+          },
+          {
+            "detail": "Injured Reserve",
+            "player": "Zane Durant",
+            "position": "DT",
+            "status": "Injured Reserve",
+            "team": "BUF"
+          }
+        ],
+        "source": "ESPN game summary",
+        "status": "verified"
+      },
+      "head_to_head": {
+        "games": [],
+        "source": "ESPN team schedule",
+        "status": "unavailable"
+      },
+      "kickoff_utc": "2027-01-03T18:00:00+00:00",
+      "model_metrics": {
+        "away": {
+          "defense_epa_rating": 0.0116,
+          "defense_rank": 23,
+          "offense_epa_rating": 0.0827,
+          "offense_rank": 1,
+          "recent_form": {
+            "avg_margin": 2.8,
+            "avg_points_against": 24.2,
+            "avg_points_for": 27.0,
+            "games": 5,
+            "results": [
+              {
+                "points_against": 10,
+                "points_for": 13,
+                "result": "W",
+                "week": 12
+              },
+              {
+                "points_against": 26,
+                "points_for": 24,
+                "result": "L",
+                "week": 13
+              },
+              {
+                "points_against": 37,
+                "points_for": 40,
+                "result": "W",
+                "week": 14
+              },
+              {
+                "points_against": 28,
+                "points_for": 34,
                 "result": "W",
                 "week": 15
+              },
+              {
+                "points_against": 20,
+                "points_for": 24,
+                "result": "W",
+                "week": 16
+              }
+            ],
+            "wins": 4
+          }
+        },
+        "home": {
+          "defense_epa_rating": 0.043,
+          "defense_rank": 28,
+          "offense_epa_rating": -0.0733,
+          "offense_rank": 30,
+          "recent_form": {
+            "avg_margin": -14.2,
+            "avg_points_against": 28.6,
+            "avg_points_for": 14.4,
+            "games": 5,
+            "results": [
+              {
+                "points_against": 23,
+                "points_for": 12,
+                "result": "L",
+                "week": 12
+              },
+              {
+                "points_against": 41,
+                "points_for": 10,
+                "result": "L",
+                "week": 13
+              },
+              {
+                "points_against": 29,
+                "points_for": 23,
+                "result": "L",
+                "week": 14
+              },
+              {
+                "points_against": 28,
+                "points_for": 7,
+                "result": "L",
+                "week": 15
+              },
+              {
+                "points_against": 22,
+                "points_for": 20,
+                "result": "L",
+                "week": 16
+              }
+            ],
+            "wins": 0
+          }
+        },
+        "scoring_edge_components": {
+          "away_offense_vs_home_defense": 5.66,
+          "away_qb_adjustment_points": 0.0,
+          "home_field_points": 1.5,
+          "home_offense_vs_away_defense": -2.78,
+          "home_qb_adjustment_points": 0.0
+        }
+      },
+      "quarterbacks": {
+        "BUF": {
+          "confirmed_out": [],
+          "expected_starter": null,
+          "source": "ESPN game summary",
+          "starter_verified": false,
+          "status": "injury_report_only"
+        },
+        "MIA": {
+          "confirmed_out": [
+            {
+              "player": "Malik Willis",
+              "status": "Injured Reserve"
+            }
+          ],
+          "expected_starter": null,
+          "source": "ESPN game summary",
+          "starter_verified": false,
+          "status": "injury_report_only"
+        }
+      },
+      "recent": {
+        "away": {
+          "source": "ESPN team schedule",
+          "status": "unavailable"
+        },
+        "home": {
+          "source": "ESPN team schedule",
+          "status": "unavailable"
+        }
+      },
+      "rest": {
+        "away": {
+          "bye_week": false,
+          "days_since_last_game": 9,
+          "previous_game_utc": "2026-12-25T21:30:00Z",
+          "source": "ESPN team schedule",
+          "status": "verified"
+        },
+        "home": {
+          "bye_week": false,
+          "days_since_last_game": 7,
+          "previous_game_utc": "2026-12-27T18:00:00Z",
+          "source": "ESPN team schedule",
+          "status": "verified"
+        }
+      }
+    },
+    "2026_17_DEN_NE": {
+      "availability": {
+        "source": "ESPN game summary",
+        "status": "unavailable"
+      },
+      "head_to_head": {
+        "games": [],
+        "source": "ESPN team schedule",
+        "status": "unavailable"
+      },
+      "kickoff_utc": "2027-01-04T01:20:00+00:00",
+      "model_metrics": {
+        "away": {
+          "defense_epa_rating": -0.0005,
+          "defense_rank": 20,
+          "offense_epa_rating": 0.0127,
+          "offense_rank": 12,
+          "recent_form": {
+            "avg_margin": 1.6,
+            "avg_points_against": 22.6,
+            "avg_points_for": 24.2,
+            "games": 5,
+            "results": [
+              {
+                "points_against": 27,
+                "points_for": 5,
+                "result": "L",
+                "week": 12
+              },
+              {
+                "points_against": 10,
+                "points_for": 41,
+                "result": "W",
+                "week": 13
+              },
+              {
+                "points_against": 22,
+                "points_for": 24,
+                "result": "W",
+                "week": 14
+              },
+              {
+                "points_against": 30,
+                "points_for": 31,
+                "result": "W",
+                "week": 15
+              },
+              {
+                "points_against": 24,
+                "points_for": 20,
+                "result": "L",
+                "week": 16
               }
             ],
             "wins": 3
           }
         },
         "home": {
-          "defense_epa_rating": -0.0054,
-          "defense_rank": 13,
-          "offense_epa_rating": 0.0647,
-          "offense_rank": 5,
+          "defense_epa_rating": 0.011,
+          "defense_rank": 22,
+          "offense_epa_rating": -0.0308,
+          "offense_rank": 23,
           "recent_form": {
-            "avg_margin": 4.8,
-            "avg_points_against": 24.0,
-            "avg_points_for": 28.8,
+            "avg_margin": -1.0,
+            "avg_points_against": 19.6,
+            "avg_points_for": 18.6,
             "games": 5,
             "results": [
               {
-                "points_against": 21,
-                "points_for": 31,
+                "points_against": 10,
+                "points_for": 35,
                 "result": "W",
-                "week": 11
+                "week": 12
               },
+              {
+                "points_against": 24,
+                "points_for": 26,
+                "result": "W",
+                "week": 13
+              },
+              {
+                "points_against": 10,
+                "points_for": 9,
+                "result": "L",
+                "week": 14
+              },
+              {
+                "points_against": 20,
+                "points_for": 23,
+                "result": "W",
+                "week": 15
+              },
+              {
+                "points_against": 34,
+                "points_for": 0,
+                "result": "L",
+                "week": 16
+              }
+            ],
+            "wins": 3
+          }
+        },
+        "scoring_edge_components": {
+          "away_offense_vs_home_defense": 1.07,
+          "away_qb_adjustment_points": 0.0,
+          "home_field_points": 1.5,
+          "home_offense_vs_away_defense": -1.4,
+          "home_qb_adjustment_points": 0.0
+        }
+      },
+      "quarterbacks": {
+        "DEN": {
+          "confirmed_out": [],
+          "expected_starter": null,
+          "source": "ESPN game summary",
+          "starter_verified": false,
+          "status": "unavailable"
+        },
+        "NE": {
+          "confirmed_out": [],
+          "expected_starter": null,
+          "source": "ESPN game summary",
+          "starter_verified": false,
+          "status": "unavailable"
+        }
+      },
+      "recent": {
+        "away": {
+          "source": "ESPN team schedule",
+          "status": "unavailable"
+        },
+        "home": {
+          "source": "ESPN team schedule",
+          "status": "unavailable"
+        }
+      },
+      "rest": {
+        "away": {
+          "bye_week": false,
+          "days_since_last_game": 9,
+          "previous_game_utc": "2026-12-25T21:30:00Z",
+          "source": "ESPN team schedule",
+          "status": "verified"
+        },
+        "home": {
+          "bye_week": false,
+          "days_since_last_game": 7,
+          "previous_game_utc": "2026-12-27T18:00:00Z",
+          "source": "ESPN team schedule",
+          "status": "verified"
+        }
+      }
+    },
+    "2026_17_DET_CHI": {
+      "availability": {
+        "event_id": "401873169",
+        "players": [
+          {
+            "detail": "out",
+            "player": "Kyle Monangai",
+            "position": "RB",
+            "status": "Out",
+            "team": "CHI"
+          },
+          {
+            "detail": "questionable",
+            "player": "Clark Phillips III",
+            "position": "CB",
+            "status": "Questionable",
+            "team": "CHI"
+          },
+          {
+            "detail": "questionable",
+            "player": "Buddy Johnson",
+            "position": "LB",
+            "status": "Questionable",
+            "team": "CHI"
+          },
+          {
+            "detail": "doubtful",
+            "player": "Kyler Gordon",
+            "position": "CB",
+            "status": "Doubtful",
+            "team": "CHI"
+          },
+          {
+            "detail": "questionable",
+            "player": "Jonah Jackson",
+            "position": "G",
+            "status": "Questionable",
+            "team": "CHI"
+          },
+          {
+            "detail": "questionable",
+            "player": "Blake Miller",
+            "position": "OT",
+            "status": "Questionable",
+            "team": "DET"
+          },
+          {
+            "detail": "out",
+            "player": "Chris Hubbard",
+            "position": "G",
+            "status": "Out",
+            "team": "DET"
+          },
+          {
+            "detail": "questionable",
+            "player": "Jahmyr Gibbs",
+            "position": "RB",
+            "status": "Questionable",
+            "team": "DET"
+          },
+          {
+            "detail": "questionable",
+            "player": "Brian Branch",
+            "position": "S",
+            "status": "Questionable",
+            "team": "DET"
+          },
+          {
+            "detail": "questionable",
+            "player": "Devin Cochran",
+            "position": "OT",
+            "status": "Questionable",
+            "team": "DET"
+          }
+        ],
+        "source": "ESPN game summary",
+        "status": "verified"
+      },
+      "head_to_head": {
+        "games": [],
+        "source": "ESPN team schedule",
+        "status": "unavailable"
+      },
+      "kickoff_utc": "2027-01-03T21:25:00+00:00",
+      "model_metrics": {
+        "away": {
+          "defense_epa_rating": -0.0253,
+          "defense_rank": 8,
+          "offense_epa_rating": 0.0469,
+          "offense_rank": 6,
+          "recent_form": {
+            "avg_margin": 4.2,
+            "avg_points_against": 21.8,
+            "avg_points_for": 26.0,
+            "games": 5,
+            "results": [
               {
                 "points_against": 39,
                 "points_for": 35,
@@ -98,28 +657,616 @@
                 "points_for": 27,
                 "result": "W",
                 "week": 15
+              },
+              {
+                "points_against": 10,
+                "points_for": 17,
+                "result": "W",
+                "week": 16
+              }
+            ],
+            "wins": 4
+          }
+        },
+        "home": {
+          "defense_epa_rating": -0.0061,
+          "defense_rank": 15,
+          "offense_epa_rating": 0.0332,
+          "offense_rank": 9,
+          "recent_form": {
+            "avg_margin": 4.8,
+            "avg_points_against": 24.0,
+            "avg_points_for": 28.8,
+            "games": 5,
+            "results": [
+              {
+                "points_against": 35,
+                "points_for": 39,
+                "result": "W",
+                "week": 12
+              },
+              {
+                "points_against": 9,
+                "points_for": 27,
+                "result": "W",
+                "week": 13
+              },
+              {
+                "points_against": 23,
+                "points_for": 29,
+                "result": "W",
+                "week": 14
+              },
+              {
+                "points_against": 34,
+                "points_for": 28,
+                "result": "L",
+                "week": 15
+              },
+              {
+                "points_against": 19,
+                "points_for": 21,
+                "result": "W",
+                "week": 16
               }
             ],
             "wins": 4
           }
         },
         "scoring_edge_components": {
-          "away_offense_vs_home_defense": 0.77,
+          "away_offense_vs_home_defense": 1.83,
           "away_qb_adjustment_points": 0.0,
           "home_field_points": 1.5,
-          "home_offense_vs_away_defense": 3.96,
+          "home_offense_vs_away_defense": 0.36,
           "home_qb_adjustment_points": 0.0
         }
       },
       "quarterbacks": {
+        "CHI": {
+          "confirmed_out": [],
+          "expected_starter": null,
+          "source": "ESPN game summary",
+          "starter_verified": false,
+          "status": "injury_report_only"
+        },
         "DET": {
+          "confirmed_out": [],
+          "expected_starter": null,
+          "source": "ESPN game summary",
+          "starter_verified": false,
+          "status": "injury_report_only"
+        }
+      },
+      "recent": {
+        "away": {
+          "source": "ESPN team schedule",
+          "status": "unavailable"
+        },
+        "home": {
+          "source": "ESPN team schedule",
+          "status": "unavailable"
+        }
+      },
+      "rest": {
+        "away": {
+          "bye_week": false,
+          "days_since_last_game": 6,
+          "previous_game_utc": "2026-12-29T01:15:00Z",
+          "source": "ESPN team schedule",
+          "status": "verified"
+        },
+        "home": {
+          "bye_week": false,
+          "days_since_last_game": 9,
+          "previous_game_utc": "2026-12-25T18:00:00Z",
+          "source": "ESPN team schedule",
+          "status": "verified"
+        }
+      }
+    },
+    "2026_17_HOU_GB": {
+      "availability": {
+        "source": "ESPN game summary",
+        "status": "unavailable"
+      },
+      "head_to_head": {
+        "games": [],
+        "source": "ESPN team schedule",
+        "status": "unavailable"
+      },
+      "kickoff_utc": "2027-01-05T01:15:00+00:00",
+      "model_metrics": {
+        "away": {
+          "defense_epa_rating": -0.0299,
+          "defense_rank": 6,
+          "offense_epa_rating": -0.0206,
+          "offense_rank": 22,
+          "recent_form": {
+            "avg_margin": -1.0,
+            "avg_points_against": 17.4,
+            "avg_points_for": 16.4,
+            "games": 5,
+            "results": [
+              {
+                "points_against": 23,
+                "points_for": 26,
+                "result": "W",
+                "week": 12
+              },
+              {
+                "points_against": 13,
+                "points_for": 10,
+                "result": "L",
+                "week": 13
+              },
+              {
+                "points_against": 22,
+                "points_for": 19,
+                "result": "L",
+                "week": 14
+              },
+              {
+                "points_against": 16,
+                "points_for": 10,
+                "result": "L",
+                "week": 15
+              },
+              {
+                "points_against": 13,
+                "points_for": 17,
+                "result": "W",
+                "week": 16
+              }
+            ],
+            "wins": 2
+          }
+        },
+        "home": {
+          "defense_epa_rating": -0.0038,
+          "defense_rank": 17,
+          "offense_epa_rating": 0.0445,
+          "offense_rank": 7,
+          "recent_form": {
+            "avg_margin": 3.2,
+            "avg_points_against": 22.8,
+            "avg_points_for": 26.0,
+            "games": 5,
+            "results": [
+              {
+                "points_against": 26,
+                "points_for": 13,
+                "result": "L",
+                "week": 12
+              },
+              {
+                "points_against": 20,
+                "points_for": 33,
+                "result": "W",
+                "week": 13
+              },
+              {
+                "points_against": 40,
+                "points_for": 37,
+                "result": "L",
+                "week": 14
+              },
+              {
+                "points_against": 7,
+                "points_for": 28,
+                "result": "W",
+                "week": 15
+              },
+              {
+                "points_against": 21,
+                "points_for": 19,
+                "result": "L",
+                "week": 16
+              }
+            ],
+            "wins": 2
+          }
+        },
+        "scoring_edge_components": {
+          "away_offense_vs_home_defense": -1.1,
+          "away_qb_adjustment_points": 0.0,
+          "home_field_points": 1.5,
+          "home_offense_vs_away_defense": 0.66,
+          "home_qb_adjustment_points": 0.0
+        }
+      },
+      "quarterbacks": {
+        "GB": {
           "confirmed_out": [],
           "expected_starter": null,
           "source": "ESPN game summary",
           "starter_verified": false,
           "status": "unavailable"
         },
-        "NYG": {
+        "HOU": {
+          "confirmed_out": [],
+          "expected_starter": null,
+          "source": "ESPN game summary",
+          "starter_verified": false,
+          "status": "unavailable"
+        }
+      },
+      "recent": {
+        "away": {
+          "source": "ESPN team schedule",
+          "status": "unavailable"
+        },
+        "home": {
+          "source": "ESPN team schedule",
+          "status": "unavailable"
+        }
+      },
+      "rest": {
+        "away": {
+          "bye_week": true,
+          "days_since_last_game": 11,
+          "previous_game_utc": "2026-12-25T01:15:00Z",
+          "source": "ESPN team schedule",
+          "status": "verified"
+        },
+        "home": {
+          "bye_week": false,
+          "days_since_last_game": 10,
+          "previous_game_utc": "2026-12-25T18:00:00Z",
+          "source": "ESPN team schedule",
+          "status": "verified"
+        }
+      }
+    },
+    "2026_17_IND_CLE": {
+      "availability": {
+        "event_id": "401873162",
+        "players": [
+          {
+            "detail": "Injured Reserve",
+            "player": "Maliek Collins",
+            "position": "DT",
+            "status": "Injured Reserve",
+            "team": "CLE"
+          },
+          {
+            "detail": "questionable",
+            "player": "Tyson Campbell",
+            "position": "CB",
+            "status": "Questionable",
+            "team": "CLE"
+          },
+          {
+            "detail": "questionable",
+            "player": "Mike Hall Jr.",
+            "position": "DT",
+            "status": "Questionable",
+            "team": "CLE"
+          },
+          {
+            "detail": "Injured Reserve",
+            "player": "Carson Schwesinger",
+            "position": "LB",
+            "status": "Injured Reserve",
+            "team": "CLE"
+          },
+          {
+            "detail": "Injured Reserve",
+            "player": "Deshaun Watson",
+            "position": "QB",
+            "status": "Injured Reserve",
+            "team": "CLE"
+          },
+          {
+            "detail": "questionable",
+            "player": "Justin Walley",
+            "position": "CB",
+            "status": "Questionable",
+            "team": "IND"
+          },
+          {
+            "detail": "questionable",
+            "player": "Bernhard Raimann",
+            "position": "OT",
+            "status": "Questionable",
+            "team": "IND"
+          },
+          {
+            "detail": "Injured Reserve",
+            "player": "CJ Allen",
+            "position": "LB",
+            "status": "Injured Reserve",
+            "team": "IND"
+          },
+          {
+            "detail": "Injured Reserve",
+            "player": "Grover Stewart",
+            "position": "DT",
+            "status": "Injured Reserve",
+            "team": "IND"
+          },
+          {
+            "detail": "Injured Reserve",
+            "player": "Alec Pierce",
+            "position": "WR",
+            "status": "Injured Reserve",
+            "team": "IND"
+          }
+        ],
+        "source": "ESPN game summary",
+        "status": "verified"
+      },
+      "head_to_head": {
+        "games": [],
+        "source": "ESPN team schedule",
+        "status": "unavailable"
+      },
+      "kickoff_utc": "2027-01-03T18:00:00+00:00",
+      "model_metrics": {
+        "away": {
+          "defense_epa_rating": -0.0018,
+          "defense_rank": 19,
+          "offense_epa_rating": -0.0587,
+          "offense_rank": 28,
+          "recent_form": {
+            "avg_margin": -4.8,
+            "avg_points_against": 24.2,
+            "avg_points_for": 19.4,
+            "games": 5,
+            "results": [
+              {
+                "points_against": 26,
+                "points_for": 3,
+                "result": "L",
+                "week": 11
+              },
+              {
+                "points_against": 34,
+                "points_for": 30,
+                "result": "L",
+                "week": 12
+              },
+              {
+                "points_against": 0,
+                "points_for": 27,
+                "result": "W",
+                "week": 14
+              },
+              {
+                "points_against": 20,
+                "points_for": 14,
+                "result": "L",
+                "week": 15
+              },
+              {
+                "points_against": 41,
+                "points_for": 23,
+                "result": "L",
+                "week": 16
+              }
+            ],
+            "wins": 1
+          }
+        },
+        "home": {
+          "defense_epa_rating": -0.0087,
+          "defense_rank": 13,
+          "offense_epa_rating": -0.0182,
+          "offense_rank": 21,
+          "recent_form": {
+            "avg_margin": 3.4,
+            "avg_points_against": 16.6,
+            "avg_points_for": 20.0,
+            "games": 5,
+            "results": [
+              {
+                "points_against": 16,
+                "points_for": 13,
+                "result": "L",
+                "week": 12
+              },
+              {
+                "points_against": 10,
+                "points_for": 27,
+                "result": "W",
+                "week": 13
+              },
+              {
+                "points_against": 13,
+                "points_for": 27,
+                "result": "W",
+                "week": 14
+              },
+              {
+                "points_against": 21,
+                "points_for": 13,
+                "result": "L",
+                "week": 15
+              },
+              {
+                "points_against": 23,
+                "points_for": 20,
+                "result": "L",
+                "week": 16
+              }
+            ],
+            "wins": 2
+          }
+        },
+        "scoring_edge_components": {
+          "away_offense_vs_home_defense": -3.03,
+          "away_qb_adjustment_points": 0.0,
+          "home_field_points": 1.5,
+          "home_offense_vs_away_defense": -0.9,
+          "home_qb_adjustment_points": 0.0
+        }
+      },
+      "quarterbacks": {
+        "CLE": {
+          "confirmed_out": [
+            {
+              "player": "Deshaun Watson",
+              "status": "Injured Reserve"
+            }
+          ],
+          "expected_starter": null,
+          "source": "ESPN game summary",
+          "starter_verified": false,
+          "status": "injury_report_only"
+        },
+        "IND": {
+          "confirmed_out": [],
+          "expected_starter": null,
+          "source": "ESPN game summary",
+          "starter_verified": false,
+          "status": "injury_report_only"
+        }
+      },
+      "recent": {
+        "away": {
+          "source": "ESPN team schedule",
+          "status": "unavailable"
+        },
+        "home": {
+          "source": "ESPN team schedule",
+          "status": "unavailable"
+        }
+      },
+      "rest": {
+        "away": {
+          "bye_week": false,
+          "days_since_last_game": 8,
+          "previous_game_utc": "2026-12-26T21:30:00Z",
+          "source": "ESPN team schedule",
+          "status": "verified"
+        },
+        "home": {
+          "bye_week": false,
+          "days_since_last_game": 7,
+          "previous_game_utc": "2026-12-27T18:00:00Z",
+          "source": "ESPN team schedule",
+          "status": "verified"
+        }
+      }
+    },
+    "2026_17_KC_LAC": {
+      "availability": {
+        "source": "ESPN game summary",
+        "status": "unavailable"
+      },
+      "head_to_head": {
+        "games": [],
+        "source": "ESPN team schedule",
+        "status": "unavailable"
+      },
+      "kickoff_utc": "2027-01-03T01:00:00+00:00",
+      "model_metrics": {
+        "away": {
+          "defense_epa_rating": -0.0739,
+          "defense_rank": 2,
+          "offense_epa_rating": 0.0302,
+          "offense_rank": 10,
+          "recent_form": {
+            "avg_margin": 0.4,
+            "avg_points_against": 17.0,
+            "avg_points_for": 17.4,
+            "games": 5,
+            "results": [
+              {
+                "points_against": 13,
+                "points_for": 10,
+                "result": "L",
+                "week": 12
+              },
+              {
+                "points_against": 10,
+                "points_for": 17,
+                "result": "W",
+                "week": 13
+              },
+              {
+                "points_against": 30,
+                "points_for": 20,
+                "result": "L",
+                "week": 14
+              },
+              {
+                "points_against": 23,
+                "points_for": 20,
+                "result": "L",
+                "week": 15
+              },
+              {
+                "points_against": 9,
+                "points_for": 20,
+                "result": "W",
+                "week": 16
+              }
+            ],
+            "wins": 2
+          }
+        },
+        "home": {
+          "defense_epa_rating": 0.0205,
+          "defense_rank": 24,
+          "offense_epa_rating": -0.0354,
+          "offense_rank": 24,
+          "recent_form": {
+            "avg_margin": -3.6,
+            "avg_points_against": 24.8,
+            "avg_points_for": 21.2,
+            "games": 5,
+            "results": [
+              {
+                "points_against": 35,
+                "points_for": 10,
+                "result": "L",
+                "week": 12
+              },
+              {
+                "points_against": 20,
+                "points_for": 12,
+                "result": "L",
+                "week": 13
+              },
+              {
+                "points_against": 18,
+                "points_for": 41,
+                "result": "W",
+                "week": 14
+              },
+              {
+                "points_against": 31,
+                "points_for": 21,
+                "result": "L",
+                "week": 15
+              },
+              {
+                "points_against": 20,
+                "points_for": 22,
+                "result": "W",
+                "week": 16
+              }
+            ],
+            "wins": 2
+          }
+        },
+        "scoring_edge_components": {
+          "away_offense_vs_home_defense": 2.28,
+          "away_qb_adjustment_points": 0.0,
+          "home_field_points": 1.5,
+          "home_offense_vs_away_defense": -4.92,
+          "home_qb_adjustment_points": 0.0
+        }
+      },
+      "quarterbacks": {
+        "KC": {
+          "confirmed_out": [],
+          "expected_starter": null,
+          "source": "ESPN game summary",
+          "starter_verified": false,
+          "status": "unavailable"
+        },
+        "LAC": {
           "confirmed_out": [],
           "expected_starter": null,
           "source": "ESPN game summary",
@@ -140,21 +1287,1927 @@
       "rest": {
         "away": {
           "bye_week": false,
-          "days_since_last_game": 8,
-          "previous_game_utc": "2026-12-20T18:00:00Z",
+          "days_since_last_game": 6,
+          "previous_game_utc": "2026-12-27T21:25:00Z",
           "source": "ESPN team schedule",
           "status": "verified"
         },
         "home": {
           "bye_week": false,
+          "days_since_last_game": 6,
+          "previous_game_utc": "2026-12-27T18:00:00Z",
+          "source": "ESPN team schedule",
+          "status": "verified"
+        }
+      }
+    },
+    "2026_17_LA_TB": {
+      "availability": {
+        "source": "ESPN game summary",
+        "status": "unavailable"
+      },
+      "head_to_head": {
+        "games": [],
+        "source": "ESPN team schedule",
+        "status": "unavailable"
+      },
+      "kickoff_utc": "2027-01-03T18:00:00+00:00",
+      "model_metrics": {
+        "away": {
+          "defense_epa_rating": -0.0166,
+          "defense_rank": 11,
+          "offense_epa_rating": 0.0115,
+          "offense_rank": 13,
+          "recent_form": {
+            "avg_margin": -1.8,
+            "avg_points_against": 20.0,
+            "avg_points_for": 18.2,
+            "games": 5,
+            "results": [
+              {
+                "points_against": 13,
+                "points_for": 26,
+                "result": "W",
+                "week": 12
+              },
+              {
+                "points_against": 17,
+                "points_for": 10,
+                "result": "L",
+                "week": 13
+              },
+              {
+                "points_against": 27,
+                "points_for": 12,
+                "result": "L",
+                "week": 14
+              },
+              {
+                "points_against": 23,
+                "points_for": 30,
+                "result": "W",
+                "week": 15
+              },
+              {
+                "points_against": 20,
+                "points_for": 13,
+                "result": "L",
+                "week": 16
+              }
+            ],
+            "wins": 2
+          }
+        },
+        "home": {
+          "defense_epa_rating": -0.0247,
+          "defense_rank": 9,
+          "offense_epa_rating": -0.0016,
+          "offense_rank": 18,
+          "recent_form": {
+            "avg_margin": -0.8,
+            "avg_points_against": 24.6,
+            "avg_points_for": 23.8,
+            "games": 5,
+            "results": [
+              {
+                "points_against": 38,
+                "points_for": 20,
+                "result": "L",
+                "week": 12
+              },
+              {
+                "points_against": 12,
+                "points_for": 20,
+                "result": "W",
+                "week": 13
+              },
+              {
+                "points_against": 32,
+                "points_for": 33,
+                "result": "W",
+                "week": 14
+              },
+              {
+                "points_against": 32,
+                "points_for": 20,
+                "result": "L",
+                "week": 15
+              },
+              {
+                "points_against": 9,
+                "points_for": 26,
+                "result": "W",
+                "week": 16
+              }
+            ],
+            "wins": 3
+          }
+        },
+        "scoring_edge_components": {
+          "away_offense_vs_home_defense": -0.6,
+          "away_qb_adjustment_points": 0.0,
+          "home_field_points": 1.5,
+          "home_offense_vs_away_defense": -0.82,
+          "home_qb_adjustment_points": 0.0
+        }
+      },
+      "quarterbacks": {
+        "LA": {
+          "confirmed_out": [],
+          "expected_starter": null,
+          "source": "ESPN game summary",
+          "starter_verified": false,
+          "status": "unavailable"
+        },
+        "TB": {
+          "confirmed_out": [],
+          "expected_starter": null,
+          "source": "ESPN game summary",
+          "starter_verified": false,
+          "status": "unavailable"
+        }
+      },
+      "recent": {
+        "away": {
+          "source": "ESPN team schedule",
+          "status": "unavailable"
+        },
+        "home": {
+          "source": "ESPN team schedule",
+          "status": "unavailable"
+        }
+      },
+      "rest": {
+        "away": {
+          "source": "ESPN team schedule",
+          "status": "unavailable"
+        },
+        "home": {
+          "bye_week": false,
+          "days_since_last_game": 7,
+          "previous_game_utc": "2026-12-27T18:00:00Z",
+          "source": "ESPN team schedule",
+          "status": "verified"
+        }
+      }
+    },
+    "2026_17_LV_ARI": {
+      "availability": {
+        "event_id": "401873168",
+        "players": [
+          {
+            "detail": "Injured Reserve",
+            "player": "Jared Harrison-Hunte",
+            "position": "DE",
+            "status": "Injured Reserve",
+            "team": "ARI"
+          },
+          {
+            "detail": "questionable",
+            "player": "Wydett Williams Jr.",
+            "position": "S",
+            "status": "Questionable",
+            "team": "ARI"
+          },
+          {
+            "detail": "questionable",
+            "player": "Karson Sharar",
+            "position": "LB",
+            "status": "Questionable",
+            "team": "ARI"
+          },
+          {
+            "detail": "questionable",
+            "player": "Kedon Slovis",
+            "position": "QB",
+            "status": "Questionable",
+            "team": "ARI"
+          },
+          {
+            "detail": "out",
+            "player": "Jon Gaines II",
+            "position": "G",
+            "status": "Out",
+            "team": "ARI"
+          },
+          {
+            "detail": "questionable",
+            "player": "Michael Mayer",
+            "position": "TE",
+            "status": "Questionable",
+            "team": "LV"
+          },
+          {
+            "detail": "questionable",
+            "player": "Jeremy Chinn",
+            "position": "S",
+            "status": "Questionable",
+            "team": "LV"
+          },
+          {
+            "detail": "questionable",
+            "player": "Maxx Crosby",
+            "position": "DE",
+            "status": "Questionable",
+            "team": "LV"
+          },
+          {
+            "detail": "out",
+            "player": "Tyler Linderbaum",
+            "position": "C",
+            "status": "Out",
+            "team": "LV"
+          },
+          {
+            "detail": "questionable",
+            "player": "Ian Thomas",
+            "position": "TE",
+            "status": "Questionable",
+            "team": "LV"
+          }
+        ],
+        "source": "ESPN game summary",
+        "status": "verified"
+      },
+      "head_to_head": {
+        "games": [],
+        "source": "ESPN team schedule",
+        "status": "unavailable"
+      },
+      "kickoff_utc": "2027-01-03T21:05:00+00:00",
+      "model_metrics": {
+        "away": {
+          "defense_epa_rating": 0.0493,
+          "defense_rank": 30,
+          "offense_epa_rating": -0.0122,
+          "offense_rank": 20,
+          "recent_form": {
+            "avg_margin": -5.8,
+            "avg_points_against": 26.6,
+            "avg_points_for": 20.8,
+            "games": 5,
+            "results": [
+              {
+                "points_against": 38,
+                "points_for": 24,
+                "result": "L",
+                "week": 11
+              },
+              {
+                "points_against": 13,
+                "points_for": 16,
+                "result": "W",
+                "week": 12
+              },
+              {
+                "points_against": 41,
+                "points_for": 18,
+                "result": "L",
+                "week": 14
+              },
+              {
+                "points_against": 31,
+                "points_for": 30,
+                "result": "L",
+                "week": 15
+              },
+              {
+                "points_against": 10,
+                "points_for": 16,
+                "result": "W",
+                "week": 16
+              }
+            ],
+            "wins": 2
+          }
+        },
+        "home": {
+          "defense_epa_rating": 0.0649,
+          "defense_rank": 31,
+          "offense_epa_rating": -0.0838,
+          "offense_rank": 32,
+          "recent_form": {
+            "avg_margin": -16.4,
+            "avg_points_against": 35.0,
+            "avg_points_for": 18.6,
+            "games": 5,
+            "results": [
+              {
+                "points_against": 34,
+                "points_for": 7,
+                "result": "L",
+                "week": 11
+              },
+              {
+                "points_against": 27,
+                "points_for": 17,
+                "result": "L",
+                "week": 12
+              },
+              {
+                "points_against": 38,
+                "points_for": 39,
+                "result": "W",
+                "week": 13
+              },
+              {
+                "points_against": 35,
+                "points_for": 14,
+                "result": "L",
+                "week": 15
+              },
+              {
+                "points_against": 41,
+                "points_for": 16,
+                "result": "L",
+                "week": 16
+              }
+            ],
+            "wins": 1
+          }
+        },
+        "scoring_edge_components": {
+          "away_offense_vs_home_defense": 2.37,
+          "away_qb_adjustment_points": 0.0,
+          "home_field_points": 1.5,
+          "home_offense_vs_away_defense": -1.55,
+          "home_qb_adjustment_points": 0.0
+        }
+      },
+      "quarterbacks": {
+        "ARI": {
+          "confirmed_out": [],
+          "expected_starter": null,
+          "source": "ESPN game summary",
+          "starter_verified": false,
+          "status": "injury_report_only"
+        },
+        "LV": {
+          "confirmed_out": [],
+          "expected_starter": null,
+          "source": "ESPN game summary",
+          "starter_verified": false,
+          "status": "injury_report_only"
+        }
+      },
+      "recent": {
+        "away": {
+          "source": "ESPN team schedule",
+          "status": "unavailable"
+        },
+        "home": {
+          "source": "ESPN team schedule",
+          "status": "unavailable"
+        }
+      },
+      "rest": {
+        "away": {
+          "bye_week": false,
+          "days_since_last_game": 7,
+          "previous_game_utc": "2026-12-27T21:05:00Z",
+          "source": "ESPN team schedule",
+          "status": "verified"
+        },
+        "home": {
+          "bye_week": false,
+          "days_since_last_game": 7,
+          "previous_game_utc": "2026-12-27T18:00:00Z",
+          "source": "ESPN team schedule",
+          "status": "verified"
+        }
+      }
+    },
+    "2026_17_MIN_NYJ": {
+      "availability": {
+        "event_id": "401873163",
+        "players": [
+          {
+            "detail": "questionable",
+            "player": "Dylan Parham",
+            "position": "G",
+            "status": "Questionable",
+            "team": "NYJ"
+          },
+          {
+            "detail": "Injured Reserve",
+            "player": "Jordan Meredith",
+            "position": "C",
+            "status": "Injured Reserve",
+            "team": "NYJ"
+          },
+          {
+            "detail": "questionable",
+            "player": "Anez Cooper",
+            "position": "G",
+            "status": "Questionable",
+            "team": "NYJ"
+          },
+          {
+            "detail": "questionable",
+            "player": "Geno Smith",
+            "position": "QB",
+            "status": "Questionable",
+            "team": "NYJ"
+          },
+          {
+            "detail": "out",
+            "player": "Tyler Baron",
+            "position": "DE",
+            "status": "Out",
+            "team": "NYJ"
+          },
+          {
+            "detail": "questionable",
+            "player": "Kyle Van Noy",
+            "position": "LB",
+            "status": "Questionable",
+            "team": "MIN"
+          },
+          {
+            "detail": "questionable",
+            "player": "James Pierre",
+            "position": "CB",
+            "status": "Questionable",
+            "team": "MIN"
+          },
+          {
+            "detail": "Injured Reserve",
+            "player": "Josh Oliver",
+            "position": "TE",
+            "status": "Injured Reserve",
+            "team": "MIN"
+          },
+          {
+            "detail": "Injured Reserve",
+            "player": "Gavin Bartholomew",
+            "position": "TE",
+            "status": "Injured Reserve",
+            "team": "MIN"
+          },
+          {
+            "detail": "Injured Reserve",
+            "player": "Andrew Van Ginkel",
+            "position": "LB",
+            "status": "Injured Reserve",
+            "team": "MIN"
+          }
+        ],
+        "source": "ESPN game summary",
+        "status": "verified"
+      },
+      "head_to_head": {
+        "games": [],
+        "source": "ESPN team schedule",
+        "status": "unavailable"
+      },
+      "kickoff_utc": "2027-01-03T18:00:00+00:00",
+      "model_metrics": {
+        "away": {
+          "defense_epa_rating": -0.0192,
+          "defense_rank": 10,
+          "offense_epa_rating": -0.0418,
+          "offense_rank": 25,
+          "recent_form": {
+            "avg_margin": 3.6,
+            "avg_points_against": 16.8,
+            "avg_points_for": 20.4,
+            "games": 5,
+            "results": [
+              {
+                "points_against": 14,
+                "points_for": 28,
+                "result": "W",
+                "week": 12
+              },
+              {
+                "points_against": 17,
+                "points_for": 30,
+                "result": "W",
+                "week": 13
+              },
+              {
+                "points_against": 9,
+                "points_for": 10,
+                "result": "W",
+                "week": 14
+              },
+              {
+                "points_against": 27,
+                "points_for": 24,
+                "result": "L",
+                "week": 15
+              },
+              {
+                "points_against": 17,
+                "points_for": 10,
+                "result": "L",
+                "week": 16
+              }
+            ],
+            "wins": 3
+          }
+        },
+        "home": {
+          "defense_epa_rating": -0.0277,
+          "defense_rank": 7,
+          "offense_epa_rating": 0.0187,
+          "offense_rank": 11,
+          "recent_form": {
+            "avg_margin": 13.4,
+            "avg_points_against": 14.8,
+            "avg_points_for": 28.2,
+            "games": 5,
+            "results": [
+              {
+                "points_against": 24,
+                "points_for": 27,
+                "result": "W",
+                "week": 11
+              },
+              {
+                "points_against": 12,
+                "points_for": 23,
+                "result": "W",
+                "week": 12
+              },
+              {
+                "points_against": 24,
+                "points_for": 22,
+                "result": "L",
+                "week": 14
+              },
+              {
+                "points_against": 14,
+                "points_for": 35,
+                "result": "W",
+                "week": 15
+              },
+              {
+                "points_against": 0,
+                "points_for": 34,
+                "result": "W",
+                "week": 16
+              }
+            ],
+            "wins": 4
+          }
+        },
+        "scoring_edge_components": {
+          "away_offense_vs_home_defense": -3.13,
+          "away_qb_adjustment_points": 0.0,
+          "home_field_points": 1.5,
+          "home_offense_vs_away_defense": -0.02,
+          "home_qb_adjustment_points": 0.0
+        }
+      },
+      "quarterbacks": {
+        "MIN": {
+          "confirmed_out": [],
+          "expected_starter": null,
+          "source": "ESPN game summary",
+          "starter_verified": false,
+          "status": "injury_report_only"
+        },
+        "NYJ": {
+          "confirmed_out": [],
+          "expected_starter": null,
+          "source": "ESPN game summary",
+          "starter_verified": false,
+          "status": "injury_report_only"
+        }
+      },
+      "recent": {
+        "away": {
+          "source": "ESPN team schedule",
+          "status": "unavailable"
+        },
+        "home": {
+          "source": "ESPN team schedule",
+          "status": "unavailable"
+        }
+      },
+      "rest": {
+        "away": {
+          "bye_week": false,
           "days_since_last_game": 8,
-          "previous_game_utc": "2026-12-21T01:20:00Z",
+          "previous_game_utc": "2026-12-27T01:00:00Z",
+          "source": "ESPN team schedule",
+          "status": "verified"
+        },
+        "home": {
+          "bye_week": false,
+          "days_since_last_game": 7,
+          "previous_game_utc": "2026-12-27T18:00:00Z",
+          "source": "ESPN team schedule",
+          "status": "verified"
+        }
+      }
+    },
+    "2026_17_NO_ATL": {
+      "availability": {
+        "event_id": "401873164",
+        "players": [
+          {
+            "detail": "Injured Reserve",
+            "player": "Billy Bowman Jr.",
+            "position": "CB",
+            "status": "Injured Reserve",
+            "team": "ATL"
+          },
+          {
+            "detail": "questionable",
+            "player": "C.J. Henderson",
+            "position": "CB",
+            "status": "Questionable",
+            "team": "ATL"
+          },
+          {
+            "detail": "questionable",
+            "player": "Drake London",
+            "position": "WR",
+            "status": "Questionable",
+            "team": "ATL"
+          },
+          {
+            "detail": "questionable",
+            "player": "Bijan Robinson",
+            "position": "RB",
+            "status": "Questionable",
+            "team": "ATL"
+          },
+          {
+            "detail": "Injured Reserve",
+            "player": "Michael Penix Jr.",
+            "position": "QB",
+            "status": "Injured Reserve",
+            "team": "ATL"
+          },
+          {
+            "detail": "questionable",
+            "player": "Anfernee Jennings",
+            "position": "LB",
+            "status": "Questionable",
+            "team": "NO"
+          },
+          {
+            "detail": "doubtful",
+            "player": "Barion Brown",
+            "position": "WR",
+            "status": "Doubtful",
+            "team": "NO"
+          },
+          {
+            "detail": "out",
+            "player": "Tyler Shough",
+            "position": "QB",
+            "status": "Out",
+            "team": "NO"
+          },
+          {
+            "detail": "Injured Reserve",
+            "player": "Martin Emerson Jr.",
+            "position": "CB",
+            "status": "Injured Reserve",
+            "team": "NO"
+          },
+          {
+            "detail": "Injured Reserve",
+            "player": "CJ Donaldson",
+            "position": "RB",
+            "status": "Injured Reserve",
+            "team": "NO"
+          }
+        ],
+        "source": "ESPN game summary",
+        "status": "verified"
+      },
+      "head_to_head": {
+        "games": [],
+        "source": "ESPN team schedule",
+        "status": "unavailable"
+      },
+      "kickoff_utc": "2027-01-03T18:00:00+00:00",
+      "model_metrics": {
+        "away": {
+          "defense_epa_rating": -0.0146,
+          "defense_rank": 12,
+          "offense_epa_rating": 0.0075,
+          "offense_rank": 15,
+          "recent_form": {
+            "avg_margin": -0.6,
+            "avg_points_against": 28.0,
+            "avg_points_for": 27.4,
+            "games": 5,
+            "results": [
+              {
+                "points_against": 19,
+                "points_for": 9,
+                "result": "L",
+                "week": 12
+              },
+              {
+                "points_against": 33,
+                "points_for": 20,
+                "result": "L",
+                "week": 13
+              },
+              {
+                "points_against": 52,
+                "points_for": 35,
+                "result": "L",
+                "week": 14
+              },
+              {
+                "points_against": 20,
+                "points_for": 32,
+                "result": "W",
+                "week": 15
+              },
+              {
+                "points_against": 16,
+                "points_for": 41,
+                "result": "W",
+                "week": 16
+              }
+            ],
+            "wins": 2
+          }
+        },
+        "home": {
+          "defense_epa_rating": 0.0367,
+          "defense_rank": 26,
+          "offense_epa_rating": -0.0553,
+          "offense_rank": 27,
+          "recent_form": {
+            "avg_margin": -10.4,
+            "avg_points_against": 24.4,
+            "avg_points_for": 14.0,
+            "games": 5,
+            "results": [
+              {
+                "points_against": 28,
+                "points_for": 14,
+                "result": "L",
+                "week": 12
+              },
+              {
+                "points_against": 20,
+                "points_for": 12,
+                "result": "L",
+                "week": 13
+              },
+              {
+                "points_against": 27,
+                "points_for": 13,
+                "result": "L",
+                "week": 14
+              },
+              {
+                "points_against": 21,
+                "points_for": 22,
+                "result": "W",
+                "week": 15
+              },
+              {
+                "points_against": 26,
+                "points_for": 9,
+                "result": "L",
+                "week": 16
+              }
+            ],
+            "wins": 1
+          }
+        },
+        "scoring_edge_components": {
+          "away_offense_vs_home_defense": 1.99,
+          "away_qb_adjustment_points": 0.0,
+          "home_field_points": 1.5,
+          "home_offense_vs_away_defense": -3.15,
+          "home_qb_adjustment_points": -0.73
+        }
+      },
+      "quarterbacks": {
+        "ATL": {
+          "confirmed_out": [
+            {
+              "player": "Michael Penix Jr.",
+              "status": "Injured Reserve"
+            }
+          ],
+          "expected_starter": null,
+          "source": "ESPN game summary",
+          "starter_verified": false,
+          "status": "injury_report_only"
+        },
+        "NO": {
+          "confirmed_out": [
+            {
+              "player": "Tyler Shough",
+              "status": "Out"
+            }
+          ],
+          "expected_starter": null,
+          "source": "ESPN game summary",
+          "starter_verified": false,
+          "status": "injury_report_only"
+        }
+      },
+      "recent": {
+        "away": {
+          "source": "ESPN team schedule",
+          "status": "unavailable"
+        },
+        "home": {
+          "source": "ESPN team schedule",
+          "status": "unavailable"
+        }
+      },
+      "rest": {
+        "away": {
+          "bye_week": false,
+          "days_since_last_game": 7,
+          "previous_game_utc": "2026-12-27T18:00:00Z",
+          "source": "ESPN team schedule",
+          "status": "verified"
+        },
+        "home": {
+          "bye_week": false,
+          "days_since_last_game": 7,
+          "previous_game_utc": "2026-12-27T18:00:00Z",
+          "source": "ESPN team schedule",
+          "status": "verified"
+        }
+      }
+    },
+    "2026_17_NYG_DAL": {
+      "availability": {
+        "event_id": "401873165",
+        "players": [
+          {
+            "detail": "questionable",
+            "player": "Otito Ogbonnia",
+            "position": "DT",
+            "status": "Questionable",
+            "team": "DAL"
+          },
+          {
+            "detail": "out",
+            "player": "Luke Schoonmaker",
+            "position": "TE",
+            "status": "Out",
+            "team": "DAL"
+          },
+          {
+            "detail": "out",
+            "player": "Shavon Revel Jr.",
+            "position": "CB",
+            "status": "Out",
+            "team": "DAL"
+          },
+          {
+            "detail": "questionable",
+            "player": "CeeDee Lamb",
+            "position": "WR",
+            "status": "Questionable",
+            "team": "DAL"
+          },
+          {
+            "detail": "questionable",
+            "player": "Malik Hooker",
+            "position": "S",
+            "status": "Questionable",
+            "team": "DAL"
+          },
+          {
+            "detail": "Injured Reserve",
+            "player": "Jaxson Dart",
+            "position": "QB",
+            "status": "Injured Reserve",
+            "team": "NYG"
+          },
+          {
+            "detail": "out",
+            "player": "J.J. McCarthy",
+            "position": "QB",
+            "status": "Out",
+            "team": "NYG"
+          },
+          {
+            "detail": "questionable",
+            "player": "Jon Runyan",
+            "position": "G",
+            "status": "Questionable",
+            "team": "NYG"
+          },
+          {
+            "detail": "questionable",
+            "player": "Darnell Mooney",
+            "position": "WR",
+            "status": "Questionable",
+            "team": "NYG"
+          },
+          {
+            "detail": "questionable",
+            "player": "Paulson Adebo",
+            "position": "CB",
+            "status": "Questionable",
+            "team": "NYG"
+          }
+        ],
+        "source": "ESPN game summary",
+        "status": "verified"
+      },
+      "head_to_head": {
+        "games": [],
+        "source": "ESPN team schedule",
+        "status": "unavailable"
+      },
+      "kickoff_utc": "2027-01-03T18:00:00+00:00",
+      "model_metrics": {
+        "away": {
+          "defense_epa_rating": 0.0101,
+          "defense_rank": 21,
+          "offense_epa_rating": -0.0007,
+          "offense_rank": 17,
+          "recent_form": {
+            "avg_margin": -6.6,
+            "avg_points_against": 26.2,
+            "avg_points_for": 19.6,
+            "games": 5,
+            "results": [
+              {
+                "points_against": 30,
+                "points_for": 34,
+                "result": "W",
+                "week": 12
+              },
+              {
+                "points_against": 33,
+                "points_for": 23,
+                "result": "L",
+                "week": 13
+              },
+              {
+                "points_against": 38,
+                "points_for": 10,
+                "result": "L",
+                "week": 14
+              },
+              {
+                "points_against": 13,
+                "points_for": 21,
+                "result": "W",
+                "week": 15
+              },
+              {
+                "points_against": 17,
+                "points_for": 10,
+                "result": "L",
+                "week": 16
+              }
+            ],
+            "wins": 2
+          }
+        },
+        "home": {
+          "defense_epa_rating": 0.0779,
+          "defense_rank": 32,
+          "offense_epa_rating": 0.0585,
+          "offense_rank": 4,
+          "recent_form": {
+            "avg_margin": -3.8,
+            "avg_points_against": 33.0,
+            "avg_points_for": 29.2,
+            "games": 5,
+            "results": [
+              {
+                "points_against": 30,
+                "points_for": 51,
+                "result": "W",
+                "week": 11
+              },
+              {
+                "points_against": 39,
+                "points_for": 38,
+                "result": "L",
+                "week": 12
+              },
+              {
+                "points_against": 36,
+                "points_for": 10,
+                "result": "L",
+                "week": 13
+              },
+              {
+                "points_against": 30,
+                "points_for": 23,
+                "result": "L",
+                "week": 15
+              },
+              {
+                "points_against": 30,
+                "points_for": 24,
+                "result": "L",
+                "week": 16
+              }
+            ],
+            "wins": 1
+          }
+        },
+        "scoring_edge_components": {
+          "away_offense_vs_home_defense": 3.48,
+          "away_qb_adjustment_points": 0.0,
+          "home_field_points": 1.5,
+          "home_offense_vs_away_defense": 3.09,
+          "home_qb_adjustment_points": 0.0
+        }
+      },
+      "quarterbacks": {
+        "DAL": {
+          "confirmed_out": [],
+          "expected_starter": null,
+          "source": "ESPN game summary",
+          "starter_verified": false,
+          "status": "injury_report_only"
+        },
+        "NYG": {
+          "confirmed_out": [
+            {
+              "player": "Jaxson Dart",
+              "status": "Injured Reserve"
+            },
+            {
+              "player": "J.J. McCarthy",
+              "status": "Out"
+            }
+          ],
+          "expected_starter": null,
+          "source": "ESPN game summary",
+          "starter_verified": false,
+          "status": "injury_report_only"
+        }
+      },
+      "recent": {
+        "away": {
+          "source": "ESPN team schedule",
+          "status": "unavailable"
+        },
+        "home": {
+          "source": "ESPN team schedule",
+          "status": "unavailable"
+        }
+      },
+      "rest": {
+        "away": {
+          "bye_week": false,
+          "days_since_last_game": 6,
+          "previous_game_utc": "2026-12-29T01:15:00Z",
+          "source": "ESPN team schedule",
+          "status": "verified"
+        },
+        "home": {
+          "bye_week": false,
+          "days_since_last_game": 7,
+          "previous_game_utc": "2026-12-28T01:20:00Z",
+          "source": "ESPN team schedule",
+          "status": "verified"
+        }
+      }
+    },
+    "2026_17_PHI_SF": {
+      "availability": {
+        "event_id": "401873170",
+        "players": [
+          {
+            "detail": "questionable",
+            "player": "Dominick Puni",
+            "position": "G",
+            "status": "Questionable",
+            "team": "SF"
+          },
+          {
+            "detail": "questionable",
+            "player": "Mykel Williams",
+            "position": "DE",
+            "status": "Questionable",
+            "team": "SF"
+          },
+          {
+            "detail": "out",
+            "player": "Romello Height",
+            "position": "DE",
+            "status": "Out",
+            "team": "SF"
+          },
+          {
+            "detail": "questionable",
+            "player": "Deommodore Lenoir",
+            "position": "CB",
+            "status": "Questionable",
+            "team": "SF"
+          },
+          {
+            "detail": "questionable",
+            "player": "Deebo Samuel Sr.",
+            "position": "WR",
+            "status": "Questionable",
+            "team": "SF"
+          },
+          {
+            "detail": "Injured Reserve",
+            "player": "Jeremiah Trotter Jr.",
+            "position": "LB",
+            "status": "Injured Reserve",
+            "team": "PHI"
+          },
+          {
+            "detail": "questionable",
+            "player": "Riq Woolen",
+            "position": "CB",
+            "status": "Questionable",
+            "team": "PHI"
+          },
+          {
+            "detail": "questionable",
+            "player": "Will Shipley",
+            "position": "RB",
+            "status": "Questionable",
+            "team": "PHI"
+          },
+          {
+            "detail": "questionable",
+            "player": "Jonathan Jones",
+            "position": "CB",
+            "status": "Questionable",
+            "team": "PHI"
+          },
+          {
+            "detail": "questionable",
+            "player": "Darius Cooper",
+            "position": "WR",
+            "status": "Questionable",
+            "team": "PHI"
+          }
+        ],
+        "source": "ESPN game summary",
+        "status": "verified"
+      },
+      "head_to_head": {
+        "games": [],
+        "source": "ESPN team schedule",
+        "status": "unavailable"
+      },
+      "kickoff_utc": "2027-01-03T21:25:00+00:00",
+      "model_metrics": {
+        "away": {
+          "defense_epa_rating": 0.0372,
+          "defense_rank": 27,
+          "offense_epa_rating": -0.0681,
+          "offense_rank": 29,
+          "recent_form": {
+            "avg_margin": -7.8,
+            "avg_points_against": 29.2,
+            "avg_points_for": 21.4,
+            "games": 5,
+            "results": [
+              {
+                "points_against": 38,
+                "points_for": 39,
+                "result": "W",
+                "week": 12
+              },
+              {
+                "points_against": 39,
+                "points_for": 38,
+                "result": "L",
+                "week": 13
+              },
+              {
+                "points_against": 27,
+                "points_for": 0,
+                "result": "L",
+                "week": 14
+              },
+              {
+                "points_against": 25,
+                "points_for": 17,
+                "result": "L",
+                "week": 15
+              },
+              {
+                "points_against": 17,
+                "points_for": 13,
+                "result": "L",
+                "week": 16
+              }
+            ],
+            "wins": 1
+          }
+        },
+        "home": {
+          "defense_epa_rating": -0.035,
+          "defense_rank": 5,
+          "offense_epa_rating": 0.0622,
+          "offense_rank": 3,
+          "recent_form": {
+            "avg_margin": 5.4,
+            "avg_points_against": 18.6,
+            "avg_points_for": 24.0,
+            "games": 5,
+            "results": [
+              {
+                "points_against": 17,
+                "points_for": 20,
+                "result": "W",
+                "week": 12
+              },
+              {
+                "points_against": 23,
+                "points_for": 33,
+                "result": "W",
+                "week": 13
+              },
+              {
+                "points_against": 12,
+                "points_for": 27,
+                "result": "W",
+                "week": 14
+              },
+              {
+                "points_against": 21,
+                "points_for": 31,
+                "result": "W",
+                "week": 15
+              },
+              {
+                "points_against": 20,
+                "points_for": 9,
+                "result": "L",
+                "week": 16
+              }
+            ],
+            "wins": 4
+          }
+        },
+        "scoring_edge_components": {
+          "away_offense_vs_home_defense": -4.64,
+          "away_qb_adjustment_points": 0.0,
+          "home_field_points": 1.5,
+          "home_offense_vs_away_defense": 4.48,
+          "home_qb_adjustment_points": 0.0
+        }
+      },
+      "quarterbacks": {
+        "PHI": {
+          "confirmed_out": [],
+          "expected_starter": null,
+          "source": "ESPN game summary",
+          "starter_verified": false,
+          "status": "injury_report_only"
+        },
+        "SF": {
+          "confirmed_out": [],
+          "expected_starter": null,
+          "source": "ESPN game summary",
+          "starter_verified": false,
+          "status": "injury_report_only"
+        }
+      },
+      "recent": {
+        "away": {
+          "source": "ESPN team schedule",
+          "status": "unavailable"
+        },
+        "home": {
+          "source": "ESPN team schedule",
+          "status": "unavailable"
+        }
+      },
+      "rest": {
+        "away": {
+          "bye_week": false,
+          "days_since_last_game": 10,
+          "previous_game_utc": "2026-12-25T01:15:00Z",
+          "source": "ESPN team schedule",
+          "status": "verified"
+        },
+        "home": {
+          "bye_week": false,
+          "days_since_last_game": 7,
+          "previous_game_utc": "2026-12-27T21:25:00Z",
+          "source": "ESPN team schedule",
+          "status": "verified"
+        }
+      }
+    },
+    "2026_17_PIT_TEN": {
+      "availability": {
+        "event_id": "401873166",
+        "players": [
+          {
+            "detail": "Injured Reserve",
+            "player": "David Martin-Robinson",
+            "position": "TE",
+            "status": "Injured Reserve",
+            "team": "TEN"
+          },
+          {
+            "detail": "Injured Reserve",
+            "player": "Alontae Taylor",
+            "position": "CB",
+            "status": "Injured Reserve",
+            "team": "TEN"
+          },
+          {
+            "detail": "questionable",
+            "player": "Carnell Tate",
+            "position": "WR",
+            "status": "Questionable",
+            "team": "TEN"
+          },
+          {
+            "detail": "questionable",
+            "player": "Truman Jones",
+            "position": "DE",
+            "status": "Questionable",
+            "team": "TEN"
+          },
+          {
+            "detail": "questionable",
+            "player": "John Franklin-Myers",
+            "position": "DE",
+            "status": "Questionable",
+            "team": "TEN"
+          },
+          {
+            "detail": "out",
+            "player": "Mason Rudolph",
+            "position": "QB",
+            "status": "Out",
+            "team": "PIT"
+          },
+          {
+            "detail": "questionable",
+            "player": "Pat Freiermuth",
+            "position": "TE",
+            "status": "Questionable",
+            "team": "PIT"
+          },
+          {
+            "detail": "questionable",
+            "player": "Jamel Dean",
+            "position": "CB",
+            "status": "Questionable",
+            "team": "PIT"
+          },
+          {
+            "detail": "Injured Reserve",
+            "player": "Sean Murphy-Bunting",
+            "position": "CB",
+            "status": "Injured Reserve",
+            "team": "PIT"
+          },
+          {
+            "detail": "out",
+            "player": "Donte Kent",
+            "position": "CB",
+            "status": "Out",
+            "team": "PIT"
+          }
+        ],
+        "source": "ESPN game summary",
+        "status": "verified"
+      },
+      "head_to_head": {
+        "games": [],
+        "source": "ESPN team schedule",
+        "status": "unavailable"
+      },
+      "kickoff_utc": "2027-01-03T18:00:00+00:00",
+      "model_metrics": {
+        "away": {
+          "defense_epa_rating": -0.0553,
+          "defense_rank": 3,
+          "offense_epa_rating": -0.0797,
+          "offense_rank": 31,
+          "recent_form": {
+            "avg_margin": -0.6,
+            "avg_points_against": 14.2,
+            "avg_points_for": 13.6,
+            "games": 5,
+            "results": [
+              {
+                "points_against": 5,
+                "points_for": 27,
+                "result": "W",
+                "week": 12
+              },
+              {
+                "points_against": 10,
+                "points_for": 13,
+                "result": "W",
+                "week": 13
+              },
+              {
+                "points_against": 27,
+                "points_for": 9,
+                "result": "L",
+                "week": 14
+              },
+              {
+                "points_against": 13,
+                "points_for": 13,
+                "result": "T",
+                "week": 15
+              },
+              {
+                "points_against": 16,
+                "points_for": 6,
+                "result": "L",
+                "week": 16
+              }
+            ],
+            "wins": 2
+          }
+        },
+        "home": {
+          "defense_epa_rating": 0.0466,
+          "defense_rank": 29,
+          "offense_epa_rating": -0.0036,
+          "offense_rank": 19,
+          "recent_form": {
+            "avg_margin": -3.4,
+            "avg_points_against": 23.6,
+            "avg_points_for": 20.2,
+            "games": 5,
+            "results": [
+              {
+                "points_against": 37,
+                "points_for": 20,
+                "result": "L",
+                "week": 12
+              },
+              {
+                "points_against": 20,
+                "points_for": 27,
+                "result": "W",
+                "week": 13
+              },
+              {
+                "points_against": 31,
+                "points_for": 24,
+                "result": "L",
+                "week": 14
+              },
+              {
+                "points_against": 14,
+                "points_for": 20,
+                "result": "W",
+                "week": 15
+              },
+              {
+                "points_against": 16,
+                "points_for": 10,
+                "result": "L",
+                "week": 16
+              }
+            ],
+            "wins": 2
+          }
+        },
+        "scoring_edge_components": {
+          "away_offense_vs_home_defense": -1.49,
+          "away_qb_adjustment_points": 0.0,
+          "home_field_points": 1.5,
+          "home_offense_vs_away_defense": -2.65,
+          "home_qb_adjustment_points": 0.0
+        }
+      },
+      "quarterbacks": {
+        "PIT": {
+          "confirmed_out": [
+            {
+              "player": "Mason Rudolph",
+              "status": "Out"
+            }
+          ],
+          "expected_starter": null,
+          "source": "ESPN game summary",
+          "starter_verified": false,
+          "status": "injury_report_only"
+        },
+        "TEN": {
+          "confirmed_out": [],
+          "expected_starter": null,
+          "source": "ESPN game summary",
+          "starter_verified": false,
+          "status": "injury_report_only"
+        }
+      },
+      "recent": {
+        "away": {
+          "source": "ESPN team schedule",
+          "status": "unavailable"
+        },
+        "home": {
+          "source": "ESPN team schedule",
+          "status": "unavailable"
+        }
+      },
+      "rest": {
+        "away": {
+          "bye_week": false,
+          "days_since_last_game": 7,
+          "previous_game_utc": "2026-12-27T18:00:00Z",
+          "source": "ESPN team schedule",
+          "status": "verified"
+        },
+        "home": {
+          "bye_week": false,
+          "days_since_last_game": 7,
+          "previous_game_utc": "2026-12-27T21:05:00Z",
+          "source": "ESPN team schedule",
+          "status": "verified"
+        }
+      }
+    },
+    "2026_17_SEA_CAR": {
+      "availability": {
+        "event_id": "401873167",
+        "players": [
+          {
+            "detail": "questionable",
+            "player": "Darren Waller",
+            "position": "TE",
+            "status": "Questionable",
+            "team": "CAR"
+          },
+          {
+            "detail": "questionable",
+            "player": "Patrick Jones II",
+            "position": "LB",
+            "status": "Questionable",
+            "team": "CAR"
+          },
+          {
+            "detail": "questionable",
+            "player": "Ikem Ekwonu",
+            "position": "OT",
+            "status": "Questionable",
+            "team": "CAR"
+          },
+          {
+            "detail": "doubtful",
+            "player": "Damien Lewis",
+            "position": "G",
+            "status": "Doubtful",
+            "team": "CAR"
+          },
+          {
+            "detail": "Injured Reserve",
+            "player": "Jaycee Horn",
+            "position": "CB",
+            "status": "Injured Reserve",
+            "team": "CAR"
+          },
+          {
+            "detail": "questionable",
+            "player": "Josh Jobe",
+            "position": "CB",
+            "status": "Questionable",
+            "team": "SEA"
+          },
+          {
+            "detail": "questionable",
+            "player": "Irv Charles",
+            "position": "WR",
+            "status": "Questionable",
+            "team": "SEA"
+          },
+          {
+            "detail": "questionable",
+            "player": "Zach Charbonnet",
+            "position": "RB",
+            "status": "Questionable",
+            "team": "SEA"
+          },
+          {
+            "detail": "Injured Reserve",
+            "player": "Julian Neal",
+            "position": "CB",
+            "status": "Injured Reserve",
+            "team": "SEA"
+          },
+          {
+            "detail": "Injured Reserve",
+            "player": "George Holani",
+            "position": "RB",
+            "status": "Injured Reserve",
+            "team": "SEA"
+          }
+        ],
+        "source": "ESPN game summary",
+        "status": "verified"
+      },
+      "head_to_head": {
+        "games": [],
+        "source": "ESPN team schedule",
+        "status": "unavailable"
+      },
+      "kickoff_utc": "2027-01-03T18:00:00+00:00",
+      "model_metrics": {
+        "away": {
+          "defense_epa_rating": -0.0471,
+          "defense_rank": 4,
+          "offense_epa_rating": 0.0429,
+          "offense_rank": 8,
+          "recent_form": {
+            "avg_margin": 13.2,
+            "avg_points_against": 14.0,
+            "avg_points_for": 27.2,
+            "games": 5,
+            "results": [
+              {
+                "points_against": 20,
+                "points_for": 17,
+                "result": "L",
+                "week": 12
+              },
+              {
+                "points_against": 10,
+                "points_for": 36,
+                "result": "W",
+                "week": 13
+              },
+              {
+                "points_against": 10,
+                "points_for": 38,
+                "result": "W",
+                "week": 14
+              },
+              {
+                "points_against": 17,
+                "points_for": 25,
+                "result": "W",
+                "week": 15
+              },
+              {
+                "points_against": 13,
+                "points_for": 20,
+                "result": "W",
+                "week": 16
+              }
+            ],
+            "wins": 4
+          }
+        },
+        "home": {
+          "defense_epa_rating": -0.0061,
+          "defense_rank": 16,
+          "offense_epa_rating": 0.0652,
+          "offense_rank": 2,
+          "recent_form": {
+            "avg_margin": 11.4,
+            "avg_points_against": 22.2,
+            "avg_points_for": 33.6,
+            "games": 5,
+            "results": [
+              {
+                "points_against": 20,
+                "points_for": 38,
+                "result": "W",
+                "week": 12
+              },
+              {
+                "points_against": 30,
+                "points_for": 17,
+                "result": "L",
+                "week": 13
+              },
+              {
+                "points_against": 35,
+                "points_for": 52,
+                "result": "W",
+                "week": 14
+              },
+              {
+                "points_against": 20,
+                "points_for": 45,
+                "result": "W",
+                "week": 15
+              },
+              {
+                "points_against": 6,
+                "points_for": 16,
+                "result": "W",
+                "week": 16
+              }
+            ],
+            "wins": 4
+          }
+        },
+        "scoring_edge_components": {
+          "away_offense_vs_home_defense": 1.66,
+          "away_qb_adjustment_points": 0.0,
+          "home_field_points": 1.5,
+          "home_offense_vs_away_defense": 0.81,
+          "home_qb_adjustment_points": 0.0
+        }
+      },
+      "quarterbacks": {
+        "CAR": {
+          "confirmed_out": [],
+          "expected_starter": null,
+          "source": "ESPN game summary",
+          "starter_verified": false,
+          "status": "injury_report_only"
+        },
+        "SEA": {
+          "confirmed_out": [],
+          "expected_starter": null,
+          "source": "ESPN game summary",
+          "starter_verified": false,
+          "status": "injury_report_only"
+        }
+      },
+      "recent": {
+        "away": {
+          "source": "ESPN team schedule",
+          "status": "unavailable"
+        },
+        "home": {
+          "source": "ESPN team schedule",
+          "status": "unavailable"
+        }
+      },
+      "rest": {
+        "away": {
+          "bye_week": false,
+          "days_since_last_game": 9,
+          "previous_game_utc": "2026-12-26T01:15:00Z",
+          "source": "ESPN team schedule",
+          "status": "verified"
+        },
+        "home": {
+          "bye_week": false,
+          "days_since_last_game": 7,
+          "previous_game_utc": "2026-12-27T18:00:00Z",
+          "source": "ESPN team schedule",
+          "status": "verified"
+        }
+      }
+    },
+    "2026_17_WAS_JAX": {
+      "availability": {
+        "source": "ESPN game summary",
+        "status": "unavailable"
+      },
+      "head_to_head": {
+        "games": [],
+        "source": "ESPN team schedule",
+        "status": "unavailable"
+      },
+      "kickoff_utc": "2027-01-02T21:30:00+00:00",
+      "model_metrics": {
+        "away": {
+          "defense_epa_rating": -0.0036,
+          "defense_rank": 18,
+          "offense_epa_rating": 0.0104,
+          "offense_rank": 14,
+          "recent_form": {
+            "avg_margin": 2.4,
+            "avg_points_against": 19.0,
+            "avg_points_for": 21.4,
+            "games": 5,
+            "results": [
+              {
+                "points_against": 17,
+                "points_for": 27,
+                "result": "W",
+                "week": 12
+              },
+              {
+                "points_against": 27,
+                "points_for": 20,
+                "result": "L",
+                "week": 13
+              },
+              {
+                "points_against": 19,
+                "points_for": 22,
+                "result": "W",
+                "week": 14
+              },
+              {
+                "points_against": 22,
+                "points_for": 21,
+                "result": "L",
+                "week": 15
+              },
+              {
+                "points_against": 10,
+                "points_for": 17,
+                "result": "W",
+                "week": 16
+              }
+            ],
+            "wins": 3
+          }
+        },
+        "home": {
+          "defense_epa_rating": -0.083,
+          "defense_rank": 1,
+          "offense_epa_rating": 0.0022,
+          "offense_rank": 16,
+          "recent_form": {
+            "avg_margin": 5.8,
+            "avg_points_against": 18.0,
+            "avg_points_for": 23.8,
+            "games": 5,
+            "results": [
+              {
+                "points_against": 20,
+                "points_for": 37,
+                "result": "W",
+                "week": 12
+              },
+              {
+                "points_against": 27,
+                "points_for": 9,
+                "result": "L",
+                "week": 13
+              },
+              {
+                "points_against": 9,
+                "points_for": 27,
+                "result": "W",
+                "week": 14
+              },
+              {
+                "points_against": 10,
+                "points_for": 16,
+                "result": "W",
+                "week": 15
+              },
+              {
+                "points_against": 24,
+                "points_for": 30,
+                "result": "W",
+                "week": 16
+              }
+            ],
+            "wins": 4
+          }
+        },
+        "scoring_edge_components": {
+          "away_offense_vs_home_defense": -3.27,
+          "away_qb_adjustment_points": 0.0,
+          "home_field_points": 1.5,
+          "home_offense_vs_away_defense": -0.07,
+          "home_qb_adjustment_points": 0.0
+        }
+      },
+      "quarterbacks": {
+        "JAX": {
+          "confirmed_out": [],
+          "expected_starter": null,
+          "source": "ESPN game summary",
+          "starter_verified": false,
+          "status": "unavailable"
+        },
+        "WAS": {
+          "confirmed_out": [],
+          "expected_starter": null,
+          "source": "ESPN game summary",
+          "starter_verified": false,
+          "status": "unavailable"
+        }
+      },
+      "recent": {
+        "away": {
+          "source": "ESPN team schedule",
+          "status": "unavailable"
+        },
+        "home": {
+          "source": "ESPN team schedule",
+          "status": "unavailable"
+        }
+      },
+      "rest": {
+        "away": {
+          "source": "ESPN team schedule",
+          "status": "unavailable"
+        },
+        "home": {
+          "bye_week": false,
+          "days_since_last_game": 6,
+          "previous_game_utc": "2026-12-28T01:20:00Z",
           "source": "ESPN team schedule",
           "status": "verified"
         }
       }
     }
   },
-  "generated_at_utc": "2026-12-29T17:12:45Z",
+  "generated_at_utc": "2026-12-29T23:32:08Z",
   "schema_version": 1
 }
