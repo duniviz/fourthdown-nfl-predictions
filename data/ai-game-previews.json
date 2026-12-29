@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "games": {
-    "2026_16_NYG_DET": {
-      "headline": "NYG at DET: the details behind the projected edge",
+    "2026_17_BAL_CIN": {
+      "headline": "BAL at CIN: contrasting offenses shape the outlook",
       "stories": [
         {
-          "title": "A closer look at the forecast",
-          "body": "FOURTHDOWN has DET ahead in this matchup, projecting NYG 23.4 and DET 29.5, a 6.1-point difference. The projection is a starting point, not a guarantee; a few high-leverage possessions could change the result. The forecast reflects saved pregame model inputs rather than live game information.",
+          "title": "Where the offenses diverge",
+          "body": "FOURTHDOWN has CIN ahead in this matchup, projecting BAL 20.1 and CIN 27.2, a 7.1-point difference. The offensive efficiency gap is worth watching, although it does not guarantee a scoring gap of the same size. The forecast reflects saved pregame model inputs rather than live game information.",
           "evidence_keys": [
             "teams",
             "model_projection"
@@ -14,61 +14,999 @@
         },
         {
           "title": "What the efficiency and form numbers show",
-          "body": "DET ranks 5 of 32 on offense and 13 on defense in the model; NYG ranks 12 offensively and 22 defensively. Across their latest 5 and 5 games, respectively, DET won 4 and NYG won 3. These figures help frame the matchup, but do not verify injuries, lineup changes, or late news.",
+          "body": "CIN ranks 5 of 32 on offense and 25 on defense in the model; BAL ranks 26 offensively and 14 defensively. Across their latest 5 and 5 games, respectively, CIN won 3 and BAL won 1. These figures help frame the matchup, but do not verify injuries, lineup changes, or late news.",
           "evidence_keys": [
             "home_model_rankings",
             "away_model_rankings"
           ]
         }
       ],
-      "generated_at_utc": "2026-12-27T23:35:27.014369+00:00",
-      "kickoff_utc": "2026-12-29T01:15:00+00:00",
-      "free_evidence_signature": "{\"analysis\": {\"away\": {\"defense_epa_rating\": 0.0232, \"defense_rank\": 22, \"games_used\": 14, \"offense_epa_rating\": 0.0226, \"offense_rank\": 12, \"ranked_teams\": 32, \"recent_form\": {\"avg_margin\": -4.2, \"avg_points_against\": 26.4, \"avg_points_for\": 22.2, \"games\": 5, \"results\": [{\"points_against\": 18, \"points_for\": 23, \"result\": \"W\", \"week\": 11}, {\"points_against\": 30, \"points_for\": 34, \"result\": \"W\", \"week\": 12}, {\"points_against\": 33, \"points_for\": 23, \"result\": \"L\", \"week\": 13}, {\"points_against\": 38, \"points_for\": 10, \"result\": \"L\", \"week\": 14}, {\"points_against\": 13, \"points_for\": 21, \"result\": \"W\", \"week\": 15}], \"wins\": 3}, \"team\": \"NYG\"}, \"estimated_home_advantage_points\": 1.5, \"home\": {\"defense_epa_rating\": -0.0054, \"defense_rank\": 13, \"games_used\": 14, \"offense_epa_rating\": 0.0647, \"offense_rank\": 5, \"ranked_teams\": 32, \"recent_form\": {\"avg_margin\": 4.8, \"avg_points_against\": 24.0, \"avg_points_for\": 28.8, \"games\": 5, \"results\": [{\"points_against\": 21, \"points_for\": 31, \"result\": \"W\", \"week\": 11}, {\"points_against\": 39, \"points_for\": 35, \"result\": \"L\", \"week\": 12}, {\"points_against\": 12, \"points_for\": 20, \"result\": \"W\", \"week\": 13}, {\"points_against\": 24, \"points_for\": 31, \"result\": \"W\", \"week\": 14}, {\"points_against\": 24, \"points_for\": 27, \"result\": \"W\", \"week\": 15}], \"wins\": 4}, \"team\": \"DET\"}, \"matchup_metrics\": [{\"away_defense\": {\"rank\": 20, \"value\": 23.43}, \"away_offense\": {\"rank\": 18, \"value\": 22.43}, \"category\": \"total\", \"home_defense\": {\"rank\": 16, \"value\": 22.79}, \"home_offense\": {\"rank\": 5, \"value\": 28.64}, \"label\": \"Points / game\", \"unit\": \"pts/g\"}, {\"away_defense\": {\"rank\": 18, \"value\": 5.49}, \"away_offense\": {\"rank\": 21, \"value\": 5.23}, \"category\": \"total\", \"home_defense\": {\"rank\": 7, \"value\": 5.09}, \"home_offense\": {\"rank\": 2, \"value\": 6.2}, \"label\": \"Yards / play\", \"unit\": \"yds/play\"}, {\"away_defense\": {\"rank\": 18, \"value\": 0.02}, \"away_offense\": {\"rank\": 15, \"value\": 0.01}, \"category\": \"epa\", \"home_defense\": {\"rank\": 22, \"value\": 0.04}, \"home_offense\": {\"rank\": 3, \"value\": 0.12}, \"label\": \"EPA / play\", \"unit\": \"EPA/play\"}, {\"away_defense\": {\"rank\": 18, \"value\": 0.04}, \"away_offense\": {\"rank\": 17, \"value\": 0.04}, \"category\": \"epa\", \"home_defense\": {\"rank\": 22, \"value\": 0.05}, \"home_offense\": {\"rank\": 2, \"value\": 0.19}, \"label\": \"EPA / pass\", \"unit\": \"EPA/pass\"}, {\"away_defense\": {\"rank\": 19, \"value\": 0.0}, \"away_offense\": {\"rank\": 16, \"value\": -0.01}, \"category\": \"epa\", \"home_defense\": {\"rank\": 20, \"value\": 0.01}, \"home_offense\": {\"rank\": 8, \"value\": 0.04}, \"label\": \"EPA / rush\", \"unit\": \"EPA/rush\"}, {\"away_defense\": {\"rank\": 28, \"value\": 1.93}, \"away_offense\": {\"rank\": 26, \"value\": 2.93}, \"category\": \"negative\", \"home_defense\": {\"rank\": 1, \"value\": 3.71}, \"home_offense\": {\"rank\": 9, \"value\": 1.93}, \"label\": \"Sacks / game\", \"unit\": \"sacks/g\"}, {\"away_defense\": {\"rank\": 16, \"value\": 1.21}, \"away_offense\": {\"rank\": 22, \"value\": 1.29}, \"category\": \"negative\", \"home_defense\": {\"rank\": 22, \"value\": 1.0}, \"home_offense\": {\"rank\": 1, \"value\": 0.57}, \"label\": \"Turnovers / game\", \"unit\": \"TO/g\"}, {\"away_defense\": {\"rank\": 18, \"value\": 41.1}, \"away_offense\": {\"rank\": 17, \"value\": 40.1}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 24, \"value\": 44.4}, \"home_offense\": {\"rank\": 16, \"value\": 40.1}, \"label\": \"3rd down conversion\", \"unit\": \"%\"}, {\"away_defense\": {\"rank\": 9, \"value\": 42.9}, \"away_offense\": {\"rank\": 1, \"value\": 78.9}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 24, \"value\": 64.0}, \"home_offense\": {\"rank\": 7, \"value\": 66.7}, \"label\": \"4th down conversion\", \"unit\": \"%\"}, {\"away_defense\": {\"rank\": 24, \"value\": 63.6}, \"away_offense\": {\"rank\": 9, \"value\": 61.4}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 27, \"value\": 66.0}, \"home_offense\": {\"rank\": 5, \"value\": 64.8}, \"label\": \"Red-zone TD rate\", \"unit\": \"%\"}], \"method\": \"Recency-weighted, opponent-adjusted EPA per play with shrinkage; recent form uses last five completed prior games.\", \"scoring_edge_components\": {\"away_offense_vs_home_defense\": 0.77, \"away_qb_adjustment_points\": 0.0, \"home_field_points\": 1.5, \"home_offense_vs_away_defense\": 3.96, \"home_qb_adjustment_points\": 0.0}}, \"away\": \"NYG\", \"home\": \"DET\", \"kickoff\": \"2026-12-29T01:15:00+00:00\", \"scores\": [29.5, 23.4]}",
+      "generated_at_utc": "2026-12-29T18:17:14.572536+00:00",
+      "kickoff_utc": "2027-01-01T01:15:00+00:00",
+      "free_evidence_signature": "{\"analysis\": {\"away\": {\"defense_epa_rating\": -0.0062, \"defense_rank\": 14, \"games_used\": 15, \"offense_epa_rating\": -0.0476, \"offense_rank\": 26, \"ranked_teams\": 32, \"recent_form\": {\"avg_margin\": -0.6, \"avg_points_against\": 25.4, \"avg_points_for\": 24.8, \"games\": 5, \"results\": [{\"points_against\": 35, \"points_for\": 33, \"result\": \"L\", \"week\": 11}, {\"points_against\": 26, \"points_for\": 23, \"result\": \"L\", \"week\": 12}, {\"points_against\": 33, \"points_for\": 32, \"result\": \"L\", \"week\": 14}, {\"points_against\": 13, \"points_for\": 13, \"result\": \"T\", \"week\": 15}, {\"points_against\": 20, \"points_for\": 23, \"result\": \"W\", \"week\": 16}], \"wins\": 1}, \"team\": \"BAL\"}, \"estimated_home_advantage_points\": 1.5, \"home\": {\"defense_epa_rating\": 0.0307, \"defense_rank\": 25, \"games_used\": 15, \"offense_epa_rating\": 0.0518, \"offense_rank\": 5, \"ranked_teams\": 32, \"recent_form\": {\"avg_margin\": -0.8, \"avg_points_against\": 24.8, \"avg_points_for\": 24.0, \"games\": 5, \"results\": [{\"points_against\": 9, \"points_for\": 19, \"result\": \"W\", \"week\": 12}, {\"points_against\": 27, \"points_for\": 10, \"result\": \"L\", \"week\": 13}, {\"points_against\": 20, \"points_for\": 30, \"result\": \"W\", \"week\": 14}, {\"points_against\": 45, \"points_for\": 20, \"result\": \"L\", \"week\": 15}, {\"points_against\": 23, \"points_for\": 41, \"result\": \"W\", \"week\": 16}], \"wins\": 3}, \"team\": \"CIN\"}, \"matchup_metrics\": [{\"away_defense\": {\"rank\": 24, \"value\": 25.73}, \"away_offense\": {\"rank\": 19, \"value\": 22.2}, \"category\": \"total\", \"home_defense\": {\"rank\": 18, \"value\": 22.6}, \"home_offense\": {\"rank\": 5, \"value\": 27.87}, \"label\": \"Points / game\", \"unit\": \"pts/g\"}, {\"away_defense\": {\"rank\": 8, \"value\": 5.08}, \"away_offense\": {\"rank\": 10, \"value\": 5.59}, \"category\": \"total\", \"home_defense\": {\"rank\": 28, \"value\": 5.85}, \"home_offense\": {\"rank\": 5, \"value\": 5.95}, \"label\": \"Yards / play\", \"unit\": \"yds/play\"}, {\"away_defense\": {\"rank\": 14, \"value\": 0.01}, \"away_offense\": {\"rank\": 22, \"value\": -0.02}, \"category\": \"epa\", \"home_defense\": {\"rank\": 23, \"value\": 0.03}, \"home_offense\": {\"rank\": 5, \"value\": 0.1}, \"label\": \"EPA / play\", \"unit\": \"EPA/play\"}, {\"away_defense\": {\"rank\": 20, \"value\": 0.04}, \"away_offense\": {\"rank\": 22, \"value\": -0.02}, \"category\": \"epa\", \"home_defense\": {\"rank\": 16, \"value\": 0.01}, \"home_offense\": {\"rank\": 3, \"value\": 0.17}, \"label\": \"EPA / pass\", \"unit\": \"EPA/pass\"}, {\"away_defense\": {\"rank\": 8, \"value\": -0.03}, \"away_offense\": {\"rank\": 20, \"value\": -0.03}, \"category\": \"epa\", \"home_defense\": {\"rank\": 30, \"value\": 0.05}, \"home_offense\": {\"rank\": 17, \"value\": -0.02}, \"label\": \"EPA / rush\", \"unit\": \"EPA/rush\"}, {\"away_defense\": {\"rank\": 5, \"value\": 2.93}, \"away_offense\": {\"rank\": 19, \"value\": 2.53}, \"category\": \"negative\", \"home_defense\": {\"rank\": 13, \"value\": 2.47}, \"home_offense\": {\"rank\": 7, \"value\": 2.0}, \"label\": \"Sacks / game\", \"unit\": \"sacks/g\"}, {\"away_defense\": {\"rank\": 30, \"value\": 0.73}, \"away_offense\": {\"rank\": 23, \"value\": 1.4}, \"category\": \"negative\", \"home_defense\": {\"rank\": 6, \"value\": 1.47}, \"home_offense\": {\"rank\": 5, \"value\": 0.87}, \"label\": \"Turnovers / game\", \"unit\": \"TO/g\"}, {\"away_defense\": {\"rank\": 6, \"value\": 34.3}, \"away_offense\": {\"rank\": 29, \"value\": 35.2}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 29, \"value\": 46.4}, \"home_offense\": {\"rank\": 2, \"value\": 48.6}, \"label\": \"3rd down conversion\", \"unit\": \"%\"}, {\"away_defense\": {\"rank\": 27, \"value\": 70.4}, \"away_offense\": {\"rank\": 20, \"value\": 53.3}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 4, \"value\": 40.0}, \"home_offense\": {\"rank\": 19, \"value\": 53.8}, \"label\": \"4th down conversion\", \"unit\": \"%\"}, {\"away_defense\": {\"rank\": 21, \"value\": 61.5}, \"away_offense\": {\"rank\": 12, \"value\": 60.5}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 2, \"value\": 40.7}, \"home_offense\": {\"rank\": 7, \"value\": 63.8}, \"label\": \"Red-zone TD rate\", \"unit\": \"%\"}], \"method\": \"Recency-weighted, opponent-adjusted EPA per play with shrinkage; recent form uses last five completed prior games.\", \"scoring_edge_components\": {\"away_offense_vs_home_defense\": -0.76, \"away_qb_adjustment_points\": 0.0, \"home_field_points\": 1.5, \"home_offense_vs_away_defense\": 2.05, \"home_qb_adjustment_points\": 0.0}}, \"away\": \"BAL\", \"home\": \"CIN\", \"kickoff\": \"2027-01-01T01:15:00+00:00\", \"scores\": [27.2, 20.1]}",
       "source": "Free evidence-based model commentary (not generative AI)",
       "news": [
         {
-          "title": "LIONS DAILY: Former Giants coach Mike Kafka has become Lions' secret weapon - Detroit Lions",
-          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNR0VhYktKS1RtYldXTE4xeHBpT2xHRFZmTWJvb2Q2NVQ2UDYwZDNBajZteWdLa05sMWg1OTRiNnBCYXRxd2J4di1UOFhvX3c5aHBTVXhVYVNzMEZHanRCbnRFdWpxTzZBOFRBN0ZVOFk1dkRCRlBCaU5Jd1EwWE90TWctZGx6dXQ4UW1PUmdOeUVzZlJaSVlCNUkyaWxtelFSUUlheWZmTkhQbDA?oc=5",
-          "published_at_utc": "2026-12-28T22:48:40+00:00",
-          "publisher": "Detroit Lions"
+          "title": "Week 17 Injury Report | Ravens vs Bengals - Cincinnati Bengals",
+          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1fWkVYbHlqUVpBVVFOd3lfMmtVV2cyOXBZd3pYWkN2cWY5QkV5Q2ROaGo5cTV4cTM0WVAwYXBQcVNJVHZzNlhYZkdJa1V5U1FIRjRrQUlUdWxQS3lMczgxZkV4ek1UQjFLS0ZXTk5VRXM4SklGZ2t2ZmN3?oc=5",
+          "published_at_utc": "2026-12-29T00:20:09+00:00",
+          "publisher": "Cincinnati Bengals"
         },
         {
-          "title": "DraftKings promo code: Get $150 bonus bets for Lions vs. Giants, Week 16 NFL Monday Night Football betting - CBS Sports",
-          "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPYU40YS1Jb0JSb3h0UGFIVDJNX0V6LWZ2ejgtMTNrUHpKT0xhNGN1R21CYnpHdkNaYTcwR1M3MmRPd004N2lGZmxOeGtKQjJZTXNUa1RhN2VOMDlPdEt2VnpkNk5zQS1UaFZici04ZG9tRERlbkJSOTJGSVQzVlVtMzVLTzFKNXBuOVl3YkttSHBXMXBveEFUNW9qYWtFcGdzQ2w3UVpuUWo5RG50aUNYZmNDOGIwVUhocHNSemdRaWhMNzQ5eHBERVRxNUhVSHgyTnVILQ?oc=5",
-          "published_at_utc": "2026-12-28T22:27:51+00:00",
-          "publisher": "CBS Sports"
+          "title": "Ravens vs Bengals picks, score predictions, odds for NFL Week 17 Thursday - azcentral.com and The Arizona Republic",
+          "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOY3hjLVV2SWZ0Y2VsUUlDUVJyeVQ4RGNET05jNzk5VGRFNjRNSUdJbDFXYk5XVWdwUU1tM3pTOWhzX1l4cS1yS3BVTkE2NUtyV3VWUWp5UnJaalBPQjBhRG56SDR5Z2Fla0NRNDdEYkowVERXRFRJa3FDOGs0RWZ3eFFJMkNMenlwZHRsSDMyTVFJTmJ2OG8yX21KX3c4Z3ZTS2FCVFg4bjcyV1JWY0dpaDZNaEptenJYN3Q1QWpCTHE2TnBtNGtEcjU2ZThDY2piZ0tN?oc=5",
+          "published_at_utc": "2026-12-28T16:20:25+00:00",
+          "publisher": "azcentral.com and The Arizona Republic"
         },
         {
-          "title": "Expert Predictions For Detroit Lions Matchup With New York Giants - Sports Illustrated",
-          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOS2Nhd3Itek5FMDhYUGNZTkgycmhRYlU4MnNoTzhhXzc3NzlLZmRUNDFkS184Y0R5WHJQb2NPb1BwUWRCb09nOGllLUdIYTYyY1RnZ2VZZGl3SEttcmVQMWNqYk04OERJVTBhS3FReGxzSkF5Y2JINXk4OFhKemsyaXpQckhMV0VqejJFZXNNdHV4eVlwYk5LazhLTQ?oc=5",
-          "published_at_utc": "2026-12-28T14:54:03+00:00",
-          "publisher": "Sports Illustrated"
+          "title": "Zac Taylor says Bengals-Ravens game could be one of the best Paycor experiences - WCPO 9 Cincinnati",
+          "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOOUFnY3ZYdTItc3RzRjhwUWZUSi1RVlhSTFJFTjk0TFA4TFNlb2k1bGwwLXdIZmFIeERON2lib1R3dzNiRlRMUUZNT2NKNllPcnJFMG0yY1M0RmZaTG93U1VZM1JvVnZaT21vSHE3OWN3eHlCeVJOa0tpcnJJRURweXR6cEQ2SGJvaVIwbS1UTkpCVFJ6bHBkVG5NQjltV2Vib0F0ZHZIN25BZGVWYkN2ZHdoU3lzT0VtVHpFVzE3QXFWbld5ZVBNRU5jZ2FTRHVEWUlIVGpQbw?oc=5",
+          "published_at_utc": "2026-12-28T19:50:48+00:00",
+          "publisher": "WCPO 9 Cincinnati"
         },
         {
-          "title": "NFL Week 17 Clinching Scenarios: How Monday Night’s Giants-Lions Game Impacts the NFC Playoff Race - Sports Illustrated",
-          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBLRlZHQmJ3WTkwSzVuZ0kxQTJhWWhtbkhmT2d1NXpCVGppYXl1Z3hCOHdrNFU3SHdtYnlZNEZlZnpvbDE2SkdyaG9wM2htcDBPazVWY0lnamlWNGFlUmlXVTYtY2hKLWZMc21MbU1fVnBsbElBNkE?oc=5",
-          "published_at_utc": "2026-12-28T19:43:45+00:00",
-          "publisher": "Sports Illustrated"
+          "title": "Bengals New All-White Jerseys Revealed with Joe Burrow Photo for Ravens Game on New Year's Eve - Bleacher Report",
+          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPNWRLakd5UWdudXBTME5lb2kyOGhHaWM4VGc2Wm5iSEVSLVc3cmNMRmhoMlFRaS1kTGFBa2tMZHE2MWM5U29PMmNiMjdhMjRmR3NkeXZQQ1g0bVI4RVlYOWY1MEJIbkpmZnV6T2x2a0l1cDhHX0ctRldtTGdqZU45UTRoVHRiSUZPV19OZjgzYlkySDNaeXBrTnowOVI3aFhlemdpWGFHeHZuT2lBMEtheS12MzgtTlJzQ3VWdnRFZnBKSVRn?oc=5",
+          "published_at_utc": "2026-12-28T16:18:10+00:00",
+          "publisher": "Bleacher Report"
         }
       ],
       "external_context": {
-        "event_id": "401873155",
-        "kickoff_utc": "2026-12-29T01:15:00+00:00",
+        "event_id": "401873156",
+        "kickoff_utc": "2027-01-01T01:15:00+00:00",
         "predictor": {
           "source": "ESPN Matchup Predictor",
-          "home_pct": 74.8,
-          "away_pct": 25.0,
-          "retrieved_at_utc": "2026-12-28T23:22:33.314507+00:00",
-          "url": "https://www.espn.com/nfl/game/_/gameId/401873155"
+          "home_pct": 76.9,
+          "away_pct": 22.9,
+          "retrieved_at_utc": "2026-12-29T18:17:14.572536+00:00",
+          "url": "https://www.espn.com/nfl/game/_/gameId/401873156"
         },
-        "article": {
-          "source": "AP",
-          "headline": "Lions, Giants meet on Monday night in Motown, both hoping to take step toward winning division title",
-          "excerpt": "Matchup to watch New York's running game against Detroit's defense.",
-          "published_at_utc": "2026-12-24T22:05:32+00:00",
-          "updated_at_utc": "2026-12-28T22:47:33+00:00",
-          "url": "https://www.espn.com/nfl/preview?gameId=401873155"
+        "article": null
+      }
+    },
+    "2026_17_WAS_JAX": {
+      "headline": "WAS at JAX: the details behind the projected edge",
+      "stories": [
+        {
+          "title": "A closer look at the forecast",
+          "body": "FOURTHDOWN has JAX ahead in this matchup, projecting WAS 17.6 and JAX 23.2, a 5.6-point difference. The projection is a starting point, not a guarantee; a few high-leverage possessions could change the result. The forecast reflects saved pregame model inputs rather than live game information.",
+          "evidence_keys": [
+            "teams",
+            "model_projection"
+          ]
+        },
+        {
+          "title": "What the efficiency and form numbers show",
+          "body": "JAX ranks 16 of 32 on offense and 1 on defense in the model; WAS ranks 14 offensively and 18 defensively. Across their latest 5 and 5 games, respectively, JAX won 4 and WAS won 3. These figures help frame the matchup, but do not verify injuries, lineup changes, or late news.",
+          "evidence_keys": [
+            "home_model_rankings",
+            "away_model_rankings"
+          ]
         }
+      ],
+      "generated_at_utc": "2026-12-29T18:17:14.572536+00:00",
+      "kickoff_utc": "2027-01-02T21:30:00+00:00",
+      "free_evidence_signature": "{\"analysis\": {\"away\": {\"defense_epa_rating\": -0.0036, \"defense_rank\": 18, \"games_used\": 15, \"offense_epa_rating\": 0.0104, \"offense_rank\": 14, \"ranked_teams\": 32, \"recent_form\": {\"avg_margin\": 2.4, \"avg_points_against\": 19.0, \"avg_points_for\": 21.4, \"games\": 5, \"results\": [{\"points_against\": 17, \"points_for\": 27, \"result\": \"W\", \"week\": 12}, {\"points_against\": 27, \"points_for\": 20, \"result\": \"L\", \"week\": 13}, {\"points_against\": 19, \"points_for\": 22, \"result\": \"W\", \"week\": 14}, {\"points_against\": 22, \"points_for\": 21, \"result\": \"L\", \"week\": 15}, {\"points_against\": 10, \"points_for\": 17, \"result\": \"W\", \"week\": 16}], \"wins\": 3}, \"team\": \"WAS\"}, \"estimated_home_advantage_points\": 1.5, \"home\": {\"defense_epa_rating\": -0.083, \"defense_rank\": 1, \"games_used\": 15, \"offense_epa_rating\": 0.0022, \"offense_rank\": 16, \"ranked_teams\": 32, \"recent_form\": {\"avg_margin\": 5.8, \"avg_points_against\": 18.0, \"avg_points_for\": 23.8, \"games\": 5, \"results\": [{\"points_against\": 20, \"points_for\": 37, \"result\": \"W\", \"week\": 12}, {\"points_against\": 27, \"points_for\": 9, \"result\": \"L\", \"week\": 13}, {\"points_against\": 9, \"points_for\": 27, \"result\": \"W\", \"week\": 14}, {\"points_against\": 10, \"points_for\": 16, \"result\": \"W\", \"week\": 15}, {\"points_against\": 24, \"points_for\": 30, \"result\": \"W\", \"week\": 16}], \"wins\": 4}, \"team\": \"JAX\"}, \"matchup_metrics\": [{\"away_defense\": {\"rank\": 17, \"value\": 22.53}, \"away_offense\": {\"rank\": 20, \"value\": 21.67}, \"category\": \"total\", \"home_defense\": {\"rank\": 4, \"value\": 17.13}, \"home_offense\": {\"rank\": 8, \"value\": 27.07}, \"label\": \"Points / game\", \"unit\": \"pts/g\"}, {\"away_defense\": {\"rank\": 16, \"value\": 5.33}, \"away_offense\": {\"rank\": 13, \"value\": 5.51}, \"category\": \"total\", \"home_defense\": {\"rank\": 14, \"value\": 5.27}, \"home_offense\": {\"rank\": 12, \"value\": 5.52}, \"label\": \"Yards / play\", \"unit\": \"yds/play\"}, {\"away_defense\": {\"rank\": 15, \"value\": 0.01}, \"away_offense\": {\"rank\": 16, \"value\": 0.01}, \"category\": \"epa\", \"home_defense\": {\"rank\": 1, \"value\": -0.11}, \"home_offense\": {\"rank\": 8, \"value\": 0.06}, \"label\": \"EPA / play\", \"unit\": \"EPA/play\"}, {\"away_defense\": {\"rank\": 18, \"value\": 0.03}, \"away_offense\": {\"rank\": 21, \"value\": -0.01}, \"category\": \"epa\", \"home_defense\": {\"rank\": 1, \"value\": -0.11}, \"home_offense\": {\"rank\": 10, \"value\": 0.09}, \"label\": \"EPA / pass\", \"unit\": \"EPA/pass\"}, {\"away_defense\": {\"rank\": 17, \"value\": -0.01}, \"away_offense\": {\"rank\": 10, \"value\": 0.03}, \"category\": \"epa\", \"home_defense\": {\"rank\": 1, \"value\": -0.11}, \"home_offense\": {\"rank\": 9, \"value\": 0.04}, \"label\": \"EPA / rush\", \"unit\": \"EPA/rush\"}, {\"away_defense\": {\"rank\": 30, \"value\": 1.87}, \"away_offense\": {\"rank\": 18, \"value\": 2.47}, \"category\": \"negative\", \"home_defense\": {\"rank\": 27, \"value\": 1.93}, \"home_offense\": {\"rank\": 4, \"value\": 1.53}, \"label\": \"Sacks / game\", \"unit\": \"sacks/g\"}, {\"away_defense\": {\"rank\": 5, \"value\": 1.6}, \"away_offense\": {\"rank\": 3, \"value\": 0.8}, \"category\": \"negative\", \"home_defense\": {\"rank\": 7, \"value\": 1.47}, \"home_offense\": {\"rank\": 13, \"value\": 1.07}, \"label\": \"Turnovers / game\", \"unit\": \"TO/g\"}, {\"away_defense\": {\"rank\": 23, \"value\": 43.0}, \"away_offense\": {\"rank\": 28, \"value\": 35.4}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 2, \"value\": 31.2}, \"home_offense\": {\"rank\": 12, \"value\": 42.2}, \"label\": \"3rd down conversion\", \"unit\": \"%\"}, {\"away_defense\": {\"rank\": 31, \"value\": 76.0}, \"away_offense\": {\"rank\": 23, \"value\": 46.7}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 3, \"value\": 39.4}, \"home_offense\": {\"rank\": 7, \"value\": 66.7}, \"label\": \"4th down conversion\", \"unit\": \"%\"}, {\"away_defense\": {\"rank\": 22, \"value\": 61.5}, \"away_offense\": {\"rank\": 24, \"value\": 55.0}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 4, \"value\": 48.6}, \"home_offense\": {\"rank\": 10, \"value\": 60.8}, \"label\": \"Red-zone TD rate\", \"unit\": \"%\"}], \"method\": \"Recency-weighted, opponent-adjusted EPA per play with shrinkage; recent form uses last five completed prior games.\", \"scoring_edge_components\": {\"away_offense_vs_home_defense\": -3.27, \"away_qb_adjustment_points\": 0.0, \"home_field_points\": 1.5, \"home_offense_vs_away_defense\": -0.07, \"home_qb_adjustment_points\": 0.0}}, \"away\": \"WAS\", \"home\": \"JAX\", \"kickoff\": \"2027-01-02T21:30:00+00:00\", \"scores\": [23.2, 17.6]}",
+      "source": "Free evidence-based model commentary (not generative AI)",
+      "news": [
+        {
+          "title": "NFL odds, lines, picks: Commanders-Jaguars, Bills-Dolphins among best Over/Under bets for Week 17 - CBS Sports",
+          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOSnFVM1lUdU5uUnpnWXdVcDhka2c1MlllYjB4eFYxcmZKcF91U0QxZHVYaElsVERCcmVIZktHbGhLcklPdmdFcWpyaXNSR3FFeFlMVXF5OUZPb3M1MmhEaG5iR0d1aUpPWWVVTW5zeW9qZURvVkhTVW5yYnFBRUk1RnhkS2lKTTUtUVZhd1QtVWJJbm42Yjl1YklXRmhaUHlXOXpBRnhzRmZ2MGVnR0R0QXNQb2RDR1NPX28zblExa3NvQ1YtX2xBYTY3YTg?oc=5",
+          "published_at_utc": "2026-12-29T17:11:36+00:00",
+          "publisher": "CBS Sports"
+        },
+        {
+          "title": "Commanders vs Jaguars picks, score predictions, odds for NFL Week 17 Saturday - azcentral.com and The Arizona Republic",
+          "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQaWlMc0loSnpUYWdZYlFRRUhXTTVYTlpEdFZ1S1BkNmMzSEFpOXotZG5zbEd3RkZkTHA0QzZRVjdXRUgyVXl1RWlnTFJpdDl1NGpCWjctYm5oc1N2VjRJRVpqa1EyOERGbEtxOElXYmRfOU40cTZhVVJsM2RWVGpzNXlVQjViYWU2b3RGRFB4bmpWTHV1ZFp0SGNJZUQ0cWJQWkROd3IzYkc4RXZIal9aSnNaRU84VFAySUlYcVlPZE9rTkFZdHNrRUE0Q1lOdU1uUG1DTDFMNDI1dnZD?oc=5",
+          "published_at_utc": "2026-12-28T16:31:00+00:00",
+          "publisher": "azcentral.com and The Arizona Republic"
+        },
+        {
+          "title": "Commanders vs. Jaguars odds: Opening lines for Week 17 matchup - Hogs Haven",
+          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPaFJqXy1ObElhbk1TOXFkZk1rLUI0VGhkMUU1a0Z6Y2hMUFFPNm0yOHJzUk9HWGExdXJMMDFxVTZ5UXlCQkVmR0pJVDNlUS0xSVJ2RVF4eEZQU1JDT3VFQ2tHY3pCZDBfQzhhS2lCMi1zclRzMW9ZeldFNVRiT1I2M19lRzdJWWtvV1dPdlktYlo2bUF0aEtBbVNfdjlkSlh1c0N6N0c5MHpOclJ3QV9rRnpfR0xIX0VuWFJGOVhxckZjejVkWmc?oc=5",
+          "published_at_utc": "2026-12-28T13:00:00+00:00",
+          "publisher": "Hogs Haven"
+        },
+        {
+          "title": "One Fix Commanders Need to Make Heading into Week 17 vs. Jaguars - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPSUYtTEZ2STdZUnlBOXZVdHhLNktvWlNocFFNWWVUSXRaMnZOTTJDZVBmTWxSMTU0STZXU3ZaR0hSTTdaTzZhQkVTWGRmMFZvVVdJMFlfQ2xEbTFDZmdlMjR6OGp1SERFTEtpTkRIeVhYclNZLVFRMnRzVC1UaU5WdHRtOWtoMzduT3RZOA?oc=5",
+          "published_at_utc": "2026-12-29T11:17:04+00:00",
+          "publisher": "Yahoo Sports"
+        }
+      ],
+      "external_context": {
+        "event_id": "401873160",
+        "kickoff_utc": "2027-01-02T21:30:00+00:00",
+        "predictor": {
+          "source": "ESPN Matchup Predictor",
+          "home_pct": 82.4,
+          "away_pct": 17.5,
+          "retrieved_at_utc": "2026-12-29T18:17:14.572536+00:00",
+          "url": "https://www.espn.com/nfl/game/_/gameId/401873160"
+        },
+        "article": null
+      }
+    },
+    "2026_17_KC_LAC": {
+      "headline": "KC at LAC: contrasting offenses shape the outlook",
+      "stories": [
+        {
+          "title": "Where the offenses diverge",
+          "body": "FOURTHDOWN has KC ahead in this matchup, projecting KC 24.8 and LAC 16.2, a 8.6-point difference. The offensive efficiency gap is worth watching, although it does not guarantee a scoring gap of the same size. The forecast reflects saved pregame model inputs rather than live game information.",
+          "evidence_keys": [
+            "teams",
+            "model_projection"
+          ]
+        },
+        {
+          "title": "What the efficiency and form numbers show",
+          "body": "LAC ranks 24 of 32 on offense and 24 on defense in the model; KC ranks 10 offensively and 2 defensively. Across their latest 5 and 5 games, respectively, LAC won 2 and KC won 2. These figures help frame the matchup, but do not verify injuries, lineup changes, or late news.",
+          "evidence_keys": [
+            "home_model_rankings",
+            "away_model_rankings"
+          ]
+        }
+      ],
+      "generated_at_utc": "2026-12-29T18:17:14.572536+00:00",
+      "kickoff_utc": "2027-01-03T01:00:00+00:00",
+      "free_evidence_signature": "{\"analysis\": {\"away\": {\"defense_epa_rating\": -0.0739, \"defense_rank\": 2, \"games_used\": 15, \"offense_epa_rating\": 0.0302, \"offense_rank\": 10, \"ranked_teams\": 32, \"recent_form\": {\"avg_margin\": 0.4, \"avg_points_against\": 17.0, \"avg_points_for\": 17.4, \"games\": 5, \"results\": [{\"points_against\": 13, \"points_for\": 10, \"result\": \"L\", \"week\": 12}, {\"points_against\": 10, \"points_for\": 17, \"result\": \"W\", \"week\": 13}, {\"points_against\": 30, \"points_for\": 20, \"result\": \"L\", \"week\": 14}, {\"points_against\": 23, \"points_for\": 20, \"result\": \"L\", \"week\": 15}, {\"points_against\": 9, \"points_for\": 20, \"result\": \"W\", \"week\": 16}], \"wins\": 2}, \"team\": \"KC\"}, \"estimated_home_advantage_points\": 1.5, \"home\": {\"defense_epa_rating\": 0.0205, \"defense_rank\": 24, \"games_used\": 15, \"offense_epa_rating\": -0.0354, \"offense_rank\": 24, \"ranked_teams\": 32, \"recent_form\": {\"avg_margin\": -3.6, \"avg_points_against\": 24.8, \"avg_points_for\": 21.2, \"games\": 5, \"results\": [{\"points_against\": 35, \"points_for\": 10, \"result\": \"L\", \"week\": 12}, {\"points_against\": 20, \"points_for\": 12, \"result\": \"L\", \"week\": 13}, {\"points_against\": 18, \"points_for\": 41, \"result\": \"W\", \"week\": 14}, {\"points_against\": 31, \"points_for\": 21, \"result\": \"L\", \"week\": 15}, {\"points_against\": 20, \"points_for\": 22, \"result\": \"W\", \"week\": 16}], \"wins\": 2}, \"team\": \"LAC\"}, \"matchup_metrics\": [{\"away_defense\": {\"rank\": 3, \"value\": 16.53}, \"away_offense\": {\"rank\": 10, \"value\": 23.87}, \"category\": \"total\", \"home_defense\": {\"rank\": 25, \"value\": 26.0}, \"home_offense\": {\"rank\": 29, \"value\": 18.27}, \"label\": \"Points / game\", \"unit\": \"pts/g\"}, {\"away_defense\": {\"rank\": 2, \"value\": 4.74}, \"away_offense\": {\"rank\": 4, \"value\": 5.98}, \"category\": \"total\", \"home_defense\": {\"rank\": 25, \"value\": 5.74}, \"home_offense\": {\"rank\": 29, \"value\": 4.85}, \"label\": \"Yards / play\", \"unit\": \"yds/play\"}, {\"away_defense\": {\"rank\": 2, \"value\": -0.09}, \"away_offense\": {\"rank\": 6, \"value\": 0.09}, \"category\": \"epa\", \"home_defense\": {\"rank\": 25, \"value\": 0.04}, \"home_offense\": {\"rank\": 32, \"value\": -0.11}, \"label\": \"EPA / play\", \"unit\": \"EPA/play\"}, {\"away_defense\": {\"rank\": 2, \"value\": -0.11}, \"away_offense\": {\"rank\": 7, \"value\": 0.11}, \"category\": \"epa\", \"home_defense\": {\"rank\": 25, \"value\": 0.08}, \"home_offense\": {\"rank\": 29, \"value\": -0.13}, \"label\": \"EPA / pass\", \"unit\": \"EPA/pass\"}, {\"away_defense\": {\"rank\": 4, \"value\": -0.06}, \"away_offense\": {\"rank\": 3, \"value\": 0.07}, \"category\": \"epa\", \"home_defense\": {\"rank\": 19, \"value\": -0.0}, \"home_offense\": {\"rank\": 29, \"value\": -0.08}, \"label\": \"EPA / rush\", \"unit\": \"EPA/rush\"}, {\"away_defense\": {\"rank\": 19, \"value\": 2.27}, \"away_offense\": {\"rank\": 1, \"value\": 1.27}, \"category\": \"negative\", \"home_defense\": {\"rank\": 23, \"value\": 2.07}, \"home_offense\": {\"rank\": 31, \"value\": 3.53}, \"label\": \"Sacks / game\", \"unit\": \"sacks/g\"}, {\"away_defense\": {\"rank\": 15, \"value\": 1.27}, \"away_offense\": {\"rank\": 4, \"value\": 0.8}, \"category\": \"negative\", \"home_defense\": {\"rank\": 12, \"value\": 1.33}, \"home_offense\": {\"rank\": 31, \"value\": 1.73}, \"label\": \"Turnovers / game\", \"unit\": \"TO/g\"}, {\"away_defense\": {\"rank\": 16, \"value\": 40.3}, \"away_offense\": {\"rank\": 11, \"value\": 42.4}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 20, \"value\": 41.7}, \"home_offense\": {\"rank\": 19, \"value\": 38.6}, \"label\": \"3rd down conversion\", \"unit\": \"%\"}, {\"away_defense\": {\"rank\": 6, \"value\": 41.4}, \"away_offense\": {\"rank\": 14, \"value\": 59.1}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 20, \"value\": 56.2}, \"home_offense\": {\"rank\": 24, \"value\": 46.4}, \"label\": \"4th down conversion\", \"unit\": \"%\"}, {\"away_defense\": {\"rank\": 1, \"value\": 38.5}, \"away_offense\": {\"rank\": 11, \"value\": 60.8}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 17, \"value\": 57.6}, \"home_offense\": {\"rank\": 25, \"value\": 53.7}, \"label\": \"Red-zone TD rate\", \"unit\": \"%\"}], \"method\": \"Recency-weighted, opponent-adjusted EPA per play with shrinkage; recent form uses last five completed prior games.\", \"scoring_edge_components\": {\"away_offense_vs_home_defense\": 2.28, \"away_qb_adjustment_points\": 0.0, \"home_field_points\": 1.5, \"home_offense_vs_away_defense\": -4.92, \"home_qb_adjustment_points\": 0.0}}, \"away\": \"KC\", \"home\": \"LAC\", \"kickoff\": \"2027-01-03T01:00:00+00:00\", \"scores\": [16.2, 24.8]}",
+      "source": "Free evidence-based model commentary (not generative AI)",
+      "news": [
+        {
+          "title": "Chiefs vs Chargers picks, score predictions, odds for NFL Week 17 Saturday - azcentral.com and The Arizona Republic",
+          "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxONnFKSVpCR1Q0RXczMnlmNzlkUjMyMXRWOVFiTnlzbmU2OHV0QUJ6aGRoRWR3N0M1M2tXMWFuYXRBV3VwMUtQb29FTERJRDRIQjJSTWZoNnU1NzZxUHp1b25TZEZWQmxrQzc2d3hnLTZjZ01RazQwWWY4enlkdnJ3QjNFMy11cHc4bVJIMGN0azJHNGVhUDgxOURWYVNJT3R4aWt0cXljRVVReGVrRUxnV2N0WE4wUXhLT3poUW44Ul9LNUV0SzFjOHItVEpSbTlqTUMxdmJsTTk?oc=5",
+          "published_at_utc": "2026-12-28T19:34:00+00:00",
+          "publisher": "azcentral.com and The Arizona Republic"
+        },
+        {
+          "title": "Watch live: Andy Reid, Patrick Mahomes preview Chiefs-Chargers matchup - KMBC",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPeTN0UW51Qm8yR2ZxN2VHX0FiRFhfVnF1TzFOU0p1alhxUjV6SVdBVHBkUlF4WldWczlaMDZMQjA1Q3ZzOE5NTjc4Z0Via0FhZWlEeUo5b255WGJFVmhvSEpyOTBWcEgyTUttTThyLV9yckZyUzh5bkdWcjlEWDBBaXlqNVBfSWlhWVo2My0wbEdwQVZUcS10OWl1MA?oc=5",
+          "published_at_utc": "2026-12-29T17:48:45+00:00",
+          "publisher": "KMBC"
+        },
+        {
+          "title": "Expect Chiefs' defense to 'smother' the Chargers - NBC Sports",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOT1VmcGZ6NmQ1NmZDNGRaVTN3bEYyNUcxOWd0OUcyM1NRSk9oeWRfeFRtLWdkOEc2THEtel9tVGhqUV96ZFA5WHoyWnBEekpiVmFlNW52X21zemlFSEw1MTFYU0dpM1dETnY5ZThLTGdWejJJb3h5ZUlYSC1XcEthNVozR00wcDNieTVWZlpUZHo0R1RxRDBkTUYxc2Yta21xUWRB?oc=5",
+          "published_at_utc": "2026-12-29T17:12:23+00:00",
+          "publisher": "NBC Sports"
+        },
+        {
+          "title": "Chiefs vs. Chargers odds, line, time: Proven computer model reveals picks for 2026 NFL Week 17 Saturday night matchup - SportsLine",
+          "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPNTUySk80cVplZGo3WnJGWHRQSmtOSEhlYW0zQjhoYjViTzk2Q252cXRxV2Y5c1lDV0plZXIzdlRPc2ZJU2I4VW85bWNTX0loZ293OEVMaVA1S1FnNmpOVWotMU9wY2lHM0kxYlFreFFOeWFQX0FnVlZ4YzhsbExwSk1pSEg0aEN0elZXZUZjaGtrcWU2QjJqSzdqNXhpYlRSSW4yRDBtNlFvdGFYUmNRaUpXWWRPdWZwZ1hTV2hpN1dYM1ZpYmp5alA3N1owdExIWVNhOVItdjdEZEhFNDY5cVhEN0o?oc=5",
+          "published_at_utc": "2026-12-28T18:45:41+00:00",
+          "publisher": "SportsLine"
+        }
+      ],
+      "external_context": {
+        "event_id": "401873158",
+        "kickoff_utc": "2027-01-03T01:00:00+00:00",
+        "predictor": {
+          "source": "ESPN Matchup Predictor",
+          "home_pct": 22.3,
+          "away_pct": 77.5,
+          "retrieved_at_utc": "2026-12-29T18:17:14.572536+00:00",
+          "url": "https://www.espn.com/nfl/game/_/gameId/401873158"
+        },
+        "article": null
+      }
+    },
+    "2026_17_NO_ATL": {
+      "headline": "NO at ATL: contrasting offenses shape the outlook",
+      "stories": [
+        {
+          "title": "Where the offenses diverge",
+          "body": "FOURTHDOWN has NO ahead in this matchup, projecting NO 23.7 and ATL 20.4, a 3.3-point difference. The offensive efficiency gap is worth watching, although it does not guarantee a scoring gap of the same size. The forecast reflects saved pregame model inputs rather than live game information.",
+          "evidence_keys": [
+            "teams",
+            "model_projection"
+          ]
+        },
+        {
+          "title": "What the efficiency and form numbers show",
+          "body": "ATL ranks 27 of 32 on offense and 26 on defense in the model; NO ranks 15 offensively and 12 defensively. Across their latest 5 and 5 games, respectively, ATL won 1 and NO won 2. These figures help frame the matchup, but do not verify injuries, lineup changes, or late news.",
+          "evidence_keys": [
+            "home_model_rankings",
+            "away_model_rankings"
+          ]
+        }
+      ],
+      "generated_at_utc": "2026-12-29T18:17:14.572536+00:00",
+      "kickoff_utc": "2027-01-03T18:00:00+00:00",
+      "free_evidence_signature": "{\"analysis\": {\"away\": {\"defense_epa_rating\": -0.0146, \"defense_rank\": 12, \"games_used\": 15, \"offense_epa_rating\": 0.0075, \"offense_rank\": 15, \"ranked_teams\": 32, \"recent_form\": {\"avg_margin\": -0.6, \"avg_points_against\": 28.0, \"avg_points_for\": 27.4, \"games\": 5, \"results\": [{\"points_against\": 19, \"points_for\": 9, \"result\": \"L\", \"week\": 12}, {\"points_against\": 33, \"points_for\": 20, \"result\": \"L\", \"week\": 13}, {\"points_against\": 52, \"points_for\": 35, \"result\": \"L\", \"week\": 14}, {\"points_against\": 20, \"points_for\": 32, \"result\": \"W\", \"week\": 15}, {\"points_against\": 16, \"points_for\": 41, \"result\": \"W\", \"week\": 16}], \"wins\": 2}, \"team\": \"NO\"}, \"estimated_home_advantage_points\": 1.5, \"home\": {\"defense_epa_rating\": 0.0367, \"defense_rank\": 26, \"games_used\": 15, \"offense_epa_rating\": -0.0553, \"offense_rank\": 27, \"ranked_teams\": 32, \"recent_form\": {\"avg_margin\": -10.4, \"avg_points_against\": 24.4, \"avg_points_for\": 14.0, \"games\": 5, \"results\": [{\"points_against\": 28, \"points_for\": 14, \"result\": \"L\", \"week\": 12}, {\"points_against\": 20, \"points_for\": 12, \"result\": \"L\", \"week\": 13}, {\"points_against\": 27, \"points_for\": 13, \"result\": \"L\", \"week\": 14}, {\"points_against\": 21, \"points_for\": 22, \"result\": \"W\", \"week\": 15}, {\"points_against\": 26, \"points_for\": 9, \"result\": \"L\", \"week\": 16}], \"wins\": 1}, \"team\": \"ATL\"}, \"matchup_metrics\": [{\"away_defense\": {\"rank\": 28, \"value\": 26.47}, \"away_offense\": {\"rank\": 14, \"value\": 23.47}, \"category\": \"total\", \"home_defense\": {\"rank\": 22, \"value\": 25.33}, \"home_offense\": {\"rank\": 31, \"value\": 18.07}, \"label\": \"Points / game\", \"unit\": \"pts/g\"}, {\"away_defense\": {\"rank\": 24, \"value\": 5.7}, \"away_offense\": {\"rank\": 26, \"value\": 5.01}, \"category\": \"total\", \"home_defense\": {\"rank\": 21, \"value\": 5.61}, \"home_offense\": {\"rank\": 17, \"value\": 5.42}, \"label\": \"Yards / play\", \"unit\": \"yds/play\"}, {\"away_defense\": {\"rank\": 20, \"value\": 0.02}, \"away_offense\": {\"rank\": 20, \"value\": -0.02}, \"category\": \"epa\", \"home_defense\": {\"rank\": 26, \"value\": 0.05}, \"home_offense\": {\"rank\": 28, \"value\": -0.08}, \"label\": \"EPA / play\", \"unit\": \"EPA/play\"}, {\"away_defense\": {\"rank\": 14, \"value\": 0.01}, \"away_offense\": {\"rank\": 19, \"value\": 0.0}, \"category\": \"epa\", \"home_defense\": {\"rank\": 27, \"value\": 0.11}, \"home_offense\": {\"rank\": 31, \"value\": -0.14}, \"label\": \"EPA / pass\", \"unit\": \"EPA/pass\"}, {\"away_defense\": {\"rank\": 29, \"value\": 0.04}, \"away_offense\": {\"rank\": 22, \"value\": -0.04}, \"category\": \"epa\", \"home_defense\": {\"rank\": 6, \"value\": -0.04}, \"home_offense\": {\"rank\": 14, \"value\": 0.0}, \"label\": \"EPA / rush\", \"unit\": \"EPA/rush\"}, {\"away_defense\": {\"rank\": 12, \"value\": 2.6}, \"away_offense\": {\"rank\": 27, \"value\": 3.0}, \"category\": \"negative\", \"home_defense\": {\"rank\": 29, \"value\": 1.87}, \"home_offense\": {\"rank\": 11, \"value\": 2.0}, \"label\": \"Sacks / game\", \"unit\": \"sacks/g\"}, {\"away_defense\": {\"rank\": 18, \"value\": 1.2}, \"away_offense\": {\"rank\": 27, \"value\": 1.53}, \"category\": \"negative\", \"home_defense\": {\"rank\": 23, \"value\": 1.0}, \"home_offense\": {\"rank\": 30, \"value\": 1.73}, \"label\": \"Turnovers / game\", \"unit\": \"TO/g\"}, {\"away_defense\": {\"rank\": 26, \"value\": 45.4}, \"away_offense\": {\"rank\": 5, \"value\": 44.9}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 24, \"value\": 43.6}, \"home_offense\": {\"rank\": 30, \"value\": 34.1}, \"label\": \"3rd down conversion\", \"unit\": \"%\"}, {\"away_defense\": {\"rank\": 1, \"value\": 37.5}, \"away_offense\": {\"rank\": 13, \"value\": 59.3}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 23, \"value\": 60.0}, \"home_offense\": {\"rank\": 29, \"value\": 41.4}, \"label\": \"4th down conversion\", \"unit\": \"%\"}, {\"away_defense\": {\"rank\": 14, \"value\": 55.6}, \"away_offense\": {\"rank\": 8, \"value\": 61.8}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 29, \"value\": 66.7}, \"home_offense\": {\"rank\": 18, \"value\": 55.8}, \"label\": \"Red-zone TD rate\", \"unit\": \"%\"}], \"method\": \"Recency-weighted, opponent-adjusted EPA per play with shrinkage; recent form uses last five completed prior games.\", \"scoring_edge_components\": {\"away_offense_vs_home_defense\": 1.99, \"away_qb_adjustment_points\": 0.0, \"home_field_points\": 1.5, \"home_offense_vs_away_defense\": -3.15, \"home_qb_adjustment_points\": 0.0}}, \"away\": \"NO\", \"home\": \"ATL\", \"kickoff\": \"2027-01-03T18:00:00+00:00\", \"scores\": [20.4, 23.7]}",
+      "source": "Free evidence-based model commentary (not generative AI)",
+      "news": [
+        {
+          "title": "Saints QB Shough Ruled Out Again As Falcons Prepare For Week 17 - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPd3RNMlRSS2Z0LWYwem02YnJxYm1QSERBeXpqUkFZclg0VVktQU5GaEdxMWRCZzJFNmFNQ1ZZQ1dJME1JYVNlSy1NeTcxZ2RVOWRKQWJjWWY0dFcxdlk2YXR0aDZ6UlozNlh3YTNEWnloQWxFODdhM1ZBMi1HLWJ4bGhjMWJHNGt5?oc=5",
+          "published_at_utc": "2026-12-29T17:56:31+00:00",
+          "publisher": "Yahoo Sports"
+        },
+        {
+          "title": "Falcons vs. Saints odds: Opening lines for Week 17 matchup - The Falcoholic",
+          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOZUllaG9OMFdrYWk5dTI1MlpzNzhaYVp1OVFyZVVrRFdOSEJRTmxsbWtxTHVMY1ZzQlFjWl9rOXJONnd1MkY0WUJIbThlQTB4YkRUNVlnWndlZlQ4U2lpTlhjeWkwclZwVWktTWlwd1I0SGg0ZGJsZEFqY2FONXBtb2YwRFJ2SmFfQkV0N2JIaTd2MHdwZ0RBa1c0UGhJSVEwZVd5LUtSWkdWVUY2d2ctUllIVlQyNnBFa2FVYg?oc=5",
+          "published_at_utc": "2026-12-28T20:49:11+00:00",
+          "publisher": "The Falcoholic"
+        },
+        {
+          "title": "Saints vs Falcons picks, score predictions, odds for NFL Week 17 game Sunday - azcentral.com and The Arizona Republic",
+          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOcDE2VjhNRTJaZVAzbF9zVW1FTGVXMjhEU0QweElGbVFGdnZGSU9TR1NPT2c4V3h4WDFSOTQ5bWg4dEdmZmkzOU5KMmt0dFBJWEE3RTlTZGFzUzBvcmVpRlJGMlpLZGJWcHpCaDFSMHlfbWI4bGNmTDhpZGsxZ2g2RWZ0c3ZhMWtYU3h3M1hVd0VvV3NicTQwMEF5eFpSalgxZUR1Z214ZlgzcGcyNVpKWWlPb1BLVUVFdS00eTJLczdrcjJKSjZpN0l6MnV1cjE2V3c?oc=5",
+          "published_at_utc": "2026-12-28T16:30:00+00:00",
+          "publisher": "azcentral.com and The Arizona Republic"
+        },
+        {
+          "title": "Falcons vs. Saints odds: Opening lines for Week 17 matchup - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPeXA4SDJwSEx0QUo0alZ0al9rNWNxd2gyT1pvNVJUZkJkaXpnajFlSzZLRkJ0TEJKNDNoRG14eFp0YS1EOV9VV3JRNlYyeUlkYi1hOENDc192eDBmc3N3YU9oYTNCUXRBWE40V0ptVUhjVjZoZnV6Z0pVXzJRaWhGNzdua2R4ZE1Xc3g1SXBYank?oc=5",
+          "published_at_utc": "2026-12-28T20:49:11+00:00",
+          "publisher": "Yahoo Sports"
+        }
+      ],
+      "external_context": {
+        "event_id": "401873164",
+        "kickoff_utc": "2027-01-03T18:00:00+00:00",
+        "predictor": {
+          "source": "ESPN Matchup Predictor",
+          "home_pct": 36.3,
+          "away_pct": 63.4,
+          "retrieved_at_utc": "2026-12-29T18:17:14.572536+00:00",
+          "url": "https://www.espn.com/nfl/game/_/gameId/401873164"
+        },
+        "article": null
+      }
+    },
+    "2026_17_SEA_CAR": {
+      "headline": "SEA at CAR: a forecast with almost no separation",
+      "stories": [
+        {
+          "title": "The narrowest of margins",
+          "body": "FOURTHDOWN has CAR ahead in this matchup, projecting SEA 21.6 and CAR 22.9, a 1.3-point difference. A single red-zone stop or short-field possession could matter more than the projected edge. The forecast reflects saved pregame model inputs rather than live game information.",
+          "evidence_keys": [
+            "teams",
+            "model_projection"
+          ]
+        },
+        {
+          "title": "What the efficiency and form numbers show",
+          "body": "CAR ranks 2 of 32 on offense and 16 on defense in the model; SEA ranks 8 offensively and 4 defensively. Across their latest 5 and 5 games, respectively, CAR won 4 and SEA won 4. These figures help frame the matchup, but do not verify injuries, lineup changes, or late news.",
+          "evidence_keys": [
+            "home_model_rankings",
+            "away_model_rankings"
+          ]
+        }
+      ],
+      "generated_at_utc": "2026-12-29T18:17:14.572536+00:00",
+      "kickoff_utc": "2027-01-03T18:00:00+00:00",
+      "free_evidence_signature": "{\"analysis\": {\"away\": {\"defense_epa_rating\": -0.0471, \"defense_rank\": 4, \"games_used\": 15, \"offense_epa_rating\": 0.0429, \"offense_rank\": 8, \"ranked_teams\": 32, \"recent_form\": {\"avg_margin\": 13.2, \"avg_points_against\": 14.0, \"avg_points_for\": 27.2, \"games\": 5, \"results\": [{\"points_against\": 20, \"points_for\": 17, \"result\": \"L\", \"week\": 12}, {\"points_against\": 10, \"points_for\": 36, \"result\": \"W\", \"week\": 13}, {\"points_against\": 10, \"points_for\": 38, \"result\": \"W\", \"week\": 14}, {\"points_against\": 17, \"points_for\": 25, \"result\": \"W\", \"week\": 15}, {\"points_against\": 13, \"points_for\": 20, \"result\": \"W\", \"week\": 16}], \"wins\": 4}, \"team\": \"SEA\"}, \"estimated_home_advantage_points\": 1.5, \"home\": {\"defense_epa_rating\": -0.0061, \"defense_rank\": 16, \"games_used\": 15, \"offense_epa_rating\": 0.0652, \"offense_rank\": 2, \"ranked_teams\": 32, \"recent_form\": {\"avg_margin\": 11.4, \"avg_points_against\": 22.2, \"avg_points_for\": 33.6, \"games\": 5, \"results\": [{\"points_against\": 20, \"points_for\": 38, \"result\": \"W\", \"week\": 12}, {\"points_against\": 30, \"points_for\": 17, \"result\": \"L\", \"week\": 13}, {\"points_against\": 35, \"points_for\": 52, \"result\": \"W\", \"week\": 14}, {\"points_against\": 20, \"points_for\": 45, \"result\": \"W\", \"week\": 15}, {\"points_against\": 6, \"points_for\": 16, \"result\": \"W\", \"week\": 16}], \"wins\": 4}, \"team\": \"CAR\"}, \"matchup_metrics\": [{\"away_defense\": {\"rank\": 1, \"value\": 16.33}, \"away_offense\": {\"rank\": 9, \"value\": 23.93}, \"category\": \"total\", \"home_defense\": {\"rank\": 21, \"value\": 25.33}, \"home_offense\": {\"rank\": 4, \"value\": 28.13}, \"label\": \"Points / game\", \"unit\": \"pts/g\"}, {\"away_defense\": {\"rank\": 1, \"value\": 4.33}, \"away_offense\": {\"rank\": 14, \"value\": 5.51}, \"category\": \"total\", \"home_defense\": {\"rank\": 19, \"value\": 5.54}, \"home_offense\": {\"rank\": 6, \"value\": 5.8}, \"label\": \"Yards / play\", \"unit\": \"yds/play\"}, {\"away_defense\": {\"rank\": 3, \"value\": -0.08}, \"away_offense\": {\"rank\": 12, \"value\": 0.03}, \"category\": \"epa\", \"home_defense\": {\"rank\": 17, \"value\": 0.01}, \"home_offense\": {\"rank\": 7, \"value\": 0.08}, \"label\": \"EPA / play\", \"unit\": \"EPA/play\"}, {\"away_defense\": {\"rank\": 4, \"value\": -0.09}, \"away_offense\": {\"rank\": 8, \"value\": 0.1}, \"category\": \"epa\", \"home_defense\": {\"rank\": 15, \"value\": 0.01}, \"home_offense\": {\"rank\": 9, \"value\": 0.09}, \"label\": \"EPA / pass\", \"unit\": \"EPA/pass\"}, {\"away_defense\": {\"rank\": 5, \"value\": -0.05}, \"away_offense\": {\"rank\": 25, \"value\": -0.05}, \"category\": \"epa\", \"home_defense\": {\"rank\": 24, \"value\": 0.02}, \"home_offense\": {\"rank\": 5, \"value\": 0.06}, \"label\": \"EPA / rush\", \"unit\": \"EPA/rush\"}, {\"away_defense\": {\"rank\": 10, \"value\": 2.67}, \"away_offense\": {\"rank\": 16, \"value\": 2.47}, \"category\": \"negative\", \"home_defense\": {\"rank\": 24, \"value\": 2.0}, \"home_offense\": {\"rank\": 25, \"value\": 2.87}, \"label\": \"Sacks / game\", \"unit\": \"sacks/g\"}, {\"away_defense\": {\"rank\": 11, \"value\": 1.33}, \"away_offense\": {\"rank\": 18, \"value\": 1.2}, \"category\": \"negative\", \"home_defense\": {\"rank\": 3, \"value\": 1.67}, \"home_offense\": {\"rank\": 6, \"value\": 0.93}, \"label\": \"Turnovers / game\", \"unit\": \"TO/g\"}, {\"away_defense\": {\"rank\": 11, \"value\": 37.2}, \"away_offense\": {\"rank\": 9, \"value\": 43.4}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 27, \"value\": 45.6}, \"home_offense\": {\"rank\": 20, \"value\": 38.6}, \"label\": \"3rd down conversion\", \"unit\": \"%\"}, {\"away_defense\": {\"rank\": 28, \"value\": 70.8}, \"away_offense\": {\"rank\": 27, \"value\": 42.9}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 16, \"value\": 54.2}, \"home_offense\": {\"rank\": 10, \"value\": 63.3}, \"label\": \"4th down conversion\", \"unit\": \"%\"}, {\"away_defense\": {\"rank\": 18, \"value\": 58.3}, \"away_offense\": {\"rank\": 17, \"value\": 58.3}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 27, \"value\": 65.2}, \"home_offense\": {\"rank\": 3, \"value\": 70.0}, \"label\": \"Red-zone TD rate\", \"unit\": \"%\"}], \"method\": \"Recency-weighted, opponent-adjusted EPA per play with shrinkage; recent form uses last five completed prior games.\", \"scoring_edge_components\": {\"away_offense_vs_home_defense\": 1.66, \"away_qb_adjustment_points\": 0.0, \"home_field_points\": 1.5, \"home_offense_vs_away_defense\": 0.81, \"home_qb_adjustment_points\": 0.0}}, \"away\": \"SEA\", \"home\": \"CAR\", \"kickoff\": \"2027-01-03T18:00:00+00:00\", \"scores\": [22.9, 21.6]}",
+      "source": "Free evidence-based model commentary (not generative AI)",
+      "news": [
+        {
+          "title": "Seahawks Dealt Unfortunate NFL Playoff News Days Before Panthers Game - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPa1pwSWpBQVUyVDVUMnY3LTlGV1NSbEVUdjA5dTc5QVQtN1lHN0VrYmhaQmtQS0FIcEVQbDNUSTVTaVhxRHBTeFRiU2N1QTQ0V0xheEN6V2RfQks4bm1jVzhlNm5ja28tc0hXOWotUDdpcEc2SWdsS3BobUVhV0lnbFdoWHlOMEZ4ZTNpZkFIQ19KYk5wTUE?oc=5",
+          "published_at_utc": "2026-12-29T16:15:07+00:00",
+          "publisher": "Yahoo Sports"
+        },
+        {
+          "title": "3 Risers and Fallers Heading Into Seahawks' Week 17 vs. Panthers - Sports Illustrated",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOUGpLdkhma2c0VTcwRjZrd1k1bGFMUkcyOHpBRkMyeE1QaTBEMTJpM3h5RElDaS1FeVh1UGJMVEFKMDdmbVVUUUYwS3o3TTFlQmExWTBqbWtPZFBDQnRCSGZGS3czZi1BYVRMTUo0VjZpSXlIdmpkc0RYd2ptNlhTT2EzVGZkMmc2OEgzNkZRbHY1Q2piUGtXMlhYWjZhMHNx?oc=5",
+          "published_at_utc": "2026-12-28T19:18:43+00:00",
+          "publisher": "Sports Illustrated"
+        },
+        {
+          "title": "Seahawks vs Panthers picks, score predictions, odds for NFL Week 17 Sunday - azcentral.com and The Arizona Republic",
+          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNOGtWU19veE9ZenpmMDRLVFJoWUZqWDNhRk42NDZjRzdxSktCU0hISGJ0MEpvZFRBbXhBS3hwUWNaQXBQdE5WZ3ZJdHMxLWNsZml1OWVfT2pMZDM4Qml3eU5lVG5ra2JWM2hEYm5tbGRSczA5VDU3Yl9ITF9MNmQ0WkJsSEZob0tpRkZOYXJRbVp0NWZDZWstY2hyOEh1Vk5tWUdPb2tVWElPVm1rVmZjTDBrWFpzeEZJTkFCNXBKOVZ6ZllOTS04VVJfNmF1eUVtR1E?oc=5",
+          "published_at_utc": "2026-12-28T16:30:00+00:00",
+          "publisher": "azcentral.com and The Arizona Republic"
+        },
+        {
+          "title": "Experts release early Seahawks vs. Panthers predictions, picks, and best bets as JSN eyes NFL receiving record - OregonLive.com",
+          "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQQ25uVkFpN2tJNXl3XzQ1YmZQNWdYWGhLakdSUW5Sa3R3b29xNjlfZzNLMTlDYjA5QTBCQnotd0xLT2IwVi00SFNMNEZiVGJvNTZkOFFpdFBRc2kxMEoxSlpzNXV5TFR2Vmhlb3ZIYWNnNWhiS3JSNVpyQWJIYlFyUFI0VURPSlJzLWd1QzZEU2RiN1NVSURUNGFTSmh5QmxSaHBCSnA3RXI5TXYxWk94ekVaQmZpWWlSMnl4VlhreGVQTGxMODNzUEpva0g0WFlrZ1g3QjhOU0tJSVdHS3JLUE9UT2dlM1lnWDNB?oc=5",
+          "published_at_utc": "2026-12-29T03:30:00+00:00",
+          "publisher": "OregonLive.com"
+        }
+      ],
+      "external_context": {
+        "event_id": "401873167",
+        "kickoff_utc": "2027-01-03T18:00:00+00:00",
+        "predictor": {
+          "source": "ESPN Matchup Predictor",
+          "home_pct": 37.3,
+          "away_pct": 62.4,
+          "retrieved_at_utc": "2026-12-29T18:17:14.572536+00:00",
+          "url": "https://www.espn.com/nfl/game/_/gameId/401873167"
+        },
+        "article": null
+      }
+    },
+    "2026_17_IND_CLE": {
+      "headline": "IND at CLE: the details behind the projected edge",
+      "stories": [
+        {
+          "title": "A closer look at the forecast",
+          "body": "FOURTHDOWN has CLE ahead in this matchup, projecting IND 17.4 and CLE 22.5, a 5.1-point difference. The projection is a starting point, not a guarantee; a few high-leverage possessions could change the result. The forecast reflects saved pregame model inputs rather than live game information.",
+          "evidence_keys": [
+            "teams",
+            "model_projection"
+          ]
+        },
+        {
+          "title": "What the efficiency and form numbers show",
+          "body": "CLE ranks 21 of 32 on offense and 13 on defense in the model; IND ranks 28 offensively and 19 defensively. Across their latest 5 and 5 games, respectively, CLE won 2 and IND won 1. These figures help frame the matchup, but do not verify injuries, lineup changes, or late news.",
+          "evidence_keys": [
+            "home_model_rankings",
+            "away_model_rankings"
+          ]
+        }
+      ],
+      "generated_at_utc": "2026-12-29T18:17:14.572536+00:00",
+      "kickoff_utc": "2027-01-03T18:00:00+00:00",
+      "free_evidence_signature": "{\"analysis\": {\"away\": {\"defense_epa_rating\": -0.0018, \"defense_rank\": 19, \"games_used\": 15, \"offense_epa_rating\": -0.0587, \"offense_rank\": 28, \"ranked_teams\": 32, \"recent_form\": {\"avg_margin\": -4.8, \"avg_points_against\": 24.2, \"avg_points_for\": 19.4, \"games\": 5, \"results\": [{\"points_against\": 26, \"points_for\": 3, \"result\": \"L\", \"week\": 11}, {\"points_against\": 34, \"points_for\": 30, \"result\": \"L\", \"week\": 12}, {\"points_against\": 0, \"points_for\": 27, \"result\": \"W\", \"week\": 14}, {\"points_against\": 20, \"points_for\": 14, \"result\": \"L\", \"week\": 15}, {\"points_against\": 41, \"points_for\": 23, \"result\": \"L\", \"week\": 16}], \"wins\": 1}, \"team\": \"IND\"}, \"estimated_home_advantage_points\": 1.5, \"home\": {\"defense_epa_rating\": -0.0087, \"defense_rank\": 13, \"games_used\": 15, \"offense_epa_rating\": -0.0182, \"offense_rank\": 21, \"ranked_teams\": 32, \"recent_form\": {\"avg_margin\": 3.4, \"avg_points_against\": 16.6, \"avg_points_for\": 20.0, \"games\": 5, \"results\": [{\"points_against\": 16, \"points_for\": 13, \"result\": \"L\", \"week\": 12}, {\"points_against\": 10, \"points_for\": 27, \"result\": \"W\", \"week\": 13}, {\"points_against\": 13, \"points_for\": 27, \"result\": \"W\", \"week\": 14}, {\"points_against\": 21, \"points_for\": 13, \"result\": \"L\", \"week\": 15}, {\"points_against\": 23, \"points_for\": 20, \"result\": \"L\", \"week\": 16}], \"wins\": 2}, \"team\": \"CLE\"}, \"matchup_metrics\": [{\"away_defense\": {\"rank\": 26, \"value\": 26.13}, \"away_offense\": {\"rank\": 23, \"value\": 20.33}, \"category\": \"total\", \"home_defense\": {\"rank\": 8, \"value\": 20.2}, \"home_offense\": {\"rank\": 25, \"value\": 19.2}, \"label\": \"Points / game\", \"unit\": \"pts/g\"}, {\"away_defense\": {\"rank\": 29, \"value\": 5.88}, \"away_offense\": {\"rank\": 31, \"value\": 4.77}, \"category\": \"total\", \"home_defense\": {\"rank\": 9, \"value\": 5.13}, \"home_offense\": {\"rank\": 20, \"value\": 5.22}, \"label\": \"Yards / play\", \"unit\": \"yds/play\"}, {\"away_defense\": {\"rank\": 24, \"value\": 0.03}, \"away_offense\": {\"rank\": 29, \"value\": -0.08}, \"category\": \"epa\", \"home_defense\": {\"rank\": 10, \"value\": -0.02}, \"home_offense\": {\"rank\": 23, \"value\": -0.03}, \"label\": \"EPA / play\", \"unit\": \"EPA/play\"}, {\"away_defense\": {\"rank\": 19, \"value\": 0.03}, \"away_offense\": {\"rank\": 32, \"value\": -0.18}, \"category\": \"epa\", \"home_defense\": {\"rank\": 12, \"value\": -0.02}, \"home_offense\": {\"rank\": 20, \"value\": -0.0}, \"label\": \"EPA / pass\", \"unit\": \"EPA/pass\"}, {\"away_defense\": {\"rank\": 28, \"value\": 0.03}, \"away_offense\": {\"rank\": 11, \"value\": 0.03}, \"category\": \"epa\", \"home_defense\": {\"rank\": 7, \"value\": -0.03}, \"home_offense\": {\"rank\": 28, \"value\": -0.07}, \"label\": \"EPA / rush\", \"unit\": \"EPA/rush\"}, {\"away_defense\": {\"rank\": 15, \"value\": 2.4}, \"away_offense\": {\"rank\": 13, \"value\": 2.2}, \"category\": \"negative\", \"home_defense\": {\"rank\": 3, \"value\": 3.13}, \"home_offense\": {\"rank\": 32, \"value\": 3.8}, \"label\": \"Sacks / game\", \"unit\": \"sacks/g\"}, {\"away_defense\": {\"rank\": 29, \"value\": 0.73}, \"away_offense\": {\"rank\": 32, \"value\": 1.87}, \"category\": \"negative\", \"home_defense\": {\"rank\": 20, \"value\": 1.07}, \"home_offense\": {\"rank\": 14, \"value\": 1.07}, \"label\": \"Turnovers / game\", \"unit\": \"TO/g\"}, {\"away_defense\": {\"rank\": 4, \"value\": 33.5}, \"away_offense\": {\"rank\": 27, \"value\": 35.8}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 10, \"value\": 37.1}, \"home_offense\": {\"rank\": 26, \"value\": 35.9}, \"label\": \"3rd down conversion\", \"unit\": \"%\"}, {\"away_defense\": {\"rank\": 7, \"value\": 42.9}, \"away_offense\": {\"rank\": 16, \"value\": 57.1}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 12, \"value\": 50.0}, \"home_offense\": {\"rank\": 26, \"value\": 44.4}, \"label\": \"4th down conversion\", \"unit\": \"%\"}, {\"away_defense\": {\"rank\": 19, \"value\": 59.5}, \"away_offense\": {\"rank\": 16, \"value\": 58.5}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 16, \"value\": 57.1}, \"home_offense\": {\"rank\": 29, \"value\": 46.3}, \"label\": \"Red-zone TD rate\", \"unit\": \"%\"}], \"method\": \"Recency-weighted, opponent-adjusted EPA per play with shrinkage; recent form uses last five completed prior games.\", \"scoring_edge_components\": {\"away_offense_vs_home_defense\": -3.03, \"away_qb_adjustment_points\": 0.0, \"home_field_points\": 1.5, \"home_offense_vs_away_defense\": -0.9, \"home_qb_adjustment_points\": 0.0}}, \"away\": \"IND\", \"home\": \"CLE\", \"kickoff\": \"2027-01-03T18:00:00+00:00\", \"scores\": [22.5, 17.4]}",
+      "source": "Free evidence-based model commentary (not generative AI)",
+      "news": [
+        {
+          "title": "Colts vs Browns picks, score predictions, odds for NFL Week 17 game Sunday - azcentral.com and The Arizona Republic",
+          "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQV18yNV9JckIxUzNiQXZvZHFnQjNHaC1ma0RLaXJIOVFMRWtobTdlZlZtNHc0eWFqWU1oc01xUE1mbTJLMDlJUnFfVnFvdkJpbjQyQl85ZTFIbjlzTVZCSkZSREh5ZjhuN2tOYmNVOTBBLVIwYzkyLUVLa3JIZ29tNXJiYVAxaXhYWkJOOWhrYi1iS2NPNGxhcmZCUjVnT0ZLZTNHV2g5d0dZYkZGOXMzTlQ0MTNWam5iTU9JdmJjTko2RzRVRGl2dlJ6LWt6bmNOd0sw?oc=5",
+          "published_at_utc": "2026-12-28T19:34:00+00:00",
+          "publisher": "azcentral.com and The Arizona Republic"
+        },
+        {
+          "title": "Colts Face Shedeur Sanders, Browns With Cleveland Needing a Win to Stay in AFC Playoff Race - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPaU81T2VXeXdCUUtpclF1Q0FmN3Y1MTBYSUlnNWc0bGRGX3c3S0dWNTVYRE0yRE1adml5d3N6LWQ5OHZpV08yQ3dSdXYzRWl6WGNRcUl3Vm82a0JOS1JyYldrNWpBRUViajJQMERnbFlXSy12c0N1VjBnalpXd0FOYUlGLWd5cjdvb2hwVm4yRQ?oc=5",
+          "published_at_utc": "2026-12-29T12:22:00+00:00",
+          "publisher": "Yahoo Sports"
+        },
+        {
+          "title": "Experts release early Browns vs. Colts predictions: Shedeur Sanders, Browns need a win and help in Week 17 - Cleveland.com",
+          "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPSk9XcHJhNFJzc0U0enp2YW5HWVRVcDlPd1FrcThxRjdULVhFWGZiNFp1UVhsaU9pNF9EZUt4Q0ozU29xa3JkOU1BM0dtOEZvOUNrQWRUNHN0d2c3THNVZjhxM1JqeGo5NXlqdDhubjlqUExLd2wzLThhUmRTZnllcnZZNHllQlhuajZva011RjZ0OFRwMHY4M2htTUNqVm5UR0pJS2lCWWc2UzJ4enBDdC1KR3ZUX2NpZVBNZldQREVFV2ZQQXFaNm9udHBjWHJCWWlsaVNpb0ozMVhyVXpFRE5HcGU?oc=5",
+          "published_at_utc": "2026-12-28T20:33:00+00:00",
+          "publisher": "Cleveland.com"
+        },
+        {
+          "title": "Browns vs. Colts odds: Opening lines for Week 17 matchup - Dawgs By Nature",
+          "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNUldjZXZ3TzR4SFIwM2JiMzBqR2NubS1DN05nVEJpLVh3a3RXVmU3dHA0enJBU1BtWG5tbXpzc3NEY3VETnF0REZuZUdVdFZwa09lM194RWhXYkU2bGZuTG5lWUJneDE3anFraENBd1VZLVJvRXZNSlNlcUVRa0VoLWhVMlpISzVZb0hMUkd5WjdKR24zcHRVbUdKbS01Y2NRSy1mdE84NXFmOF9WTHdxNm1ZdjJyZ3doYmM0UU83RDZOT1c3d0t5TngwODdqY3dBYTdr?oc=5",
+          "published_at_utc": "2026-12-28T21:45:18+00:00",
+          "publisher": "Dawgs By Nature"
+        }
+      ],
+      "external_context": {
+        "event_id": "401873162",
+        "kickoff_utc": "2027-01-03T18:00:00+00:00",
+        "predictor": {
+          "source": "ESPN Matchup Predictor",
+          "home_pct": 50.4,
+          "away_pct": 49.2,
+          "retrieved_at_utc": "2026-12-29T18:17:14.572536+00:00",
+          "url": "https://www.espn.com/nfl/game/_/gameId/401873162"
+        },
+        "article": null
+      }
+    },
+    "2026_17_NYG_DAL": {
+      "headline": "NYG at DAL: contrasting offenses shape the outlook",
+      "stories": [
+        {
+          "title": "Where the offenses diverge",
+          "body": "FOURTHDOWN has DAL ahead in this matchup, projecting NYG 24.2 and DAL 27.6, a 3.4-point difference. The offensive efficiency gap is worth watching, although it does not guarantee a scoring gap of the same size. The forecast reflects saved pregame model inputs rather than live game information.",
+          "evidence_keys": [
+            "teams",
+            "model_projection"
+          ]
+        },
+        {
+          "title": "What the efficiency and form numbers show",
+          "body": "DAL ranks 4 of 32 on offense and 32 on defense in the model; NYG ranks 17 offensively and 21 defensively. Across their latest 5 and 5 games, respectively, DAL won 1 and NYG won 2. These figures help frame the matchup, but do not verify injuries, lineup changes, or late news.",
+          "evidence_keys": [
+            "home_model_rankings",
+            "away_model_rankings"
+          ]
+        }
+      ],
+      "generated_at_utc": "2026-12-29T18:17:14.572536+00:00",
+      "kickoff_utc": "2027-01-03T18:00:00+00:00",
+      "free_evidence_signature": "{\"analysis\": {\"away\": {\"defense_epa_rating\": 0.0101, \"defense_rank\": 21, \"games_used\": 15, \"offense_epa_rating\": -0.0007, \"offense_rank\": 17, \"ranked_teams\": 32, \"recent_form\": {\"avg_margin\": -6.6, \"avg_points_against\": 26.2, \"avg_points_for\": 19.6, \"games\": 5, \"results\": [{\"points_against\": 30, \"points_for\": 34, \"result\": \"W\", \"week\": 12}, {\"points_against\": 33, \"points_for\": 23, \"result\": \"L\", \"week\": 13}, {\"points_against\": 38, \"points_for\": 10, \"result\": \"L\", \"week\": 14}, {\"points_against\": 13, \"points_for\": 21, \"result\": \"W\", \"week\": 15}, {\"points_against\": 17, \"points_for\": 10, \"result\": \"L\", \"week\": 16}], \"wins\": 2}, \"team\": \"NYG\"}, \"estimated_home_advantage_points\": 1.5, \"home\": {\"defense_epa_rating\": 0.0779, \"defense_rank\": 32, \"games_used\": 15, \"offense_epa_rating\": 0.0585, \"offense_rank\": 4, \"ranked_teams\": 32, \"recent_form\": {\"avg_margin\": -3.8, \"avg_points_against\": 33.0, \"avg_points_for\": 29.2, \"games\": 5, \"results\": [{\"points_against\": 30, \"points_for\": 51, \"result\": \"W\", \"week\": 11}, {\"points_against\": 39, \"points_for\": 38, \"result\": \"L\", \"week\": 12}, {\"points_against\": 36, \"points_for\": 10, \"result\": \"L\", \"week\": 13}, {\"points_against\": 30, \"points_for\": 23, \"result\": \"L\", \"week\": 15}, {\"points_against\": 30, \"points_for\": 24, \"result\": \"L\", \"week\": 16}], \"wins\": 1}, \"team\": \"DAL\"}, \"matchup_metrics\": [{\"away_defense\": {\"rank\": 20, \"value\": 23.0}, \"away_offense\": {\"rank\": 21, \"value\": 21.6}, \"category\": \"total\", \"home_defense\": {\"rank\": 31, \"value\": 29.8}, \"home_offense\": {\"rank\": 3, \"value\": 28.8}, \"label\": \"Points / game\", \"unit\": \"pts/g\"}, {\"away_defense\": {\"rank\": 17, \"value\": 5.49}, \"away_offense\": {\"rank\": 21, \"value\": 5.2}, \"category\": \"total\", \"home_defense\": {\"rank\": 32, \"value\": 6.13}, \"home_offense\": {\"rank\": 8, \"value\": 5.7}, \"label\": \"Yards / play\", \"unit\": \"yds/play\"}, {\"away_defense\": {\"rank\": 18, \"value\": 0.02}, \"away_offense\": {\"rank\": 17, \"value\": 0.0}, \"category\": \"epa\", \"home_defense\": {\"rank\": 32, \"value\": 0.12}, \"home_offense\": {\"rank\": 4, \"value\": 0.11}, \"label\": \"EPA / play\", \"unit\": \"EPA/play\"}, {\"away_defense\": {\"rank\": 21, \"value\": 0.04}, \"away_offense\": {\"rank\": 17, \"value\": 0.02}, \"category\": \"epa\", \"home_defense\": {\"rank\": 31, \"value\": 0.16}, \"home_offense\": {\"rank\": 5, \"value\": 0.14}, \"label\": \"EPA / pass\", \"unit\": \"EPA/pass\"}, {\"away_defense\": {\"rank\": 14, \"value\": -0.01}, \"away_offense\": {\"rank\": 19, \"value\": -0.03}, \"category\": \"epa\", \"home_defense\": {\"rank\": 32, \"value\": 0.08}, \"home_offense\": {\"rank\": 6, \"value\": 0.06}, \"label\": \"EPA / rush\", \"unit\": \"EPA/rush\"}, {\"away_defense\": {\"rank\": 26, \"value\": 2.0}, \"away_offense\": {\"rank\": 26, \"value\": 2.87}, \"category\": \"negative\", \"home_defense\": {\"rank\": 18, \"value\": 2.33}, \"home_offense\": {\"rank\": 6, \"value\": 1.67}, \"label\": \"Sacks / game\", \"unit\": \"sacks/g\"}, {\"away_defense\": {\"rank\": 14, \"value\": 1.27}, \"away_offense\": {\"rank\": 19, \"value\": 1.2}, \"category\": \"negative\", \"home_defense\": {\"rank\": 31, \"value\": 0.73}, \"home_offense\": {\"rank\": 17, \"value\": 1.13}, \"label\": \"Turnovers / game\", \"unit\": \"TO/g\"}, {\"away_defense\": {\"rank\": 17, \"value\": 41.2}, \"away_offense\": {\"rank\": 21, \"value\": 38.1}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 30, \"value\": 47.4}, \"home_offense\": {\"rank\": 4, \"value\": 46.6}, \"label\": \"3rd down conversion\", \"unit\": \"%\"}, {\"away_defense\": {\"rank\": 8, \"value\": 42.9}, \"away_offense\": {\"rank\": 3, \"value\": 77.3}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 21, \"value\": 56.2}, \"home_offense\": {\"rank\": 9, \"value\": 66.7}, \"label\": \"4th down conversion\", \"unit\": \"%\"}, {\"away_defense\": {\"rank\": 24, \"value\": 63.8}, \"away_offense\": {\"rank\": 13, \"value\": 60.0}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 30, \"value\": 66.7}, \"home_offense\": {\"rank\": 1, \"value\": 73.3}, \"label\": \"Red-zone TD rate\", \"unit\": \"%\"}], \"method\": \"Recency-weighted, opponent-adjusted EPA per play with shrinkage; recent form uses last five completed prior games.\", \"scoring_edge_components\": {\"away_offense_vs_home_defense\": 3.48, \"away_qb_adjustment_points\": 0.0, \"home_field_points\": 1.5, \"home_offense_vs_away_defense\": 3.09, \"home_qb_adjustment_points\": 0.0}}, \"away\": \"NYG\", \"home\": \"DAL\", \"kickoff\": \"2027-01-03T18:00:00+00:00\", \"scores\": [27.6, 24.2]}",
+      "source": "Free evidence-based model commentary (not generative AI)",
+      "news": [
+        {
+          "title": "Giants open as 3-point underdogs against Cowboys in Week 17 - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQb0dvVGlGVGhxZ052MmxFMDRfclJ4bkszbFRaUlRIMVJuOFdLckYyX3BISUx2OVVMR0M0d1lRQUpOSDFkSll6emR1WGsxUVM5bC12SlVZeS0wQlM0NTRLZ3YzejRMbU9OclZRR3hxUHBKY0J0VWhUbXN4VVU3aGFKSkJHM2hsZzRDZm5CaW5Ecw?oc=5",
+          "published_at_utc": "2026-12-29T17:55:28+00:00",
+          "publisher": "Yahoo Sports"
+        },
+        {
+          "title": "Giants vs Cowboys picks, score predictions, odds for NFL Week 17 game Sunday - azcentral.com and The Arizona Republic",
+          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPaGxyNmd4V2JMdGs4cFcxeUE3cnBzc0J4aEtkUktNWTJ0NEN4a2FfTnhIakp4OVU4WjB1MFVuT2JKSW0xMEdVVnRyT3RjNHoyRXNFT0I2QU1jQndKZU9RSi1pajd1VXdoZWZMUWlXTUk2U0RkQjAtc3RyN0pEZUd6S0JVTzZkTVQwVXdRVVVGeTQ4eTJzNXRxcE5DekthTWFyYXhkOEZvUWc3dl9XeFJUaE9ISU9KTzBrZ1h0MGljMDR2QnF6QnhoSFhxVzU?oc=5",
+          "published_at_utc": "2026-12-28T19:35:00+00:00",
+          "publisher": "azcentral.com and The Arizona Republic"
+        },
+        {
+          "title": "5 things to know about the New York Giants ahead of Week 17 matchup with the Dallas Cowboys - Dallas News",
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOb1FMNll4Q2QzRlpOQ201T1ZrZDFOTnlhQ2xJQlhRYmM0MDd5MkVsTEJ3U1VGNmFGa3hEM0JxbnZ0VVk4NHB4MXpCVG1aLWQybkJzekdxcEdCLWQ0eDQ0TWNlWURBMUlTTGdaalNweVlsd2xlajJXSWVYcVMweGdHTkdNajlEdlg5VWRpZVQ0Y2U1MUYzRi03YTIxcjBFMVlac2tYdVl2bw?oc=5",
+          "published_at_utc": "2026-12-29T14:02:33+00:00",
+          "publisher": "Dallas News"
+        },
+        {
+          "title": "2026 NFL Week 17: Dallas Cowboys vs. New York Giants news and information - Blogging The Boys",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOTkRabVp3d2F1RjVfaTdvbU0xSmxIeW80blliWDV2VHlkTW9URGpPd05sdW5yRlk4Z2tGM0hWdlRNSTZMeVRDa096NE01dWdRRnJkenVMcUJmdkpPSTVqcWZLVDdmMXpGajVrYi1oUl9wblpxS0ZpSzVrTmNpY19tYkVjSGdtSnZkSFB2TVZLRTdMQ2wzXzlJ?oc=5",
+          "published_at_utc": "2026-12-28T05:30:00+00:00",
+          "publisher": "Blogging The Boys"
+        }
+      ],
+      "external_context": {
+        "event_id": "401873165",
+        "kickoff_utc": "2027-01-03T18:00:00+00:00",
+        "predictor": {
+          "source": "ESPN Matchup Predictor",
+          "home_pct": 68.6,
+          "away_pct": 31.2,
+          "retrieved_at_utc": "2026-12-29T18:17:14.572536+00:00",
+          "url": "https://www.espn.com/nfl/game/_/gameId/401873165"
+        },
+        "article": null
+      }
+    },
+    "2026_17_BUF_MIA": {
+      "headline": "BUF at MIA: contrasting offenses shape the outlook",
+      "stories": [
+        {
+          "title": "Where the offenses diverge",
+          "body": "FOURTHDOWN has BUF ahead in this matchup, projecting BUF 28.3 and MIA 17.2, a 11.1-point difference. The offensive efficiency gap is worth watching, although it does not guarantee a scoring gap of the same size. The forecast reflects saved pregame model inputs rather than live game information.",
+          "evidence_keys": [
+            "teams",
+            "model_projection"
+          ]
+        },
+        {
+          "title": "What the efficiency and form numbers show",
+          "body": "MIA ranks 30 of 32 on offense and 28 on defense in the model; BUF ranks 1 offensively and 23 defensively. Across their latest 5 and 5 games, respectively, MIA won 0 and BUF won 4. These figures help frame the matchup, but do not verify injuries, lineup changes, or late news.",
+          "evidence_keys": [
+            "home_model_rankings",
+            "away_model_rankings"
+          ]
+        }
+      ],
+      "generated_at_utc": "2026-12-29T18:17:14.572536+00:00",
+      "kickoff_utc": "2027-01-03T18:00:00+00:00",
+      "free_evidence_signature": "{\"analysis\": {\"away\": {\"defense_epa_rating\": 0.0116, \"defense_rank\": 23, \"games_used\": 15, \"offense_epa_rating\": 0.0827, \"offense_rank\": 1, \"ranked_teams\": 32, \"recent_form\": {\"avg_margin\": 2.8, \"avg_points_against\": 24.2, \"avg_points_for\": 27.0, \"games\": 5, \"results\": [{\"points_against\": 10, \"points_for\": 13, \"result\": \"W\", \"week\": 12}, {\"points_against\": 26, \"points_for\": 24, \"result\": \"L\", \"week\": 13}, {\"points_against\": 37, \"points_for\": 40, \"result\": \"W\", \"week\": 14}, {\"points_against\": 28, \"points_for\": 34, \"result\": \"W\", \"week\": 15}, {\"points_against\": 20, \"points_for\": 24, \"result\": \"W\", \"week\": 16}], \"wins\": 4}, \"team\": \"BUF\"}, \"estimated_home_advantage_points\": 1.5, \"home\": {\"defense_epa_rating\": 0.043, \"defense_rank\": 28, \"games_used\": 15, \"offense_epa_rating\": -0.0733, \"offense_rank\": 30, \"ranked_teams\": 32, \"recent_form\": {\"avg_margin\": -14.2, \"avg_points_against\": 28.6, \"avg_points_for\": 14.4, \"games\": 5, \"results\": [{\"points_against\": 23, \"points_for\": 12, \"result\": \"L\", \"week\": 12}, {\"points_against\": 41, \"points_for\": 10, \"result\": \"L\", \"week\": 13}, {\"points_against\": 29, \"points_for\": 23, \"result\": \"L\", \"week\": 14}, {\"points_against\": 28, \"points_for\": 7, \"result\": \"L\", \"week\": 15}, {\"points_against\": 22, \"points_for\": 20, \"result\": \"L\", \"week\": 16}], \"wins\": 0}, \"team\": \"MIA\"}, \"matchup_metrics\": [{\"away_defense\": {\"rank\": 14, \"value\": 21.93}, \"away_offense\": {\"rank\": 1, \"value\": 29.87}, \"category\": \"total\", \"home_defense\": {\"rank\": 27, \"value\": 26.2}, \"home_offense\": {\"rank\": 32, \"value\": 15.27}, \"label\": \"Points / game\", \"unit\": \"pts/g\"}, {\"away_defense\": {\"rank\": 18, \"value\": 5.49}, \"away_offense\": {\"rank\": 3, \"value\": 6.05}, \"category\": \"total\", \"home_defense\": {\"rank\": 23, \"value\": 5.64}, \"home_offense\": {\"rank\": 30, \"value\": 4.8}, \"label\": \"Yards / play\", \"unit\": \"yds/play\"}, {\"away_defense\": {\"rank\": 19, \"value\": 0.02}, \"away_offense\": {\"rank\": 2, \"value\": 0.13}, \"category\": \"epa\", \"home_defense\": {\"rank\": 28, \"value\": 0.08}, \"home_offense\": {\"rank\": 31, \"value\": -0.1}, \"label\": \"EPA / play\", \"unit\": \"EPA/play\"}, {\"away_defense\": {\"rank\": 17, \"value\": 0.01}, \"away_offense\": {\"rank\": 4, \"value\": 0.15}, \"category\": \"epa\", \"home_defense\": {\"rank\": 30, \"value\": 0.16}, \"home_offense\": {\"rank\": 30, \"value\": -0.14}, \"label\": \"EPA / pass\", \"unit\": \"EPA/pass\"}, {\"away_defense\": {\"rank\": 26, \"value\": 0.03}, \"away_offense\": {\"rank\": 1, \"value\": 0.1}, \"category\": \"epa\", \"home_defense\": {\"rank\": 20, \"value\": -0.0}, \"home_offense\": {\"rank\": 24, \"value\": -0.05}, \"label\": \"EPA / rush\", \"unit\": \"EPA/rush\"}, {\"away_defense\": {\"rank\": 17, \"value\": 2.33}, \"away_offense\": {\"rank\": 10, \"value\": 2.0}, \"category\": \"negative\", \"home_defense\": {\"rank\": 32, \"value\": 1.67}, \"home_offense\": {\"rank\": 29, \"value\": 3.2}, \"label\": \"Sacks / game\", \"unit\": \"sacks/g\"}, {\"away_defense\": {\"rank\": 19, \"value\": 1.07}, \"away_offense\": {\"rank\": 26, \"value\": 1.47}, \"category\": \"negative\", \"home_defense\": {\"rank\": 27, \"value\": 0.87}, \"home_offense\": {\"rank\": 15, \"value\": 1.07}, \"label\": \"Turnovers / game\", \"unit\": \"TO/g\"}, {\"away_defense\": {\"rank\": 7, \"value\": 36.6}, \"away_offense\": {\"rank\": 3, \"value\": 48.3}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 31, \"value\": 48.7}, \"home_offense\": {\"rank\": 32, \"value\": 33.0}, \"label\": \"3rd down conversion\", \"unit\": \"%\"}, {\"away_defense\": {\"rank\": 25, \"value\": 66.7}, \"away_offense\": {\"rank\": 1, \"value\": 78.9}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 32, \"value\": 78.9}, \"home_offense\": {\"rank\": 30, \"value\": 40.0}, \"label\": \"4th down conversion\", \"unit\": \"%\"}, {\"away_defense\": {\"rank\": 13, \"value\": 54.9}, \"away_offense\": {\"rank\": 6, \"value\": 64.4}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 20, \"value\": 60.3}, \"home_offense\": {\"rank\": 27, \"value\": 48.5}, \"label\": \"Red-zone TD rate\", \"unit\": \"%\"}], \"method\": \"Recency-weighted, opponent-adjusted EPA per play with shrinkage; recent form uses last five completed prior games.\", \"scoring_edge_components\": {\"away_offense_vs_home_defense\": 5.66, \"away_qb_adjustment_points\": 0.0, \"home_field_points\": 1.5, \"home_offense_vs_away_defense\": -2.78, \"home_qb_adjustment_points\": 0.0}}, \"away\": \"BUF\", \"home\": \"MIA\", \"kickoff\": \"2027-01-03T18:00:00+00:00\", \"scores\": [17.2, 28.3]}",
+      "source": "Free evidence-based model commentary (not generative AI)",
+      "news": [
+        {
+          "title": "NFL odds, lines, picks: Commanders-Jaguars, Bills-Dolphins among best Over/Under bets for Week 17 - CBS Sports",
+          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOSnFVM1lUdU5uUnpnWXdVcDhka2c1MlllYjB4eFYxcmZKcF91U0QxZHVYaElsVERCcmVIZktHbGhLcklPdmdFcWpyaXNSR3FFeFlMVXF5OUZPb3M1MmhEaG5iR0d1aUpPWWVVTW5zeW9qZURvVkhTVW5yYnFBRUk1RnhkS2lKTTUtUVZhd1QtVWJJbm42Yjl1YklXRmhaUHlXOXpBRnhzRmZ2MGVnR0R0QXNQb2RDR1NPX28zblExa3NvQ1YtX2xBYTY3YTg?oc=5",
+          "published_at_utc": "2026-12-29T17:11:36+00:00",
+          "publisher": "CBS Sports"
+        },
+        {
+          "title": "Bills may avoid facing Dolphins' starting quarterback next week - Syracuse.com",
+          "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOeVBTYVUyaEVSQ0ozUUtyN3QtX0twOFN0QUlZNzhyM0JoWGdjbkxGc2FSRzk5YnVHXzRPdU5ROGJBbXczYlh5ZzQxdTlMNVRtcUk3RmtaZW5wVG5Rcl9EQnltOUNMTFZodVU3b18ybjVDWnJTWWpyRHZwYnpha3ktYU81UDJIOHE3VENNT24tYnlJTWxEYjFVd2lqSlVYWlVuRENwUGFGZG9pSjY3aXc5VU80V2lockg4aHlCM2FnQzhGbHVLaXZSTEVuOUl0MS1tbzEtTkNRTjlLdGVwQlBGMDVrY3BObmM?oc=5",
+          "published_at_utc": "2026-12-28T18:07:00+00:00",
+          "publisher": "Syracuse.com"
+        },
+        {
+          "title": "Bills face one-win Dolphins with so much more than a win at stake - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPS0pxQ1NTUkFvMzJKTVZTRmtza21DdTJqSFpyZGFQdlRXbzMwYmdDRHpZdnBQSXZWR0RmODRpNmItTkxuR0pyM3dBSUFfeF8ySEU2WVl4Tm45a3NzS3hqd0hUdUVFN0I4dTFaM1lEaFZMTlRzLXU5MWRnT0hkbG9NZjl4RkhfVDg?oc=5",
+          "published_at_utc": "2026-12-28T11:51:28+00:00",
+          "publisher": "Yahoo Sports"
+        },
+        {
+          "title": "Bills vs Dolphins picks, score predictions, odds for NFL Week 17 game Sunday - azcentral.com and The Arizona Republic",
+          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNSXhXQTZnSEdqaUFIM0JWaVVENnRNVWU0WHFVNkxiQXV0M0Z6Ui1fazcwTUk2TmFGS2REdVotLVQ3QWZ6bEpzcC1MX1NORlo3SDE3RFRYS2NROWxzaVJyMmZGLUdNTG4tdHZDUExMNU5jUnR1djJJX1BxWmMwT09JV3hQUTBDZ1dKanZwcWJfWnpiOU53WU1SYTRwYjRjQnhTd2ZLVTBHZjhJTVowSmdKeW02dzJ2QW1jZGQ3b1R0M0l3V3c2Wkk2LW1B?oc=5",
+          "published_at_utc": "2026-12-28T16:29:00+00:00",
+          "publisher": "azcentral.com and The Arizona Republic"
+        }
+      ],
+      "external_context": {
+        "event_id": "401873161",
+        "kickoff_utc": "2027-01-03T18:00:00+00:00",
+        "predictor": {
+          "source": "ESPN Matchup Predictor",
+          "home_pct": 5.8,
+          "away_pct": 94.2,
+          "retrieved_at_utc": "2026-12-29T18:17:14.572536+00:00",
+          "url": "https://www.espn.com/nfl/game/_/gameId/401873161"
+        },
+        "article": null
+      }
+    },
+    "2026_17_MIN_NYJ": {
+      "headline": "MIN at NYJ: contrasting offenses shape the outlook",
+      "stories": [
+        {
+          "title": "Where the offenses diverge",
+          "body": "FOURTHDOWN has NYJ ahead in this matchup, projecting MIN 17.9 and NYJ 22.6, a 4.7-point difference. The offensive efficiency gap is worth watching, although it does not guarantee a scoring gap of the same size. The forecast reflects saved pregame model inputs rather than live game information.",
+          "evidence_keys": [
+            "teams",
+            "model_projection"
+          ]
+        },
+        {
+          "title": "What the efficiency and form numbers show",
+          "body": "NYJ ranks 11 of 32 on offense and 7 on defense in the model; MIN ranks 25 offensively and 10 defensively. Across their latest 5 and 5 games, respectively, NYJ won 4 and MIN won 3. These figures help frame the matchup, but do not verify injuries, lineup changes, or late news.",
+          "evidence_keys": [
+            "home_model_rankings",
+            "away_model_rankings"
+          ]
+        }
+      ],
+      "generated_at_utc": "2026-12-29T18:17:14.572536+00:00",
+      "kickoff_utc": "2027-01-03T18:00:00+00:00",
+      "free_evidence_signature": "{\"analysis\": {\"away\": {\"defense_epa_rating\": -0.0192, \"defense_rank\": 10, \"games_used\": 15, \"offense_epa_rating\": -0.0418, \"offense_rank\": 25, \"ranked_teams\": 32, \"recent_form\": {\"avg_margin\": 3.6, \"avg_points_against\": 16.8, \"avg_points_for\": 20.4, \"games\": 5, \"results\": [{\"points_against\": 14, \"points_for\": 28, \"result\": \"W\", \"week\": 12}, {\"points_against\": 17, \"points_for\": 30, \"result\": \"W\", \"week\": 13}, {\"points_against\": 9, \"points_for\": 10, \"result\": \"W\", \"week\": 14}, {\"points_against\": 27, \"points_for\": 24, \"result\": \"L\", \"week\": 15}, {\"points_against\": 17, \"points_for\": 10, \"result\": \"L\", \"week\": 16}], \"wins\": 3}, \"team\": \"MIN\"}, \"estimated_home_advantage_points\": 1.5, \"home\": {\"defense_epa_rating\": -0.0277, \"defense_rank\": 7, \"games_used\": 15, \"offense_epa_rating\": 0.0187, \"offense_rank\": 11, \"ranked_teams\": 32, \"recent_form\": {\"avg_margin\": 13.4, \"avg_points_against\": 14.8, \"avg_points_for\": 28.2, \"games\": 5, \"results\": [{\"points_against\": 24, \"points_for\": 27, \"result\": \"W\", \"week\": 11}, {\"points_against\": 12, \"points_for\": 23, \"result\": \"W\", \"week\": 12}, {\"points_against\": 24, \"points_for\": 22, \"result\": \"L\", \"week\": 14}, {\"points_against\": 14, \"points_for\": 35, \"result\": \"W\", \"week\": 15}, {\"points_against\": 0, \"points_for\": 34, \"result\": \"W\", \"week\": 16}], \"wins\": 4}, \"team\": \"NYJ\"}, \"matchup_metrics\": [{\"away_defense\": {\"rank\": 2, \"value\": 16.33}, \"away_offense\": {\"rank\": 26, \"value\": 19.2}, \"category\": \"total\", \"home_defense\": {\"rank\": 12, \"value\": 21.87}, \"home_offense\": {\"rank\": 18, \"value\": 22.33}, \"label\": \"Points / game\", \"unit\": \"pts/g\"}, {\"away_defense\": {\"rank\": 5, \"value\": 4.91}, \"away_offense\": {\"rank\": 24, \"value\": 5.04}, \"category\": \"total\", \"home_defense\": {\"rank\": 12, \"value\": 5.2}, \"home_offense\": {\"rank\": 16, \"value\": 5.46}, \"label\": \"Yards / play\", \"unit\": \"yds/play\"}, {\"away_defense\": {\"rank\": 5, \"value\": -0.06}, \"away_offense\": {\"rank\": 25, \"value\": -0.06}, \"category\": \"epa\", \"home_defense\": {\"rank\": 16, \"value\": 0.01}, \"home_offense\": {\"rank\": 13, \"value\": 0.02}, \"label\": \"EPA / play\", \"unit\": \"EPA/play\"}, {\"away_defense\": {\"rank\": 5, \"value\": -0.09}, \"away_offense\": {\"rank\": 24, \"value\": -0.07}, \"category\": \"epa\", \"home_defense\": {\"rank\": 23, \"value\": 0.04}, \"home_offense\": {\"rank\": 11, \"value\": 0.07}, \"label\": \"EPA / pass\", \"unit\": \"EPA/pass\"}, {\"away_defense\": {\"rank\": 9, \"value\": -0.03}, \"away_offense\": {\"rank\": 26, \"value\": -0.05}, \"category\": \"epa\", \"home_defense\": {\"rank\": 12, \"value\": -0.02}, \"home_offense\": {\"rank\": 21, \"value\": -0.04}, \"label\": \"EPA / rush\", \"unit\": \"EPA/rush\"}, {\"away_defense\": {\"rank\": 2, \"value\": 3.47}, \"away_offense\": {\"rank\": 22, \"value\": 2.73}, \"category\": \"negative\", \"home_defense\": {\"rank\": 8, \"value\": 2.8}, \"home_offense\": {\"rank\": 20, \"value\": 2.67}, \"label\": \"Sacks / game\", \"unit\": \"sacks/g\"}, {\"away_defense\": {\"rank\": 10, \"value\": 1.4}, \"away_offense\": {\"rank\": 22, \"value\": 1.33}, \"category\": \"negative\", \"home_defense\": {\"rank\": 21, \"value\": 1.07}, \"home_offense\": {\"rank\": 8, \"value\": 0.93}, \"label\": \"Turnovers / game\", \"unit\": \"TO/g\"}, {\"away_defense\": {\"rank\": 5, \"value\": 33.9}, \"away_offense\": {\"rank\": 18, \"value\": 39.2}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 9, \"value\": 37.1}, \"home_offense\": {\"rank\": 22, \"value\": 37.2}, \"label\": \"3rd down conversion\", \"unit\": \"%\"}, {\"away_defense\": {\"rank\": 13, \"value\": 52.6}, \"away_offense\": {\"rank\": 17, \"value\": 55.6}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 19, \"value\": 56.0}, \"home_offense\": {\"rank\": 8, \"value\": 66.7}, \"label\": \"4th down conversion\", \"unit\": \"%\"}, {\"away_defense\": {\"rank\": 3, \"value\": 44.1}, \"away_offense\": {\"rank\": 26, \"value\": 51.2}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 31, \"value\": 68.9}, \"home_offense\": {\"rank\": 31, \"value\": 43.1}, \"label\": \"Red-zone TD rate\", \"unit\": \"%\"}], \"method\": \"Recency-weighted, opponent-adjusted EPA per play with shrinkage; recent form uses last five completed prior games.\", \"scoring_edge_components\": {\"away_offense_vs_home_defense\": -3.13, \"away_qb_adjustment_points\": 0.0, \"home_field_points\": 1.5, \"home_offense_vs_away_defense\": -0.02, \"home_qb_adjustment_points\": 0.0}}, \"away\": \"MIN\", \"home\": \"NYJ\", \"kickoff\": \"2027-01-03T18:00:00+00:00\", \"scores\": [22.6, 17.9]}",
+      "source": "Free evidence-based model commentary (not generative AI)",
+      "news": [
+        {
+          "title": "Jets vs. Vikings odds: Opening lines for Week 17 matchup - Gang Green Nation",
+          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOYkFmdVgwWk82SXp4VnZySnltbExvTDgwSjhJSW53VkhfTVY2MnliTTVuS1hWbjJtZFRQODQ0bVRoS3JzdlZNdUh3TVQ1S1k5ZFlqTi1fQ3lNWHFmOG1VT3ZhT0dBQ1I3NEZ5b0o2S1YyQUFZLV8yWW9hd3VHUnkwNmhRbU9wX2V6bEZnWEd6c3Z6Y3FBVE9Ld2ZvbFlFaUFreTZycGxBWVJHOVpmVGp3bHI5ZE1rR0U2akE?oc=5",
+          "published_at_utc": "2026-12-27T23:11:16+00:00",
+          "publisher": "Gang Green Nation"
+        },
+        {
+          "title": "Vikings face surging Jets with another chance to clinch playoff berth - Star Tribune",
+          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPZENyVjE1UnBlN2NBYUQxeElqUjJuUjZtbnE2QVRQSk1wMkFDcEFndU9qV3E0QlVwcEY3aVlvUDRZa3Y3OUxnTmFVZ1JRVVBlcUJheDdaX3N5REVBYmlNOU42YUpPdjk3NWFJdWtldmo1MEdpWE8zQ1NGcldFdVJRRG1GalJPS25UZjBNcGFReTk5TE1wM2FfbmlFbDBaRXFSRktPMVdKME5PRmdrblJid0ZVVGVVWkVGd2lvUkthc2pkSTdsVkNYTVBSQQ?oc=5",
+          "published_at_utc": "2026-12-29T11:15:00+00:00",
+          "publisher": "Star Tribune"
+        },
+        {
+          "title": "Vikings vs Jets picks, score predictions, odds for NFL Week 17 game Sunday - azcentral.com and The Arizona Republic",
+          "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOSkdCaEExX2JZaDE4RDV5WXZmcEF2YWF3R0l1bmRXX0IyUkdScE5leVF6MnJnZ05Tc04zbjFWREdPb0J4bFd3X2d0b2xLOHpiV2wzWkh1MkcwYWg5TS1xWWdGbUx2WVd0Mkp0bl9rZU9KTjRwSll0cm1UdGR0d1hNdGJkcTg2UHJyMlZYLTNBUlFCOVhJLThVckJIQW9HY015dGRfbW0wQzBXVDFYeWtOVmxidFdvUnlDZjhhVUtjRmFaendLQ1pKSDNJdUNwQQ?oc=5",
+          "published_at_utc": "2026-12-28T19:35:00+00:00",
+          "publisher": "azcentral.com and The Arizona Republic"
+        },
+        {
+          "title": "Jets Notebook | QB Geno Smith to Start vs. Minnesota Vikings If Healthy - New York Jets",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPUVBpUGtjY3VPLVN1cGE1NDZEUllldnVRckhrNjVXVWNQSXJ4bDBWRWIyOWl3ZVB1cE9IclJ4WnFvNWpxUTJrM0RwSHhiRnU5MG9EaE5RenFNU3VUdjkxNGJhYVZEOTJFZ2cyeGhSRjhVME8zZDh6X1dlVzNuTlhveldrWDdrOVROSEdsS09KN1pJd2ZBVF9HUldMbw?oc=5",
+          "published_at_utc": "2026-12-28T21:47:00+00:00",
+          "publisher": "New York Jets"
+        }
+      ],
+      "external_context": {
+        "event_id": "401873163",
+        "kickoff_utc": "2027-01-03T18:00:00+00:00",
+        "predictor": {
+          "source": "ESPN Matchup Predictor",
+          "home_pct": 41.0,
+          "away_pct": 58.7,
+          "retrieved_at_utc": "2026-12-29T18:17:14.572536+00:00",
+          "url": "https://www.espn.com/nfl/game/_/gameId/401873163"
+        },
+        "article": null
+      }
+    },
+    "2026_17_LA_TB": {
+      "headline": "LA at TB: a forecast with almost no separation",
+      "stories": [
+        {
+          "title": "The narrowest of margins",
+          "body": "FOURTHDOWN has LA ahead in this matchup, projecting LA 21.3 and TB 20.5, a 0.8-point difference. A single red-zone stop or short-field possession could matter more than the projected edge. The forecast reflects saved pregame model inputs rather than live game information.",
+          "evidence_keys": [
+            "teams",
+            "model_projection"
+          ]
+        },
+        {
+          "title": "What the efficiency and form numbers show",
+          "body": "TB ranks 18 of 32 on offense and 9 on defense in the model; LA ranks 13 offensively and 11 defensively. Across their latest 5 and 5 games, respectively, TB won 3 and LA won 2. These figures help frame the matchup, but do not verify injuries, lineup changes, or late news.",
+          "evidence_keys": [
+            "home_model_rankings",
+            "away_model_rankings"
+          ]
+        }
+      ],
+      "generated_at_utc": "2026-12-29T18:17:14.572536+00:00",
+      "kickoff_utc": "2027-01-03T18:00:00+00:00",
+      "free_evidence_signature": "{\"analysis\": {\"away\": {\"defense_epa_rating\": -0.0166, \"defense_rank\": 11, \"games_used\": 15, \"offense_epa_rating\": 0.0115, \"offense_rank\": 13, \"ranked_teams\": 32, \"recent_form\": {\"avg_margin\": -1.8, \"avg_points_against\": 20.0, \"avg_points_for\": 18.2, \"games\": 5, \"results\": [{\"points_against\": 13, \"points_for\": 26, \"result\": \"W\", \"week\": 12}, {\"points_against\": 17, \"points_for\": 10, \"result\": \"L\", \"week\": 13}, {\"points_against\": 27, \"points_for\": 12, \"result\": \"L\", \"week\": 14}, {\"points_against\": 23, \"points_for\": 30, \"result\": \"W\", \"week\": 15}, {\"points_against\": 20, \"points_for\": 13, \"result\": \"L\", \"week\": 16}], \"wins\": 2}, \"team\": \"LA\"}, \"estimated_home_advantage_points\": 1.5, \"home\": {\"defense_epa_rating\": -0.0247, \"defense_rank\": 9, \"games_used\": 15, \"offense_epa_rating\": -0.0016, \"offense_rank\": 18, \"ranked_teams\": 32, \"recent_form\": {\"avg_margin\": -0.8, \"avg_points_against\": 24.6, \"avg_points_for\": 23.8, \"games\": 5, \"results\": [{\"points_against\": 38, \"points_for\": 20, \"result\": \"L\", \"week\": 12}, {\"points_against\": 12, \"points_for\": 20, \"result\": \"W\", \"week\": 13}, {\"points_against\": 32, \"points_for\": 33, \"result\": \"W\", \"week\": 14}, {\"points_against\": 32, \"points_for\": 20, \"result\": \"L\", \"week\": 15}, {\"points_against\": 9, \"points_for\": 26, \"result\": \"W\", \"week\": 16}], \"wins\": 3}, \"team\": \"TB\"}, \"matchup_metrics\": [{\"away_defense\": {\"rank\": 6, \"value\": 19.13}, \"away_offense\": {\"rank\": 17, \"value\": 22.6}, \"category\": \"total\", \"home_defense\": {\"rank\": 15, \"value\": 22.13}, \"home_offense\": {\"rank\": 15, \"value\": 22.8}, \"label\": \"Points / game\", \"unit\": \"pts/g\"}, {\"away_defense\": {\"rank\": 10, \"value\": 5.14}, \"away_offense\": {\"rank\": 9, \"value\": 5.63}, \"category\": \"total\", \"home_defense\": {\"rank\": 22, \"value\": 5.61}, \"home_offense\": {\"rank\": 25, \"value\": 5.01}, \"label\": \"Yards / play\", \"unit\": \"yds/play\"}, {\"away_defense\": {\"rank\": 7, \"value\": -0.04}, \"away_offense\": {\"rank\": 9, \"value\": 0.05}, \"category\": \"epa\", \"home_defense\": {\"rank\": 6, \"value\": -0.05}, \"home_offense\": {\"rank\": 24, \"value\": -0.03}, \"label\": \"EPA / play\", \"unit\": \"EPA/play\"}, {\"away_defense\": {\"rank\": 6, \"value\": -0.05}, \"away_offense\": {\"rank\": 15, \"value\": 0.04}, \"category\": \"epa\", \"home_defense\": {\"rank\": 3, \"value\": -0.09}, \"home_offense\": {\"rank\": 26, \"value\": -0.1}, \"label\": \"EPA / pass\", \"unit\": \"EPA/pass\"}, {\"away_defense\": {\"rank\": 11, \"value\": -0.02}, \"away_offense\": {\"rank\": 2, \"value\": 0.07}, \"category\": \"epa\", \"home_defense\": {\"rank\": 23, \"value\": 0.01}, \"home_offense\": {\"rank\": 7, \"value\": 0.05}, \"label\": \"EPA / rush\", \"unit\": \"EPA/rush\"}, {\"away_defense\": {\"rank\": 31, \"value\": 1.8}, \"away_offense\": {\"rank\": 3, \"value\": 1.53}, \"category\": \"negative\", \"home_defense\": {\"rank\": 22, \"value\": 2.07}, \"home_offense\": {\"rank\": 28, \"value\": 3.13}, \"label\": \"Sacks / game\", \"unit\": \"sacks/g\"}, {\"away_defense\": {\"rank\": 17, \"value\": 1.2}, \"away_offense\": {\"rank\": 21, \"value\": 1.33}, \"category\": \"negative\", \"home_defense\": {\"rank\": 1, \"value\": 1.73}, \"home_offense\": {\"rank\": 25, \"value\": 1.47}, \"label\": \"Turnovers / game\", \"unit\": \"TO/g\"}, {\"away_defense\": {\"rank\": 8, \"value\": 37.0}, \"away_offense\": {\"rank\": 6, \"value\": 44.8}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 14, \"value\": 39.4}, \"home_offense\": {\"rank\": 10, \"value\": 42.7}, \"label\": \"3rd down conversion\", \"unit\": \"%\"}, {\"away_defense\": {\"rank\": 2, \"value\": 38.9}, \"away_offense\": {\"rank\": 15, \"value\": 57.9}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 14, \"value\": 52.9}, \"home_offense\": {\"rank\": 21, \"value\": 52.0}, \"label\": \"4th down conversion\", \"unit\": \"%\"}, {\"away_defense\": {\"rank\": 11, \"value\": 53.8}, \"away_offense\": {\"rank\": 9, \"value\": 61.4}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 10, \"value\": 53.3}, \"home_offense\": {\"rank\": 19, \"value\": 55.8}, \"label\": \"Red-zone TD rate\", \"unit\": \"%\"}], \"method\": \"Recency-weighted, opponent-adjusted EPA per play with shrinkage; recent form uses last five completed prior games.\", \"scoring_edge_components\": {\"away_offense_vs_home_defense\": -0.6, \"away_qb_adjustment_points\": 0.0, \"home_field_points\": 1.5, \"home_offense_vs_away_defense\": -0.82, \"home_qb_adjustment_points\": 0.0}}, \"away\": \"LA\", \"home\": \"TB\", \"kickoff\": \"2027-01-03T18:00:00+00:00\", \"scores\": [20.5, 21.3]}",
+      "source": "Free evidence-based model commentary (not generative AI)",
+      "news": [
+        {
+          "title": "Rams vs Buccaneers picks, score predictions, odds for NFL Week 17 Sunday - azcentral.com and The Arizona Republic",
+          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPOFVCd1pEVHJ5MUpnNEFoNHpuS0JMdjFnRno3MmNiS2dvQjRsaWNSTVZoMkpIZnRCaVNWVXBEQVJtdGdNZTFfejJGZ0hmUUt4SzJ5X0VYSVRUb2JzY09XQ1pQNjByWlJqdVdhLURTX2pLaWRRX0piYTF6SElNZGFkQlMyUDBVb3R0dERzOG9ScTBuYTRZNC1xSk9nOWRwSG9SVy1CWGNyUmF6S00xa3BqUGRqQTk3MUNlSEVUZVYwbmNXSmZPcXRVOURoWQ?oc=5",
+          "published_at_utc": "2026-12-28T16:30:00+00:00",
+          "publisher": "azcentral.com and The Arizona Republic"
+        },
+        {
+          "title": "Buccaneers Can Attack Matthew Stafford's Interceptions and Rams' Thin Receiver Room in Week 17 - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQSEN5bk53eUIwOVFENk0tNVgyVHNqSW44cUJ3aVo5ek00ZVhSQnJwdFdKdGVrRVB2S2dGUFBGWjVNdmJNdFRkeUlKLWJVRHZ4T2dEemIwMDdzUG9Cd0RheXNKU0pwQUFNaU1SOFk1V2REb0hWWl94V3N3UFZQVkw4TlItNnljbWlXSHFSTHA5azBlOGJhUUJTRkwwY1otMTYwRTYtYQ?oc=5",
+          "published_at_utc": "2026-12-29T13:30:00+00:00",
+          "publisher": "Yahoo Sports"
+        },
+        {
+          "title": "Rams dealt another injury blow before must-win Buccaneers showdown - New York Post",
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNRzJNMG9HT3pMNDhFQ2x4QW5ZUEcwVGduRjRTMzhKdXgzM1I2ZTVZN1Y0aXN0dUpGUUo1alpaMEZ3em9hRWJJd1lnNllrYzF4LTdwWHF1UlNMdXNBanBra2NzVXZkMG5aVFZ6OFlyczNROTVEOWxHU0d5VmU3cWRIcGhFaVJfVHpGM1N1V2dUNmlwQjNkTXlSOTkxbjl6YlB1aVZOOE1mYw?oc=5",
+          "published_at_utc": "2026-12-28T18:56:00+00:00",
+          "publisher": "New York Post"
+        },
+        {
+          "title": "Buccaneers vs. Rams odds: Opening lines for Week 17 matchup - Bucs Nation",
+          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQT1dZX2lOa09nNXFrSWRiWk81TW1HTGhycDhkbldFRzVXclpUS3pkSjBqeFFrbG84X1ROdk1LTDF2cFhhcFhEUXVRZlpaU0pGOWFmV0RKY09JdU50eFc4YXpqTTkzMnpjQ1VUb3RzNWthelhJZnBNdnk2V0lRSFlzLVhVRjRheDBHdWYxV3hYdmNyY3NiS0FzMHlqclRMWG9tRWFpQlkzT09fMTZGbW5iSVhJMFBQNW1ieTM5R1gxdlA?oc=5",
+          "published_at_utc": "2026-12-28T13:00:00+00:00",
+          "publisher": "Bucs Nation"
+        }
+      ],
+      "external_context": {
+        "event_id": "401873159",
+        "kickoff_utc": "2027-01-03T18:00:00+00:00",
+        "predictor": {
+          "source": "ESPN Matchup Predictor",
+          "home_pct": 40.6,
+          "away_pct": 59.1,
+          "retrieved_at_utc": "2026-12-29T18:17:14.572536+00:00",
+          "url": "https://www.espn.com/nfl/game/_/gameId/401873159"
+        },
+        "article": null
+      }
+    },
+    "2026_17_PIT_TEN": {
+      "headline": "PIT at TEN: a forecast with almost no separation",
+      "stories": [
+        {
+          "title": "The narrowest of margins",
+          "body": "FOURTHDOWN has TEN ahead in this matchup, projecting PIT 19.8 and TEN 20.7, a 0.9-point difference. A single red-zone stop or short-field possession could matter more than the projected edge. The forecast reflects saved pregame model inputs rather than live game information.",
+          "evidence_keys": [
+            "teams",
+            "model_projection"
+          ]
+        },
+        {
+          "title": "What the efficiency and form numbers show",
+          "body": "TEN ranks 19 of 32 on offense and 29 on defense in the model; PIT ranks 31 offensively and 3 defensively. Across their latest 5 and 5 games, respectively, TEN won 2 and PIT won 2. These figures help frame the matchup, but do not verify injuries, lineup changes, or late news.",
+          "evidence_keys": [
+            "home_model_rankings",
+            "away_model_rankings"
+          ]
+        }
+      ],
+      "generated_at_utc": "2026-12-29T18:17:14.572536+00:00",
+      "kickoff_utc": "2027-01-03T18:00:00+00:00",
+      "free_evidence_signature": "{\"analysis\": {\"away\": {\"defense_epa_rating\": -0.0553, \"defense_rank\": 3, \"games_used\": 15, \"offense_epa_rating\": -0.0797, \"offense_rank\": 31, \"ranked_teams\": 32, \"recent_form\": {\"avg_margin\": -0.6, \"avg_points_against\": 14.2, \"avg_points_for\": 13.6, \"games\": 5, \"results\": [{\"points_against\": 5, \"points_for\": 27, \"result\": \"W\", \"week\": 12}, {\"points_against\": 10, \"points_for\": 13, \"result\": \"W\", \"week\": 13}, {\"points_against\": 27, \"points_for\": 9, \"result\": \"L\", \"week\": 14}, {\"points_against\": 13, \"points_for\": 13, \"result\": \"T\", \"week\": 15}, {\"points_against\": 16, \"points_for\": 6, \"result\": \"L\", \"week\": 16}], \"wins\": 2}, \"team\": \"PIT\"}, \"estimated_home_advantage_points\": 1.5, \"home\": {\"defense_epa_rating\": 0.0466, \"defense_rank\": 29, \"games_used\": 15, \"offense_epa_rating\": -0.0036, \"offense_rank\": 19, \"ranked_teams\": 32, \"recent_form\": {\"avg_margin\": -3.4, \"avg_points_against\": 23.6, \"avg_points_for\": 20.2, \"games\": 5, \"results\": [{\"points_against\": 37, \"points_for\": 20, \"result\": \"L\", \"week\": 12}, {\"points_against\": 20, \"points_for\": 27, \"result\": \"W\", \"week\": 13}, {\"points_against\": 31, \"points_for\": 24, \"result\": \"L\", \"week\": 14}, {\"points_against\": 14, \"points_for\": 20, \"result\": \"W\", \"week\": 15}, {\"points_against\": 16, \"points_for\": 10, \"result\": \"L\", \"week\": 16}], \"wins\": 2}, \"team\": \"TEN\"}, \"matchup_metrics\": [{\"away_defense\": {\"rank\": 5, \"value\": 18.13}, \"away_offense\": {\"rank\": 27, \"value\": 18.8}, \"category\": \"total\", \"home_defense\": {\"rank\": 29, \"value\": 27.2}, \"home_offense\": {\"rank\": 24, \"value\": 19.87}, \"label\": \"Points / game\", \"unit\": \"pts/g\"}, {\"away_defense\": {\"rank\": 3, \"value\": 4.89}, \"away_offense\": {\"rank\": 27, \"value\": 4.94}, \"category\": \"total\", \"home_defense\": {\"rank\": 30, \"value\": 5.99}, \"home_offense\": {\"rank\": 23, \"value\": 5.06}, \"label\": \"Yards / play\", \"unit\": \"yds/play\"}, {\"away_defense\": {\"rank\": 4, \"value\": -0.06}, \"away_offense\": {\"rank\": 26, \"value\": -0.07}, \"category\": \"epa\", \"home_defense\": {\"rank\": 30, \"value\": 0.1}, \"home_offense\": {\"rank\": 21, \"value\": -0.02}, \"label\": \"EPA / play\", \"unit\": \"EPA/play\"}, {\"away_defense\": {\"rank\": 7, \"value\": -0.05}, \"away_offense\": {\"rank\": 27, \"value\": -0.1}, \"category\": \"epa\", \"home_defense\": {\"rank\": 29, \"value\": 0.16}, \"home_offense\": {\"rank\": 23, \"value\": -0.04}, \"label\": \"EPA / pass\", \"unit\": \"EPA/pass\"}, {\"away_defense\": {\"rank\": 2, \"value\": -0.09}, \"away_offense\": {\"rank\": 18, \"value\": -0.02}, \"category\": \"epa\", \"home_defense\": {\"rank\": 25, \"value\": 0.02}, \"home_offense\": {\"rank\": 13, \"value\": 0.01}, \"label\": \"EPA / rush\", \"unit\": \"EPA/rush\"}, {\"away_defense\": {\"rank\": 11, \"value\": 2.67}, \"away_offense\": {\"rank\": 17, \"value\": 2.47}, \"category\": \"negative\", \"home_defense\": {\"rank\": 25, \"value\": 2.0}, \"home_offense\": {\"rank\": 14, \"value\": 2.33}, \"label\": \"Sacks / game\", \"unit\": \"sacks/g\"}, {\"away_defense\": {\"rank\": 8, \"value\": 1.47}, \"away_offense\": {\"rank\": 16, \"value\": 1.13}, \"category\": \"negative\", \"home_defense\": {\"rank\": 24, \"value\": 1.0}, \"home_offense\": {\"rank\": 7, \"value\": 0.93}, \"label\": \"Turnovers / game\", \"unit\": \"TO/g\"}, {\"away_defense\": {\"rank\": 3, \"value\": 32.6}, \"away_offense\": {\"rank\": 25, \"value\": 36.8}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 21, \"value\": 42.1}, \"home_offense\": {\"rank\": 15, \"value\": 40.3}, \"label\": \"3rd down conversion\", \"unit\": \"%\"}, {\"away_defense\": {\"rank\": 26, \"value\": 70.0}, \"away_offense\": {\"rank\": 18, \"value\": 55.0}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 29, \"value\": 73.7}, \"home_offense\": {\"rank\": 25, \"value\": 46.2}, \"label\": \"4th down conversion\", \"unit\": \"%\"}, {\"away_defense\": {\"rank\": 5, \"value\": 48.6}, \"away_offense\": {\"rank\": 32, \"value\": 38.1}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 26, \"value\": 65.0}, \"home_offense\": {\"rank\": 20, \"value\": 55.6}, \"label\": \"Red-zone TD rate\", \"unit\": \"%\"}], \"method\": \"Recency-weighted, opponent-adjusted EPA per play with shrinkage; recent form uses last five completed prior games.\", \"scoring_edge_components\": {\"away_offense_vs_home_defense\": -1.49, \"away_qb_adjustment_points\": 0.0, \"home_field_points\": 1.5, \"home_offense_vs_away_defense\": -2.65, \"home_qb_adjustment_points\": 0.0}}, \"away\": \"PIT\", \"home\": \"TEN\", \"kickoff\": \"2027-01-03T18:00:00+00:00\", \"scores\": [20.7, 19.8]}",
+      "source": "Free evidence-based model commentary (not generative AI)",
+      "news": [
+        {
+          "title": "Titans scouting report vs Pittsburgh Steelers, matchups, prediction NFL Week 17 - The Tennessean",
+          "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNSVRIekdheEpubFJUZTc4M3FMREh5RHBycUY2eTlPdV94U3R2dFBEZGFOVnFXTEhKUVFnMGJsenlkMGN5R29mUTlENHNxajVOOVJNYzB0VDNDUGRXa3NNRXdLaHBEOVJBdE9tMk5uV3c0SHZFS0h1X245eDdwazFUbTQxZDZWcm1Xb01qQVZoeDhDMXlINllrdHB5cVRIR2ZwenkyMEtrYzFLOGFzRUZlQkNYNlRKZzFPSWNiUHFmZmVSejc0WUJEYlpNRWJYNE0?oc=5",
+          "published_at_utc": "2026-12-29T11:05:00+00:00",
+          "publisher": "The Tennessean"
+        },
+        {
+          "title": "Steelers coach Mike McCarthy previews Week 17 matchup with Titans - TribLIVE.com",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOVDZBU3hna2pzakRiRjNNd2h6QXdzRzFyZFk0bGd3cTYxSVJ5YjVSQWpDS3VPVkM2ZGhXUGpqSm10R2hWUHVmM0NzeXV2aGRzekpkQVJGS2xkRDd3V2c4RTBvWDJVQnVmcmV5RnExSE9zNGV1WFB4Qm1Ld19yX0w4a3JWQU14Z1lMcjFaRmdRTHl2NFcxbHlfZEpR?oc=5",
+          "published_at_utc": "2026-12-29T06:36:26+00:00",
+          "publisher": "TribLIVE.com"
+        },
+        {
+          "title": "Steelers vs Titans picks, score predictions, odds for NFL Week 17 Sunday - azcentral.com and The Arizona Republic",
+          "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPSVR4RDNPTDNRTl9PSVFIakF6d0NzS1RMa1Q0ZHdySGNDbXptYzFFLTdIdkRPa1R0b3VEQ3dhT2RIbk1vcHN6a2pON2J0LTNyRmtURUpCVmpfY2diVExXS2EtZXUwVDdzTWJ6dDlyZVNINVV1Yll0bjVaSGhBU0s2ME9pbFFad0RJSVc1c3RGemNYSm1GSndqR0ktM3FsRkRDeXpCWG5WTXY3NHRFNW91Z010NUtvZkd0SWJadWV5QmhQTmNTUGNXczA0cDVwaUpsNVQzeA?oc=5",
+          "published_at_utc": "2026-12-28T19:35:00+00:00",
+          "publisher": "azcentral.com and The Arizona Republic"
+        },
+        {
+          "title": "Steelers to start QB Drew Allar in Week 17 vs. Titans - NFL.com",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOYnpFMkgyNHV2Ulk3aTA1cmN3S0RpQlhUZjRDZ0JCVzdOVkt5SW51cUpLcWFDNzRHbmZNQnVsSzRfYjlYV2dqYkJZZUpoNVJLOGRJeGNsSVdzMXk5RHMwVXQ4MzBqN1lvbS1aR3BJdWdXOFhaOE1sejEwMUE5R2ZHWTlfNA?oc=5",
+          "published_at_utc": "2026-12-27T22:12:59+00:00",
+          "publisher": "NFL.com"
+        }
+      ],
+      "external_context": {
+        "event_id": "401873166",
+        "kickoff_utc": "2027-01-03T18:00:00+00:00",
+        "predictor": {
+          "source": "ESPN Matchup Predictor",
+          "home_pct": 56.3,
+          "away_pct": 43.3,
+          "retrieved_at_utc": "2026-12-29T18:17:14.572536+00:00",
+          "url": "https://www.espn.com/nfl/game/_/gameId/401873166"
+        },
+        "article": null
+      }
+    },
+    "2026_17_LV_ARI": {
+      "headline": "LV at ARI: contrasting offenses shape the outlook",
+      "stories": [
+        {
+          "title": "Where the offenses diverge",
+          "body": "FOURTHDOWN has LV ahead in this matchup, projecting LV 25.0 and ARI 21.6, a 3.4-point difference. The offensive efficiency gap is worth watching, although it does not guarantee a scoring gap of the same size. The forecast reflects saved pregame model inputs rather than live game information.",
+          "evidence_keys": [
+            "teams",
+            "model_projection"
+          ]
+        },
+        {
+          "title": "What the efficiency and form numbers show",
+          "body": "ARI ranks 32 of 32 on offense and 31 on defense in the model; LV ranks 20 offensively and 30 defensively. Across their latest 5 and 5 games, respectively, ARI won 1 and LV won 2. These figures help frame the matchup, but do not verify injuries, lineup changes, or late news.",
+          "evidence_keys": [
+            "home_model_rankings",
+            "away_model_rankings"
+          ]
+        }
+      ],
+      "generated_at_utc": "2026-12-29T18:17:14.572536+00:00",
+      "kickoff_utc": "2027-01-03T21:05:00+00:00",
+      "free_evidence_signature": "{\"analysis\": {\"away\": {\"defense_epa_rating\": 0.0493, \"defense_rank\": 30, \"games_used\": 15, \"offense_epa_rating\": -0.0122, \"offense_rank\": 20, \"ranked_teams\": 32, \"recent_form\": {\"avg_margin\": -5.8, \"avg_points_against\": 26.6, \"avg_points_for\": 20.8, \"games\": 5, \"results\": [{\"points_against\": 38, \"points_for\": 24, \"result\": \"L\", \"week\": 11}, {\"points_against\": 13, \"points_for\": 16, \"result\": \"W\", \"week\": 12}, {\"points_against\": 41, \"points_for\": 18, \"result\": \"L\", \"week\": 14}, {\"points_against\": 31, \"points_for\": 30, \"result\": \"L\", \"week\": 15}, {\"points_against\": 10, \"points_for\": 16, \"result\": \"W\", \"week\": 16}], \"wins\": 2}, \"team\": \"LV\"}, \"estimated_home_advantage_points\": 1.5, \"home\": {\"defense_epa_rating\": 0.0649, \"defense_rank\": 31, \"games_used\": 15, \"offense_epa_rating\": -0.0838, \"offense_rank\": 32, \"ranked_teams\": 32, \"recent_form\": {\"avg_margin\": -16.4, \"avg_points_against\": 35.0, \"avg_points_for\": 18.6, \"games\": 5, \"results\": [{\"points_against\": 34, \"points_for\": 7, \"result\": \"L\", \"week\": 11}, {\"points_against\": 27, \"points_for\": 17, \"result\": \"L\", \"week\": 12}, {\"points_against\": 38, \"points_for\": 39, \"result\": \"W\", \"week\": 13}, {\"points_against\": 35, \"points_for\": 14, \"result\": \"L\", \"week\": 15}, {\"points_against\": 41, \"points_for\": 16, \"result\": \"L\", \"week\": 16}], \"wins\": 1}, \"team\": \"ARI\"}, \"matchup_metrics\": [{\"away_defense\": {\"rank\": 30, \"value\": 28.13}, \"away_offense\": {\"rank\": 13, \"value\": 23.67}, \"category\": \"total\", \"home_defense\": {\"rank\": 32, \"value\": 30.93}, \"home_offense\": {\"rank\": 28, \"value\": 18.47}, \"label\": \"Points / game\", \"unit\": \"pts/g\"}, {\"away_defense\": {\"rank\": 31, \"value\": 6.11}, \"away_offense\": {\"rank\": 18, \"value\": 5.27}, \"category\": \"total\", \"home_defense\": {\"rank\": 26, \"value\": 5.75}, \"home_offense\": {\"rank\": 28, \"value\": 4.89}, \"label\": \"Yards / play\", \"unit\": \"yds/play\"}, {\"away_defense\": {\"rank\": 29, \"value\": 0.09}, \"away_offense\": {\"rank\": 19, \"value\": -0.01}, \"category\": \"epa\", \"home_defense\": {\"rank\": 31, \"value\": 0.11}, \"home_offense\": {\"rank\": 27, \"value\": -0.07}, \"label\": \"EPA / play\", \"unit\": \"EPA/play\"}, {\"away_defense\": {\"rank\": 28, \"value\": 0.13}, \"away_offense\": {\"rank\": 13, \"value\": 0.06}, \"category\": \"epa\", \"home_defense\": {\"rank\": 32, \"value\": 0.21}, \"home_offense\": {\"rank\": 25, \"value\": -0.09}, \"label\": \"EPA / pass\", \"unit\": \"EPA/pass\"}, {\"away_defense\": {\"rank\": 27, \"value\": 0.03}, \"away_offense\": {\"rank\": 32, \"value\": -0.11}, \"category\": \"epa\", \"home_defense\": {\"rank\": 18, \"value\": -0.01}, \"home_offense\": {\"rank\": 23, \"value\": -0.04}, \"label\": \"EPA / rush\", \"unit\": \"EPA/rush\"}, {\"away_defense\": {\"rank\": 20, \"value\": 2.2}, \"away_offense\": {\"rank\": 23, \"value\": 2.8}, \"category\": \"negative\", \"home_defense\": {\"rank\": 28, \"value\": 1.93}, \"home_offense\": {\"rank\": 21, \"value\": 2.67}, \"label\": \"Sacks / game\", \"unit\": \"sacks/g\"}, {\"away_defense\": {\"rank\": 9, \"value\": 1.47}, \"away_offense\": {\"rank\": 9, \"value\": 0.93}, \"category\": \"negative\", \"home_defense\": {\"rank\": 26, \"value\": 0.93}, \"home_offense\": {\"rank\": 29, \"value\": 1.67}, \"label\": \"Turnovers / game\", \"unit\": \"TO/g\"}, {\"away_defense\": {\"rank\": 32, \"value\": 49.4}, \"away_offense\": {\"rank\": 8, \"value\": 43.9}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 28, \"value\": 45.9}, \"home_offense\": {\"rank\": 24, \"value\": 37.0}, \"label\": \"3rd down conversion\", \"unit\": \"%\"}, {\"away_defense\": {\"rank\": 9, \"value\": 43.8}, \"away_offense\": {\"rank\": 28, \"value\": 41.7}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 18, \"value\": 55.6}, \"home_offense\": {\"rank\": 22, \"value\": 52.0}, \"label\": \"4th down conversion\", \"unit\": \"%\"}, {\"away_defense\": {\"rank\": 32, \"value\": 71.9}, \"away_offense\": {\"rank\": 30, \"value\": 44.6}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 28, \"value\": 66.1}, \"home_offense\": {\"rank\": 28, \"value\": 46.8}, \"label\": \"Red-zone TD rate\", \"unit\": \"%\"}], \"method\": \"Recency-weighted, opponent-adjusted EPA per play with shrinkage; recent form uses last five completed prior games.\", \"scoring_edge_components\": {\"away_offense_vs_home_defense\": 2.37, \"away_qb_adjustment_points\": 0.0, \"home_field_points\": 1.5, \"home_offense_vs_away_defense\": -1.55, \"home_qb_adjustment_points\": 0.0}}, \"away\": \"LV\", \"home\": \"ARI\", \"kickoff\": \"2027-01-03T21:05:00+00:00\", \"scores\": [21.6, 25.0]}",
+      "source": "Free evidence-based model commentary (not generative AI)",
+      "news": [
+        {
+          "title": "Raiders vs. Cardinals odds: Opening lines for Week 17 matchup - Silver And Black Pride",
+          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPX0tXRWZHd1pxT1U4YVdvLVFFbi1RTXp0eUpXUFFmRTBDR2RHUF9NUkh4S2h6SEhabEdhc1FLVC00eUc1Q1BaR2thNTd3UjNPa1ZOODFNbHNLd0dMVzVCMTlhS2hUM0U0QTd5bTJJT0Q3dlBVS21WVkhRcHluVlloQkF3TmVwQVpwcnhoc3IxSnVGTnhabi1Ra0U1alBYM2xVZlBUM3NGQjlPZlRmTEoxVHE4R3d2dURUUTJVck1KNDdhVFM3UFJQYWMyWVo?oc=5",
+          "published_at_utc": "2026-12-28T02:30:00+00:00",
+          "publisher": "Silver And Black Pride"
+        },
+        {
+          "title": "Raiders vs Cardinals picks, score predictions, odds for NFL Week 17 Sunday - azcentral.com and The Arizona Republic",
+          "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNd3N1Q01PeUNfUjFPWVYzblZJdGZXMnVqVkVaY3RlTjFET0xQVWllSW9kN3ltQUNVQ042VEZTRGNkN0Fhd3RXeGVucWRlMENRU21OYXRRLUFMX2dMVjIxbUVDRkpGaGlFSE1UaEhQeGVjWnp6WW95UDhfQ3B3YkVWQzh5Ykk3b3hzWUxWc0txSGY1Z1Rrd2MxdHR3ZWFtdV9UWU1ET0FscFBfa3ZZYzJPekZuSUo2b082bFdsVzZQeUo4VkpWaXJYa01pTWRTel9fN3N4bDVXUlR0ZzlGdWNZaQ?oc=5",
+          "published_at_utc": "2026-12-28T19:36:00+00:00",
+          "publisher": "azcentral.com and The Arizona Republic"
+        },
+        {
+          "title": "Watch Arizona Cardinals vs Las Vegas Raiders - Fubo",
+          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBXQndsMHUyMXBtVmk2WWVvQTlkZm1zcUpLQ3pKaUQ3dEFqWFRXT28zUEJuVkttVEhKMzh0aUxqY3dSYndKalRyX2ZPNE9zMmlidGw4eml0SlRGT3VnMk5qSXFVQl9yeFU3TmppenUzQQ?oc=5",
+          "published_at_utc": "2026-12-29T05:54:25+00:00",
+          "publisher": "Fubo"
+        },
+        {
+          "title": "Cardinals vs. Raiders odds: Opening lines for Week 17 matchup - Revenge of the Birds",
+          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPRzNtem5hNTk0U3VxRWN4TFZnYm5IT2tSVjdpNXdSY2dHNFhXZjFteVVWQkxkNjVINXBEaEhPZGxYaXlldVdBaElWZkczcHhBZ3BueWNSaGNrOXpzbVRDNUFEdXB0Y1BKN29ZV3I0anI4eXBVYzNqVmdHWU0xR195VVdJbEd1U3VkUlVURUpzRE5EUjlPLUgzZVI4d2J5LUlHYTJVSXVxQjVEZ3BGWkFHS0JFdk9iRExQajRFUUJYQjhSaXlDYzRFbw?oc=5",
+          "published_at_utc": "2026-12-28T02:26:00+00:00",
+          "publisher": "Revenge of the Birds"
+        }
+      ],
+      "external_context": {
+        "event_id": "401873168",
+        "kickoff_utc": "2027-01-03T21:05:00+00:00",
+        "predictor": {
+          "source": "ESPN Matchup Predictor",
+          "home_pct": 28.4,
+          "away_pct": 71.4,
+          "retrieved_at_utc": "2026-12-29T18:17:14.572536+00:00",
+          "url": "https://www.espn.com/nfl/game/_/gameId/401873168"
+        },
+        "article": null
+      }
+    },
+    "2026_17_DET_CHI": {
+      "headline": "DET at CHI: a forecast with almost no separation",
+      "stories": [
+        {
+          "title": "The narrowest of margins",
+          "body": "FOURTHDOWN has DET ahead in this matchup, projecting DET 22.9 and CHI 22.5, a 0.4-point difference. A single red-zone stop or short-field possession could matter more than the projected edge. The forecast reflects saved pregame model inputs rather than live game information.",
+          "evidence_keys": [
+            "teams",
+            "model_projection"
+          ]
+        },
+        {
+          "title": "What the efficiency and form numbers show",
+          "body": "CHI ranks 9 of 32 on offense and 15 on defense in the model; DET ranks 6 offensively and 8 defensively. Across their latest 5 and 5 games, respectively, CHI won 4 and DET won 4. These figures help frame the matchup, but do not verify injuries, lineup changes, or late news.",
+          "evidence_keys": [
+            "home_model_rankings",
+            "away_model_rankings"
+          ]
+        }
+      ],
+      "generated_at_utc": "2026-12-29T18:17:14.572536+00:00",
+      "kickoff_utc": "2027-01-03T21:25:00+00:00",
+      "free_evidence_signature": "{\"analysis\": {\"away\": {\"defense_epa_rating\": -0.0253, \"defense_rank\": 8, \"games_used\": 15, \"offense_epa_rating\": 0.0469, \"offense_rank\": 6, \"ranked_teams\": 32, \"recent_form\": {\"avg_margin\": 4.2, \"avg_points_against\": 21.8, \"avg_points_for\": 26.0, \"games\": 5, \"results\": [{\"points_against\": 39, \"points_for\": 35, \"result\": \"L\", \"week\": 12}, {\"points_against\": 12, \"points_for\": 20, \"result\": \"W\", \"week\": 13}, {\"points_against\": 24, \"points_for\": 31, \"result\": \"W\", \"week\": 14}, {\"points_against\": 24, \"points_for\": 27, \"result\": \"W\", \"week\": 15}, {\"points_against\": 10, \"points_for\": 17, \"result\": \"W\", \"week\": 16}], \"wins\": 4}, \"team\": \"DET\"}, \"estimated_home_advantage_points\": 1.5, \"home\": {\"defense_epa_rating\": -0.0061, \"defense_rank\": 15, \"games_used\": 15, \"offense_epa_rating\": 0.0332, \"offense_rank\": 9, \"ranked_teams\": 32, \"recent_form\": {\"avg_margin\": 4.8, \"avg_points_against\": 24.0, \"avg_points_for\": 28.8, \"games\": 5, \"results\": [{\"points_against\": 35, \"points_for\": 39, \"result\": \"W\", \"week\": 12}, {\"points_against\": 9, \"points_for\": 27, \"result\": \"W\", \"week\": 13}, {\"points_against\": 23, \"points_for\": 29, \"result\": \"W\", \"week\": 14}, {\"points_against\": 34, \"points_for\": 28, \"result\": \"L\", \"week\": 15}, {\"points_against\": 19, \"points_for\": 21, \"result\": \"W\", \"week\": 16}], \"wins\": 4}, \"team\": \"CHI\"}, \"matchup_metrics\": [{\"away_defense\": {\"rank\": 13, \"value\": 21.93}, \"away_offense\": {\"rank\": 6, \"value\": 27.87}, \"category\": \"total\", \"home_defense\": {\"rank\": 10, \"value\": 21.13}, \"home_offense\": {\"rank\": 7, \"value\": 27.07}, \"label\": \"Points / game\", \"unit\": \"pts/g\"}, {\"away_defense\": {\"rank\": 7, \"value\": 5.07}, \"away_offense\": {\"rank\": 2, \"value\": 6.15}, \"category\": \"total\", \"home_defense\": {\"rank\": 27, \"value\": 5.82}, \"home_offense\": {\"rank\": 11, \"value\": 5.59}, \"label\": \"Yards / play\", \"unit\": \"yds/play\"}, {\"away_defense\": {\"rank\": 21, \"value\": 0.02}, \"away_offense\": {\"rank\": 3, \"value\": 0.11}, \"category\": \"epa\", \"home_defense\": {\"rank\": 11, \"value\": -0.02}, \"home_offense\": {\"rank\": 10, \"value\": 0.05}, \"label\": \"EPA / play\", \"unit\": \"EPA/play\"}, {\"away_defense\": {\"rank\": 22, \"value\": 0.04}, \"away_offense\": {\"rank\": 2, \"value\": 0.18}, \"category\": \"epa\", \"home_defense\": {\"rank\": 8, \"value\": -0.04}, \"home_offense\": {\"rank\": 14, \"value\": 0.06}, \"label\": \"EPA / pass\", \"unit\": \"EPA/pass\"}, {\"away_defense\": {\"rank\": 16, \"value\": -0.01}, \"away_offense\": {\"rank\": 12, \"value\": 0.02}, \"category\": \"epa\", \"home_defense\": {\"rank\": 22, \"value\": 0.01}, \"home_offense\": {\"rank\": 8, \"value\": 0.04}, \"label\": \"EPA / rush\", \"unit\": \"EPA/rush\"}, {\"away_defense\": {\"rank\": 1, \"value\": 3.6}, \"away_offense\": {\"rank\": 8, \"value\": 2.0}, \"category\": \"negative\", \"home_defense\": {\"rank\": 6, \"value\": 2.8}, \"home_offense\": {\"rank\": 15, \"value\": 2.4}, \"label\": \"Sacks / game\", \"unit\": \"sacks/g\"}, {\"away_defense\": {\"rank\": 25, \"value\": 0.93}, \"away_offense\": {\"rank\": 1, \"value\": 0.67}, \"category\": \"negative\", \"home_defense\": {\"rank\": 13, \"value\": 1.27}, \"home_offense\": {\"rank\": 24, \"value\": 1.47}, \"label\": \"Turnovers / game\", \"unit\": \"TO/g\"}, {\"away_defense\": {\"rank\": 22, \"value\": 42.3}, \"away_offense\": {\"rank\": 14, \"value\": 40.3}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 1, \"value\": 30.9}, \"home_offense\": {\"rank\": 7, \"value\": 43.9}, \"label\": \"3rd down conversion\", \"unit\": \"%\"}, {\"away_defense\": {\"rank\": 24, \"value\": 64.3}, \"away_offense\": {\"rank\": 6, \"value\": 66.7}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 5, \"value\": 40.7}, \"home_offense\": {\"rank\": 11, \"value\": 60.7}, \"label\": \"4th down conversion\", \"unit\": \"%\"}, {\"away_defense\": {\"rank\": 25, \"value\": 64.6}, \"away_offense\": {\"rank\": 4, \"value\": 64.9}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 12, \"value\": 54.5}, \"home_offense\": {\"rank\": 14, \"value\": 59.3}, \"label\": \"Red-zone TD rate\", \"unit\": \"%\"}], \"method\": \"Recency-weighted, opponent-adjusted EPA per play with shrinkage; recent form uses last five completed prior games.\", \"scoring_edge_components\": {\"away_offense_vs_home_defense\": 1.83, \"away_qb_adjustment_points\": 0.0, \"home_field_points\": 1.5, \"home_offense_vs_away_defense\": 0.36, \"home_qb_adjustment_points\": 0.0}}, \"away\": \"DET\", \"home\": \"CHI\", \"kickoff\": \"2027-01-03T21:25:00+00:00\", \"scores\": [22.5, 22.9]}",
+      "source": "Free evidence-based model commentary (not generative AI)",
+      "news": [
+        {
+          "title": "Power rankings: Where Lions, Bears stand ahead of NFC North title match - Pride Of Detroit",
+          "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPajhlMmpERjlsLWdyeWRNSUtLNHlfaHZrWFJoQmlpcUdtbXpVRWVTelJINVIxUnNIcE1HRUd6QmRuMWV0VkdRZ0JyRmNMZWdNM29EODJELWZjeGN5bDE3eU1vZkhlcFZGNXRTaWRBdWdJd2JRTHEwZmJ2SkxHNjhWN0pNaHNYb0pwa203UlJ2RzNXa3pBbHA0bzQtaHN6c3JVdXdWYjVXejJ1LXJzX0FsVWhtLWM1bS1PUWpuaDI4T3RIVC0zTHFjX2ZSbW9zaHRuT0FmMFc1RGxfWnl6SGVGTTFUbUEyblBQR0E?oc=5",
+          "published_at_utc": "2026-12-29T17:29:33+00:00",
+          "publisher": "Pride Of Detroit"
+        },
+        {
+          "title": "Check out Detroit Lions vs Chicago Bears photos through the years - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOVTZMV3Y0YWh5b1g5bFlpdlhDTjRPeVMyTGJDT1Z1d1ZlcXMtVXhPTTNIYzRTd0xQakhNNWQ0OEFpS3luWjlaaWdSUTVHQUViU1JvMnFWQk5mYkxsdjFqYTFhYWxkanhnQWkzMUNaUDlZSm1wanlzajFpTmNCLTljT1dzYkJDMmhJUG9J?oc=5",
+          "published_at_utc": "2026-12-29T16:29:32+00:00",
+          "publisher": "Yahoo Sports"
+        },
+        {
+          "title": "Lions’ win sets up winner-take-all showdown vs. Bears, while Giants’ grip on NFC East slips - The Athletic - The New York Times",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPY3pFZlp2c2lWazA1VlNZa2FGWWVoSUZwR0wwUDRjbFFEQTZmTl9ZaV9NRTI5b2hFOTJQcjJ3NnlRc0UtWmQwaXF1dTl1MjljQzdsUUttUEljNjVIejl0Ym5EYWhnSmZpYm5KOVozRUNCZDgzV2ljT1ZVVklITHRyNmlfMVkzTk5ydERXUTd0V3BLQQ?oc=5",
+          "published_at_utc": "2026-12-29T16:37:00+00:00",
+          "publisher": "The New York Times"
+        },
+        {
+          "title": "NFL playoff picture after Week 16: Lions force NFC North title fight against Bears - The Athletic - The New York Times",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQTk5HVzQ0cE0zcGk4RUFNQk02VjZWZ1lxT3dPanZRTGxhTzZ1bGd3cW1LTktmTk1sOUIyWU5IbmNYQVF0RmFTWkRjRHkzM1prcElxWnA1QmFzMGIxV0ZWS0swZGxzczlHd0RSVUhZSDg3dXE5dTF2QXpuaXhGbFN0TmxJNGtBZDk3NW1JQ2JqanVNOUVZNmIxSVc1RkltWlNK?oc=5",
+          "published_at_utc": "2026-12-29T15:33:00+00:00",
+          "publisher": "The New York Times"
+        }
+      ],
+      "external_context": {
+        "event_id": "401873169",
+        "kickoff_utc": "2027-01-03T21:25:00+00:00",
+        "predictor": {
+          "source": "ESPN Matchup Predictor",
+          "home_pct": 57.4,
+          "away_pct": 42.2,
+          "retrieved_at_utc": "2026-12-29T18:17:14.572536+00:00",
+          "url": "https://www.espn.com/nfl/game/_/gameId/401873169"
+        },
+        "article": null
+      }
+    },
+    "2026_17_PHI_SF": {
+      "headline": "PHI at SF: contrasting offenses shape the outlook",
+      "stories": [
+        {
+          "title": "Where the offenses diverge",
+          "body": "FOURTHDOWN has SF ahead in this matchup, projecting PHI 14.5 and SF 29.7, a 15.2-point difference. The offensive efficiency gap is worth watching, although it does not guarantee a scoring gap of the same size. The forecast reflects saved pregame model inputs rather than live game information.",
+          "evidence_keys": [
+            "teams",
+            "model_projection"
+          ]
+        },
+        {
+          "title": "What the efficiency and form numbers show",
+          "body": "SF ranks 3 of 32 on offense and 5 on defense in the model; PHI ranks 29 offensively and 27 defensively. Across their latest 5 and 5 games, respectively, SF won 4 and PHI won 1. These figures help frame the matchup, but do not verify injuries, lineup changes, or late news.",
+          "evidence_keys": [
+            "home_model_rankings",
+            "away_model_rankings"
+          ]
+        }
+      ],
+      "generated_at_utc": "2026-12-29T18:17:14.572536+00:00",
+      "kickoff_utc": "2027-01-03T21:25:00+00:00",
+      "free_evidence_signature": "{\"analysis\": {\"away\": {\"defense_epa_rating\": 0.0372, \"defense_rank\": 27, \"games_used\": 15, \"offense_epa_rating\": -0.0681, \"offense_rank\": 29, \"ranked_teams\": 32, \"recent_form\": {\"avg_margin\": -7.8, \"avg_points_against\": 29.2, \"avg_points_for\": 21.4, \"games\": 5, \"results\": [{\"points_against\": 38, \"points_for\": 39, \"result\": \"W\", \"week\": 12}, {\"points_against\": 39, \"points_for\": 38, \"result\": \"L\", \"week\": 13}, {\"points_against\": 27, \"points_for\": 0, \"result\": \"L\", \"week\": 14}, {\"points_against\": 25, \"points_for\": 17, \"result\": \"L\", \"week\": 15}, {\"points_against\": 17, \"points_for\": 13, \"result\": \"L\", \"week\": 16}], \"wins\": 1}, \"team\": \"PHI\"}, \"estimated_home_advantage_points\": 1.5, \"home\": {\"defense_epa_rating\": -0.035, \"defense_rank\": 5, \"games_used\": 15, \"offense_epa_rating\": 0.0622, \"offense_rank\": 3, \"ranked_teams\": 32, \"recent_form\": {\"avg_margin\": 5.4, \"avg_points_against\": 18.6, \"avg_points_for\": 24.0, \"games\": 5, \"results\": [{\"points_against\": 17, \"points_for\": 20, \"result\": \"W\", \"week\": 12}, {\"points_against\": 23, \"points_for\": 33, \"result\": \"W\", \"week\": 13}, {\"points_against\": 12, \"points_for\": 27, \"result\": \"W\", \"week\": 14}, {\"points_against\": 21, \"points_for\": 31, \"result\": \"W\", \"week\": 15}, {\"points_against\": 20, \"points_for\": 9, \"result\": \"L\", \"week\": 16}], \"wins\": 4}, \"team\": \"SF\"}, \"matchup_metrics\": [{\"away_defense\": {\"rank\": 23, \"value\": 25.53}, \"away_offense\": {\"rank\": 30, \"value\": 18.27}, \"category\": \"total\", \"home_defense\": {\"rank\": 7, \"value\": 19.93}, \"home_offense\": {\"rank\": 2, \"value\": 29.07}, \"label\": \"Points / game\", \"unit\": \"pts/g\"}, {\"away_defense\": {\"rank\": 15, \"value\": 5.33}, \"away_offense\": {\"rank\": 32, \"value\": 4.6}, \"category\": \"total\", \"home_defense\": {\"rank\": 6, \"value\": 4.97}, \"home_offense\": {\"rank\": 1, \"value\": 6.49}, \"label\": \"Yards / play\", \"unit\": \"yds/play\"}, {\"away_defense\": {\"rank\": 27, \"value\": 0.07}, \"away_offense\": {\"rank\": 30, \"value\": -0.1}, \"category\": \"epa\", \"home_defense\": {\"rank\": 8, \"value\": -0.04}, \"home_offense\": {\"rank\": 1, \"value\": 0.16}, \"label\": \"EPA / play\", \"unit\": \"EPA/play\"}, {\"away_defense\": {\"rank\": 26, \"value\": 0.09}, \"away_offense\": {\"rank\": 28, \"value\": -0.12}, \"category\": \"epa\", \"home_defense\": {\"rank\": 10, \"value\": -0.02}, \"home_offense\": {\"rank\": 1, \"value\": 0.24}, \"label\": \"EPA / pass\", \"unit\": \"EPA/pass\"}, {\"away_defense\": {\"rank\": 31, \"value\": 0.05}, \"away_offense\": {\"rank\": 27, \"value\": -0.06}, \"category\": \"epa\", \"home_defense\": {\"rank\": 3, \"value\": -0.07}, \"home_offense\": {\"rank\": 4, \"value\": 0.07}, \"label\": \"EPA / rush\", \"unit\": \"EPA/rush\"}, {\"away_defense\": {\"rank\": 21, \"value\": 2.13}, \"away_offense\": {\"rank\": 30, \"value\": 3.33}, \"category\": \"negative\", \"home_defense\": {\"rank\": 14, \"value\": 2.4}, \"home_offense\": {\"rank\": 5, \"value\": 1.6}, \"label\": \"Sacks / game\", \"unit\": \"sacks/g\"}, {\"away_defense\": {\"rank\": 32, \"value\": 0.6}, \"away_offense\": {\"rank\": 12, \"value\": 1.0}, \"category\": \"negative\", \"home_defense\": {\"rank\": 4, \"value\": 1.6}, \"home_offense\": {\"rank\": 11, \"value\": 1.0}, \"label\": \"Turnovers / game\", \"unit\": \"TO/g\"}, {\"away_defense\": {\"rank\": 18, \"value\": 41.4}, \"away_offense\": {\"rank\": 31, \"value\": 33.3}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 15, \"value\": 39.8}, \"home_offense\": {\"rank\": 1, \"value\": 50.0}, \"label\": \"3rd down conversion\", \"unit\": \"%\"}, {\"away_defense\": {\"rank\": 30, \"value\": 73.9}, \"away_offense\": {\"rank\": 32, \"value\": 28.6}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 11, \"value\": 48.3}, \"home_offense\": {\"rank\": 4, \"value\": 69.2}, \"label\": \"4th down conversion\", \"unit\": \"%\"}, {\"away_defense\": {\"rank\": 15, \"value\": 56.6}, \"away_offense\": {\"rank\": 15, \"value\": 58.8}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 9, \"value\": 53.3}, \"home_offense\": {\"rank\": 2, \"value\": 72.7}, \"label\": \"Red-zone TD rate\", \"unit\": \"%\"}], \"method\": \"Recency-weighted, opponent-adjusted EPA per play with shrinkage; recent form uses last five completed prior games.\", \"scoring_edge_components\": {\"away_offense_vs_home_defense\": -4.64, \"away_qb_adjustment_points\": 0.0, \"home_field_points\": 1.5, \"home_offense_vs_away_defense\": 4.48, \"home_qb_adjustment_points\": 0.0}}, \"away\": \"PHI\", \"home\": \"SF\", \"kickoff\": \"2027-01-03T21:25:00+00:00\", \"scores\": [29.7, 14.5]}",
+      "source": "Free evidence-based model commentary (not generative AI)",
+      "news": [
+        {
+          "title": "Is Deebo Samuel Playing vs. Eagles? Latest 49ers Injury Update - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOeHluZUFIcEdrVVRYMW1pTW5lQllzcUZXYVZ5eGVBMmFlUFZnUnRqd3RIeElHX2J6WDZFT2xhM3FIeDJtSGI0R0NqX2xrblBxdmlIZ2o0RkxPNmFvOE05c1dOeGRqOU5FcGdpMG0xMk11S0dHM0J1S2JKZGVZZTJrOF9Gam5JUktoQ2dB?oc=5",
+          "published_at_utc": "2026-12-29T15:12:16+00:00",
+          "publisher": "Yahoo Sports"
+        },
+        {
+          "title": "Eagles vs 49ers picks, score predictions, odds for NFL Week 17 game Sunday - azcentral.com and The Arizona Republic",
+          "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOTkFONXc3X3o4U0R0U2NQbjlJa1Nqd2x3RnBRalo1bXNOamlXU1ZCYjEyYjJWdnI2aHRSTlJnenZZbG1WSHdRc0diV1NUS3ZEOS14WXRaWnRjLW4xSF9qRGM0R0xQYWVQb3FRYVBsZW0tYU9qQlJuWk92bVBmUm9pQjZpa0dRak5kSF9kbTdhVnF6cDlFX3dtVmdlc0ZsTmFaTWFwcFNuZ0pQWGZnOUlmVXJVQmpwSzQzZTAzU2lIWDZabWZueTFGeVUwZDdJdzB6aG5YVVBkM3g?oc=5",
+          "published_at_utc": "2026-12-28T16:27:00+00:00",
+          "publisher": "azcentral.com and The Arizona Republic"
+        },
+        {
+          "title": "49ers Announce Decision Ahead of Eagles Game - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNQ1Y1dGZ3N003YWFoR2IzZTNMTDY4VnA4dGlWR0kwT2pwTlp2YzV2RHI3dHZvMV90WlVCdmZRQ1pieHlmLXBQZm5wYXhmeFYtOUluMkM0Tjl2R0V6N3BaUjlxMWFmdXJSOEYyMEVuSzVQSXc1VVF5T2Q3djJDdnEtQ09LVExLQnpJbnNDdFlMOGtYanM?oc=5",
+          "published_at_utc": "2026-12-29T13:30:46+00:00",
+          "publisher": "Yahoo Sports"
+        },
+        {
+          "title": "Eagles vs. 49ers odds: Opening lines for Week 17 matchup - Bleeding Green Nation",
+          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPbXpoa0h1SFlKQ29qUllubTI5Y3h5SFc2UFkyZGEwY3FPSjFnMXM1NW1yNkhPNzhFWG9tNVNkSkloekV1NHJfRGxxTzJ2OURxRjhnTFBWWHR4amRVSE81ZTZHMGFoc3J5TXdkeTVLdTFCLXh1ajlHYlB6UWN1M19YSXBpT3k4c3JVSkpUY19ONnFYY0NNZ1BudHJQd2ozLWJNNFJockpfT0tjTjhVd1NHSzIwU3I0Q1BWNkEwTUpFRjBMd0ppR1hTWQ?oc=5",
+          "published_at_utc": "2026-12-28T16:54:05+00:00",
+          "publisher": "Bleeding Green Nation"
+        }
+      ],
+      "external_context": {
+        "event_id": "401873170",
+        "kickoff_utc": "2027-01-03T21:25:00+00:00",
+        "predictor": {
+          "source": "ESPN Matchup Predictor",
+          "home_pct": 95.5,
+          "away_pct": 4.5,
+          "retrieved_at_utc": "2026-12-29T18:17:14.572536+00:00",
+          "url": "https://www.espn.com/nfl/game/_/gameId/401873170"
+        },
+        "article": null
+      }
+    },
+    "2026_17_DEN_NE": {
+      "headline": "DEN at NE: a forecast with almost no separation",
+      "stories": [
+        {
+          "title": "The narrowest of margins",
+          "body": "FOURTHDOWN has DEN ahead in this matchup, projecting DEN 22.7 and NE 21.8, a 0.9-point difference. A single red-zone stop or short-field possession could matter more than the projected edge. The forecast reflects saved pregame model inputs rather than live game information.",
+          "evidence_keys": [
+            "teams",
+            "model_projection"
+          ]
+        },
+        {
+          "title": "What the efficiency and form numbers show",
+          "body": "NE ranks 23 of 32 on offense and 22 on defense in the model; DEN ranks 12 offensively and 20 defensively. Across their latest 5 and 5 games, respectively, NE won 3 and DEN won 3. These figures help frame the matchup, but do not verify injuries, lineup changes, or late news.",
+          "evidence_keys": [
+            "home_model_rankings",
+            "away_model_rankings"
+          ]
+        }
+      ],
+      "generated_at_utc": "2026-12-29T18:17:14.572536+00:00",
+      "kickoff_utc": "2027-01-04T01:20:00+00:00",
+      "free_evidence_signature": "{\"analysis\": {\"away\": {\"defense_epa_rating\": -0.0005, \"defense_rank\": 20, \"games_used\": 15, \"offense_epa_rating\": 0.0127, \"offense_rank\": 12, \"ranked_teams\": 32, \"recent_form\": {\"avg_margin\": 1.6, \"avg_points_against\": 22.6, \"avg_points_for\": 24.2, \"games\": 5, \"results\": [{\"points_against\": 27, \"points_for\": 5, \"result\": \"L\", \"week\": 12}, {\"points_against\": 10, \"points_for\": 41, \"result\": \"W\", \"week\": 13}, {\"points_against\": 22, \"points_for\": 24, \"result\": \"W\", \"week\": 14}, {\"points_against\": 30, \"points_for\": 31, \"result\": \"W\", \"week\": 15}, {\"points_against\": 24, \"points_for\": 20, \"result\": \"L\", \"week\": 16}], \"wins\": 3}, \"team\": \"DEN\"}, \"estimated_home_advantage_points\": 1.5, \"home\": {\"defense_epa_rating\": 0.011, \"defense_rank\": 22, \"games_used\": 15, \"offense_epa_rating\": -0.0308, \"offense_rank\": 23, \"ranked_teams\": 32, \"recent_form\": {\"avg_margin\": -1.0, \"avg_points_against\": 19.6, \"avg_points_for\": 18.6, \"games\": 5, \"results\": [{\"points_against\": 10, \"points_for\": 35, \"result\": \"W\", \"week\": 12}, {\"points_against\": 24, \"points_for\": 26, \"result\": \"W\", \"week\": 13}, {\"points_against\": 10, \"points_for\": 9, \"result\": \"L\", \"week\": 14}, {\"points_against\": 20, \"points_for\": 23, \"result\": \"W\", \"week\": 15}, {\"points_against\": 34, \"points_for\": 0, \"result\": \"L\", \"week\": 16}], \"wins\": 3}, \"team\": \"NE\"}, \"matchup_metrics\": [{\"away_defense\": {\"rank\": 11, \"value\": 21.53}, \"away_offense\": {\"rank\": 11, \"value\": 23.8}, \"category\": \"total\", \"home_defense\": {\"rank\": 19, \"value\": 22.67}, \"home_offense\": {\"rank\": 22, \"value\": 20.93}, \"label\": \"Points / game\", \"unit\": \"pts/g\"}, {\"away_defense\": {\"rank\": 13, \"value\": 5.25}, \"away_offense\": {\"rank\": 22, \"value\": 5.07}, \"category\": \"total\", \"home_defense\": {\"rank\": 20, \"value\": 5.57}, \"home_offense\": {\"rank\": 15, \"value\": 5.49}, \"label\": \"Yards / play\", \"unit\": \"yds/play\"}, {\"away_defense\": {\"rank\": 13, \"value\": -0.0}, \"away_offense\": {\"rank\": 15, \"value\": 0.01}, \"category\": \"epa\", \"home_defense\": {\"rank\": 22, \"value\": 0.02}, \"home_offense\": {\"rank\": 18, \"value\": 0.0}, \"label\": \"EPA / play\", \"unit\": \"EPA/play\"}, {\"away_defense\": {\"rank\": 13, \"value\": -0.01}, \"away_offense\": {\"rank\": 16, \"value\": 0.03}, \"category\": \"epa\", \"home_defense\": {\"rank\": 24, \"value\": 0.06}, \"home_offense\": {\"rank\": 18, \"value\": 0.02}, \"label\": \"EPA / pass\", \"unit\": \"EPA/pass\"}, {\"away_defense\": {\"rank\": 21, \"value\": 0.01}, \"away_offense\": {\"rank\": 16, \"value\": -0.02}, \"category\": \"epa\", \"home_defense\": {\"rank\": 10, \"value\": -0.03}, \"home_offense\": {\"rank\": 15, \"value\": -0.02}, \"label\": \"EPA / rush\", \"unit\": \"EPA/rush\"}, {\"away_defense\": {\"rank\": 4, \"value\": 3.07}, \"away_offense\": {\"rank\": 2, \"value\": 1.27}, \"category\": \"negative\", \"home_defense\": {\"rank\": 16, \"value\": 2.33}, \"home_offense\": {\"rank\": 24, \"value\": 2.87}, \"label\": \"Sacks / game\", \"unit\": \"sacks/g\"}, {\"away_defense\": {\"rank\": 22, \"value\": 1.07}, \"away_offense\": {\"rank\": 10, \"value\": 0.93}, \"category\": \"negative\", \"home_defense\": {\"rank\": 16, \"value\": 1.2}, \"home_offense\": {\"rank\": 28, \"value\": 1.6}, \"label\": \"Turnovers / game\", \"unit\": \"TO/g\"}, {\"away_defense\": {\"rank\": 19, \"value\": 41.6}, \"away_offense\": {\"rank\": 23, \"value\": 37.2}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 13, \"value\": 37.7}, \"home_offense\": {\"rank\": 13, \"value\": 40.9}, \"label\": \"3rd down conversion\", \"unit\": \"%\"}, {\"away_defense\": {\"rank\": 22, \"value\": 59.1}, \"away_offense\": {\"rank\": 12, \"value\": 60.0}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 10, \"value\": 45.5}, \"home_offense\": {\"rank\": 2, \"value\": 77.8}, \"label\": \"4th down conversion\", \"unit\": \"%\"}, {\"away_defense\": {\"rank\": 6, \"value\": 50.0}, \"away_offense\": {\"rank\": 5, \"value\": 64.6}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 7, \"value\": 51.9}, \"home_offense\": {\"rank\": 23, \"value\": 55.0}, \"label\": \"Red-zone TD rate\", \"unit\": \"%\"}], \"method\": \"Recency-weighted, opponent-adjusted EPA per play with shrinkage; recent form uses last five completed prior games.\", \"scoring_edge_components\": {\"away_offense_vs_home_defense\": 1.07, \"away_qb_adjustment_points\": 0.0, \"home_field_points\": 1.5, \"home_offense_vs_away_defense\": -1.4, \"home_qb_adjustment_points\": 0.0}}, \"away\": \"DEN\", \"home\": \"NE\", \"kickoff\": \"2027-01-04T01:20:00+00:00\", \"scores\": [21.8, 22.7]}",
+      "source": "Free evidence-based model commentary (not generative AI)",
+      "news": [
+        {
+          "title": "Patriots' Drake Maye to remain out vs. Broncos but could return for season finale - ESPN",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQN0k1eTFpaDJncXpFM2pRM0pPSUczQ09yYUhhVFB1ejBCM3h2VFlGcERWdGNMLXg3ZzRUdkN3QmI3WTIycHNERC1lSkVlV2N3UGdGV2hTTm55c001YVRqWlU3bzlmdkZCckxlanR1bkd3N181TzNNVmU0NTR6bkF4a0pfNEEzS3NCZi15S3dsUFVKWERkTFJSLXdUVEh3RTE1QXc?oc=5",
+          "published_at_utc": "2026-12-28T17:52:00+00:00",
+          "publisher": "ESPN"
+        },
+        {
+          "title": "Broncos clinch third straight playoff berth thanks to Patriots' loss to Jets - NFL.com",
+          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFB3dnBnU1JLNlYza1RUQ3RDN01UaFcwSkYteGxWQTBUb1BmcGpFS0U2eDdlWFVDU1I0d0N2b3ZJN1hRN3NudHQwazljbWVNdXZBbFNwZy1oT0RkTFY4MVd0NlJTTQ?oc=5",
+          "published_at_utc": "2026-12-27T20:57:31+00:00",
+          "publisher": "NFL.com"
+        },
+        {
+          "title": "Broncos vs. Patriots odds: Opening lines for Week 17 matchup - Mile High Report",
+          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNS29ZaHVpYXZ0QVAxaVdrcTM0TmJYM2kySG84bFVYQjBNZnBOQ3dSQm5SZ0Y3My1NN2psTWk0VFpHb1Q3bTFwcEhCMGJwd0JTLXR4MXlIZjFvMG56N3Y1VFhDemtUbVYzZEotVkQtTWYzOXNzbWpSTTRESjNfRjNVZFhYZU44SDRBUWdYNWtZTVR5UXF3djdlUURjSFpPdTZXQWh6TGxtNEdGdjludjlpb2tZbUJPT01Wam9LYlRSUEw?oc=5",
+          "published_at_utc": "2026-12-29T00:31:12+00:00",
+          "publisher": "Mile High Report"
+        },
+        {
+          "title": "Experts release early Patriots vs. Broncos SNF predictions: Tommy DeVito, Patriots try to protect a playoff spot after Jets shutout - MassLive.com",
+          "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxNSE9XcFRseE9kSEltdWpJQzdDOUU3bnptMWNnZDQ3dUFIeTJhU0NiLWhyTUtJLTNSalFidDZpVFppRE5CMmhvR1QzekMwUGlrOXIyZUdteHpGSkl6NExsXzd2OHQ5eXRpMFJZRnNNbWQxdFRYRTY5clhpZTRWRE5YRHVXcWJ6eUh6ZVlyai1lVVdIU3ptclJxdGdhb1Z5VmRQSXA1XzFBb1BiSDliTzZ4STJDWXRCU21ESDNRQ2Mxb3NXUERsRDRKQXZZM0FQYUlxNmgxZXZHd3FMNk5tVkhDZkcyUkF1WExNaFNxaHg0d1lMbGktSE1RZTRIRmdfSklwRnhpWQ?oc=5",
+          "published_at_utc": "2026-12-28T21:47:00+00:00",
+          "publisher": "MassLive.com"
+        }
+      ],
+      "external_context": {
+        "event_id": "401873157",
+        "kickoff_utc": "2027-01-04T01:20:00+00:00",
+        "predictor": {
+          "source": "ESPN Matchup Predictor",
+          "home_pct": 37.4,
+          "away_pct": 62.4,
+          "retrieved_at_utc": "2026-12-29T18:17:14.572536+00:00",
+          "url": "https://www.espn.com/nfl/game/_/gameId/401873157"
+        },
+        "article": null
+      }
+    },
+    "2026_17_HOU_GB": {
+      "headline": "HOU at GB: contrasting offenses shape the outlook",
+      "stories": [
+        {
+          "title": "Where the offenses diverge",
+          "body": "FOURTHDOWN has GB ahead in this matchup, projecting HOU 18.8 and GB 22.7, a 3.9-point difference. The offensive efficiency gap is worth watching, although it does not guarantee a scoring gap of the same size. The forecast reflects saved pregame model inputs rather than live game information.",
+          "evidence_keys": [
+            "teams",
+            "model_projection"
+          ]
+        },
+        {
+          "title": "What the efficiency and form numbers show",
+          "body": "GB ranks 7 of 32 on offense and 17 on defense in the model; HOU ranks 22 offensively and 6 defensively. Across their latest 5 and 5 games, respectively, GB won 2 and HOU won 2. These figures help frame the matchup, but do not verify injuries, lineup changes, or late news.",
+          "evidence_keys": [
+            "home_model_rankings",
+            "away_model_rankings"
+          ]
+        }
+      ],
+      "generated_at_utc": "2026-12-29T18:17:14.572536+00:00",
+      "kickoff_utc": "2027-01-05T01:15:00+00:00",
+      "free_evidence_signature": "{\"analysis\": {\"away\": {\"defense_epa_rating\": -0.0299, \"defense_rank\": 6, \"games_used\": 15, \"offense_epa_rating\": -0.0206, \"offense_rank\": 22, \"ranked_teams\": 32, \"recent_form\": {\"avg_margin\": -1.0, \"avg_points_against\": 17.4, \"avg_points_for\": 16.4, \"games\": 5, \"results\": [{\"points_against\": 23, \"points_for\": 26, \"result\": \"W\", \"week\": 12}, {\"points_against\": 13, \"points_for\": 10, \"result\": \"L\", \"week\": 13}, {\"points_against\": 22, \"points_for\": 19, \"result\": \"L\", \"week\": 14}, {\"points_against\": 16, \"points_for\": 10, \"result\": \"L\", \"week\": 15}, {\"points_against\": 13, \"points_for\": 17, \"result\": \"W\", \"week\": 16}], \"wins\": 2}, \"team\": \"HOU\"}, \"estimated_home_advantage_points\": 1.5, \"home\": {\"defense_epa_rating\": -0.0038, \"defense_rank\": 17, \"games_used\": 15, \"offense_epa_rating\": 0.0445, \"offense_rank\": 7, \"ranked_teams\": 32, \"recent_form\": {\"avg_margin\": 3.2, \"avg_points_against\": 22.8, \"avg_points_for\": 26.0, \"games\": 5, \"results\": [{\"points_against\": 26, \"points_for\": 13, \"result\": \"L\", \"week\": 12}, {\"points_against\": 20, \"points_for\": 33, \"result\": \"W\", \"week\": 13}, {\"points_against\": 40, \"points_for\": 37, \"result\": \"L\", \"week\": 14}, {\"points_against\": 7, \"points_for\": 28, \"result\": \"W\", \"week\": 15}, {\"points_against\": 21, \"points_for\": 19, \"result\": \"L\", \"week\": 16}], \"wins\": 2}, \"team\": \"GB\"}, \"matchup_metrics\": [{\"away_defense\": {\"rank\": 9, \"value\": 20.6}, \"away_offense\": {\"rank\": 16, \"value\": 22.73}, \"category\": \"total\", \"home_defense\": {\"rank\": 16, \"value\": 22.33}, \"home_offense\": {\"rank\": 12, \"value\": 23.73}, \"label\": \"Points / game\", \"unit\": \"pts/g\"}, {\"away_defense\": {\"rank\": 11, \"value\": 5.18}, \"away_offense\": {\"rank\": 19, \"value\": 5.27}, \"category\": \"total\", \"home_defense\": {\"rank\": 4, \"value\": 4.91}, \"home_offense\": {\"rank\": 7, \"value\": 5.71}, \"label\": \"Yards / play\", \"unit\": \"yds/play\"}, {\"away_defense\": {\"rank\": 9, \"value\": -0.02}, \"away_offense\": {\"rank\": 14, \"value\": 0.01}, \"category\": \"epa\", \"home_defense\": {\"rank\": 12, \"value\": -0.01}, \"home_offense\": {\"rank\": 11, \"value\": 0.04}, \"label\": \"EPA / play\", \"unit\": \"EPA/play\"}, {\"away_defense\": {\"rank\": 9, \"value\": -0.03}, \"away_offense\": {\"rank\": 12, \"value\": 0.07}, \"category\": \"epa\", \"home_defense\": {\"rank\": 11, \"value\": -0.02}, \"home_offense\": {\"rank\": 6, \"value\": 0.12}, \"label\": \"EPA / pass\", \"unit\": \"EPA/pass\"}, {\"away_defense\": {\"rank\": 15, \"value\": -0.01}, \"away_offense\": {\"rank\": 30, \"value\": -0.08}, \"category\": \"epa\", \"home_defense\": {\"rank\": 13, \"value\": -0.01}, \"home_offense\": {\"rank\": 31, \"value\": -0.09}, \"label\": \"EPA / rush\", \"unit\": \"EPA/rush\"}, {\"away_defense\": {\"rank\": 7, \"value\": 2.8}, \"away_offense\": {\"rank\": 9, \"value\": 2.0}, \"category\": \"negative\", \"home_defense\": {\"rank\": 9, \"value\": 2.73}, \"home_offense\": {\"rank\": 12, \"value\": 2.13}, \"label\": \"Sacks / game\", \"unit\": \"sacks/g\"}, {\"away_defense\": {\"rank\": 28, \"value\": 0.8}, \"away_offense\": {\"rank\": 2, \"value\": 0.73}, \"category\": \"negative\", \"home_defense\": {\"rank\": 2, \"value\": 1.73}, \"home_offense\": {\"rank\": 20, \"value\": 1.27}, \"label\": \"Turnovers / game\", \"unit\": \"TO/g\"}, {\"away_defense\": {\"rank\": 12, \"value\": 37.6}, \"away_offense\": {\"rank\": 16, \"value\": 40.3}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 25, \"value\": 44.7}, \"home_offense\": {\"rank\": 17, \"value\": 39.9}, \"label\": \"3rd down conversion\", \"unit\": \"%\"}, {\"away_defense\": {\"rank\": 17, \"value\": 55.0}, \"away_offense\": {\"rank\": 31, \"value\": 37.5}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 15, \"value\": 53.8}, \"home_offense\": {\"rank\": 5, \"value\": 68.2}, \"label\": \"4th down conversion\", \"unit\": \"%\"}, {\"away_defense\": {\"rank\": 8, \"value\": 52.3}, \"away_offense\": {\"rank\": 22, \"value\": 55.3}, \"category\": \"conversion\", \"home_defense\": {\"rank\": 23, \"value\": 63.0}, \"home_offense\": {\"rank\": 21, \"value\": 55.6}, \"label\": \"Red-zone TD rate\", \"unit\": \"%\"}], \"method\": \"Recency-weighted, opponent-adjusted EPA per play with shrinkage; recent form uses last five completed prior games.\", \"scoring_edge_components\": {\"away_offense_vs_home_defense\": -1.1, \"away_qb_adjustment_points\": 0.0, \"home_field_points\": 1.5, \"home_offense_vs_away_defense\": 0.66, \"home_qb_adjustment_points\": 0.0}}, \"away\": \"HOU\", \"home\": \"GB\", \"kickoff\": \"2027-01-05T01:15:00+00:00\", \"scores\": [22.7, 18.8]}",
+      "source": "Free evidence-based model commentary (not generative AI)",
+      "news": [
+        {
+          "title": "Regardless of playoff chances, Packers expecting ‘dogfight’ vs. Texans - Green Bay Packers – packers.com",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQSEVGNm1jdjdveWFmemxZbkJTOEVXM3NHeEwzRlNwQTVQNmhJeFBhNjBOUTJFQlFhQnFFakhmSm8zVE5qN0NqekM5QnZITlFXaDhtWTl5QmVLNFFKaE9jVTRMSlhna3FGWVZfZ3pTQl9qb3BzVmZBZ2ZrTXNGcmU3Sl9Bci0yVlAtSEpTN19qTkFnX21ZMVg1dUxvcFBOdWpacDFWVTdVZXhRdFU?oc=5",
+          "published_at_utc": "2026-12-28T22:45:53+00:00",
+          "publisher": "Green Bay Packers – packers.com"
+        },
+        {
+          "title": "Texans vs Packers picks, score predictions, odds for NFL Week 17 game Monday - azcentral.com and The Arizona Republic",
+          "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPajdIclh2UGt5STljcVl4cld4V1RvOXlWU1ZFbHJ4T3NvcWJnX083THY3ZUZ5QzF2WUZKSjF0SVk5S2Y2WDRtektUWVh0YnVLMU9oNHRMZjZaZmZNUTlXRG5qNElmNktjSmxTd3Y1UzhPSk1xalU2cTBWMkdGSk04ZHhVUGszT3BJOVhYS2Q1em5PSnJucGpWeFh3TkRoN09jM29WbHFtT0hFRko3ZDlXNU1fZFRkOFpydExra1lqX1BpWkN1eElDY3djNUVJVU0?oc=5",
+          "published_at_utc": "2026-12-28T19:36:00+00:00",
+          "publisher": "azcentral.com and The Arizona Republic"
+        },
+        {
+          "title": "Green Bay Packers: Matt LaFleur offers discouraging update on 2 key starters ahead of Houston Texans game - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQTzBBU2V4U0E3M1dxVzhmYlZxaER3XzZSdzcwNUIxN043UWxEREhjQ2pJSzRjWmpscXBPUjhyNFF4WVk0NDh2Q2ZSS2lxdkxUNFhhZzBHUktVQTFaNnVqWnBoMlo4OUpUd3ZyZ294WVRxbEt0WndLamZ6ZThaX0RiMlF0ZGtySmVXU2Iw?oc=5",
+          "published_at_utc": "2026-12-29T16:32:59+00:00",
+          "publisher": "Yahoo Sports"
+        },
+        {
+          "title": "Houston Texans vs. Green Bay Packers Odds, Betting Lines, Expert picks, Game Projections, DFS Projections and Player Prop Projections - Monday 01/04 8:15 PM ET - SportsLine",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFB4eW1qOFY1OW1GWm41Z3EwRy1VN2hQWTdaT2lhSkRYeDFMcmRnZWk1dXhVa0E5WnZmbkQxQzA0TnA0YThMbndzSGlqdnU1Ym1FdXMyQ2tjaXdyQU9XOHFoOWxtLTJqeG80eGNwT2IwMkVKOFE?oc=5",
+          "published_at_utc": "2026-12-28T12:36:24+00:00",
+          "publisher": "SportsLine"
+        }
+      ],
+      "external_context": {
+        "event_id": "401873171",
+        "kickoff_utc": "2027-01-05T01:15:00+00:00",
+        "predictor": {
+          "source": "ESPN Matchup Predictor",
+          "home_pct": 60.2,
+          "away_pct": 39.5,
+          "retrieved_at_utc": "2026-12-29T18:17:14.572536+00:00",
+          "url": "https://www.espn.com/nfl/game/_/gameId/401873171"
+        },
+        "article": null
       }
     }
   }
