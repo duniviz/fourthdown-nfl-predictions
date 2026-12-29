@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-29T11:39:58.901366+00:00",
+  "generated_at_utc": "2026-12-29T12:24:55.683038+00:00",
   "weeks": [
     {
       "season": 2026,
@@ -8,17 +8,17 @@
         {
           "market": "game_margin_home",
           "label": "Game margin",
-          "samples": 15,
-          "regular_mae": 8.79,
-          "ml_mae": 10.5,
+          "samples": 16,
+          "regular_mae": 8.3,
+          "ml_mae": 10.02,
           "winner": "regular",
-          "regular_wins": 9,
+          "regular_wins": 10,
           "ml_wins": 6,
           "ties": 0,
           "regular_hits": {
             "hits": 6,
             "misses": 8,
-            "pushes": 1,
+            "pushes": 2,
             "no_picks": 0,
             "unavailable": 0,
             "hit_pct": 42.9
@@ -26,7 +26,7 @@
           "ml_hits": {
             "hits": 5,
             "misses": 9,
-            "pushes": 1,
+            "pushes": 2,
             "no_picks": 0,
             "unavailable": 0,
             "hit_pct": 35.7
@@ -286,34 +286,51 @@
               "position": null,
               "regular_pick_result": "miss",
               "ml_pick_result": "hit"
+            },
+            {
+              "game_id": "2026_16_NYG_DET",
+              "market": "game_margin_home",
+              "label": "NYG @ DET",
+              "actual": 7.0,
+              "regular": 6.11,
+              "ml": 4.18,
+              "regular_error": 0.89,
+              "ml_error": 2.82,
+              "winner": "regular",
+              "ml_model": "gradient boosting",
+              "dk_line": -7.0,
+              "evidence_source": "official_lock",
+              "position": null,
+              "regular_pick_result": "push",
+              "ml_pick_result": "push"
             }
           ]
         },
         {
           "market": "game_total",
           "label": "Game total",
-          "samples": 15,
-          "regular_mae": 11.63,
-          "ml_mae": 12.21,
+          "samples": 16,
+          "regular_mae": 12.53,
+          "ml_mae": 12.91,
           "winner": "regular",
           "regular_wins": 8,
-          "ml_wins": 7,
+          "ml_wins": 8,
           "ties": 0,
           "regular_hits": {
             "hits": 6,
-            "misses": 9,
+            "misses": 10,
             "pushes": 0,
             "no_picks": 0,
             "unavailable": 0,
-            "hit_pct": 40.0
+            "hit_pct": 37.5
           },
           "ml_hits": {
-            "hits": 6,
+            "hits": 7,
             "misses": 9,
             "pushes": 0,
             "no_picks": 0,
             "unavailable": 0,
-            "hit_pct": 40.0
+            "hit_pct": 43.8
           },
           "details": [
             {
@@ -569,6 +586,23 @@
               "evidence_source": "official_lock",
               "position": null,
               "regular_pick_result": "hit",
+              "ml_pick_result": "hit"
+            },
+            {
+              "game_id": "2026_16_NYG_DET",
+              "market": "game_total",
+              "label": "NYG @ DET",
+              "actual": 27.0,
+              "regular": 52.96,
+              "ml": 50.43,
+              "regular_error": 25.96,
+              "ml_error": 23.43,
+              "winner": "ml",
+              "ml_model": "gradient boosting",
+              "dk_line": 50.5,
+              "evidence_source": "official_lock",
+              "position": null,
+              "regular_pick_result": "miss",
               "ml_pick_result": "hit"
             }
           ]
@@ -52724,9 +52758,9 @@
       "markets": [
         {
           "market": "game_margin_home",
-          "samples": 15,
-          "regular_mae": 8.79,
-          "shadow_mae": 9.6,
+          "samples": 16,
+          "regular_mae": 8.3,
+          "shadow_mae": 9.06,
           "details": [
             {
               "game_id": "2026_16_HOU_PHI",
@@ -52892,14 +52926,25 @@
               "shadow_error": 6.01,
               "lock_status": "official",
               "captured_at_utc": "2026-12-28T00:50:00.878918+00:00"
+            },
+            {
+              "game_id": "2026_16_NYG_DET",
+              "market": "game_margin_home",
+              "actual": 7.0,
+              "regular": 6.11,
+              "shadow": 6.14,
+              "regular_error": 0.89,
+              "shadow_error": 0.86,
+              "lock_status": "official",
+              "captured_at_utc": "2026-12-29T00:45:00.760578+00:00"
             }
           ]
         },
         {
           "market": "game_total",
-          "samples": 15,
-          "regular_mae": 11.63,
-          "shadow_mae": 11.46,
+          "samples": 16,
+          "regular_mae": 12.53,
+          "shadow_mae": 12.07,
           "details": [
             {
               "game_id": "2026_16_HOU_PHI",
@@ -53065,6 +53110,17 @@
               "shadow_error": 4.67,
               "lock_status": "official",
               "captured_at_utc": "2026-12-28T00:50:00.878918+00:00"
+            },
+            {
+              "game_id": "2026_16_NYG_DET",
+              "market": "game_total",
+              "actual": 27.0,
+              "regular": 52.96,
+              "shadow": 48.17,
+              "regular_error": 25.96,
+              "shadow_error": 21.17,
+              "lock_status": "official",
+              "captured_at_utc": "2026-12-29T00:45:00.760578+00:00"
             }
           ]
         }
