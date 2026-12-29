@@ -10160,6 +10160,303 @@
           }
         }
       }
+    },
+    {
+      "game_id": "2026_16_NYG_DET",
+      "season": 2026,
+      "week": 16,
+      "home": "DET",
+      "away": "NYG",
+      "kickoff_utc": "2026-12-29T01:15:00+00:00",
+      "forecast_at_utc": "2026-12-28T23:20:56.261295+00:00",
+      "dk_at_utc": "2026-12-29T00:33:23.480652+00:00",
+      "captured_at_utc": "2026-12-29T00:45:00.760578+00:00",
+      "predicted_winner": "DET",
+      "projected_margin_home": 6.11,
+      "projected_total": 52.96,
+      "dk_home_spread": -7.0,
+      "dk_total": 50.5,
+      "dk_home_spread_updated_at_utc": "2026-12-29T00:33:12.798000+00:00",
+      "dk_total_updated_at_utc": "2026-12-29T00:33:12.798000+00:00",
+      "dk_home_spread_observed_at_utc": "2026-12-29T00:33:23.480652+00:00",
+      "dk_total_observed_at_utc": "2026-12-29T00:33:23.480652+00:00",
+      "source": "SportsGameOdds",
+      "projected_home_score": 29.5,
+      "projected_away_score": 23.4,
+      "game_ml_shadow": {
+        "family": "game-score-ridge-v1",
+        "markets": {
+          "game_margin_home": {
+            "baseline": 4.68,
+            "candidate": 6.14,
+            "active": false,
+            "trained_season": 2026,
+            "trained_week": 15
+          },
+          "game_total": {
+            "baseline": 48.73,
+            "candidate": 48.17,
+            "active": false,
+            "trained_season": 2026,
+            "trained_week": 15
+          }
+        }
+      },
+      "regular_total_calibration": {
+        "version": "regular-total-band-v1",
+        "band": "high",
+        "sample_games": 17,
+        "training_season": 2026,
+        "training_before_week": 16,
+        "shrinkage": 0.5,
+        "base_total": 48.73,
+        "base_home_score": 27.4,
+        "base_away_score": 21.3,
+        "delta": 2.18,
+        "dk_total": 50.5,
+        "dk_quote_at_utc": "2026-12-28T02:45:59+00:00",
+        "dk_observed_at_utc": "2026-12-28T02:46:02.930220+00:00"
+      },
+      "regular_qbr_calibration": {
+        "version": "regular-qbr-total-v1",
+        "base_total": 50.91,
+        "base_home_score": 28.5,
+        "base_away_score": 22.4,
+        "delta": 2.05,
+        "input": {
+          "version": "regular-qbr-total-v1",
+          "source": "nflverse weekly ESPN QBR + score-reconciled NFLverse PBP",
+          "artifact_sha256": "5d4072e4e2dd2c011fb12bf8b1d2b7065bd3fee77be8e07228d835e263c8492f",
+          "game_id": "2026_16_NYG_DET",
+          "home": "DET",
+          "away": "NYG",
+          "kickoff_utc": "2026-12-29T01:15:00+00:00",
+          "season": 2026,
+          "week": 16,
+          "source_forecast_at_utc": "2026-12-28T23:20:56.261295+00:00",
+          "source_checked_at_utc": "2026-12-28T23:20:57.324522+00:00",
+          "trained_through_season": 2025,
+          "training_rows": 1651,
+          "prior_games": {
+            "DET": {
+              "prior_game_ids": [
+                "2026_11_TB_DET",
+                "2026_12_CHI_DET",
+                "2026_13_DET_ATL",
+                "2026_14_TEN_DET",
+                "2026_15_DET_MIN"
+              ],
+              "latest_game_id": "2026_15_DET_MIN"
+            },
+            "NYG": {
+              "prior_game_ids": [
+                "2026_11_JAX_NYG",
+                "2026_12_NYG_IND",
+                "2026_13_SF_NYG",
+                "2026_14_NYG_SEA",
+                "2026_15_CLE_NYG"
+              ],
+              "latest_game_id": "2026_15_CLE_NYG"
+            }
+          },
+          "feature_vector": [
+            16.0,
+            28.8,
+            24.0,
+            0.12291138607157852,
+            0.48803344089747175,
+            60.6,
+            0.5200485430138275,
+            0.17065972790063716,
+            0.0744942949194784,
+            0.007634626841182404,
+            0.000623053135186652,
+            0.04036642733735317,
+            0.1660891321257763,
+            2.008187561013191,
+            22.2,
+            26.4,
+            0.025178650938610703,
+            0.41418737683497264,
+            56.4,
+            0.5480030985447906,
+            0.06347633957783543,
+            0.003584268982958383,
+            0.07541934261738242,
+            0.19926996596113772,
+            -0.019462035193997494,
+            0.15200383913104548,
+            -5.116915666649679,
+            70.16,
+            71.42,
+            0.0786971049103402,
+            34.8,
+            57.1,
+            58.36,
+            0.026328699595780346,
+            48.8,
+            1.0,
+            58.64000000000001,
+            55.18000000000001,
+            0.016752627489469596,
+            34.0,
+            52.14,
+            54.71999999999999,
+            0.04915609412121039,
+            39.4,
+            1.0
+          ],
+          "rich_baseline_total": 48.26046153671575,
+          "qbr_candidate_total": 50.313477035248454,
+          "raw_delta": 2.0530154985327016,
+          "delta": 2.05
+        }
+      },
+      "game_ml_card_evidence": {
+        "game_margin_home": {
+          "game_id": "2026_16_NYG_DET",
+          "player_id": "GAME",
+          "market": "game_margin_home",
+          "predictions": {
+            "ridge": 6.14,
+            "random_forest": 5.114,
+            "gradient_boosting": 4.182,
+            "xgboost": 4.021,
+            "current": 6.14
+          },
+          "generated_at_utc": "2026-12-28T23:22:29.410012+00:00",
+          "kickoff_utc": "2026-12-29T01:15:00+00:00",
+          "source_forecast_at_utc": "2026-12-28T23:20:56.261295+00:00",
+          "model_version": "same-refresh-v1",
+          "training_archive_sha256": null,
+          "selected": {
+            "model": "gradient_boosting",
+            "season": 2026,
+            "week": 15,
+            "samples": 16,
+            "mae": 8.761,
+            "errors": {
+              "ridge": 9.019,
+              "random_forest": 8.817,
+              "gradient_boosting": 8.761,
+              "xgboost": 9.255,
+              "current": 8.794
+            }
+          },
+          "source_commit": "1c0c699f776f1650bdac62501d094bf313251512",
+          "published_at_utc": "2026-12-29T00:18:18Z"
+        },
+        "game_total": {
+          "game_id": "2026_16_NYG_DET",
+          "player_id": "GAME",
+          "market": "game_total",
+          "predictions": {
+            "ridge": 48.167,
+            "random_forest": 48.38,
+            "gradient_boosting": 50.432,
+            "xgboost": 49.254,
+            "current": 48.17
+          },
+          "generated_at_utc": "2026-12-28T23:22:29.410012+00:00",
+          "kickoff_utc": "2026-12-29T01:15:00+00:00",
+          "source_forecast_at_utc": "2026-12-28T23:20:56.261295+00:00",
+          "model_version": "same-refresh-v1",
+          "training_archive_sha256": null,
+          "selected": {
+            "model": "gradient_boosting",
+            "season": 2026,
+            "week": 15,
+            "samples": 16,
+            "mae": 8.48,
+            "errors": {
+              "ridge": 9.434,
+              "random_forest": 9.426,
+              "gradient_boosting": 8.48,
+              "xgboost": 8.848,
+              "current": 9.436
+            }
+          },
+          "source_commit": "1c0c699f776f1650bdac62501d094bf313251512",
+          "published_at_utc": "2026-12-29T00:18:18Z"
+        }
+      },
+      "lock_cutoff_utc": "2026-12-29T00:45:00+00:00",
+      "lock_status": "official",
+      "pregame_simulation": {
+        "draws": 10000,
+        "method": "nfl-matchup-panel-v1",
+        "forecast_at": "2026-12-28T23:20:56.261295+00:00",
+        "regular_simulated_at": "2026-12-28T23:22:35.636236+00:00",
+        "saved_at": "2026-12-29T00:45:01.038435+00:00",
+        "quotes": {},
+        "models": {
+          "regular": {
+            "winner": {
+              "home": 6527,
+              "away": 3218,
+              "push": 255
+            }
+          },
+          "ml": {
+            "winner": {
+              "home": 6015,
+              "away": 3715,
+              "push": 270
+            }
+          }
+        },
+        "winner_estimate_method": "nfl-ot-winner-v1",
+        "score_draw_summaries": {
+          "regular": {
+            "median": {
+              "home": 30.0,
+              "away": 23.0,
+              "margin": 6.0,
+              "total": 53.0
+            },
+            "mode": {
+              "home": 30,
+              "away": 26,
+              "margin": 3,
+              "total": 52
+            },
+            "score_pair_mode": [
+              28,
+              23
+            ]
+          },
+          "ml": {
+            "median": {
+              "home": 27,
+              "away": 23,
+              "margin": 4,
+              "total": 51
+            },
+            "mode": {
+              "home": 26,
+              "away": 24,
+              "margin": 9,
+              "total": 53
+            },
+            "score_pair_mode": [
+              28,
+              24
+            ]
+          }
+        },
+        "ml_inputs": {
+          "game_margin_home": {
+            "candidate": 4.182,
+            "model": "gradient_boosting",
+            "source_commit": "1c0c699f776f1650bdac62501d094bf313251512"
+          },
+          "game_total": {
+            "candidate": 50.432,
+            "model": "gradient_boosting",
+            "source_commit": "1c0c699f776f1650bdac62501d094bf313251512"
+          }
+        }
+      }
     }
   ]
 }
