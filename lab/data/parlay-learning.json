@@ -2,15 +2,15 @@
   "schema_version": 1,
   "research_only": true,
   "production_changed": false,
-  "generated_at_utc": "2026-12-29T16:17:34.643163+00:00",
+  "generated_at_utc": "2026-12-29T21:16:50.627107+00:00",
   "method": "same-game historical outcome analogues, shrunk toward learned independent rates",
-  "training_games": 80,
+  "training_games": 81,
   "replay": {
-    "games": 59,
+    "games": 60,
     "hits": 7,
-    "joint_brier": 0.127696,
-    "independent_brier": 0.113549,
-    "average_probability": 0.253552,
+    "joint_brier": 0.126464,
+    "independent_brier": 0.112021,
+    "average_probability": 0.253193,
     "rows": [
       {
         "game_id": "2026_13_CAR_MIN",
@@ -543,6 +543,16 @@
         "independent": 0.19428
       },
       {
+        "game_id": "2026_16_NYG_DET",
+        "week": [
+          2026,
+          16
+        ],
+        "outcome": 0,
+        "joint": 0.231989,
+        "independent": 0.147857
+      },
+      {
         "game_id": "2026_16_TB_ATL",
         "week": [
           2026,
@@ -607,9 +617,9 @@
   "upcoming": [],
   "prospective": {
     "frozen": 10,
-    "graded": 6,
+    "graded": 7,
     "hits": 0,
-    "brier": 0.033366,
+    "brier": 0.031283,
     "grades": [
       {
         "game_id": "2026_16_LA_SEA",
@@ -640,6 +650,11 @@
         "game_id": "2026_16_JAX_DAL",
         "outcome": 0,
         "probability": 0.195077
+      },
+      {
+        "game_id": "2026_16_NYG_DET",
+        "outcome": 0,
+        "probability": 0.137053
       }
     ],
     "settlements": [
@@ -945,7 +960,7 @@
       },
       {
         "game_id": "2026_16_NYG_DET",
-        "status": "missing",
+        "status": "miss",
         "legs": [
           {
             "player_id": "00-0033106",
@@ -953,8 +968,8 @@
             "market": "passing_yards",
             "side": "under",
             "line": 258.5,
-            "status": "missing",
-            "reason": "no exact final player-stat row"
+            "actual": 275.0,
+            "status": "miss"
           },
           {
             "player_id": "00-0041042",
@@ -962,8 +977,8 @@
             "market": "receiving_yards",
             "side": "over",
             "line": 37.5,
-            "status": "missing",
-            "reason": "no exact final player-stat row"
+            "actual": 9.0,
+            "status": "miss"
           },
           {
             "player_id": "00-0037838",
@@ -971,22 +986,21 @@
             "market": "receiving_yards",
             "side": "under",
             "line": 55.5,
-            "status": "missing",
-            "reason": "no exact final player-stat row"
+            "actual": 96.0,
+            "status": "miss"
           }
-        ],
-        "reason": "one or more legs not eligible for a binary three-leg grade"
+        ]
       }
     ]
   },
   "expanded": {
     "training_games": 81,
     "replay": {
-      "games": 59,
+      "games": 60,
       "hits": 8,
-      "joint_brier": 0.13645,
-      "independent_brier": 0.126313,
-      "average_probability": 0.253954,
+      "joint_brier": 0.135073,
+      "independent_brier": 0.124572,
+      "average_probability": 0.253587,
       "rows": [
         {
           "game_id": "2026_13_CAR_MIN",
@@ -1519,6 +1533,16 @@
           "independent": 0.19428
         },
         {
+          "game_id": "2026_16_NYG_DET",
+          "week": [
+            2026,
+            16
+          ],
+          "outcome": 0,
+          "joint": 0.231989,
+          "independent": 0.147857
+        },
+        {
           "game_id": "2026_16_TB_ATL",
           "week": [
             2026,
@@ -1590,10 +1614,16 @@
     "prospective": {
       "frozen": 4,
       "ranked": 3,
-      "graded": 0,
+      "graded": 1,
       "hits": 0,
-      "brier": null,
-      "grades": []
+      "brier": 0.026717,
+      "grades": [
+        {
+          "game_id": "2026_16_NYG_DET",
+          "outcome": 0,
+          "probability": 0.163453
+        }
+      ]
     }
   }
 }
