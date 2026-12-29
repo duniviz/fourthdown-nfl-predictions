@@ -1,209 +1,209 @@
 {
   "schema": 1,
   "research_only": true,
-  "generated_at": "2026-12-27T19:04:58.557764+00:00",
+  "generated_at": "2026-12-29T00:18:17.561357+00:00",
   "sports": {
     "NFL": [
       {
         "model": "ml",
         "market": "team_scores",
         "method": "median",
-        "eligible": 27,
+        "eligible": 28,
         "pending": 0,
         "missing": 27,
         "projection": {},
         "simulation": {},
-        "paired": 0,
-        "projection_mae": null,
-        "simulation_mae": null
+        "paired": 1,
+        "projection_mae": 4.21,
+        "simulation_mae": 4.0
       },
       {
         "model": "ml",
         "market": "team_scores",
         "method": "mode",
-        "eligible": 27,
+        "eligible": 28,
         "pending": 0,
         "missing": 27,
         "projection": {},
         "simulation": {},
-        "paired": 0,
-        "projection_mae": null,
-        "simulation_mae": null
+        "paired": 1,
+        "projection_mae": 4.21,
+        "simulation_mae": 2.0
       },
       {
         "model": "ml",
-        "market": "team_scores",
-        "method": "score_pair_mode",
-        "eligible": 27,
-        "pending": 0,
-        "missing": 27,
-        "projection": {},
-        "simulation": {},
-        "paired": 0,
-        "projection_mae": null,
-        "simulation_mae": null
-      },
-      {
-        "model": "ml",
-        "market": "total",
-        "method": "majority",
-        "eligible": 13,
-        "pending": 6,
-        "missing": 0,
-        "projection": {
-          "hit": 3,
-          "miss": 4
-        },
-        "simulation": {
-          "hit": 3,
-          "miss": 4
-        },
-        "paired": 7,
-        "projection_mae": null,
-        "projection_hit_rate": 42.86,
-        "simulation_mae": null,
-        "simulation_hit_rate": 42.86
-      },
-      {
-        "model": "ml",
-        "market": "total",
-        "method": "median",
-        "eligible": 13,
-        "pending": 0,
-        "missing": 13,
-        "projection": {
-          "hit": 0,
-          "miss": 0
-        },
-        "simulation": {
-          "hit": 0,
-          "miss": 0
-        },
-        "paired": 0,
-        "projection_mae": null,
-        "projection_hit_rate": null,
-        "simulation_mae": null,
-        "simulation_hit_rate": null
-      },
-      {
-        "model": "ml",
-        "market": "total",
-        "method": "mode",
-        "eligible": 13,
-        "pending": 0,
-        "missing": 13,
-        "projection": {
-          "hit": 0,
-          "miss": 0
-        },
-        "simulation": {
-          "hit": 0,
-          "miss": 0
-        },
-        "paired": 0,
-        "projection_mae": null,
-        "projection_hit_rate": null,
-        "simulation_mae": null,
-        "simulation_hit_rate": null
-      },
-      {
-        "model": "ml",
-        "market": "winner",
-        "method": "majority",
-        "eligible": 27,
-        "pending": 6,
-        "missing": 0,
-        "projection": {
-          "hit": 11,
-          "miss": 9,
-          "push": 1
-        },
-        "simulation": {
-          "hit": 11,
-          "miss": 9,
-          "push": 1
-        },
-        "paired": 21,
-        "projection_mae": null,
-        "projection_hit_rate": 55.0,
-        "simulation_mae": null,
-        "simulation_hit_rate": 55.0
-      },
-      {
-        "model": "ml",
-        "market": "winner",
-        "method": "median",
-        "eligible": 27,
-        "pending": 0,
-        "missing": 27,
-        "projection": {
-          "hit": 0,
-          "miss": 0
-        },
-        "simulation": {
-          "hit": 0,
-          "miss": 0
-        },
-        "paired": 0,
-        "projection_mae": null,
-        "projection_hit_rate": null,
-        "simulation_mae": null,
-        "simulation_hit_rate": null
-      },
-      {
-        "model": "ml",
-        "market": "winner",
-        "method": "mode",
-        "eligible": 27,
-        "pending": 0,
-        "missing": 27,
-        "projection": {
-          "hit": 0,
-          "miss": 0
-        },
-        "simulation": {
-          "hit": 0,
-          "miss": 0
-        },
-        "paired": 0,
-        "projection_mae": null,
-        "projection_hit_rate": null,
-        "simulation_mae": null,
-        "simulation_hit_rate": null
-      },
-      {
-        "model": "regular",
-        "market": "team_scores",
-        "method": "median",
-        "eligible": 27,
-        "pending": 0,
-        "missing": 27,
-        "projection": {},
-        "simulation": {},
-        "paired": 0,
-        "projection_mae": null,
-        "simulation_mae": null
-      },
-      {
-        "model": "regular",
-        "market": "team_scores",
-        "method": "mode",
-        "eligible": 27,
-        "pending": 0,
-        "missing": 27,
-        "projection": {},
-        "simulation": {},
-        "paired": 0,
-        "projection_mae": null,
-        "simulation_mae": null
-      },
-      {
-        "model": "regular",
         "market": "team_scores",
         "method": "score_pair_mode",
-        "eligible": 27,
+        "eligible": 28,
         "pending": 0,
         "missing": 27,
+        "projection": {},
+        "simulation": {},
+        "paired": 1,
+        "projection_mae": 4.21,
+        "simulation_mae": 3.0
+      },
+      {
+        "model": "ml",
+        "market": "total",
+        "method": "majority",
+        "eligible": 14,
+        "pending": 0,
+        "missing": 0,
+        "projection": {
+          "hit": 5,
+          "miss": 9
+        },
+        "simulation": {
+          "hit": 5,
+          "miss": 9
+        },
+        "paired": 14,
+        "projection_mae": null,
+        "projection_hit_rate": 35.71,
+        "simulation_mae": null,
+        "simulation_hit_rate": 35.71
+      },
+      {
+        "model": "ml",
+        "market": "total",
+        "method": "median",
+        "eligible": 14,
+        "pending": 0,
+        "missing": 13,
+        "projection": {
+          "hit": 1,
+          "miss": 0
+        },
+        "simulation": {
+          "hit": 1,
+          "miss": 0
+        },
+        "paired": 1,
+        "projection_mae": 8.421,
+        "projection_hit_rate": 100.0,
+        "simulation_mae": 8.0,
+        "simulation_hit_rate": 100.0
+      },
+      {
+        "model": "ml",
+        "market": "total",
+        "method": "mode",
+        "eligible": 14,
+        "pending": 0,
+        "missing": 13,
+        "projection": {
+          "hit": 1,
+          "miss": 0
+        },
+        "simulation": {
+          "hit": 1,
+          "miss": 0
+        },
+        "paired": 1,
+        "projection_mae": 8.421,
+        "projection_hit_rate": 100.0,
+        "simulation_mae": 8.0,
+        "simulation_hit_rate": 100.0
+      },
+      {
+        "model": "ml",
+        "market": "winner",
+        "method": "majority",
+        "eligible": 28,
+        "pending": 0,
+        "missing": 0,
+        "projection": {
+          "hit": 16,
+          "miss": 11,
+          "push": 1
+        },
+        "simulation": {
+          "hit": 16,
+          "miss": 11,
+          "push": 1
+        },
+        "paired": 28,
+        "projection_mae": null,
+        "projection_hit_rate": 59.26,
+        "simulation_mae": null,
+        "simulation_hit_rate": 59.26
+      },
+      {
+        "model": "ml",
+        "market": "winner",
+        "method": "median",
+        "eligible": 28,
+        "pending": 0,
+        "missing": 27,
+        "projection": {
+          "hit": 1,
+          "miss": 0
+        },
+        "simulation": {
+          "hit": 1,
+          "miss": 0
+        },
+        "paired": 1,
+        "projection_mae": 2.392,
+        "projection_hit_rate": 100.0,
+        "simulation_mae": 2.0,
+        "simulation_hit_rate": 100.0
+      },
+      {
+        "model": "ml",
+        "market": "winner",
+        "method": "mode",
+        "eligible": 28,
+        "pending": 0,
+        "missing": 27,
+        "projection": {
+          "hit": 1,
+          "miss": 0
+        },
+        "simulation": {
+          "hit": 1,
+          "miss": 0
+        },
+        "paired": 1,
+        "projection_mae": 2.392,
+        "projection_hit_rate": 100.0,
+        "simulation_mae": 5.0,
+        "simulation_hit_rate": 100.0
+      },
+      {
+        "model": "regular",
+        "market": "team_scores",
+        "method": "median",
+        "eligible": 28,
+        "pending": 0,
+        "missing": 27,
+        "projection": {},
+        "simulation": {},
+        "paired": 1,
+        "projection_mae": 3.55,
+        "simulation_mae": 3.5
+      },
+      {
+        "model": "regular",
+        "market": "team_scores",
+        "method": "mode",
+        "eligible": 28,
+        "pending": 0,
+        "missing": 27,
+        "projection": {},
+        "simulation": {},
+        "paired": 1,
+        "projection_mae": 3.55,
+        "simulation_mae": 3.0
+      },
+      {
+        "model": "regular",
+        "market": "team_scores",
+        "method": "score_pair_mode",
+        "eligible": 28,
+        "pending": 0,
+        "missing": 28,
         "projection": {},
         "simulation": {},
         "paired": 0,
@@ -214,129 +214,129 @@
         "model": "regular",
         "market": "total",
         "method": "majority",
-        "eligible": 13,
-        "pending": 6,
+        "eligible": 14,
+        "pending": 0,
         "missing": 0,
         "projection": {
-          "hit": 3,
-          "miss": 4
+          "hit": 5,
+          "miss": 9
         },
         "simulation": {
-          "hit": 3,
-          "miss": 4
+          "hit": 5,
+          "miss": 9
         },
-        "paired": 7,
+        "paired": 14,
         "projection_mae": null,
-        "projection_hit_rate": 42.86,
+        "projection_hit_rate": 35.71,
         "simulation_mae": null,
-        "simulation_hit_rate": 42.86
+        "simulation_hit_rate": 35.71
       },
       {
         "model": "regular",
         "market": "total",
         "method": "median",
-        "eligible": 13,
+        "eligible": 14,
         "pending": 0,
         "missing": 13,
         "projection": {
-          "hit": 0,
+          "hit": 1,
           "miss": 0
         },
         "simulation": {
-          "hit": 0,
+          "hit": 1,
           "miss": 0
         },
-        "paired": 0,
-        "projection_mae": null,
-        "projection_hit_rate": null,
-        "simulation_mae": null,
-        "simulation_hit_rate": null
+        "paired": 1,
+        "projection_mae": 7.15,
+        "projection_hit_rate": 100.0,
+        "simulation_mae": 7.0,
+        "simulation_hit_rate": 100.0
       },
       {
         "model": "regular",
         "market": "total",
         "method": "mode",
-        "eligible": 13,
+        "eligible": 14,
         "pending": 0,
         "missing": 13,
         "projection": {
-          "hit": 0,
+          "hit": 1,
           "miss": 0
         },
         "simulation": {
-          "hit": 0,
+          "hit": 1,
           "miss": 0
         },
-        "paired": 0,
-        "projection_mae": null,
-        "projection_hit_rate": null,
-        "simulation_mae": null,
-        "simulation_hit_rate": null
+        "paired": 1,
+        "projection_mae": 7.15,
+        "projection_hit_rate": 100.0,
+        "simulation_mae": 7.0,
+        "simulation_hit_rate": 100.0
       },
       {
         "model": "regular",
         "market": "winner",
         "method": "majority",
-        "eligible": 27,
-        "pending": 6,
+        "eligible": 28,
+        "pending": 0,
         "missing": 0,
         "projection": {
-          "hit": 15,
-          "miss": 5,
+          "hit": 20,
+          "miss": 7,
           "push": 1
         },
         "simulation": {
-          "hit": 15,
-          "miss": 5,
+          "hit": 20,
+          "miss": 7,
           "push": 1
         },
-        "paired": 21,
+        "paired": 28,
         "projection_mae": null,
-        "projection_hit_rate": 75.0,
+        "projection_hit_rate": 74.07,
         "simulation_mae": null,
-        "simulation_hit_rate": 75.0
+        "simulation_hit_rate": 74.07
       },
       {
         "model": "regular",
         "market": "winner",
         "method": "median",
-        "eligible": 27,
+        "eligible": 28,
         "pending": 0,
         "missing": 27,
         "projection": {
-          "hit": 0,
+          "hit": 1,
           "miss": 0
         },
         "simulation": {
-          "hit": 0,
+          "hit": 1,
           "miss": 0
         },
-        "paired": 0,
-        "projection_mae": null,
-        "projection_hit_rate": null,
-        "simulation_mae": null,
-        "simulation_hit_rate": null
+        "paired": 1,
+        "projection_mae": 4.85,
+        "projection_hit_rate": 100.0,
+        "simulation_mae": 5.0,
+        "simulation_hit_rate": 100.0
       },
       {
         "model": "regular",
         "market": "winner",
         "method": "mode",
-        "eligible": 27,
+        "eligible": 28,
         "pending": 0,
         "missing": 27,
         "projection": {
-          "hit": 0,
+          "hit": 1,
           "miss": 0
         },
         "simulation": {
-          "hit": 0,
+          "hit": 1,
           "miss": 0
         },
-        "paired": 0,
-        "projection_mae": null,
-        "projection_hit_rate": null,
-        "simulation_mae": null,
-        "simulation_hit_rate": null
+        "paired": 1,
+        "projection_mae": 4.85,
+        "projection_hit_rate": 100.0,
+        "simulation_mae": 4.0,
+        "simulation_hit_rate": 100.0
       }
     ],
     "NCAAF": [
@@ -816,8 +816,8 @@
         "model": "ml",
         "market": "spread",
         "method": "majority",
-        "eligible": 306,
-        "pending": 7,
+        "eligible": 311,
+        "pending": 12,
         "missing": 0,
         "projection": {
           "miss": 149,
@@ -842,8 +842,8 @@
         "model": "ml",
         "market": "spread",
         "method": "median",
-        "eligible": 306,
-        "pending": 0,
+        "eligible": 311,
+        "pending": 5,
         "missing": 306,
         "projection": {
           "hit": 0,
@@ -863,8 +863,8 @@
         "model": "ml",
         "market": "spread",
         "method": "mode",
-        "eligible": 306,
-        "pending": 0,
+        "eligible": 311,
+        "pending": 5,
         "missing": 306,
         "projection": {
           "hit": 0,
@@ -884,8 +884,8 @@
         "model": "ml",
         "market": "team_scores",
         "method": "median",
-        "eligible": 277,
-        "pending": 0,
+        "eligible": 280,
+        "pending": 3,
         "missing": 277,
         "projection": {},
         "simulation": {},
@@ -897,8 +897,8 @@
         "model": "ml",
         "market": "team_scores",
         "method": "mode",
-        "eligible": 277,
-        "pending": 0,
+        "eligible": 280,
+        "pending": 3,
         "missing": 277,
         "projection": {},
         "simulation": {},
@@ -910,8 +910,8 @@
         "model": "ml",
         "market": "team_scores",
         "method": "score_pair_mode",
-        "eligible": 277,
-        "pending": 0,
+        "eligible": 280,
+        "pending": 3,
         "missing": 277,
         "projection": {},
         "simulation": {},
@@ -923,8 +923,8 @@
         "model": "ml",
         "market": "total",
         "method": "majority",
-        "eligible": 307,
-        "pending": 7,
+        "eligible": 312,
+        "pending": 12,
         "missing": 0,
         "projection": {
           "hit": 159,
@@ -951,8 +951,8 @@
         "model": "ml",
         "market": "total",
         "method": "median",
-        "eligible": 307,
-        "pending": 0,
+        "eligible": 312,
+        "pending": 5,
         "missing": 307,
         "projection": {
           "hit": 0,
@@ -972,8 +972,8 @@
         "model": "ml",
         "market": "total",
         "method": "mode",
-        "eligible": 307,
-        "pending": 0,
+        "eligible": 312,
+        "pending": 5,
         "missing": 307,
         "projection": {
           "hit": 0,
@@ -993,8 +993,8 @@
         "model": "ml",
         "market": "winner",
         "method": "majority",
-        "eligible": 277,
-        "pending": 7,
+        "eligible": 280,
+        "pending": 10,
         "missing": 0,
         "projection": {
           "miss": 69,
@@ -1019,8 +1019,8 @@
         "model": "ml",
         "market": "winner",
         "method": "median",
-        "eligible": 277,
-        "pending": 0,
+        "eligible": 280,
+        "pending": 3,
         "missing": 277,
         "projection": {
           "hit": 0,
@@ -1040,8 +1040,8 @@
         "model": "ml",
         "market": "winner",
         "method": "mode",
-        "eligible": 277,
-        "pending": 0,
+        "eligible": 280,
+        "pending": 3,
         "missing": 277,
         "projection": {
           "hit": 0,
@@ -1061,8 +1061,8 @@
         "model": "regular",
         "market": "spread",
         "method": "majority",
-        "eligible": 306,
-        "pending": 7,
+        "eligible": 311,
+        "pending": 12,
         "missing": 0,
         "projection": {
           "miss": 144,
@@ -1089,8 +1089,8 @@
         "model": "regular",
         "market": "spread",
         "method": "median",
-        "eligible": 306,
-        "pending": 0,
+        "eligible": 311,
+        "pending": 5,
         "missing": 306,
         "projection": {
           "hit": 0,
@@ -1110,8 +1110,8 @@
         "model": "regular",
         "market": "spread",
         "method": "mode",
-        "eligible": 306,
-        "pending": 0,
+        "eligible": 311,
+        "pending": 5,
         "missing": 306,
         "projection": {
           "hit": 0,
@@ -1131,8 +1131,8 @@
         "model": "regular",
         "market": "team_scores",
         "method": "median",
-        "eligible": 277,
-        "pending": 0,
+        "eligible": 280,
+        "pending": 3,
         "missing": 277,
         "projection": {},
         "simulation": {},
@@ -1144,8 +1144,8 @@
         "model": "regular",
         "market": "team_scores",
         "method": "mode",
-        "eligible": 277,
-        "pending": 0,
+        "eligible": 280,
+        "pending": 3,
         "missing": 277,
         "projection": {},
         "simulation": {},
@@ -1157,8 +1157,8 @@
         "model": "regular",
         "market": "team_scores",
         "method": "score_pair_mode",
-        "eligible": 277,
-        "pending": 0,
+        "eligible": 280,
+        "pending": 3,
         "missing": 277,
         "projection": {},
         "simulation": {},
@@ -1170,8 +1170,8 @@
         "model": "regular",
         "market": "total",
         "method": "majority",
-        "eligible": 307,
-        "pending": 7,
+        "eligible": 312,
+        "pending": 12,
         "missing": 0,
         "projection": {
           "hit": 155,
@@ -1198,8 +1198,8 @@
         "model": "regular",
         "market": "total",
         "method": "median",
-        "eligible": 307,
-        "pending": 0,
+        "eligible": 312,
+        "pending": 5,
         "missing": 307,
         "projection": {
           "hit": 0,
@@ -1219,8 +1219,8 @@
         "model": "regular",
         "market": "total",
         "method": "mode",
-        "eligible": 307,
-        "pending": 0,
+        "eligible": 312,
+        "pending": 5,
         "missing": 307,
         "projection": {
           "hit": 0,
@@ -1240,8 +1240,8 @@
         "model": "regular",
         "market": "winner",
         "method": "majority",
-        "eligible": 277,
-        "pending": 7,
+        "eligible": 280,
+        "pending": 10,
         "missing": 0,
         "projection": {
           "hit": 202,
@@ -1261,8 +1261,8 @@
         "model": "regular",
         "market": "winner",
         "method": "median",
-        "eligible": 277,
-        "pending": 0,
+        "eligible": 280,
+        "pending": 3,
         "missing": 277,
         "projection": {
           "hit": 0,
@@ -1282,8 +1282,8 @@
         "model": "regular",
         "market": "winner",
         "method": "mode",
-        "eligible": 277,
-        "pending": 0,
+        "eligible": 280,
+        "pending": 3,
         "missing": 277,
         "projection": {
           "hit": 0,
@@ -1306,23 +1306,23 @@
       {
         "market": "winner",
         "model": "regular",
-        "games_with_lock": 73,
-        "market_locked": 73,
-        "exact_receipts": 27,
+        "games_with_lock": 74,
+        "market_locked": 74,
+        "exact_receipts": 28,
         "missing_exact_receipt": 46,
         "market_not_locked": 0,
-        "pending_or_unmatched_final": 6,
+        "pending_or_unmatched_final": 0,
         "actual_push": 1,
         "no_pick": 0,
         "no_decisive_simulations": 0,
-        "brier_n": 20,
-        "brier": 0.20477,
-        "decisive_picks": 20,
-        "hits": 15,
-        "hit_rate": 0.75,
+        "brier_n": 27,
+        "brier": 0.20602,
+        "decisive_picks": 27,
+        "hits": 20,
+        "hit_rate": 0.7407,
         "wilson_95": [
-          0.5313,
-          0.8881
+          0.5532,
+          0.8683
         ],
         "small_sample": true,
         "bins": [
@@ -1331,13 +1331,13 @@
               50,
               55
             ],
-            "n": 4,
-            "hits": 2,
-            "average_chance": 0.5242,
-            "observed_rate": 0.5,
+            "n": 9,
+            "hits": 5,
+            "average_chance": 0.522,
+            "observed_rate": 0.5556,
             "wilson_95": [
-              0.15,
-              0.85
+              0.2666,
+              0.8112
             ],
             "small_sample": true
           },
@@ -1361,13 +1361,13 @@
               60,
               65
             ],
-            "n": 5,
-            "hits": 4,
-            "average_chance": 0.6229,
-            "observed_rate": 0.8,
+            "n": 6,
+            "hits": 5,
+            "average_chance": 0.6201,
+            "observed_rate": 0.8333,
             "wilson_95": [
-              0.3755,
-              0.9638
+              0.4365,
+              0.9699
             ],
             "small_sample": true
           },
@@ -1376,13 +1376,13 @@
               65,
               70
             ],
-            "n": 2,
-            "hits": 1,
-            "average_chance": 0.6544,
-            "observed_rate": 0.5,
+            "n": 3,
+            "hits": 2,
+            "average_chance": 0.6572,
+            "observed_rate": 0.6667,
             "wilson_95": [
-              0.0945,
-              0.9055
+              0.2077,
+              0.9385
             ],
             "small_sample": true
           },
@@ -1439,23 +1439,23 @@
       {
         "market": "winner",
         "model": "ml",
-        "games_with_lock": 73,
-        "market_locked": 73,
-        "exact_receipts": 27,
+        "games_with_lock": 74,
+        "market_locked": 74,
+        "exact_receipts": 28,
         "missing_exact_receipt": 46,
         "market_not_locked": 0,
-        "pending_or_unmatched_final": 6,
+        "pending_or_unmatched_final": 0,
         "actual_push": 1,
         "no_pick": 0,
         "no_decisive_simulations": 0,
-        "brier_n": 20,
-        "brier": 0.25984,
-        "decisive_picks": 20,
-        "hits": 11,
-        "hit_rate": 0.55,
+        "brier_n": 27,
+        "brier": 0.24901,
+        "decisive_picks": 27,
+        "hits": 16,
+        "hit_rate": 0.5926,
         "wilson_95": [
-          0.3421,
-          0.7418
+          0.4073,
+          0.7549
         ],
         "small_sample": true,
         "bins": [
@@ -1464,13 +1464,13 @@
               50,
               55
             ],
-            "n": 3,
-            "hits": 1,
-            "average_chance": 0.5186,
-            "observed_rate": 0.3333,
+            "n": 7,
+            "hits": 4,
+            "average_chance": 0.5242,
+            "observed_rate": 0.5714,
             "wilson_95": [
-              0.0615,
-              0.7923
+              0.2505,
+              0.8418
             ],
             "small_sample": true
           },
@@ -1479,13 +1479,13 @@
               55,
               60
             ],
-            "n": 8,
+            "n": 9,
             "hits": 5,
-            "average_chance": 0.5736,
-            "observed_rate": 0.625,
+            "average_chance": 0.5743,
+            "observed_rate": 0.5556,
             "wilson_95": [
-              0.3057,
-              0.8632
+              0.2666,
+              0.8112
             ],
             "small_sample": true
           },
@@ -1494,13 +1494,13 @@
               60,
               65
             ],
-            "n": 3,
-            "hits": 2,
-            "average_chance": 0.6133,
-            "observed_rate": 0.6667,
+            "n": 4,
+            "hits": 3,
+            "average_chance": 0.6118,
+            "observed_rate": 0.75,
             "wilson_95": [
-              0.2077,
-              0.9385
+              0.3006,
+              0.9544
             ],
             "small_sample": true
           },
@@ -1539,13 +1539,13 @@
               75,
               80
             ],
-            "n": 1,
-            "hits": 0,
-            "average_chance": 0.7516,
-            "observed_rate": 0.0,
+            "n": 2,
+            "hits": 1,
+            "average_chance": 0.7508,
+            "observed_rate": 0.5,
             "wilson_95": [
-              0,
-              0.7935
+              0.0945,
+              0.9055
             ],
             "small_sample": true
           }
@@ -1557,10 +1557,10 @@
       {
         "market": "spread",
         "model": "regular",
-        "games_with_lock": 73,
-        "market_locked": 73,
+        "games_with_lock": 74,
+        "market_locked": 74,
         "exact_receipts": 0,
-        "missing_exact_receipt": 73,
+        "missing_exact_receipt": 74,
         "market_not_locked": 0,
         "pending_or_unmatched_final": 0,
         "actual_push": 0,
@@ -1581,10 +1581,10 @@
       {
         "market": "spread",
         "model": "ml",
-        "games_with_lock": 73,
-        "market_locked": 73,
+        "games_with_lock": 74,
+        "market_locked": 74,
         "exact_receipts": 0,
-        "missing_exact_receipt": 73,
+        "missing_exact_receipt": 74,
         "market_not_locked": 0,
         "pending_or_unmatched_final": 0,
         "actual_push": 0,
@@ -1605,23 +1605,23 @@
       {
         "market": "total",
         "model": "regular",
-        "games_with_lock": 73,
-        "market_locked": 73,
-        "exact_receipts": 13,
+        "games_with_lock": 74,
+        "market_locked": 74,
+        "exact_receipts": 14,
         "missing_exact_receipt": 60,
         "market_not_locked": 0,
-        "pending_or_unmatched_final": 6,
+        "pending_or_unmatched_final": 0,
         "actual_push": 0,
         "no_pick": 0,
         "no_decisive_simulations": 0,
-        "brier_n": 7,
-        "brier": 0.30566,
-        "decisive_picks": 7,
-        "hits": 3,
-        "hit_rate": 0.4286,
+        "brier_n": 14,
+        "brier": 0.2827,
+        "decisive_picks": 14,
+        "hits": 5,
+        "hit_rate": 0.3571,
         "wilson_95": [
-          0.1582,
-          0.7495
+          0.1634,
+          0.6124
         ],
         "small_sample": true,
         "bins": [
@@ -1630,13 +1630,28 @@
               50,
               55
             ],
-            "n": 2,
-            "hits": 1,
-            "average_chance": 0.5184,
-            "observed_rate": 0.5,
+            "n": 6,
+            "hits": 2,
+            "average_chance": 0.5202,
+            "observed_rate": 0.3333,
             "wilson_95": [
-              0.0945,
-              0.9055
+              0.0968,
+              0.7
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              55,
+              60
+            ],
+            "n": 2,
+            "hits": 0,
+            "average_chance": 0.5787,
+            "observed_rate": 0.0,
+            "wilson_95": [
+              0,
+              0.6576
             ],
             "small_sample": true
           },
@@ -1675,13 +1690,13 @@
               70,
               75
             ],
-            "n": 1,
-            "hits": 0,
-            "average_chance": 0.7233,
-            "observed_rate": 0.0,
+            "n": 2,
+            "hits": 1,
+            "average_chance": 0.7283,
+            "observed_rate": 0.5,
             "wilson_95": [
-              0,
-              0.7935
+              0.0945,
+              0.9055
             ],
             "small_sample": true
           }
@@ -1693,23 +1708,23 @@
       {
         "market": "total",
         "model": "ml",
-        "games_with_lock": 73,
-        "market_locked": 73,
-        "exact_receipts": 13,
+        "games_with_lock": 74,
+        "market_locked": 74,
+        "exact_receipts": 14,
         "missing_exact_receipt": 60,
         "market_not_locked": 0,
-        "pending_or_unmatched_final": 6,
+        "pending_or_unmatched_final": 0,
         "actual_push": 0,
         "no_pick": 0,
         "no_decisive_simulations": 0,
-        "brier_n": 7,
-        "brier": 0.32635,
-        "decisive_picks": 7,
-        "hits": 3,
-        "hit_rate": 0.4286,
+        "brier_n": 14,
+        "brier": 0.30321,
+        "decisive_picks": 14,
+        "hits": 5,
+        "hit_rate": 0.3571,
         "wilson_95": [
-          0.1582,
-          0.7495
+          0.1634,
+          0.6124
         ],
         "small_sample": true,
         "bins": [
@@ -1718,13 +1733,13 @@
               50,
               55
             ],
-            "n": 1,
+            "n": 2,
             "hits": 1,
-            "average_chance": 0.5229,
-            "observed_rate": 1.0,
+            "average_chance": 0.5359,
+            "observed_rate": 0.5,
             "wilson_95": [
-              0.2065,
-              1
+              0.0945,
+              0.9055
             ],
             "small_sample": true
           },
@@ -1733,13 +1748,13 @@
               55,
               60
             ],
-            "n": 1,
+            "n": 3,
             "hits": 0,
-            "average_chance": 0.5773,
+            "average_chance": 0.5807,
             "observed_rate": 0.0,
             "wilson_95": [
               0,
-              0.7935
+              0.5615
             ],
             "small_sample": true
           },
@@ -1748,13 +1763,13 @@
               60,
               65
             ],
-            "n": 1,
-            "hits": 1,
-            "average_chance": 0.6352,
-            "observed_rate": 1.0,
+            "n": 4,
+            "hits": 2,
+            "average_chance": 0.6174,
+            "observed_rate": 0.5,
             "wilson_95": [
-              0.2065,
-              1
+              0.15,
+              0.85
             ],
             "small_sample": true
           },
@@ -1785,6 +1800,21 @@
             "wilson_95": [
               0,
               0.6576
+            ],
+            "small_sample": true
+          },
+          {
+            "range": [
+              75,
+              80
+            ],
+            "n": 1,
+            "hits": 1,
+            "average_chance": 0.7553,
+            "observed_rate": 1.0,
+            "wilson_95": [
+              0.2065,
+              1
             ],
             "small_sample": true
           }
@@ -2328,12 +2358,12 @@
       {
         "market": "winner",
         "model": "regular",
-        "games_with_lock": 330,
-        "market_locked": 297,
-        "exact_receipts": 277,
+        "games_with_lock": 335,
+        "market_locked": 300,
+        "exact_receipts": 280,
         "missing_exact_receipt": 20,
-        "market_not_locked": 33,
-        "pending_or_unmatched_final": 7,
+        "market_not_locked": 35,
+        "pending_or_unmatched_final": 10,
         "actual_push": 0,
         "no_pick": 0,
         "no_decisive_simulations": 0,
@@ -2461,12 +2491,12 @@
       {
         "market": "winner",
         "model": "ml",
-        "games_with_lock": 330,
-        "market_locked": 297,
-        "exact_receipts": 277,
+        "games_with_lock": 335,
+        "market_locked": 300,
+        "exact_receipts": 280,
         "missing_exact_receipt": 20,
-        "market_not_locked": 33,
-        "pending_or_unmatched_final": 7,
+        "market_not_locked": 35,
+        "pending_or_unmatched_final": 10,
         "actual_push": 0,
         "no_pick": 0,
         "no_decisive_simulations": 0,
@@ -2609,12 +2639,12 @@
       {
         "market": "spread",
         "model": "regular",
-        "games_with_lock": 330,
-        "market_locked": 329,
-        "exact_receipts": 306,
+        "games_with_lock": 335,
+        "market_locked": 334,
+        "exact_receipts": 311,
         "missing_exact_receipt": 23,
         "market_not_locked": 1,
-        "pending_or_unmatched_final": 7,
+        "pending_or_unmatched_final": 12,
         "actual_push": 0,
         "no_pick": 0,
         "no_decisive_simulations": 0,
@@ -2757,12 +2787,12 @@
       {
         "market": "spread",
         "model": "ml",
-        "games_with_lock": 330,
-        "market_locked": 329,
-        "exact_receipts": 306,
+        "games_with_lock": 335,
+        "market_locked": 334,
+        "exact_receipts": 311,
         "missing_exact_receipt": 23,
         "market_not_locked": 1,
-        "pending_or_unmatched_final": 7,
+        "pending_or_unmatched_final": 12,
         "actual_push": 0,
         "no_pick": 0,
         "no_decisive_simulations": 0,
@@ -2905,12 +2935,12 @@
       {
         "market": "total",
         "model": "regular",
-        "games_with_lock": 330,
-        "market_locked": 330,
-        "exact_receipts": 307,
+        "games_with_lock": 335,
+        "market_locked": 335,
+        "exact_receipts": 312,
         "missing_exact_receipt": 23,
         "market_not_locked": 0,
-        "pending_or_unmatched_final": 7,
+        "pending_or_unmatched_final": 12,
         "actual_push": 0,
         "no_pick": 0,
         "no_decisive_simulations": 0,
@@ -3038,12 +3068,12 @@
       {
         "market": "total",
         "model": "ml",
-        "games_with_lock": 330,
-        "market_locked": 330,
-        "exact_receipts": 307,
+        "games_with_lock": 335,
+        "market_locked": 335,
+        "exact_receipts": 312,
         "missing_exact_receipt": 23,
         "market_not_locked": 0,
-        "pending_or_unmatched_final": 7,
+        "pending_or_unmatched_final": 12,
         "actual_push": 0,
         "no_pick": 0,
         "no_decisive_simulations": 0,
