@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24T20:45:44.312327+00:00",
+  "generated_at_utc": "2026-12-29T18:19:20.587000+00:00",
   "research_only": true,
   "production_changed": false,
   "automatic_promotion": false,
@@ -19,8 +19,8 @@
       "eligible_rows": 537
     },
     "ngs_passing_2026": {
-      "rows": 489,
-      "eligible_rows": 451
+      "rows": 523,
+      "eligible_rows": 482
     },
     "ngs_rushing_2023": {
       "rows": 623,
@@ -35,8 +35,8 @@
       "eligible_rows": 569
     },
     "ngs_rushing_2026": {
-      "rows": 502,
-      "eligible_rows": 456
+      "rows": 541,
+      "eligible_rows": 494
     },
     "ngs_receiving_2023": {
       "rows": 1473,
@@ -51,8 +51,8 @@
       "eligible_rows": 1213
     },
     "ngs_receiving_2026": {
-      "rows": 1151,
-      "eligible_rows": 1035
+      "rows": 1227,
+      "eligible_rows": 1107
     },
     "weekly_2023": {
       "rows": 17788,
@@ -179,880 +179,861 @@
       "eligible_rows": 0
     },
     "weekly_2026": {
-      "rows": 15504,
-      "eligible_rows": 15504
+      "rows": 16606,
+      "eligible_rows": 16606
     },
     "situational_2026": {
-      "rows": 27494,
-      "eligible_rows": 27494
+      "rows": 29458,
+      "eligible_rows": 29458
     },
     "ftn_2026": {
-      "rows": 37857,
-      "eligible_rows": 37857
+      "rows": 40381,
+      "eligible_rows": 40381
     },
     "snap_2026": {
-      "rows": 20917,
-      "eligible_rows": 20917
+      "rows": 22413,
+      "eligible_rows": 22413
     },
     "injuries_2026": {
-      "rows": 5171,
+      "rows": 5208,
       "eligible_rows": 0
     },
     "depth_2026": {
-      "rows": 952549,
+      "rows": 977291,
       "eligible_rows": 0
     },
     "pfr_pass_2026": {
-      "rows": 531,
-      "eligible_rows": 531
+      "rows": 546,
+      "eligible_rows": 546
     },
     "pfr_rush_2026": {
-      "rows": 1794,
-      "eligible_rows": 1794
+      "rows": 1843,
+      "eligible_rows": 1843
     },
     "pfr_rec_2026": {
-      "rows": 3580,
-      "eligible_rows": 3580
+      "rows": 3676,
+      "eligible_rows": 3676
     },
     "pfr_def_2026": {
-      "rows": 6337,
+      "rows": 6510,
       "eligible_rows": 0
     }
   },
   "markets": {
     "passing_yards": {
       "holdout_weeks": 12,
-      "holdout_rows": 302,
+      "holdout_rows": 306,
       "source_coverage": {
-        "ngs": 1490,
-        "snap": 1491,
+        "ngs": 1519,
+        "snap": 1520,
         "pfr": 0,
-        "pfr_new": 1491,
-        "ftn": 1491,
-        "ftn_defense": 1491,
+        "pfr_new": 1520,
+        "ftn": 1520,
+        "ftn_defense": 1520,
         "workload": 0,
-        "matchup": 1491,
-        "situational": 1491
+        "matchup": 1520,
+        "situational": 1520
       },
       "models": {
         "baseline_features": {
           "status": "evaluated",
-          "samples": 302,
-          "baseline_mae": 64.5,
-          "challenger_mae": 62.349,
-          "improvement_pct": 3.34,
-          "selection_samples": 200,
+          "samples": 306,
+          "baseline_mae": 63.681,
+          "challenger_mae": 61.104,
+          "improvement_pct": 4.05,
+          "selection_samples": 196,
           "selection_weeks": 8,
-          "selection_mae": 63.0717,
-          "confirmation_samples": 102,
+          "selection_mae": 62.5647,
+          "confirmation_samples": 110,
           "confirmation_weeks": 4,
-          "confirmation_mae": 60.9307,
+          "confirmation_mae": 58.5017,
           "eligible_for_production": false
         },
         "ngs": {
           "status": "evaluated",
-          "samples": 302,
-          "baseline_mae": 64.5,
-          "challenger_mae": 62.679,
-          "improvement_pct": 2.82,
-          "selection_samples": 200,
+          "samples": 306,
+          "baseline_mae": 63.681,
+          "challenger_mae": 61.361,
+          "improvement_pct": 3.64,
+          "selection_samples": 196,
           "selection_weeks": 8,
-          "selection_mae": 63.6485,
-          "confirmation_samples": 102,
+          "selection_mae": 63.115,
+          "confirmation_samples": 110,
           "confirmation_weeks": 4,
-          "confirmation_mae": 60.7787,
+          "confirmation_mae": 58.2358,
           "eligible_for_production": false
         },
         "snap_counts": {
           "status": "evaluated",
-          "samples": 302,
-          "baseline_mae": 64.5,
-          "challenger_mae": 62.317,
-          "improvement_pct": 3.39,
-          "selection_samples": 200,
+          "samples": 306,
+          "baseline_mae": 63.681,
+          "challenger_mae": 61.096,
+          "improvement_pct": 4.06,
+          "selection_samples": 196,
           "selection_weeks": 8,
-          "selection_mae": 63.1115,
-          "confirmation_samples": 102,
+          "selection_mae": 62.4678,
+          "confirmation_samples": 110,
           "confirmation_weeks": 4,
-          "confirmation_mae": 60.7587,
+          "confirmation_mae": 58.6519,
           "eligible_for_production": false
         },
         "combined": {
           "status": "evaluated",
-          "samples": 302,
-          "baseline_mae": 64.5,
-          "challenger_mae": 62.614,
-          "improvement_pct": 2.93,
-          "selection_samples": 200,
+          "samples": 306,
+          "baseline_mae": 63.681,
+          "challenger_mae": 61.352,
+          "improvement_pct": 3.66,
+          "selection_samples": 196,
           "selection_weeks": 8,
-          "selection_mae": 63.6511,
-          "confirmation_samples": 102,
+          "selection_mae": 62.9918,
+          "confirmation_samples": 110,
           "confirmation_weeks": 4,
-          "confirmation_mae": 60.5791,
+          "confirmation_mae": 58.4304,
           "eligible_for_production": false
         },
         "opponent_efficiency": {
           "status": "evaluated",
-          "samples": 302,
-          "baseline_mae": 64.5,
-          "challenger_mae": 62.258,
-          "improvement_pct": 3.48,
-          "selection_samples": 200,
+          "samples": 306,
+          "baseline_mae": 63.681,
+          "challenger_mae": 61.034,
+          "improvement_pct": 4.16,
+          "selection_samples": 196,
           "selection_weeks": 8,
-          "selection_mae": 62.9586,
-          "confirmation_samples": 102,
+          "selection_mae": 62.5028,
+          "confirmation_samples": 110,
           "confirmation_weeks": 4,
-          "confirmation_mae": 60.8833,
+          "confirmation_mae": 58.4161,
           "eligible_for_production": false
         },
         "advanced_matchup": {
           "status": "evaluated",
-          "samples": 302,
-          "baseline_mae": 64.5,
-          "challenger_mae": 62.534,
-          "improvement_pct": 3.05,
-          "selection_samples": 200,
+          "samples": 306,
+          "baseline_mae": 63.681,
+          "challenger_mae": 61.305,
+          "improvement_pct": 3.73,
+          "selection_samples": 196,
           "selection_weeks": 8,
-          "selection_mae": 63.4844,
-          "confirmation_samples": 102,
+          "selection_mae": 62.9101,
+          "confirmation_samples": 110,
           "confirmation_weeks": 4,
-          "confirmation_mae": 60.6704,
+          "confirmation_mae": 58.4441,
           "eligible_for_production": false
         },
         "pfr_fixed": {
           "status": "evaluated",
-          "samples": 302,
-          "baseline_mae": 64.5,
-          "challenger_mae": 62.914,
-          "improvement_pct": 2.46,
-          "selection_samples": 200,
+          "samples": 306,
+          "baseline_mae": 63.681,
+          "challenger_mae": 61.51,
+          "improvement_pct": 3.41,
+          "selection_samples": 196,
           "selection_weeks": 8,
-          "selection_mae": 63.6863,
-          "confirmation_samples": 102,
+          "selection_mae": 63.2017,
+          "confirmation_samples": 110,
           "confirmation_weeks": 4,
-          "confirmation_mae": 61.3987,
+          "confirmation_mae": 58.4959,
           "eligible_for_production": false
         },
         "ftn_player": {
           "status": "evaluated",
-          "samples": 302,
-          "baseline_mae": 64.5,
-          "challenger_mae": 62.318,
-          "improvement_pct": 3.38,
-          "selection_samples": 200,
+          "samples": 306,
+          "baseline_mae": 63.681,
+          "challenger_mae": 61.052,
+          "improvement_pct": 4.13,
+          "selection_samples": 196,
           "selection_weeks": 8,
-          "selection_mae": 63.1215,
-          "confirmation_samples": 102,
+          "selection_mae": 62.5795,
+          "confirmation_samples": 110,
           "confirmation_weeks": 4,
-          "confirmation_mae": 60.7438,
+          "confirmation_mae": 58.3309,
           "eligible_for_production": false
         },
         "ftn_opponent": {
           "status": "evaluated",
-          "samples": 302,
-          "baseline_mae": 64.5,
-          "challenger_mae": 62.515,
-          "improvement_pct": 3.08,
-          "selection_samples": 200,
+          "samples": 306,
+          "baseline_mae": 63.681,
+          "challenger_mae": 61.231,
+          "improvement_pct": 3.85,
+          "selection_samples": 196,
           "selection_weeks": 8,
-          "selection_mae": 63.3105,
-          "confirmation_samples": 102,
+          "selection_mae": 62.7663,
+          "confirmation_samples": 110,
           "confirmation_weeks": 4,
-          "confirmation_mae": 60.954,
+          "confirmation_mae": 58.4959,
           "eligible_for_production": false
         },
         "pfr_ftn": {
           "status": "evaluated",
-          "samples": 302,
-          "baseline_mae": 64.5,
-          "challenger_mae": 62.929,
-          "improvement_pct": 2.44,
-          "selection_samples": 200,
+          "samples": 306,
+          "baseline_mae": 63.681,
+          "challenger_mae": 61.516,
+          "improvement_pct": 3.4,
+          "selection_samples": 196,
           "selection_weeks": 8,
-          "selection_mae": 63.745,
-          "confirmation_samples": 102,
+          "selection_mae": 63.2279,
+          "confirmation_samples": 110,
           "confirmation_weeks": 4,
-          "confirmation_mae": 61.33,
+          "confirmation_mae": 58.4669,
           "eligible_for_production": false
         },
         "pfr_plus": {
           "status": "evaluated",
-          "samples": 302,
-          "baseline_mae": 64.5,
-          "challenger_mae": 63.214,
-          "improvement_pct": 1.99,
-          "selection_samples": 200,
+          "samples": 306,
+          "baseline_mae": 63.681,
+          "challenger_mae": 61.777,
+          "improvement_pct": 2.99,
+          "selection_samples": 196,
           "selection_weeks": 8,
-          "selection_mae": 64.3091,
-          "confirmation_samples": 102,
+          "selection_mae": 63.5829,
+          "confirmation_samples": 110,
           "confirmation_weeks": 4,
-          "confirmation_mae": 61.0656,
+          "confirmation_mae": 58.5586,
           "eligible_for_production": false
         },
         "ftn_plus": {
           "status": "evaluated",
-          "samples": 302,
-          "baseline_mae": 64.5,
-          "challenger_mae": 62.638,
-          "improvement_pct": 2.89,
-          "selection_samples": 200,
+          "samples": 306,
+          "baseline_mae": 63.681,
+          "challenger_mae": 61.34,
+          "improvement_pct": 3.68,
+          "selection_samples": 196,
           "selection_weeks": 8,
-          "selection_mae": 63.6755,
-          "confirmation_samples": 102,
+          "selection_mae": 62.9878,
+          "confirmation_samples": 110,
           "confirmation_weeks": 4,
-          "confirmation_mae": 60.6027,
+          "confirmation_mae": 58.4044,
           "eligible_for_production": false
         },
         "ftn_opponent_plus": {
           "status": "evaluated",
-          "samples": 302,
-          "baseline_mae": 64.5,
-          "challenger_mae": 62.726,
-          "improvement_pct": 2.75,
-          "selection_samples": 200,
+          "samples": 306,
+          "baseline_mae": 63.681,
+          "challenger_mae": 61.443,
+          "improvement_pct": 3.51,
+          "selection_samples": 196,
           "selection_weeks": 8,
-          "selection_mae": 63.6981,
-          "confirmation_samples": 102,
+          "selection_mae": 63.1011,
+          "confirmation_samples": 110,
           "confirmation_weeks": 4,
-          "confirmation_mae": 60.8194,
+          "confirmation_mae": 58.4898,
           "eligible_for_production": false
         },
         "pfr_ftn_plus": {
           "status": "evaluated",
-          "samples": 302,
-          "baseline_mae": 64.5,
-          "challenger_mae": 63.273,
-          "improvement_pct": 1.9,
-          "selection_samples": 200,
+          "samples": 306,
+          "baseline_mae": 63.681,
+          "challenger_mae": 61.821,
+          "improvement_pct": 2.92,
+          "selection_samples": 196,
           "selection_weeks": 8,
-          "selection_mae": 64.3364,
-          "confirmation_samples": 102,
+          "selection_mae": 63.6005,
+          "confirmation_samples": 110,
           "confirmation_weeks": 4,
-          "confirmation_mae": 61.1868,
+          "confirmation_mae": 58.6499,
           "eligible_for_production": false
         },
         "all_new": {
           "status": "evaluated",
-          "samples": 302,
-          "baseline_mae": 64.5,
-          "challenger_mae": 63.363,
-          "improvement_pct": 1.76,
-          "selection_samples": 200,
+          "samples": 306,
+          "baseline_mae": 63.681,
+          "challenger_mae": 61.908,
+          "improvement_pct": 2.78,
+          "selection_samples": 196,
           "selection_weeks": 8,
-          "selection_mae": 64.4602,
-          "confirmation_samples": 102,
+          "selection_mae": 63.7891,
+          "confirmation_samples": 110,
           "confirmation_weeks": 4,
-          "confirmation_mae": 61.2122,
+          "confirmation_mae": 58.5576,
           "eligible_for_production": false
         },
         "situational": {
           "status": "evaluated",
-          "samples": 302,
-          "baseline_mae": 64.5,
-          "challenger_mae": 61.84,
-          "improvement_pct": 4.13,
-          "selection_samples": 200,
+          "samples": 306,
+          "baseline_mae": 63.681,
+          "challenger_mae": 60.696,
+          "improvement_pct": 4.69,
+          "selection_samples": 196,
           "selection_weeks": 8,
-          "selection_mae": 62.5039,
-          "confirmation_samples": 102,
+          "selection_mae": 62.208,
+          "confirmation_samples": 110,
           "confirmation_weeks": 4,
-          "confirmation_mae": 60.5372,
+          "confirmation_mae": 58.0024,
           "eligible_for_production": false
         },
         "situational_plus": {
           "status": "evaluated",
-          "samples": 302,
-          "baseline_mae": 64.5,
-          "challenger_mae": 62.797,
-          "improvement_pct": 2.64,
-          "selection_samples": 200,
+          "samples": 306,
+          "baseline_mae": 63.681,
+          "challenger_mae": 61.494,
+          "improvement_pct": 3.43,
+          "selection_samples": 196,
           "selection_weeks": 8,
-          "selection_mae": 63.5707,
-          "confirmation_samples": 102,
+          "selection_mae": 63.1105,
+          "confirmation_samples": 110,
           "confirmation_weeks": 4,
-          "confirmation_mae": 61.2812,
+          "confirmation_mae": 58.6142,
           "eligible_for_production": false
         }
       },
       "new_feature_comparisons": {
         "opponent_efficiency": {
-          "reference": "baseline_features",
+          "reference": "snap_counts",
           "selection": {
-            "samples": 200,
+            "samples": 196,
             "weeks": 8,
-            "candidate_mae": 62.95859087042582,
-            "reference_mae": 63.07168085930235,
-            "candidate_rmse": 79.2081880313092,
-            "reference_rmse": 79.31062470787259
+            "candidate_mae": 62.50284224642815,
+            "reference_mae": 62.46782919294774,
+            "candidate_rmse": 77.86497152686914,
+            "reference_rmse": 77.9152510095762
           },
           "confirmation": {
-            "samples": 102,
+            "samples": 110,
             "weeks": 4,
-            "candidate_mae": 60.883344435930454,
-            "reference_mae": 60.93073567687152,
-            "candidate_rmse": 77.81285384708058,
-            "reference_rmse": 77.6823705215196
+            "candidate_mae": 58.41607994443932,
+            "reference_mae": 58.651886889372925,
+            "candidate_rmse": 76.70860795127844,
+            "reference_rmse": 76.76217732183255
           }
         },
         "advanced_matchup": {
-          "reference": "baseline_features",
+          "reference": "snap_counts",
           "selection": {
-            "samples": 200,
+            "samples": 196,
             "weeks": 8,
-            "candidate_mae": 63.484397884854225,
-            "reference_mae": 63.07168085930235,
-            "candidate_rmse": 79.18295170691891,
-            "reference_rmse": 79.31062470787259
+            "candidate_mae": 62.910139899481806,
+            "reference_mae": 62.46782919294774,
+            "candidate_rmse": 77.96652888180293,
+            "reference_rmse": 77.9152510095762
           },
           "confirmation": {
-            "samples": 102,
+            "samples": 110,
             "weeks": 4,
-            "candidate_mae": 60.67037715272633,
-            "reference_mae": 60.93073567687152,
-            "candidate_rmse": 78.18249464600733,
-            "reference_rmse": 77.6823705215196
+            "candidate_mae": 58.44410167514096,
+            "reference_mae": 58.651886889372925,
+            "candidate_rmse": 76.85345180872386,
+            "reference_rmse": 76.76217732183255
           }
         }
       },
       "pfr_ftn_comparisons": {
         "pfr_fixed": {
-          "reference": "situational",
+          "reference": "snap_counts",
           "selection": {
-            "samples": 200,
+            "samples": 196,
             "weeks": 8,
-            "candidate_mae": 63.6863494226839,
-            "reference_mae": 62.5038917361814,
-            "candidate_rmse": 79.78795679110132,
-            "reference_rmse": 78.54934151706027
+            "candidate_mae": 63.20166617261935,
+            "reference_mae": 62.46782919294774,
+            "candidate_rmse": 78.32487797789675,
+            "reference_rmse": 77.9152510095762
           },
           "confirmation": {
-            "samples": 102,
+            "samples": 110,
             "weeks": 4,
-            "candidate_mae": 61.39870281793258,
-            "reference_mae": 60.537176538844356,
-            "candidate_rmse": 77.96075468801841,
-            "reference_rmse": 77.58501428319613
+            "candidate_mae": 58.49589391074421,
+            "reference_mae": 58.651886889372925,
+            "candidate_rmse": 76.60773898035337,
+            "reference_rmse": 76.76217732183255
           }
         },
         "ftn_player": {
-          "reference": "situational",
+          "reference": "snap_counts",
           "selection": {
-            "samples": 200,
+            "samples": 196,
             "weeks": 8,
-            "candidate_mae": 63.12146188804914,
-            "reference_mae": 62.5038917361814,
-            "candidate_rmse": 79.52465445814948,
-            "reference_rmse": 78.54934151706027
+            "candidate_mae": 62.579461182409155,
+            "reference_mae": 62.46782919294774,
+            "candidate_rmse": 78.11605013811597,
+            "reference_rmse": 77.9152510095762
           },
           "confirmation": {
-            "samples": 102,
+            "samples": 110,
             "weeks": 4,
-            "candidate_mae": 60.74381702668994,
-            "reference_mae": 60.537176538844356,
-            "candidate_rmse": 77.5161676257273,
-            "reference_rmse": 77.58501428319613
+            "candidate_mae": 58.3309034531072,
+            "reference_mae": 58.651886889372925,
+            "candidate_rmse": 76.44294841970185,
+            "reference_rmse": 76.76217732183255
           }
         },
         "ftn_opponent": {
-          "reference": "situational",
+          "reference": "snap_counts",
           "selection": {
-            "samples": 200,
+            "samples": 196,
             "weeks": 8,
-            "candidate_mae": 63.31045869199298,
-            "reference_mae": 62.5038917361814,
-            "candidate_rmse": 79.41949978329374,
-            "reference_rmse": 78.54934151706027
+            "candidate_mae": 62.76632976176433,
+            "reference_mae": 62.46782919294774,
+            "candidate_rmse": 78.01189551705734,
+            "reference_rmse": 77.9152510095762
           },
           "confirmation": {
-            "samples": 102,
+            "samples": 110,
             "weeks": 4,
-            "candidate_mae": 60.95403909056762,
-            "reference_mae": 60.537176538844356,
-            "candidate_rmse": 77.68605137471197,
-            "reference_rmse": 77.58501428319613
+            "candidate_mae": 58.49592743964431,
+            "reference_mae": 58.651886889372925,
+            "candidate_rmse": 76.61905659513913,
+            "reference_rmse": 76.76217732183255
           }
         },
         "pfr_ftn": {
-          "reference": "situational",
+          "reference": "snap_counts",
           "selection": {
-            "samples": 200,
+            "samples": 196,
             "weeks": 8,
-            "candidate_mae": 63.744953451490275,
-            "reference_mae": 62.5038917361814,
-            "candidate_rmse": 79.94704825706631,
-            "reference_rmse": 78.54934151706027
+            "candidate_mae": 63.22789476283826,
+            "reference_mae": 62.46782919294774,
+            "candidate_rmse": 78.46596265518137,
+            "reference_rmse": 77.9152510095762
           },
           "confirmation": {
-            "samples": 102,
+            "samples": 110,
             "weeks": 4,
-            "candidate_mae": 61.33001738275203,
-            "reference_mae": 60.537176538844356,
-            "candidate_rmse": 77.88379366216827,
-            "reference_rmse": 77.58501428319613
+            "candidate_mae": 58.466918388683055,
+            "reference_mae": 58.651886889372925,
+            "candidate_rmse": 76.5636451786311,
+            "reference_rmse": 76.76217732183255
           }
         },
         "pfr_plus": {
-          "reference": "situational",
+          "reference": "snap_counts",
           "selection": {
-            "samples": 200,
+            "samples": 196,
             "weeks": 8,
-            "candidate_mae": 64.30914373245011,
-            "reference_mae": 62.5038917361814,
-            "candidate_rmse": 79.8245146816663,
-            "reference_rmse": 78.54934151706027
+            "candidate_mae": 63.58287820174652,
+            "reference_mae": 62.46782919294774,
+            "candidate_rmse": 78.35065103610269,
+            "reference_rmse": 77.9152510095762
           },
           "confirmation": {
-            "samples": 102,
+            "samples": 110,
             "weeks": 4,
-            "candidate_mae": 61.065641472034144,
-            "reference_mae": 60.537176538844356,
-            "candidate_rmse": 78.40854952158968,
-            "reference_rmse": 77.58501428319613
+            "candidate_mae": 58.55864213926624,
+            "reference_mae": 58.651886889372925,
+            "candidate_rmse": 77.01729273725736,
+            "reference_rmse": 76.76217732183255
           }
         },
         "ftn_plus": {
-          "reference": "situational",
+          "reference": "snap_counts",
           "selection": {
-            "samples": 200,
+            "samples": 196,
             "weeks": 8,
-            "candidate_mae": 63.675540822635554,
-            "reference_mae": 62.5038917361814,
-            "candidate_rmse": 79.49268371439157,
-            "reference_rmse": 78.54934151706027
+            "candidate_mae": 62.98781619998378,
+            "reference_mae": 62.46782919294774,
+            "candidate_rmse": 78.25173968006968,
+            "reference_rmse": 77.9152510095762
           },
           "confirmation": {
-            "samples": 102,
+            "samples": 110,
             "weeks": 4,
-            "candidate_mae": 60.6027270104123,
-            "reference_mae": 60.537176538844356,
-            "candidate_rmse": 78.05019345926623,
-            "reference_rmse": 77.58501428319613
+            "candidate_mae": 58.40439339943399,
+            "reference_mae": 58.651886889372925,
+            "candidate_rmse": 76.69535264782438,
+            "reference_rmse": 76.76217732183255
           }
         },
         "ftn_opponent_plus": {
-          "reference": "situational",
+          "reference": "snap_counts",
           "selection": {
-            "samples": 200,
+            "samples": 196,
             "weeks": 8,
-            "candidate_mae": 63.698113333468115,
-            "reference_mae": 62.5038917361814,
-            "candidate_rmse": 79.28042585437726,
-            "reference_rmse": 78.54934151706027
+            "candidate_mae": 63.10108317318775,
+            "reference_mae": 62.46782919294774,
+            "candidate_rmse": 78.0368448745851,
+            "reference_rmse": 77.9152510095762
           },
           "confirmation": {
-            "samples": 102,
+            "samples": 110,
             "weeks": 4,
-            "candidate_mae": 60.819388184751915,
-            "reference_mae": 60.537176538844356,
-            "candidate_rmse": 78.19675987030821,
-            "reference_rmse": 77.58501428319613
+            "candidate_mae": 58.48975665102146,
+            "reference_mae": 58.651886889372925,
+            "candidate_rmse": 76.7781187207842,
+            "reference_rmse": 76.76217732183255
           }
         },
         "pfr_ftn_plus": {
-          "reference": "situational",
+          "reference": "snap_counts",
           "selection": {
-            "samples": 200,
+            "samples": 196,
             "weeks": 8,
-            "candidate_mae": 64.33640075305816,
-            "reference_mae": 62.5038917361814,
-            "candidate_rmse": 79.97428861413441,
-            "reference_rmse": 78.54934151706027
+            "candidate_mae": 63.6004895213587,
+            "reference_mae": 62.46782919294774,
+            "candidate_rmse": 78.54652867122402,
+            "reference_rmse": 77.9152510095762
           },
           "confirmation": {
-            "samples": 102,
+            "samples": 110,
             "weeks": 4,
-            "candidate_mae": 61.18680543545521,
-            "reference_mae": 60.537176538844356,
-            "candidate_rmse": 78.40562708841394,
-            "reference_rmse": 77.58501428319613
+            "candidate_mae": 58.64992665945509,
+            "reference_mae": 58.651886889372925,
+            "candidate_rmse": 76.9521429738735,
+            "reference_rmse": 76.76217732183255
           }
         },
         "all_new": {
-          "reference": "situational",
+          "reference": "snap_counts",
           "selection": {
-            "samples": 200,
+            "samples": 196,
             "weeks": 8,
-            "candidate_mae": 64.46022803469492,
-            "reference_mae": 62.5038917361814,
-            "candidate_rmse": 79.96175240351974,
-            "reference_rmse": 78.54934151706027
+            "candidate_mae": 63.78905059537397,
+            "reference_mae": 62.46782919294774,
+            "candidate_rmse": 78.57811051959722,
+            "reference_rmse": 77.9152510095762
           },
           "confirmation": {
-            "samples": 102,
+            "samples": 110,
             "weeks": 4,
-            "candidate_mae": 61.21215061993276,
-            "reference_mae": 60.537176538844356,
-            "candidate_rmse": 78.46947889633019,
-            "reference_rmse": 77.58501428319613
+            "candidate_mae": 58.557558349956395,
+            "reference_mae": 58.651886889372925,
+            "candidate_rmse": 76.88061916422821,
+            "reference_rmse": 76.76217732183255
           }
         },
         "situational": {
-          "reference": "situational",
+          "reference": "snap_counts",
           "selection": {
-            "samples": 200,
+            "samples": 196,
             "weeks": 8,
-            "candidate_mae": 62.5038917361814,
-            "reference_mae": 62.5038917361814,
-            "candidate_rmse": 78.54934151706027,
-            "reference_rmse": 78.54934151706027
+            "candidate_mae": 62.207960246878024,
+            "reference_mae": 62.46782919294774,
+            "candidate_rmse": 77.50627009208685,
+            "reference_rmse": 77.9152510095762
           },
           "confirmation": {
-            "samples": 102,
+            "samples": 110,
             "weeks": 4,
-            "candidate_mae": 60.537176538844356,
-            "reference_mae": 60.537176538844356,
-            "candidate_rmse": 77.58501428319613,
-            "reference_rmse": 77.58501428319613
+            "candidate_mae": 58.00237261217923,
+            "reference_mae": 58.651886889372925,
+            "candidate_rmse": 76.22141348846061,
+            "reference_rmse": 76.76217732183255
           }
         },
         "situational_plus": {
-          "reference": "situational",
+          "reference": "snap_counts",
           "selection": {
-            "samples": 200,
+            "samples": 196,
             "weeks": 8,
-            "candidate_mae": 63.57069880725699,
-            "reference_mae": 62.5038917361814,
-            "candidate_rmse": 79.03018486381981,
-            "reference_rmse": 78.54934151706027
+            "candidate_mae": 63.11048500961921,
+            "reference_mae": 62.46782919294774,
+            "candidate_rmse": 77.84979511674922,
+            "reference_rmse": 77.9152510095762
           },
           "confirmation": {
-            "samples": 102,
+            "samples": 110,
             "weeks": 4,
-            "candidate_mae": 61.28117854019679,
-            "reference_mae": 60.537176538844356,
-            "candidate_rmse": 78.53646657381645,
-            "reference_rmse": 77.58501428319613
+            "candidate_mae": 58.614215066957044,
+            "reference_mae": 58.651886889372925,
+            "candidate_rmse": 76.9614637213224,
+            "reference_rmse": 76.76217732183255
           }
         }
       },
-      "pfr_ftn_incumbent": "situational",
-      "pfr_ftn_retention": {
-        "reference": "snap_counts",
-        "selection": {
-          "samples": 200,
-          "weeks": 8,
-          "candidate_mae": 62.5038917361814,
-          "reference_mae": 63.11146624890183,
-          "candidate_rmse": 78.54934151706027,
-          "reference_rmse": 79.33898925927222
-        },
-        "confirmation": {
-          "samples": 102,
-          "weeks": 4,
-          "candidate_mae": 60.537176538844356,
-          "reference_mae": 60.75872179417349,
-          "candidate_rmse": 77.58501428319613,
-          "reference_rmse": 77.56970891982789
-        }
-      }
+      "pfr_ftn_incumbent": "snap_counts"
     },
     "rushing_yards": {
       "holdout_weeks": 12,
-      "holdout_rows": 621,
+      "holdout_rows": 631,
       "source_coverage": {
-        "ngs": 2430,
-        "snap": 3221,
+        "ngs": 2479,
+        "snap": 3283,
         "pfr": 0,
-        "pfr_new": 3221,
-        "ftn": 3221,
-        "ftn_defense": 3221,
-        "workload": 3221,
-        "matchup": 3221,
-        "situational": 3221
+        "pfr_new": 3283,
+        "ftn": 3283,
+        "ftn_defense": 3283,
+        "workload": 3283,
+        "matchup": 3283,
+        "situational": 3283
       },
       "models": {
         "baseline_features": {
           "status": "evaluated",
-          "samples": 621,
-          "baseline_mae": 23.873,
-          "challenger_mae": 23.749,
-          "improvement_pct": 0.52,
-          "selection_samples": 393,
+          "samples": 631,
+          "baseline_mae": 24.168,
+          "challenger_mae": 24.025,
+          "improvement_pct": 0.59,
+          "selection_samples": 401,
           "selection_weeks": 8,
-          "selection_mae": 23.4423,
-          "confirmation_samples": 228,
+          "selection_mae": 23.9056,
+          "confirmation_samples": 230,
           "confirmation_weeks": 4,
-          "confirmation_mae": 24.2785,
+          "confirmation_mae": 24.2321,
           "eligible_for_production": false
         },
         "ngs": {
           "status": "evaluated",
-          "samples": 621,
-          "baseline_mae": 23.873,
-          "challenger_mae": 23.651,
-          "improvement_pct": 0.93,
-          "selection_samples": 393,
+          "samples": 631,
+          "baseline_mae": 24.168,
+          "challenger_mae": 23.954,
+          "improvement_pct": 0.88,
+          "selection_samples": 401,
           "selection_weeks": 8,
-          "selection_mae": 23.3301,
-          "confirmation_samples": 228,
+          "selection_mae": 23.8383,
+          "confirmation_samples": 230,
           "confirmation_weeks": 4,
-          "confirmation_mae": 24.2039,
+          "confirmation_mae": 24.1569,
           "eligible_for_production": false
         },
         "snap_counts": {
           "status": "evaluated",
-          "samples": 621,
-          "baseline_mae": 23.873,
-          "challenger_mae": 23.753,
-          "improvement_pct": 0.5,
-          "selection_samples": 393,
+          "samples": 631,
+          "baseline_mae": 24.168,
+          "challenger_mae": 24.027,
+          "improvement_pct": 0.58,
+          "selection_samples": 401,
           "selection_weeks": 8,
-          "selection_mae": 23.4481,
-          "confirmation_samples": 228,
+          "selection_mae": 23.9095,
+          "confirmation_samples": 230,
           "confirmation_weeks": 4,
-          "confirmation_mae": 24.2799,
+          "confirmation_mae": 24.2331,
           "eligible_for_production": false
         },
         "combined": {
           "status": "evaluated",
-          "samples": 621,
-          "baseline_mae": 23.873,
-          "challenger_mae": 23.642,
-          "improvement_pct": 0.97,
-          "selection_samples": 393,
+          "samples": 631,
+          "baseline_mae": 24.168,
+          "challenger_mae": 23.956,
+          "improvement_pct": 0.88,
+          "selection_samples": 401,
           "selection_weeks": 8,
-          "selection_mae": 23.3114,
-          "confirmation_samples": 228,
+          "selection_mae": 23.8528,
+          "confirmation_samples": 230,
           "confirmation_weeks": 4,
-          "confirmation_mae": 24.2112,
+          "confirmation_mae": 24.1354,
           "eligible_for_production": false
         },
         "weekly_workload": {
           "status": "evaluated",
-          "samples": 621,
-          "baseline_mae": 23.873,
-          "challenger_mae": 23.68,
-          "improvement_pct": 0.81,
-          "selection_samples": 393,
+          "samples": 631,
+          "baseline_mae": 24.168,
+          "challenger_mae": 23.937,
+          "improvement_pct": 0.95,
+          "selection_samples": 401,
           "selection_weeks": 8,
-          "selection_mae": 23.3629,
-          "confirmation_samples": 228,
+          "selection_mae": 23.7863,
+          "confirmation_samples": 230,
           "confirmation_weeks": 4,
-          "confirmation_mae": 24.2278,
+          "confirmation_mae": 24.1995,
           "eligible_for_production": false
         },
         "opponent_efficiency": {
           "status": "evaluated",
-          "samples": 621,
-          "baseline_mae": 23.873,
-          "challenger_mae": 23.77,
-          "improvement_pct": 0.43,
-          "selection_samples": 393,
+          "samples": 631,
+          "baseline_mae": 24.168,
+          "challenger_mae": 24.044,
+          "improvement_pct": 0.51,
+          "selection_samples": 401,
           "selection_weeks": 8,
-          "selection_mae": 23.4519,
-          "confirmation_samples": 228,
+          "selection_mae": 23.9153,
+          "confirmation_samples": 230,
           "confirmation_weeks": 4,
-          "confirmation_mae": 24.319,
+          "confirmation_mae": 24.2693,
           "eligible_for_production": false
         },
         "workload_matchup": {
           "status": "evaluated",
-          "samples": 621,
-          "baseline_mae": 23.873,
-          "challenger_mae": 23.706,
-          "improvement_pct": 0.7,
-          "selection_samples": 393,
+          "samples": 631,
+          "baseline_mae": 24.168,
+          "challenger_mae": 23.959,
+          "improvement_pct": 0.86,
+          "selection_samples": 401,
           "selection_weeks": 8,
-          "selection_mae": 23.3751,
-          "confirmation_samples": 228,
+          "selection_mae": 23.8003,
+          "confirmation_samples": 230,
           "confirmation_weeks": 4,
-          "confirmation_mae": 24.276,
+          "confirmation_mae": 24.2363,
           "eligible_for_production": false
         },
         "advanced_workload": {
           "status": "evaluated",
-          "samples": 621,
-          "baseline_mae": 23.873,
-          "challenger_mae": 23.597,
-          "improvement_pct": 1.16,
-          "selection_samples": 393,
+          "samples": 631,
+          "baseline_mae": 24.168,
+          "challenger_mae": 23.9,
+          "improvement_pct": 1.11,
+          "selection_samples": 401,
           "selection_weeks": 8,
-          "selection_mae": 23.2439,
-          "confirmation_samples": 228,
+          "selection_mae": 23.7329,
+          "confirmation_samples": 230,
           "confirmation_weeks": 4,
-          "confirmation_mae": 24.2048,
+          "confirmation_mae": 24.1916,
           "eligible_for_production": false
         },
         "advanced_matchup": {
           "status": "evaluated",
-          "samples": 621,
-          "baseline_mae": 23.873,
-          "challenger_mae": 23.667,
-          "improvement_pct": 0.86,
-          "selection_samples": 393,
+          "samples": 631,
+          "baseline_mae": 24.168,
+          "challenger_mae": 23.971,
+          "improvement_pct": 0.81,
+          "selection_samples": 401,
           "selection_weeks": 8,
-          "selection_mae": 23.3329,
-          "confirmation_samples": 228,
+          "selection_mae": 23.8694,
+          "confirmation_samples": 230,
           "confirmation_weeks": 4,
-          "confirmation_mae": 24.2439,
+          "confirmation_mae": 24.1481,
           "eligible_for_production": false
         },
         "advanced_all": {
           "status": "evaluated",
-          "samples": 621,
-          "baseline_mae": 23.873,
-          "challenger_mae": 23.62,
-          "improvement_pct": 1.06,
-          "selection_samples": 393,
+          "samples": 631,
+          "baseline_mae": 24.168,
+          "challenger_mae": 23.919,
+          "improvement_pct": 1.03,
+          "selection_samples": 401,
           "selection_weeks": 8,
-          "selection_mae": 23.2559,
-          "confirmation_samples": 228,
+          "selection_mae": 23.7473,
+          "confirmation_samples": 230,
           "confirmation_weeks": 4,
-          "confirmation_mae": 24.2474,
+          "confirmation_mae": 24.2186,
           "eligible_for_production": false
         },
         "pfr_fixed": {
           "status": "evaluated",
-          "samples": 621,
-          "baseline_mae": 23.873,
-          "challenger_mae": 23.654,
-          "improvement_pct": 0.92,
-          "selection_samples": 393,
+          "samples": 631,
+          "baseline_mae": 24.168,
+          "challenger_mae": 23.926,
+          "improvement_pct": 1.0,
+          "selection_samples": 401,
           "selection_weeks": 8,
-          "selection_mae": 23.3907,
-          "confirmation_samples": 228,
+          "selection_mae": 23.8601,
+          "confirmation_samples": 230,
           "confirmation_weeks": 4,
-          "confirmation_mae": 24.1065,
+          "confirmation_mae": 24.0418,
           "eligible_for_production": false
         },
         "ftn_player": {
           "status": "evaluated",
-          "samples": 621,
-          "baseline_mae": 23.873,
-          "challenger_mae": 23.789,
-          "improvement_pct": 0.35,
-          "selection_samples": 393,
+          "samples": 631,
+          "baseline_mae": 24.168,
+          "challenger_mae": 24.06,
+          "improvement_pct": 0.44,
+          "selection_samples": 401,
           "selection_weeks": 8,
-          "selection_mae": 23.5221,
-          "confirmation_samples": 228,
+          "selection_mae": 23.9671,
+          "confirmation_samples": 230,
           "confirmation_weeks": 4,
-          "confirmation_mae": 24.2494,
+          "confirmation_mae": 24.2221,
           "eligible_for_production": false
         },
         "ftn_opponent": {
           "status": "evaluated",
-          "samples": 621,
-          "baseline_mae": 23.873,
-          "challenger_mae": 23.686,
-          "improvement_pct": 0.79,
-          "selection_samples": 393,
+          "samples": 631,
+          "baseline_mae": 24.168,
+          "challenger_mae": 23.958,
+          "improvement_pct": 0.87,
+          "selection_samples": 401,
           "selection_weeks": 8,
-          "selection_mae": 23.3466,
-          "confirmation_samples": 228,
+          "selection_mae": 23.8446,
+          "confirmation_samples": 230,
           "confirmation_weeks": 4,
-          "confirmation_mae": 24.2704,
+          "confirmation_mae": 24.1551,
           "eligible_for_production": false
         },
         "pfr_ftn": {
           "status": "evaluated",
-          "samples": 621,
-          "baseline_mae": 23.873,
-          "challenger_mae": 23.714,
-          "improvement_pct": 0.67,
-          "selection_samples": 393,
+          "samples": 631,
+          "baseline_mae": 24.168,
+          "challenger_mae": 23.981,
+          "improvement_pct": 0.77,
+          "selection_samples": 401,
           "selection_weeks": 8,
-          "selection_mae": 23.4788,
-          "confirmation_samples": 228,
+          "selection_mae": 23.9295,
+          "confirmation_samples": 230,
           "confirmation_weeks": 4,
-          "confirmation_mae": 24.1188,
+          "confirmation_mae": 24.0714,
           "eligible_for_production": false
         },
         "pfr_plus": {
           "status": "evaluated",
-          "samples": 621,
-          "baseline_mae": 23.873,
-          "challenger_mae": 23.574,
-          "improvement_pct": 1.26,
-          "selection_samples": 393,
+          "samples": 631,
+          "baseline_mae": 24.168,
+          "challenger_mae": 23.887,
+          "improvement_pct": 1.16,
+          "selection_samples": 401,
           "selection_weeks": 8,
-          "selection_mae": 23.279,
-          "confirmation_samples": 228,
+          "selection_mae": 23.8088,
+          "confirmation_samples": 230,
           "confirmation_weeks": 4,
-          "confirmation_mae": 24.0817,
+          "confirmation_mae": 24.0228,
           "eligible_for_production": false
         },
         "ftn_plus": {
           "status": "evaluated",
-          "samples": 621,
-          "baseline_mae": 23.873,
-          "challenger_mae": 23.713,
-          "improvement_pct": 0.67,
-          "selection_samples": 393,
+          "samples": 631,
+          "baseline_mae": 24.168,
+          "challenger_mae": 24.02,
+          "improvement_pct": 0.61,
+          "selection_samples": 401,
           "selection_weeks": 8,
-          "selection_mae": 23.4127,
-          "confirmation_samples": 228,
+          "selection_mae": 23.9336,
+          "confirmation_samples": 230,
           "confirmation_weeks": 4,
-          "confirmation_mae": 24.2308,
+          "confirmation_mae": 24.1715,
           "eligible_for_production": false
         },
         "ftn_opponent_plus": {
           "status": "evaluated",
-          "samples": 621,
-          "baseline_mae": 23.873,
-          "challenger_mae": 23.624,
-          "improvement_pct": 1.04,
-          "selection_samples": 393,
+          "samples": 631,
+          "baseline_mae": 24.168,
+          "challenger_mae": 23.918,
+          "improvement_pct": 1.03,
+          "selection_samples": 401,
           "selection_weeks": 8,
-          "selection_mae": 23.2613,
-          "confirmation_samples": 228,
+          "selection_mae": 23.8219,
+          "confirmation_samples": 230,
           "confirmation_weeks": 4,
-          "confirmation_mae": 24.2495,
+          "confirmation_mae": 24.0848,
           "eligible_for_production": false
         },
         "pfr_ftn_plus": {
           "status": "evaluated",
-          "samples": 621,
-          "baseline_mae": 23.873,
-          "challenger_mae": 23.656,
-          "improvement_pct": 0.91,
-          "selection_samples": 393,
+          "samples": 631,
+          "baseline_mae": 24.168,
+          "challenger_mae": 23.967,
+          "improvement_pct": 0.83,
+          "selection_samples": 401,
           "selection_weeks": 8,
-          "selection_mae": 23.3999,
-          "confirmation_samples": 228,
+          "selection_mae": 23.9086,
+          "confirmation_samples": 230,
           "confirmation_weeks": 4,
-          "confirmation_mae": 24.0973,
+          "confirmation_mae": 24.0691,
           "eligible_for_production": false
         },
         "all_new": {
           "status": "evaluated",
-          "samples": 621,
-          "baseline_mae": 23.873,
-          "challenger_mae": 23.625,
+          "samples": 631,
+          "baseline_mae": 24.168,
+          "challenger_mae": 23.917,
           "improvement_pct": 1.04,
-          "selection_samples": 393,
+          "selection_samples": 401,
           "selection_weeks": 8,
-          "selection_mae": 23.3326,
-          "confirmation_samples": 228,
+          "selection_mae": 23.8708,
+          "confirmation_samples": 230,
           "confirmation_weeks": 4,
-          "confirmation_mae": 24.1283,
+          "confirmation_mae": 23.9966,
           "eligible_for_production": false
         },
         "situational": {
           "status": "evaluated",
-          "samples": 621,
-          "baseline_mae": 23.873,
-          "challenger_mae": 23.669,
-          "improvement_pct": 0.85,
-          "selection_samples": 393,
+          "samples": 631,
+          "baseline_mae": 24.168,
+          "challenger_mae": 23.938,
+          "improvement_pct": 0.95,
+          "selection_samples": 401,
           "selection_weeks": 8,
-          "selection_mae": 23.4141,
-          "confirmation_samples": 228,
+          "selection_mae": 23.8669,
+          "confirmation_samples": 230,
           "confirmation_weeks": 4,
-          "confirmation_mae": 24.1098,
+          "confirmation_mae": 24.0624,
           "eligible_for_production": false
         },
         "situational_plus": {
           "status": "evaluated",
-          "samples": 621,
-          "baseline_mae": 23.873,
-          "challenger_mae": 23.545,
-          "improvement_pct": 1.38,
-          "selection_samples": 393,
+          "samples": 631,
+          "baseline_mae": 24.168,
+          "challenger_mae": 23.851,
+          "improvement_pct": 1.31,
+          "selection_samples": 401,
           "selection_weeks": 8,
-          "selection_mae": 23.2934,
-          "confirmation_samples": 228,
+          "selection_mae": 23.7734,
+          "confirmation_samples": 230,
           "confirmation_weeks": 4,
-          "confirmation_mae": 23.9784,
+          "confirmation_mae": 23.9874,
           "eligible_for_production": false
         }
       },
@@ -1060,115 +1041,115 @@
         "weekly_workload": {
           "reference": "combined",
           "selection": {
-            "samples": 393,
+            "samples": 401,
             "weeks": 8,
-            "candidate_mae": 23.362929180089157,
-            "reference_mae": 23.311409041259378,
-            "candidate_rmse": 30.172698852121147,
-            "reference_rmse": 30.28739781036475
+            "candidate_mae": 23.78631800439061,
+            "reference_mae": 23.85276665288972,
+            "candidate_rmse": 31.40275608073189,
+            "reference_rmse": 31.62427181327779
           },
           "confirmation": {
-            "samples": 228,
+            "samples": 230,
             "weeks": 4,
-            "candidate_mae": 24.22782653430559,
-            "reference_mae": 24.211205175722267,
-            "candidate_rmse": 32.20654268092526,
-            "reference_rmse": 32.2760748262369
+            "candidate_mae": 24.1994976747516,
+            "reference_mae": 24.13544941648082,
+            "candidate_rmse": 30.94883825645897,
+            "reference_rmse": 30.980193288629053
           }
         },
         "opponent_efficiency": {
           "reference": "combined",
           "selection": {
-            "samples": 393,
+            "samples": 401,
             "weeks": 8,
-            "candidate_mae": 23.451867401717006,
-            "reference_mae": 23.311409041259378,
-            "candidate_rmse": 30.383661985738883,
-            "reference_rmse": 30.28739781036475
+            "candidate_mae": 23.91529519521485,
+            "reference_mae": 23.85276665288972,
+            "candidate_rmse": 31.65171453577407,
+            "reference_rmse": 31.62427181327779
           },
           "confirmation": {
-            "samples": 228,
+            "samples": 230,
             "weeks": 4,
-            "candidate_mae": 24.319042080939948,
-            "reference_mae": 24.211205175722267,
-            "candidate_rmse": 32.35878765090902,
-            "reference_rmse": 32.2760748262369
+            "candidate_mae": 24.269282121775724,
+            "reference_mae": 24.13544941648082,
+            "candidate_rmse": 31.110891821246465,
+            "reference_rmse": 30.980193288629053
           }
         },
         "workload_matchup": {
           "reference": "combined",
           "selection": {
-            "samples": 393,
+            "samples": 401,
             "weeks": 8,
-            "candidate_mae": 23.37513862502766,
-            "reference_mae": 23.311409041259378,
-            "candidate_rmse": 30.270172657554124,
-            "reference_rmse": 30.28739781036475
+            "candidate_mae": 23.80033118559762,
+            "reference_mae": 23.85276665288972,
+            "candidate_rmse": 31.488620056066974,
+            "reference_rmse": 31.62427181327779
           },
           "confirmation": {
-            "samples": 228,
+            "samples": 230,
             "weeks": 4,
-            "candidate_mae": 24.276025855182695,
-            "reference_mae": 24.211205175722267,
-            "candidate_rmse": 32.26622878812131,
-            "reference_rmse": 32.2760748262369
+            "candidate_mae": 24.236268655556,
+            "reference_mae": 24.13544941648082,
+            "candidate_rmse": 31.033514127144468,
+            "reference_rmse": 30.980193288629053
           }
         },
         "advanced_workload": {
           "reference": "combined",
           "selection": {
-            "samples": 393,
+            "samples": 401,
             "weeks": 8,
-            "candidate_mae": 23.243870935236284,
-            "reference_mae": 23.311409041259378,
-            "candidate_rmse": 30.18321492957817,
-            "reference_rmse": 30.28739781036475
+            "candidate_mae": 23.732872950354796,
+            "reference_mae": 23.85276665288972,
+            "candidate_rmse": 31.4685480906557,
+            "reference_rmse": 31.62427181327779
           },
           "confirmation": {
-            "samples": 228,
+            "samples": 230,
             "weeks": 4,
-            "candidate_mae": 24.20484909372242,
-            "reference_mae": 24.211205175722267,
-            "candidate_rmse": 32.23447926713511,
-            "reference_rmse": 32.2760748262369
+            "candidate_mae": 24.19161198528509,
+            "reference_mae": 24.13544941648082,
+            "candidate_rmse": 30.94998965775375,
+            "reference_rmse": 30.980193288629053
           }
         },
         "advanced_matchup": {
           "reference": "combined",
           "selection": {
-            "samples": 393,
+            "samples": 401,
             "weeks": 8,
-            "candidate_mae": 23.33294317876127,
-            "reference_mae": 23.311409041259378,
-            "candidate_rmse": 30.375585765476107,
-            "reference_rmse": 30.28739781036475
+            "candidate_mae": 23.869411396949925,
+            "reference_mae": 23.85276665288972,
+            "candidate_rmse": 31.69757540108108,
+            "reference_rmse": 31.62427181327779
           },
           "confirmation": {
-            "samples": 228,
+            "samples": 230,
             "weeks": 4,
-            "candidate_mae": 24.243868347898964,
-            "reference_mae": 24.211205175722267,
-            "candidate_rmse": 32.33290691772784,
-            "reference_rmse": 32.2760748262369
+            "candidate_mae": 24.148055378889456,
+            "reference_mae": 24.13544941648082,
+            "candidate_rmse": 31.049219735427044,
+            "reference_rmse": 30.980193288629053
           }
         },
         "advanced_all": {
           "reference": "combined",
           "selection": {
-            "samples": 393,
+            "samples": 401,
             "weeks": 8,
-            "candidate_mae": 23.255928341744518,
-            "reference_mae": 23.311409041259378,
-            "candidate_rmse": 30.27519092978764,
-            "reference_rmse": 30.28739781036475
+            "candidate_mae": 23.747282724076943,
+            "reference_mae": 23.85276665288972,
+            "candidate_rmse": 31.54830772025795,
+            "reference_rmse": 31.62427181327779
           },
           "confirmation": {
-            "samples": 228,
+            "samples": 230,
             "weeks": 4,
-            "candidate_mae": 24.24741844725775,
-            "reference_mae": 24.211205175722267,
-            "candidate_rmse": 32.28988833887355,
-            "reference_rmse": 32.2760748262369
+            "candidate_mae": 24.218615492249917,
+            "reference_mae": 24.13544941648082,
+            "candidate_rmse": 31.017512989896407,
+            "reference_rmse": 30.980193288629053
           }
         }
       },
@@ -1176,541 +1157,541 @@
         "pfr_fixed": {
           "reference": "situational_plus",
           "selection": {
-            "samples": 393,
+            "samples": 401,
             "weeks": 8,
-            "candidate_mae": 23.39070385776594,
-            "reference_mae": 23.293397611838994,
-            "candidate_rmse": 30.233262261144844,
-            "reference_rmse": 30.21607816184214
+            "candidate_mae": 23.8601111808641,
+            "reference_mae": 23.773413735071543,
+            "candidate_rmse": 31.54855451570183,
+            "reference_rmse": 31.550896266434282
           },
           "confirmation": {
-            "samples": 228,
+            "samples": 230,
             "weeks": 4,
-            "candidate_mae": 24.106478073821922,
-            "reference_mae": 23.978407542720785,
-            "candidate_rmse": 32.20947486578058,
-            "reference_rmse": 32.127325545140735
+            "candidate_mae": 24.041830013752698,
+            "reference_mae": 23.98744660631357,
+            "candidate_rmse": 30.91494943058648,
+            "reference_rmse": 30.863133882169482
           }
         },
         "ftn_player": {
           "reference": "situational_plus",
           "selection": {
-            "samples": 393,
+            "samples": 401,
             "weeks": 8,
-            "candidate_mae": 23.52206845715371,
-            "reference_mae": 23.293397611838994,
-            "candidate_rmse": 30.282884896090124,
-            "reference_rmse": 30.21607816184214
+            "candidate_mae": 23.96706932646418,
+            "reference_mae": 23.773413735071543,
+            "candidate_rmse": 31.538936987608096,
+            "reference_rmse": 31.550896266434282
           },
           "confirmation": {
-            "samples": 228,
+            "samples": 230,
             "weeks": 4,
-            "candidate_mae": 24.24937674347244,
-            "reference_mae": 23.978407542720785,
-            "candidate_rmse": 32.22429986945216,
-            "reference_rmse": 32.127325545140735
+            "candidate_mae": 24.222149711037005,
+            "reference_mae": 23.98744660631357,
+            "candidate_rmse": 30.988766398351682,
+            "reference_rmse": 30.863133882169482
           }
         },
         "ftn_opponent": {
           "reference": "situational_plus",
           "selection": {
-            "samples": 393,
+            "samples": 401,
             "weeks": 8,
-            "candidate_mae": 23.346640739361575,
-            "reference_mae": 23.293397611838994,
-            "candidate_rmse": 30.226981400204057,
-            "reference_rmse": 30.21607816184214
+            "candidate_mae": 23.844555241594122,
+            "reference_mae": 23.773413735071543,
+            "candidate_rmse": 31.552465802701114,
+            "reference_rmse": 31.550896266434282
           },
           "confirmation": {
-            "samples": 228,
+            "samples": 230,
             "weeks": 4,
-            "candidate_mae": 24.270373270593435,
-            "reference_mae": 23.978407542720785,
-            "candidate_rmse": 32.33516689576393,
-            "reference_rmse": 32.127325545140735
+            "candidate_mae": 24.155057643125897,
+            "reference_mae": 23.98744660631357,
+            "candidate_rmse": 30.96963496096702,
+            "reference_rmse": 30.863133882169482
           }
         },
         "pfr_ftn": {
           "reference": "situational_plus",
           "selection": {
-            "samples": 393,
+            "samples": 401,
             "weeks": 8,
-            "candidate_mae": 23.478838779817963,
-            "reference_mae": 23.293397611838994,
-            "candidate_rmse": 30.241172991419504,
-            "reference_rmse": 30.21607816184214
+            "candidate_mae": 23.929537220059878,
+            "reference_mae": 23.773413735071543,
+            "candidate_rmse": 31.52929594122745,
+            "reference_rmse": 31.550896266434282
           },
           "confirmation": {
-            "samples": 228,
+            "samples": 230,
             "weeks": 4,
-            "candidate_mae": 24.118792466682887,
-            "reference_mae": 23.978407542720785,
-            "candidate_rmse": 32.15592272116513,
-            "reference_rmse": 32.127325545140735
+            "candidate_mae": 24.071405248416003,
+            "reference_mae": 23.98744660631357,
+            "candidate_rmse": 30.890414539725285,
+            "reference_rmse": 30.863133882169482
           }
         },
         "pfr_plus": {
           "reference": "situational_plus",
           "selection": {
-            "samples": 393,
+            "samples": 401,
             "weeks": 8,
-            "candidate_mae": 23.278986949014648,
-            "reference_mae": 23.293397611838994,
-            "candidate_rmse": 30.239181970651824,
-            "reference_rmse": 30.21607816184214
+            "candidate_mae": 23.808768301486143,
+            "reference_mae": 23.773413735071543,
+            "candidate_rmse": 31.601430363856906,
+            "reference_rmse": 31.550896266434282
           },
           "confirmation": {
-            "samples": 228,
+            "samples": 230,
             "weeks": 4,
-            "candidate_mae": 24.081656317723446,
-            "reference_mae": 23.978407542720785,
-            "candidate_rmse": 32.19279745138336,
-            "reference_rmse": 32.127325545140735
+            "candidate_mae": 24.022763242718028,
+            "reference_mae": 23.98744660631357,
+            "candidate_rmse": 30.90699543263545,
+            "reference_rmse": 30.863133882169482
           }
         },
         "ftn_plus": {
           "reference": "situational_plus",
           "selection": {
-            "samples": 393,
+            "samples": 401,
             "weeks": 8,
-            "candidate_mae": 23.41272447994741,
-            "reference_mae": 23.293397611838994,
-            "candidate_rmse": 30.292215914510237,
-            "reference_rmse": 30.21607816184214
+            "candidate_mae": 23.9335751109182,
+            "reference_mae": 23.773413735071543,
+            "candidate_rmse": 31.60632919459184,
+            "reference_rmse": 31.550896266434282
           },
           "confirmation": {
-            "samples": 228,
+            "samples": 230,
             "weeks": 4,
-            "candidate_mae": 24.23083120166833,
-            "reference_mae": 23.978407542720785,
-            "candidate_rmse": 32.218581360107564,
-            "reference_rmse": 32.127325545140735
+            "candidate_mae": 24.17147228331925,
+            "reference_mae": 23.98744660631357,
+            "candidate_rmse": 30.97508237947412,
+            "reference_rmse": 30.863133882169482
           }
         },
         "ftn_opponent_plus": {
           "reference": "situational_plus",
           "selection": {
-            "samples": 393,
+            "samples": 401,
             "weeks": 8,
-            "candidate_mae": 23.261261627323496,
-            "reference_mae": 23.293397611838994,
-            "candidate_rmse": 30.309627705326573,
-            "reference_rmse": 30.21607816184214
+            "candidate_mae": 23.821916477780675,
+            "reference_mae": 23.773413735071543,
+            "candidate_rmse": 31.671637961600503,
+            "reference_rmse": 31.550896266434282
           },
           "confirmation": {
-            "samples": 228,
+            "samples": 230,
             "weeks": 4,
-            "candidate_mae": 24.24952319391434,
-            "reference_mae": 23.978407542720785,
-            "candidate_rmse": 32.36597468373584,
-            "reference_rmse": 32.127325545140735
+            "candidate_mae": 24.0848062576586,
+            "reference_mae": 23.98744660631357,
+            "candidate_rmse": 30.984051610119007,
+            "reference_rmse": 30.863133882169482
           }
         },
         "pfr_ftn_plus": {
           "reference": "situational_plus",
           "selection": {
-            "samples": 393,
+            "samples": 401,
             "weeks": 8,
-            "candidate_mae": 23.399867251554493,
-            "reference_mae": 23.293397611838994,
-            "candidate_rmse": 30.24737409779398,
-            "reference_rmse": 30.21607816184214
+            "candidate_mae": 23.908593459385234,
+            "reference_mae": 23.773413735071543,
+            "candidate_rmse": 31.58409832245005,
+            "reference_rmse": 31.550896266434282
           },
           "confirmation": {
-            "samples": 228,
+            "samples": 230,
             "weeks": 4,
-            "candidate_mae": 24.09731165205429,
-            "reference_mae": 23.978407542720785,
-            "candidate_rmse": 32.13343759588292,
-            "reference_rmse": 32.127325545140735
+            "candidate_mae": 24.069092860463684,
+            "reference_mae": 23.98744660631357,
+            "candidate_rmse": 30.902866909744134,
+            "reference_rmse": 30.863133882169482
           }
         },
         "all_new": {
           "reference": "situational_plus",
           "selection": {
-            "samples": 393,
+            "samples": 401,
             "weeks": 8,
-            "candidate_mae": 23.33258048366079,
-            "reference_mae": 23.293397611838994,
-            "candidate_rmse": 30.272242249517713,
-            "reference_rmse": 30.21607816184214
+            "candidate_mae": 23.870785304841338,
+            "reference_mae": 23.773413735071543,
+            "candidate_rmse": 31.640485557676605,
+            "reference_rmse": 31.550896266434282
           },
           "confirmation": {
-            "samples": 228,
+            "samples": 230,
             "weeks": 4,
-            "candidate_mae": 24.128301341322704,
-            "reference_mae": 23.978407542720785,
-            "candidate_rmse": 32.22936033987978,
-            "reference_rmse": 32.127325545140735
+            "candidate_mae": 23.99664669730937,
+            "reference_mae": 23.98744660631357,
+            "candidate_rmse": 30.898943116431905,
+            "reference_rmse": 30.863133882169482
           }
         },
         "situational": {
           "reference": "situational_plus",
           "selection": {
-            "samples": 393,
+            "samples": 401,
             "weeks": 8,
-            "candidate_mae": 23.41406490161824,
-            "reference_mae": 23.293397611838994,
-            "candidate_rmse": 30.23523113738117,
-            "reference_rmse": 30.21607816184214
+            "candidate_mae": 23.866878412185756,
+            "reference_mae": 23.773413735071543,
+            "candidate_rmse": 31.528907503505355,
+            "reference_rmse": 31.550896266434282
           },
           "confirmation": {
-            "samples": 228,
+            "samples": 230,
             "weeks": 4,
-            "candidate_mae": 24.109766228109084,
-            "reference_mae": 23.978407542720785,
-            "candidate_rmse": 32.204308166742585,
-            "reference_rmse": 32.127325545140735
+            "candidate_mae": 24.062428911691097,
+            "reference_mae": 23.98744660631357,
+            "candidate_rmse": 30.89311190357513,
+            "reference_rmse": 30.863133882169482
           }
         },
         "situational_plus": {
           "reference": "situational_plus",
           "selection": {
-            "samples": 393,
+            "samples": 401,
             "weeks": 8,
-            "candidate_mae": 23.293397611838994,
-            "reference_mae": 23.293397611838994,
-            "candidate_rmse": 30.21607816184214,
-            "reference_rmse": 30.21607816184214
+            "candidate_mae": 23.773413735071543,
+            "reference_mae": 23.773413735071543,
+            "candidate_rmse": 31.550896266434282,
+            "reference_rmse": 31.550896266434282
           },
           "confirmation": {
-            "samples": 228,
+            "samples": 230,
             "weeks": 4,
-            "candidate_mae": 23.978407542720785,
-            "reference_mae": 23.978407542720785,
-            "candidate_rmse": 32.127325545140735,
-            "reference_rmse": 32.127325545140735
+            "candidate_mae": 23.98744660631357,
+            "reference_mae": 23.98744660631357,
+            "candidate_rmse": 30.863133882169482,
+            "reference_rmse": 30.863133882169482
           }
         }
       },
       "pfr_ftn_incumbent": "situational_plus",
       "pfr_ftn_retention": {
-        "reference": "advanced_workload",
+        "reference": "ngs",
         "selection": {
-          "samples": 393,
+          "samples": 320,
           "weeks": 8,
-          "candidate_mae": 23.293397611838994,
-          "reference_mae": 23.243870935236284,
-          "candidate_rmse": 30.21607816184214,
-          "reference_rmse": 30.18321492957817
+          "candidate_mae": 25.337690390168646,
+          "reference_mae": 25.43496642263632,
+          "candidate_rmse": 33.344620976484336,
+          "reference_rmse": 33.41575042260686
         },
         "confirmation": {
-          "samples": 228,
+          "samples": 178,
           "weeks": 4,
-          "candidate_mae": 23.978407542720785,
-          "reference_mae": 24.20484909372242,
-          "candidate_rmse": 32.127325545140735,
-          "reference_rmse": 32.23447926713511
+          "candidate_mae": 25.698860121759875,
+          "reference_mae": 25.908131790772526,
+          "candidate_rmse": 32.71688414886003,
+          "reference_rmse": 32.91960749428065
         }
       }
     },
     "receiving_yards": {
       "holdout_weeks": 12,
-      "holdout_rows": 1488,
+      "holdout_rows": 1516,
       "source_coverage": {
-        "ngs": 5783,
-        "snap": 7178,
+        "ngs": 5902,
+        "snap": 7322,
         "pfr": 0,
-        "pfr_new": 7178,
-        "ftn": 7178,
-        "ftn_defense": 7178,
-        "workload": 7178,
-        "matchup": 7178,
-        "situational": 7178
+        "pfr_new": 7322,
+        "ftn": 7322,
+        "ftn_defense": 7322,
+        "workload": 7322,
+        "matchup": 7322,
+        "situational": 7322
       },
       "models": {
         "baseline_features": {
           "status": "evaluated",
-          "samples": 1488,
-          "baseline_mae": 24.138,
-          "challenger_mae": 23.943,
-          "improvement_pct": 0.81,
-          "selection_samples": 944,
+          "samples": 1516,
+          "baseline_mae": 23.52,
+          "challenger_mae": 23.415,
+          "improvement_pct": 0.45,
+          "selection_samples": 964,
           "selection_weeks": 8,
-          "selection_mae": 24.4105,
-          "confirmation_samples": 544,
+          "selection_mae": 23.5893,
+          "confirmation_samples": 552,
           "confirmation_weeks": 4,
-          "confirmation_mae": 23.1309,
+          "confirmation_mae": 23.1109,
           "eligible_for_production": false
         },
         "ngs": {
           "status": "evaluated",
-          "samples": 1488,
-          "baseline_mae": 24.138,
-          "challenger_mae": 23.786,
-          "improvement_pct": 1.46,
-          "selection_samples": 944,
+          "samples": 1516,
+          "baseline_mae": 23.52,
+          "challenger_mae": 23.292,
+          "improvement_pct": 0.97,
+          "selection_samples": 964,
           "selection_weeks": 8,
-          "selection_mae": 24.2917,
-          "confirmation_samples": 544,
+          "selection_mae": 23.5509,
+          "confirmation_samples": 552,
           "confirmation_weeks": 4,
-          "confirmation_mae": 22.9079,
+          "confirmation_mae": 22.8389,
           "eligible_for_production": false
         },
         "snap_counts": {
           "status": "evaluated",
-          "samples": 1488,
-          "baseline_mae": 24.138,
-          "challenger_mae": 23.835,
-          "improvement_pct": 1.25,
-          "selection_samples": 944,
+          "samples": 1516,
+          "baseline_mae": 23.52,
+          "challenger_mae": 23.334,
+          "improvement_pct": 0.79,
+          "selection_samples": 964,
           "selection_weeks": 8,
-          "selection_mae": 24.3423,
-          "confirmation_samples": 544,
+          "selection_mae": 23.5294,
+          "confirmation_samples": 552,
           "confirmation_weeks": 4,
-          "confirmation_mae": 22.9546,
+          "confirmation_mae": 22.9918,
           "eligible_for_production": false
         },
         "combined": {
           "status": "evaluated",
-          "samples": 1488,
-          "baseline_mae": 24.138,
-          "challenger_mae": 23.745,
-          "improvement_pct": 1.63,
-          "selection_samples": 944,
+          "samples": 1516,
+          "baseline_mae": 23.52,
+          "challenger_mae": 23.27,
+          "improvement_pct": 1.06,
+          "selection_samples": 964,
           "selection_weeks": 8,
-          "selection_mae": 24.2531,
-          "confirmation_samples": 544,
+          "selection_mae": 23.5212,
+          "confirmation_samples": 552,
           "confirmation_weeks": 4,
-          "confirmation_mae": 22.8622,
+          "confirmation_mae": 22.8327,
           "eligible_for_production": false
         },
         "weekly_workload": {
           "status": "evaluated",
-          "samples": 1488,
-          "baseline_mae": 24.138,
-          "challenger_mae": 23.812,
-          "improvement_pct": 1.35,
-          "selection_samples": 944,
+          "samples": 1516,
+          "baseline_mae": 23.52,
+          "challenger_mae": 23.326,
+          "improvement_pct": 0.83,
+          "selection_samples": 964,
           "selection_weeks": 8,
-          "selection_mae": 24.2557,
-          "confirmation_samples": 544,
+          "selection_mae": 23.4841,
+          "confirmation_samples": 552,
           "confirmation_weeks": 4,
-          "confirmation_mae": 23.0428,
+          "confirmation_mae": 23.0497,
           "eligible_for_production": false
         },
         "opponent_efficiency": {
           "status": "evaluated",
-          "samples": 1488,
-          "baseline_mae": 24.138,
-          "challenger_mae": 23.922,
-          "improvement_pct": 0.89,
-          "selection_samples": 944,
+          "samples": 1516,
+          "baseline_mae": 23.52,
+          "challenger_mae": 23.398,
+          "improvement_pct": 0.52,
+          "selection_samples": 964,
           "selection_weeks": 8,
-          "selection_mae": 24.3682,
-          "confirmation_samples": 544,
+          "selection_mae": 23.537,
+          "confirmation_samples": 552,
           "confirmation_weeks": 4,
-          "confirmation_mae": 23.1477,
+          "confirmation_mae": 23.1546,
           "eligible_for_production": false
         },
         "workload_matchup": {
           "status": "evaluated",
-          "samples": 1488,
-          "baseline_mae": 24.138,
-          "challenger_mae": 23.792,
-          "improvement_pct": 1.43,
-          "selection_samples": 944,
+          "samples": 1516,
+          "baseline_mae": 23.52,
+          "challenger_mae": 23.307,
+          "improvement_pct": 0.9,
+          "selection_samples": 964,
           "selection_weeks": 8,
-          "selection_mae": 24.2274,
-          "confirmation_samples": 544,
+          "selection_mae": 23.4427,
+          "confirmation_samples": 552,
           "confirmation_weeks": 4,
-          "confirmation_mae": 23.0372,
+          "confirmation_mae": 23.0705,
           "eligible_for_production": false
         },
         "advanced_workload": {
           "status": "evaluated",
-          "samples": 1488,
-          "baseline_mae": 24.138,
-          "challenger_mae": 23.72,
-          "improvement_pct": 1.73,
-          "selection_samples": 944,
+          "samples": 1516,
+          "baseline_mae": 23.52,
+          "challenger_mae": 23.247,
+          "improvement_pct": 1.16,
+          "selection_samples": 964,
           "selection_weeks": 8,
-          "selection_mae": 24.2445,
-          "confirmation_samples": 544,
+          "selection_mae": 23.5175,
+          "confirmation_samples": 552,
           "confirmation_weeks": 4,
-          "confirmation_mae": 22.8084,
+          "confirmation_mae": 22.7757,
           "eligible_for_production": false
         },
         "advanced_matchup": {
           "status": "evaluated",
-          "samples": 1488,
-          "baseline_mae": 24.138,
-          "challenger_mae": 23.731,
-          "improvement_pct": 1.68,
-          "selection_samples": 944,
+          "samples": 1516,
+          "baseline_mae": 23.52,
+          "challenger_mae": 23.258,
+          "improvement_pct": 1.11,
+          "selection_samples": 964,
           "selection_weeks": 8,
-          "selection_mae": 24.2308,
-          "confirmation_samples": 544,
+          "selection_mae": 23.4864,
+          "confirmation_samples": 552,
           "confirmation_weeks": 4,
-          "confirmation_mae": 22.8649,
+          "confirmation_mae": 22.8601,
           "eligible_for_production": false
         },
         "advanced_all": {
           "status": "evaluated",
-          "samples": 1488,
-          "baseline_mae": 24.138,
-          "challenger_mae": 23.708,
-          "improvement_pct": 1.78,
-          "selection_samples": 944,
+          "samples": 1516,
+          "baseline_mae": 23.52,
+          "challenger_mae": 23.238,
+          "improvement_pct": 1.2,
+          "selection_samples": 964,
           "selection_weeks": 8,
-          "selection_mae": 24.2187,
-          "confirmation_samples": 544,
+          "selection_mae": 23.4823,
+          "confirmation_samples": 552,
           "confirmation_weeks": 4,
-          "confirmation_mae": 22.821,
+          "confirmation_mae": 22.8119,
           "eligible_for_production": false
         },
         "pfr_fixed": {
           "status": "evaluated",
-          "samples": 1488,
-          "baseline_mae": 24.138,
-          "challenger_mae": 23.943,
-          "improvement_pct": 0.81,
-          "selection_samples": 944,
+          "samples": 1516,
+          "baseline_mae": 23.52,
+          "challenger_mae": 23.414,
+          "improvement_pct": 0.45,
+          "selection_samples": 964,
           "selection_weeks": 8,
-          "selection_mae": 24.4039,
-          "confirmation_samples": 544,
+          "selection_mae": 23.5852,
+          "confirmation_samples": 552,
           "confirmation_weeks": 4,
-          "confirmation_mae": 23.142,
+          "confirmation_mae": 23.114,
           "eligible_for_production": false
         },
         "ftn_player": {
           "status": "evaluated",
-          "samples": 1488,
-          "baseline_mae": 24.138,
-          "challenger_mae": 23.914,
-          "improvement_pct": 0.93,
-          "selection_samples": 944,
+          "samples": 1516,
+          "baseline_mae": 23.52,
+          "challenger_mae": 23.413,
+          "improvement_pct": 0.46,
+          "selection_samples": 964,
           "selection_weeks": 8,
-          "selection_mae": 24.3797,
-          "confirmation_samples": 544,
+          "selection_mae": 23.5756,
+          "confirmation_samples": 552,
           "confirmation_weeks": 4,
-          "confirmation_mae": 23.1053,
+          "confirmation_mae": 23.1285,
           "eligible_for_production": false
         },
         "ftn_opponent": {
           "status": "evaluated",
-          "samples": 1488,
-          "baseline_mae": 24.138,
-          "challenger_mae": 23.977,
-          "improvement_pct": 0.67,
-          "selection_samples": 944,
+          "samples": 1516,
+          "baseline_mae": 23.52,
+          "challenger_mae": 23.443,
+          "improvement_pct": 0.33,
+          "selection_samples": 964,
           "selection_weeks": 8,
-          "selection_mae": 24.4622,
-          "confirmation_samples": 544,
+          "selection_mae": 23.6296,
+          "confirmation_samples": 552,
           "confirmation_weeks": 4,
-          "confirmation_mae": 23.1344,
+          "confirmation_mae": 23.1176,
           "eligible_for_production": false
         },
         "pfr_ftn": {
           "status": "evaluated",
-          "samples": 1488,
-          "baseline_mae": 24.138,
-          "challenger_mae": 23.907,
-          "improvement_pct": 0.96,
-          "selection_samples": 944,
+          "samples": 1516,
+          "baseline_mae": 23.52,
+          "challenger_mae": 23.411,
+          "improvement_pct": 0.46,
+          "selection_samples": 964,
           "selection_weeks": 8,
-          "selection_mae": 24.3535,
-          "confirmation_samples": 544,
+          "selection_mae": 23.5366,
+          "confirmation_samples": 552,
           "confirmation_weeks": 4,
-          "confirmation_mae": 23.1309,
+          "confirmation_mae": 23.1919,
           "eligible_for_production": false
         },
         "pfr_plus": {
           "status": "evaluated",
-          "samples": 1488,
-          "baseline_mae": 24.138,
-          "challenger_mae": 23.732,
-          "improvement_pct": 1.68,
-          "selection_samples": 944,
+          "samples": 1516,
+          "baseline_mae": 23.52,
+          "challenger_mae": 23.259,
+          "improvement_pct": 1.11,
+          "selection_samples": 964,
           "selection_weeks": 8,
-          "selection_mae": 24.221,
-          "confirmation_samples": 544,
+          "selection_mae": 23.4865,
+          "confirmation_samples": 552,
           "confirmation_weeks": 4,
-          "confirmation_mae": 22.8833,
+          "confirmation_mae": 22.8609,
           "eligible_for_production": false
         },
         "ftn_plus": {
           "status": "evaluated",
-          "samples": 1488,
-          "baseline_mae": 24.138,
-          "challenger_mae": 23.745,
-          "improvement_pct": 1.63,
-          "selection_samples": 944,
+          "samples": 1516,
+          "baseline_mae": 23.52,
+          "challenger_mae": 23.27,
+          "improvement_pct": 1.06,
+          "selection_samples": 964,
           "selection_weeks": 8,
-          "selection_mae": 24.255,
-          "confirmation_samples": 544,
+          "selection_mae": 23.5233,
+          "confirmation_samples": 552,
           "confirmation_weeks": 4,
-          "confirmation_mae": 22.8588,
+          "confirmation_mae": 22.829,
           "eligible_for_production": false
         },
         "ftn_opponent_plus": {
           "status": "evaluated",
-          "samples": 1488,
-          "baseline_mae": 24.138,
-          "challenger_mae": 23.79,
-          "improvement_pct": 1.44,
-          "selection_samples": 944,
+          "samples": 1516,
+          "baseline_mae": 23.52,
+          "challenger_mae": 23.31,
+          "improvement_pct": 0.89,
+          "selection_samples": 964,
           "selection_weeks": 8,
-          "selection_mae": 24.3136,
-          "confirmation_samples": 544,
+          "selection_mae": 23.5544,
+          "confirmation_samples": 552,
           "confirmation_weeks": 4,
-          "confirmation_mae": 22.8816,
+          "confirmation_mae": 22.8829,
           "eligible_for_production": false
         },
         "pfr_ftn_plus": {
           "status": "evaluated",
-          "samples": 1488,
-          "baseline_mae": 24.138,
-          "challenger_mae": 23.727,
-          "improvement_pct": 1.7,
-          "selection_samples": 944,
+          "samples": 1516,
+          "baseline_mae": 23.52,
+          "challenger_mae": 23.26,
+          "improvement_pct": 1.11,
+          "selection_samples": 964,
           "selection_weeks": 8,
-          "selection_mae": 24.2173,
-          "confirmation_samples": 544,
+          "selection_mae": 23.4821,
+          "confirmation_samples": 552,
           "confirmation_weeks": 4,
-          "confirmation_mae": 22.8763,
+          "confirmation_mae": 22.8723,
           "eligible_for_production": false
         },
         "all_new": {
           "status": "evaluated",
-          "samples": 1488,
-          "baseline_mae": 24.138,
-          "challenger_mae": 23.768,
-          "improvement_pct": 1.53,
-          "selection_samples": 944,
+          "samples": 1516,
+          "baseline_mae": 23.52,
+          "challenger_mae": 23.296,
+          "improvement_pct": 0.95,
+          "selection_samples": 964,
           "selection_weeks": 8,
-          "selection_mae": 24.2798,
-          "confirmation_samples": 544,
+          "selection_mae": 23.5112,
+          "confirmation_samples": 552,
           "confirmation_weeks": 4,
-          "confirmation_mae": 22.8795,
+          "confirmation_mae": 22.9189,
           "eligible_for_production": false
         },
         "situational": {
           "status": "evaluated",
-          "samples": 1488,
-          "baseline_mae": 24.138,
-          "challenger_mae": 23.778,
-          "improvement_pct": 1.49,
-          "selection_samples": 944,
+          "samples": 1516,
+          "baseline_mae": 23.52,
+          "challenger_mae": 23.287,
+          "improvement_pct": 0.99,
+          "selection_samples": 964,
           "selection_weeks": 8,
-          "selection_mae": 24.2593,
-          "confirmation_samples": 544,
+          "selection_mae": 23.4919,
+          "confirmation_samples": 552,
           "confirmation_weeks": 4,
-          "confirmation_mae": 22.9415,
+          "confirmation_mae": 22.9303,
           "eligible_for_production": false
         },
         "situational_plus": {
           "status": "evaluated",
-          "samples": 1488,
-          "baseline_mae": 24.138,
-          "challenger_mae": 23.697,
-          "improvement_pct": 1.83,
-          "selection_samples": 944,
+          "samples": 1516,
+          "baseline_mae": 23.52,
+          "challenger_mae": 23.23,
+          "improvement_pct": 1.23,
+          "selection_samples": 964,
           "selection_weeks": 8,
-          "selection_mae": 24.1942,
-          "confirmation_samples": 544,
+          "selection_mae": 23.461,
+          "confirmation_samples": 552,
           "confirmation_weeks": 4,
-          "confirmation_mae": 22.8346,
+          "confirmation_mae": 22.8259,
           "eligible_for_production": false
         }
       },
@@ -1718,115 +1699,115 @@
         "weekly_workload": {
           "reference": "combined",
           "selection": {
-            "samples": 944,
+            "samples": 964,
             "weeks": 8,
-            "candidate_mae": 24.255747134396273,
-            "reference_mae": 24.253103282822874,
-            "candidate_rmse": 31.780358362217296,
-            "reference_rmse": 31.748942357824372
+            "candidate_mae": 23.484065541185775,
+            "reference_mae": 23.521162442421723,
+            "candidate_rmse": 30.869559665015828,
+            "reference_rmse": 30.871537071548467
           },
           "confirmation": {
-            "samples": 544,
+            "samples": 552,
             "weeks": 4,
-            "candidate_mae": 23.04284196289484,
-            "reference_mae": 22.862170566110922,
-            "candidate_rmse": 30.906650528125677,
-            "reference_rmse": 30.865222577830696
+            "candidate_mae": 23.049706983871594,
+            "reference_mae": 22.832741401735607,
+            "candidate_rmse": 30.610302808745857,
+            "reference_rmse": 30.52010758412372
           }
         },
         "opponent_efficiency": {
           "reference": "combined",
           "selection": {
-            "samples": 944,
+            "samples": 964,
             "weeks": 8,
-            "candidate_mae": 24.36820088874678,
-            "reference_mae": 24.253103282822874,
-            "candidate_rmse": 31.87958264233568,
-            "reference_rmse": 31.748942357824372
+            "candidate_mae": 23.536957032422055,
+            "reference_mae": 23.521162442421723,
+            "candidate_rmse": 30.89771732779787,
+            "reference_rmse": 30.871537071548467
           },
           "confirmation": {
-            "samples": 544,
+            "samples": 552,
             "weeks": 4,
-            "candidate_mae": 23.147705353192286,
-            "reference_mae": 22.862170566110922,
-            "candidate_rmse": 31.041316972748785,
-            "reference_rmse": 30.865222577830696
+            "candidate_mae": 23.154597003416306,
+            "reference_mae": 22.832741401735607,
+            "candidate_rmse": 30.742210810874212,
+            "reference_rmse": 30.52010758412372
           }
         },
         "workload_matchup": {
           "reference": "combined",
           "selection": {
-            "samples": 944,
+            "samples": 964,
             "weeks": 8,
-            "candidate_mae": 24.227383155223915,
-            "reference_mae": 24.253103282822874,
-            "candidate_rmse": 31.75987533676327,
-            "reference_rmse": 31.748942357824372
+            "candidate_mae": 23.44274816452105,
+            "reference_mae": 23.521162442421723,
+            "candidate_rmse": 30.849548368659303,
+            "reference_rmse": 30.871537071548467
           },
           "confirmation": {
-            "samples": 544,
+            "samples": 552,
             "weeks": 4,
-            "candidate_mae": 23.037216349784757,
-            "reference_mae": 22.862170566110922,
-            "candidate_rmse": 30.920358986714366,
-            "reference_rmse": 30.865222577830696
+            "candidate_mae": 23.070538030771313,
+            "reference_mae": 22.832741401735607,
+            "candidate_rmse": 30.642231506643846,
+            "reference_rmse": 30.52010758412372
           }
         },
         "advanced_workload": {
           "reference": "combined",
           "selection": {
-            "samples": 944,
+            "samples": 964,
             "weeks": 8,
-            "candidate_mae": 24.2445229975995,
-            "reference_mae": 24.253103282822874,
-            "candidate_rmse": 31.791369993496854,
-            "reference_rmse": 31.748942357824372
+            "candidate_mae": 23.517521525102897,
+            "reference_mae": 23.521162442421723,
+            "candidate_rmse": 30.913727996479622,
+            "reference_rmse": 30.871537071548467
           },
           "confirmation": {
-            "samples": 544,
+            "samples": 552,
             "weeks": 4,
-            "candidate_mae": 22.808433946784863,
-            "reference_mae": 22.862170566110922,
-            "candidate_rmse": 30.791020376804177,
-            "reference_rmse": 30.865222577830696
+            "candidate_mae": 22.775671133161655,
+            "reference_mae": 22.832741401735607,
+            "candidate_rmse": 30.457777317210745,
+            "reference_rmse": 30.52010758412372
           }
         },
         "advanced_matchup": {
           "reference": "combined",
           "selection": {
-            "samples": 944,
+            "samples": 964,
             "weeks": 8,
-            "candidate_mae": 24.230845790959847,
-            "reference_mae": 24.253103282822874,
-            "candidate_rmse": 31.734053430501596,
-            "reference_rmse": 31.748942357824372
+            "candidate_mae": 23.486419659388435,
+            "reference_mae": 23.521162442421723,
+            "candidate_rmse": 30.857548870951604,
+            "reference_rmse": 30.871537071548467
           },
           "confirmation": {
-            "samples": 544,
+            "samples": 552,
             "weeks": 4,
-            "candidate_mae": 22.864932242589262,
-            "reference_mae": 22.862170566110922,
-            "candidate_rmse": 30.896466610152082,
-            "reference_rmse": 30.865222577830696
+            "candidate_mae": 22.860137360267654,
+            "reference_mae": 22.832741401735607,
+            "candidate_rmse": 30.569563488314273,
+            "reference_rmse": 30.52010758412372
           }
         },
         "advanced_all": {
           "reference": "combined",
           "selection": {
-            "samples": 944,
+            "samples": 964,
             "weeks": 8,
-            "candidate_mae": 24.218674448081988,
-            "reference_mae": 24.253103282822874,
-            "candidate_rmse": 31.773470596361594,
-            "reference_rmse": 31.748942357824372
+            "candidate_mae": 23.48234518306758,
+            "reference_mae": 23.521162442421723,
+            "candidate_rmse": 30.89747835488224,
+            "reference_rmse": 30.871537071548467
           },
           "confirmation": {
-            "samples": 544,
+            "samples": 552,
             "weeks": 4,
-            "candidate_mae": 22.821033301978797,
-            "reference_mae": 22.862170566110922,
-            "candidate_rmse": 30.830629612942037,
-            "reference_rmse": 30.865222577830696
+            "candidate_mae": 22.811905385652526,
+            "reference_mae": 22.832741401735607,
+            "candidate_rmse": 30.515390416088714,
+            "reference_rmse": 30.52010758412372
           }
         }
       },
@@ -1834,210 +1815,210 @@
         "pfr_fixed": {
           "reference": "advanced_all",
           "selection": {
-            "samples": 944,
+            "samples": 964,
             "weeks": 8,
-            "candidate_mae": 24.403889401754757,
-            "reference_mae": 24.218674448081988,
-            "candidate_rmse": 31.9074101097049,
-            "reference_rmse": 31.773470596361594
+            "candidate_mae": 23.585235111182755,
+            "reference_mae": 23.48234518306758,
+            "candidate_rmse": 30.93204901149542,
+            "reference_rmse": 30.89747835488224
           },
           "confirmation": {
-            "samples": 544,
+            "samples": 552,
             "weeks": 4,
-            "candidate_mae": 23.142032970698885,
-            "reference_mae": 22.821033301978797,
-            "candidate_rmse": 31.030131784135563,
-            "reference_rmse": 30.830629612942037
+            "candidate_mae": 23.11402677781716,
+            "reference_mae": 22.811905385652526,
+            "candidate_rmse": 30.704301906126936,
+            "reference_rmse": 30.515390416088714
           }
         },
         "ftn_player": {
           "reference": "advanced_all",
           "selection": {
-            "samples": 944,
+            "samples": 964,
             "weeks": 8,
-            "candidate_mae": 24.379730120188835,
-            "reference_mae": 24.218674448081988,
-            "candidate_rmse": 31.81714547587107,
-            "reference_rmse": 31.773470596361594
+            "candidate_mae": 23.575561214636757,
+            "reference_mae": 23.48234518306758,
+            "candidate_rmse": 30.852208361257727,
+            "reference_rmse": 30.89747835488224
           },
           "confirmation": {
-            "samples": 544,
+            "samples": 552,
             "weeks": 4,
-            "candidate_mae": 23.10530572911392,
-            "reference_mae": 22.821033301978797,
-            "candidate_rmse": 31.02185234471605,
-            "reference_rmse": 30.830629612942037
+            "candidate_mae": 23.12848697760691,
+            "reference_mae": 22.811905385652526,
+            "candidate_rmse": 30.739938774196936,
+            "reference_rmse": 30.515390416088714
           }
         },
         "ftn_opponent": {
           "reference": "advanced_all",
           "selection": {
-            "samples": 944,
+            "samples": 964,
             "weeks": 8,
-            "candidate_mae": 24.46219593827291,
-            "reference_mae": 24.218674448081988,
-            "candidate_rmse": 31.938748972878766,
-            "reference_rmse": 31.773470596361594
+            "candidate_mae": 23.62962533960443,
+            "reference_mae": 23.48234518306758,
+            "candidate_rmse": 30.957733264308935,
+            "reference_rmse": 30.89747835488224
           },
           "confirmation": {
-            "samples": 544,
+            "samples": 552,
             "weeks": 4,
-            "candidate_mae": 23.134425658169967,
-            "reference_mae": 22.821033301978797,
-            "candidate_rmse": 31.029561832097603,
-            "reference_rmse": 30.830629612942037
+            "candidate_mae": 23.117553356634374,
+            "reference_mae": 22.811905385652526,
+            "candidate_rmse": 30.712750805681317,
+            "reference_rmse": 30.515390416088714
           }
         },
         "pfr_ftn": {
           "reference": "advanced_all",
           "selection": {
-            "samples": 944,
+            "samples": 964,
             "weeks": 8,
-            "candidate_mae": 24.353532597355,
-            "reference_mae": 24.218674448081988,
-            "candidate_rmse": 31.7878173681227,
-            "reference_rmse": 31.773470596361594
+            "candidate_mae": 23.53661725252047,
+            "reference_mae": 23.48234518306758,
+            "candidate_rmse": 30.810530731118952,
+            "reference_rmse": 30.89747835488224
           },
           "confirmation": {
-            "samples": 544,
+            "samples": 552,
             "weeks": 4,
-            "candidate_mae": 23.130857560295574,
-            "reference_mae": 22.821033301978797,
-            "candidate_rmse": 31.057484653079,
-            "reference_rmse": 30.830629612942037
+            "candidate_mae": 23.191917981890242,
+            "reference_mae": 22.811905385652526,
+            "candidate_rmse": 30.807253664031276,
+            "reference_rmse": 30.515390416088714
           }
         },
         "pfr_plus": {
           "reference": "advanced_all",
           "selection": {
-            "samples": 944,
+            "samples": 964,
             "weeks": 8,
-            "candidate_mae": 24.221028518133323,
-            "reference_mae": 24.218674448081988,
-            "candidate_rmse": 31.719235020837047,
-            "reference_rmse": 31.773470596361594
+            "candidate_mae": 23.486525718334168,
+            "reference_mae": 23.48234518306758,
+            "candidate_rmse": 30.834077328192105,
+            "reference_rmse": 30.89747835488224
           },
           "confirmation": {
-            "samples": 544,
+            "samples": 552,
             "weeks": 4,
-            "candidate_mae": 22.883314455609995,
-            "reference_mae": 22.821033301978797,
-            "candidate_rmse": 30.891157640262932,
-            "reference_rmse": 30.830629612942037
+            "candidate_mae": 22.860876522321337,
+            "reference_mae": 22.811905385652526,
+            "candidate_rmse": 30.546839768233706,
+            "reference_rmse": 30.515390416088714
           }
         },
         "ftn_plus": {
           "reference": "advanced_all",
           "selection": {
-            "samples": 944,
+            "samples": 964,
             "weeks": 8,
-            "candidate_mae": 24.255014643123104,
-            "reference_mae": 24.218674448081988,
-            "candidate_rmse": 31.750209095488763,
-            "reference_rmse": 31.773470596361594
+            "candidate_mae": 23.52329719575326,
+            "reference_mae": 23.48234518306758,
+            "candidate_rmse": 30.871946801364825,
+            "reference_rmse": 30.89747835488224
           },
           "confirmation": {
-            "samples": 544,
+            "samples": 552,
             "weeks": 4,
-            "candidate_mae": 22.8587566381555,
-            "reference_mae": 22.821033301978797,
-            "candidate_rmse": 30.86397097729566,
-            "reference_rmse": 30.830629612942037
+            "candidate_mae": 22.828951916033095,
+            "reference_mae": 22.811905385652526,
+            "candidate_rmse": 30.521050071695036,
+            "reference_rmse": 30.515390416088714
           }
         },
         "ftn_opponent_plus": {
           "reference": "advanced_all",
           "selection": {
-            "samples": 944,
+            "samples": 964,
             "weeks": 8,
-            "candidate_mae": 24.313607696435383,
-            "reference_mae": 24.218674448081988,
-            "candidate_rmse": 31.7768704736626,
-            "reference_rmse": 31.773470596361594
+            "candidate_mae": 23.554411716374897,
+            "reference_mae": 23.48234518306758,
+            "candidate_rmse": 30.899264229618492,
+            "reference_rmse": 30.89747835488224
           },
           "confirmation": {
-            "samples": 544,
+            "samples": 552,
             "weeks": 4,
-            "candidate_mae": 22.881583818909604,
-            "reference_mae": 22.821033301978797,
-            "candidate_rmse": 30.90853487314283,
-            "reference_rmse": 30.830629612942037
+            "candidate_mae": 22.8829372350101,
+            "reference_mae": 22.811905385652526,
+            "candidate_rmse": 30.58111526949729,
+            "reference_rmse": 30.515390416088714
           }
         },
         "pfr_ftn_plus": {
           "reference": "advanced_all",
           "selection": {
-            "samples": 944,
+            "samples": 964,
             "weeks": 8,
-            "candidate_mae": 24.217274310354235,
-            "reference_mae": 24.218674448081988,
-            "candidate_rmse": 31.697395414889584,
-            "reference_rmse": 31.773470596361594
+            "candidate_mae": 23.482057935776677,
+            "reference_mae": 23.48234518306758,
+            "candidate_rmse": 30.802746307571915,
+            "reference_rmse": 30.89747835488224
           },
           "confirmation": {
-            "samples": 544,
+            "samples": 552,
             "weeks": 4,
-            "candidate_mae": 22.876302398982382,
-            "reference_mae": 22.821033301978797,
-            "candidate_rmse": 30.89728721801877,
-            "reference_rmse": 30.830629612942037
+            "candidate_mae": 22.872311917865748,
+            "reference_mae": 22.811905385652526,
+            "candidate_rmse": 30.578739939233696,
+            "reference_rmse": 30.515390416088714
           }
         },
         "all_new": {
           "reference": "advanced_all",
           "selection": {
-            "samples": 944,
+            "samples": 964,
             "weeks": 8,
-            "candidate_mae": 24.279775599044083,
-            "reference_mae": 24.218674448081988,
-            "candidate_rmse": 31.728420963879813,
-            "reference_rmse": 31.773470596361594
+            "candidate_mae": 23.5112370700518,
+            "reference_mae": 23.48234518306758,
+            "candidate_rmse": 30.83214481386144,
+            "reference_rmse": 30.89747835488224
           },
           "confirmation": {
-            "samples": 544,
+            "samples": 552,
             "weeks": 4,
-            "candidate_mae": 22.879469520579125,
-            "reference_mae": 22.821033301978797,
-            "candidate_rmse": 30.936350420690665,
-            "reference_rmse": 30.830629612942037
+            "candidate_mae": 22.918851658572102,
+            "reference_mae": 22.811905385652526,
+            "candidate_rmse": 30.639625976601952,
+            "reference_rmse": 30.515390416088714
           }
         },
         "situational": {
           "reference": "advanced_all",
           "selection": {
-            "samples": 944,
+            "samples": 964,
             "weeks": 8,
-            "candidate_mae": 24.259297929808696,
-            "reference_mae": 24.218674448081988,
-            "candidate_rmse": 31.705224864090447,
-            "reference_rmse": 31.773470596361594
+            "candidate_mae": 23.49186649713239,
+            "reference_mae": 23.48234518306758,
+            "candidate_rmse": 30.78362061283988,
+            "reference_rmse": 30.89747835488224
           },
           "confirmation": {
-            "samples": 544,
+            "samples": 552,
             "weeks": 4,
-            "candidate_mae": 22.94146337944909,
-            "reference_mae": 22.821033301978797,
-            "candidate_rmse": 30.93121959803373,
-            "reference_rmse": 30.830629612942037
+            "candidate_mae": 22.93031936469299,
+            "reference_mae": 22.811905385652526,
+            "candidate_rmse": 30.621017157862088,
+            "reference_rmse": 30.515390416088714
           }
         },
         "situational_plus": {
           "reference": "advanced_all",
           "selection": {
-            "samples": 944,
+            "samples": 964,
             "weeks": 8,
-            "candidate_mae": 24.194235124515114,
-            "reference_mae": 24.218674448081988,
-            "candidate_rmse": 31.677977825524763,
-            "reference_rmse": 31.773470596361594
+            "candidate_mae": 23.46097475831697,
+            "reference_mae": 23.48234518306758,
+            "candidate_rmse": 30.797026512600777,
+            "reference_rmse": 30.89747835488224
           },
           "confirmation": {
-            "samples": 544,
+            "samples": 552,
             "weeks": 4,
-            "candidate_mae": 22.834579519182796,
-            "reference_mae": 22.821033301978797,
-            "candidate_rmse": 30.883171801888356,
-            "reference_rmse": 30.830629612942037
+            "candidate_mae": 22.825872996202964,
+            "reference_mae": 22.811905385652526,
+            "candidate_rmse": 30.550052339403628,
+            "reference_rmse": 30.515390416088714
           }
         }
       },
