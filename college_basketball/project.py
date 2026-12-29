@@ -10,6 +10,7 @@ from zoneinfo import ZoneInfo
 from zipfile import BadZipFile
 from urllib.request import Request, urlopen
 
+from live import parlay_budget as budget
 from college import market_trial as trial
 from college.matchup_context import recent_contexts
 from college import simulate as sim
@@ -287,10 +288,10 @@ def namekey(x): return canon(x)
 def same(a,b):
     x,y=canon(a),canon(b)
     return bool(x and y and (x==y or x.startswith(y) or y.startswith(x)))
-def odds(key):
+def odds(key, slots=None):
     if not key:return []
     q=urlencode(dict(regions="us",bookmakers="draftkings",markets="h2h,spreads,totals",oddsFormat="american",dateFormat="iso",include="normalized,verification"))
-    data=json.loads(get(ODDS_URL+"?"+q,{"X-API-Key":key}))
+    data, _=budget.request_json(ODDS_URL+"?"+q,key=key,sport="ncaam",kind="game",slots=slots or [])
     if not isinstance(data,list):raise ValueError("Unexpected ParlayAPI payload")
     return data
 
@@ -478,11 +479,18 @@ def publish(now, live=None, records=None, clock=None, display=None):
         opponent={g.id:(estimate,weight) for g,_,estimate,weight in opponent_rows(games,now,"basketball",advanced)
                   if g.id in slate_ids}
     key=os.environ.get("PARLAY_API_KEY","")
-    state="checked" if key else "missing_key"
-    try: lines=odds(key)
-    except (OSError,ValueError):
-        lines=[]
-        state="unavailable"
+    state="not_requested" if key else "missing_key"
+    lines=[]
+    slots=budget.college_slots(live,clock() if clock else now,lambda g:g.date,records or {})
+    if key and slots:
+        try:
+            lines=odds(key,slots)
+            state="checked"
+        except budget.BudgetDenied as e:
+            state="budget_skipped"
+            print(f"NCAAM DraftKings refresh skipped: {e}")
+        except (OSError,ValueError):
+            state="unavailable"
     observed=clock() if clock else now
     recent_scores = recent_contexts(live, [g for g, _, _ in recent], now, GUARD,
                                     kickoff=lambda g: g.date, source="Completed ESPN college basketball schedule games")
@@ -518,15 +526,23 @@ def publish(now, live=None, records=None, clock=None, display=None):
             row["lines"]={}
             row["picks"]={m:pick(row[m],{}) for m in ("regular","ml")}
     summary=trial.capture(records if records is not None else {},upcoming,live,observed,lambda g:g.date,clock)
+    games_by_id={g.id:g for g in live}
     for row in upcoming:
         fallback=(display or {}).get(row["id"],{})
         stamp=trial.timestamp(fallback.get("observed_at"))
         if row["postseason_label"] and not row["lines"] and fallback.get("display_only") is True and stamp and observed-trial.MAX_QUOTE_AGE<=stamp<=observed:
             row["display_lines"]=fallback
             row["picks"]={m:pick(row[m],fallback) for m in ("regular","ml")}
+        elif not row["lines"]:
+            g=games_by_id[row["id"]]
+            saved=trial.saved_display_quote((records or {}).get(g.id),g,g.date,observed)
+            if saved:
+                row["display_lines"]=saved
+                row["picks"]={m:pick(row[m],saved) for m in ("regular","ml")}
     verified_coverage={**trial.coverage(upcoming,lines,state),
                        "postseason_projections":sum(bool(r["postseason_label"]) for r in upcoming),
-                       "espn_display_only":sum("display_lines" in r for r in upcoming)}
+                       "espn_display_only":sum(r.get("display_lines",{}).get("source")=="DraftKings via ESPN" for r in upcoming),
+                       "saved_display_only":sum(r.get("display_lines",{}).get("source")=="DraftKings last saved quote" for r in upcoming)}
     print("Basketball DraftKings refresh: "+json.dumps(verified_coverage))
     active=sum(r["regular_input"]["source"] in {REGULAR_TRANK,REGULAR_TRANK_MISMATCH} for r in upcoming)
     adjusted=sum(r["regular_input"]["source"]==REGULAR_TRANK_MISMATCH for r in upcoming)
@@ -567,7 +583,7 @@ def main():
         live,_=post.supplement(live,snapshots,season,now,Game,dt)
     if args.scheduled and prior and now-prior<timedelta(hours=5,minutes=45) and not (
             weekday_odds_refresh_due(now, prior)
-            or trial.picks_due(live,records,now,lambda g:g.date)
+            or trial.picks_due(live,records,now,lambda g:g.date,include_early=False)
             or trial.finals_due(live,records,lambda g:g.date)):
         print("No NCAAM capture, final or regular refresh due")
         return

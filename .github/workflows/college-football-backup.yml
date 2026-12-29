@@ -1,0 +1,30 @@
+name: College football refresh backup
+on:
+  push:
+    branches: [main]
+    paths: ['.github/triggers/ncaaf-refresh.json']
+permissions:
+  contents: read
+jobs:
+  validate:
+    if: vars.CFB_AUTOMATION_PAUSED != 'true'
+    runs-on: ubuntu-latest
+    outputs:
+      eligible: ${{ steps.marker.outputs.eligible }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate fresh backup marker
+        id: marker
+        run: python -m tools.cfb_backup_marker
+  refresh:
+    needs: validate
+    if: needs.validate.outputs.eligible == 'true'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/college-football.yml
+    with:
+      backup: true
+    secrets: inherit

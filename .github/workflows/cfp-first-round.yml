@@ -51,6 +51,7 @@ jobs:
       - name: Save verified playoff receipts
         env:
           PARLAY_API_KEY: ${{ secrets.PARLAY_API_KEY }}
+          PARLAY_BUDGET_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           if [[ -z "$(python -m college.playoff_capture --probe)" ]]; then

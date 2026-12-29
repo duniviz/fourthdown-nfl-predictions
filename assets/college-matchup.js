@@ -288,7 +288,7 @@
       source.append(link,make("span"," · Action Network’s multi-book sample; game availability varies."));
       panel.append(source);
     }
-    if(l.display_only)panel.append(make("p","DraftKings via ESPN, not used for grading.","college-source-note"));
+    if(l.display_only)panel.append(make("p",l.source==="DraftKings last saved quote" ? "Last saved DraftKings line · "+date.format(new Date(l.observed_at))+" · not a pregame lock." : "DraftKings via ESPN, not used for grading.","college-source-note"));
     const missingPrice=(Number.isFinite(l.home_spread)&&![l.home_spread_price,l.away_spread_price].some(validOdds))||
       (Number.isFinite(l.total)&&l.total>0&&![l.over_price,l.under_price].some(validOdds));
     if(missingPrice)panel.append(make("p","Some DraftKings lines don’t include a price.","college-source-note"));

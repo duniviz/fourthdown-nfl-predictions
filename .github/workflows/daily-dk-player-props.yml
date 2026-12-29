@@ -32,8 +32,21 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Check shared monthly credit hold
+        id: credit_hold
+        run: |
+          python - <<'PY2'
+          import os
+          from live.parlay_budget import hold,utcnow
+          active=hold(utcnow())
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:
+              f.write("hold="+str(active).lower()+"\n")
+          if active:
+              print("December credit hold: skip ordinary NFL odds refresh")
+          PY2
       - name: Check scheduled refresh window
         id: schedule_guard
+        if: steps.credit_hold.outputs.hold != 'true'
         shell: bash
         run: |
           if [[ "${{ github.event_name }}" == "schedule" && "${{ github.event.schedule }}" != "37 * * * 1,4,5,6" ]]; then
@@ -93,12 +106,14 @@ jobs:
         continue-on-error: true
         env:
           PARLAY_API_KEY: ${{ secrets.PARLAY_API_KEY }}
+          PARLAY_BUDGET_TOKEN: ${{ github.token }}
         run: python -m live.dk_game_refresh
       - name: Refresh DK player props from primary feed
         if: steps.schedule_guard.outputs.run == 'true' && steps.completion_check.outputs.complete != 'true' && steps.refresh_start.outputs.eligible != 'false'
         continue-on-error: true
         env:
           PARLAY_API_KEY: ${{ secrets.PARLAY_API_KEY }}
+          PARLAY_BUDGET_TOKEN: ${{ github.token }}
         run: python -m tools.refresh_parlayapi_odds --props-only
       - name: Fill missing or stale DK props from backup feed
         if: steps.schedule_guard.outputs.run == 'true' && steps.completion_check.outputs.complete != 'true' && steps.refresh_start.outputs.eligible != 'false'

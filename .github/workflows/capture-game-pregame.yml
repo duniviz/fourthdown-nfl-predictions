@@ -75,6 +75,7 @@ jobs:
         env:
           CAPTURE_TARGET_UTC: ${{ needs.preflight.outputs.target_utc }}
           PARLAY_API_KEY: ${{ secrets.PARLAY_API_KEY }}
+          PARLAY_BUDGET_TOKEN: ${{ github.token }}
           SPORTSGAMEODDS_API_KEY: ${{ secrets.SPORTSGAMEODDS_API_KEY }}
         run: python -m live.pregame_cycle
       - name: Check the saved team and count-prop ML evidence

@@ -10,6 +10,7 @@ from urllib.request import Request, urlopen
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from live.dk_identity import quote_key
+from live import parlay_budget as budget
 ROOT = Path(__file__).resolve().parents[1] / "data"
 BASE = "https://parlay-api.com/v1/sports/americanfootball_nfl"
 KEY = os.environ.get("PARLAY_API_KEY")
@@ -21,8 +22,9 @@ ABBR = {v:k for k,v in TEAMS.items()}
 
 def request(endpoint, **params):
     url = BASE + endpoint + "?" + urlencode(params)
-    with urlopen(Request(url, headers={"X-API-Key": KEY, "User-Agent":"FOURTHDOWN/1.0"}), timeout=45) as response:
-        data = json.load(response)
+    if endpoint != "/props":
+        raise budget.BudgetDenied("Only the approved player-props board may spend credits")
+    data,_=budget.request_json(url,key=KEY,sport="nfl",kind="props",slots=budget.nfl_slots(budget.utcnow()),timeout=45)
     if isinstance(data, dict):
         data = next((data[k] for k in ("data","props","events","results","rows") if isinstance(data.get(k),list)), None)
     if not isinstance(data, list):
@@ -152,7 +154,11 @@ def main(props_only=None):
     if not props_only:
         from live.dk_game_refresh import main as refresh_games
         refresh_games()
-    props = request("/props", bookmakers="draftkings", limit=10000)
+    try:
+        props = request("/props", bookmakers="draftkings", limit=10000)
+    except budget.BudgetDenied as e:
+        print(f"NFL DraftKings player props refresh skipped: {e}")
+        return
     observed_at = dt.datetime.now(dt.timezone.utc).isoformat()
     game_rows = []
     prop_rows = []
