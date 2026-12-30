@@ -73,7 +73,9 @@ jobs:
           python -m tools.prepare_nfl_ml_totals_lab --work-dir "$RUNNER_TEMP/nfl-totals-pbp"
           git add lab/data/nfl-ml-totals-prepared.json lab/data/nfl-ml-totals-policy.json
           if ! git diff --cached --quiet; then
-            git -c user.name=github-actions -c user.email=github-actions[bot]@users.noreply.github.com commit -m 'Refit NFL total research candidates [skip ci]'
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Refit NFL total research candidates [skip ci]'
             bash scripts/publish_with_retry.sh origin main
           fi
   freeze-and-grade:
