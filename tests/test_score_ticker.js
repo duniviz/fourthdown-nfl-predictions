@@ -22,7 +22,7 @@ assert.equal(validate({...live,home:{name:"Home",score:false}}).away.score,null)
 for(const [file,sport] of [["index.html","nfl"],["college-football.html","ncaaf"],["college-basketball.html","ncaam"]]){
  const html=fs.readFileSync(file,"utf8");
  assert.equal([...html.matchAll(/data-fd-score-ticker="([^"]+)"/g)].map(m=>m[1]).join(),sport);
- assert.match(html,/fd-score-ticker\.js\?v=1/);
+ assert.match(html,/fd-score-ticker\.js\?v=(?:1|live-board-1)/);
 }
 assert.match(fs.readFileSync("index.html","utf8"),/fdTickerNflFeed=\{games:realGames,/);
 console.log("Score ticker normalization, actual-only display, sport isolation, Central dates, and ordering passed.");

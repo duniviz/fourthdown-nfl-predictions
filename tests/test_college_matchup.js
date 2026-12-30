@@ -117,3 +117,24 @@ const closeWinner=ctx.collegeMatchup.render({...g,simulation:{...g.simulation,mo
  ...g.simulation.models,ml:{...g.simulation.models.ml,winner:{home:5030,away:4970,push:0}}
 }}},null);
 assert.ok(texts(closeWinner.children[0]).some(x=>x==="ML 29–24 · Too close to call"));
+
+// At kickoff the board uses the same ESPN game ID and kickoff, never a new odds quote.
+{
+const now=Date.parse("2026-12-30T19:18:00Z"),kickoff="2026-12-30T16:30Z";
+const saved={...g,id:"401874427",home:"Auburn",away:"Louisville",kickoff,lines:{home_spread:-7.5}};
+const inProgress={id:saved.id,date:kickoff,state:"in",status:"14:49 - 4th",away:{name:"Louisville",score:"17"},home:{name:"Auburn",score:"51"}};
+const only={...inProgress,id:"401999999",away:{name:"Other Away",score:"9"},home:{name:"Other Home",score:"12"}};
+const board=ctx.collegeMatchup.selectBoardGames([saved],"2026-12-29T16:00Z",{games:[inProgress,only]},now);
+assert.equal(board.length,2);
+const liveCard=ctx.collegeMatchup.render(board[0],null);
+assert.ok(texts(liveCard).includes("Live · 14:49 - 4th"));
+assert.ok(texts(liveCard).includes("Louisville 17")&&texts(liveCard).includes("Auburn 51"));
+assert.ok(texts(liveCard).includes("Pregame Score Prediction"));
+assert.ok(texts(liveCard).includes("Saved pregame projections"));
+assert.ok(texts(ctx.collegeMatchup.render(board[1],null)).some(t=>t.includes("No saved pregame projection")));
+assert.equal(ctx.collegeMatchup.selectBoardGames([saved],"2026-12-30T17:00Z",{games:[inProgress]},now)[0].score_only,true,"never show postkickoff forecast as pregame");
+assert.equal(ctx.collegeMatchup.selectBoardGames([saved],"2026-12-29T16:00Z",{games:[{...inProgress,state:"post"}]},now).length,0);
+assert.ok(texts(ctx.collegeMatchup.render(ctx.collegeMatchup.selectBoardGames([saved],"2026-12-29T16:00Z",{games:[inProgress],stale:true},now)[0],null)).includes("Last known · 14:49 - 4th"));
+assert.ok(texts(ctx.collegeMatchup.render(ctx.collegeMatchup.selectBoardGames([saved],"2026-12-29T16:00Z",null,now)[0],null)).includes("Awaiting score"));
+}
+console.log("Live college cards preserve pregame forecasts and separate actual scores; no DK line is invented.");

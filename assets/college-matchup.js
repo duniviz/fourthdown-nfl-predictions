@@ -212,23 +212,35 @@
       make("small",date.format(new Date(g.kickoff))+(g.neutral?" · Neutral site":"")+
         (g.postseason_label?" · "+g.postseason_label:"")));
     const captured=Date.parse(g.locked_at),locked=Number.isFinite(captured)&&captured<Date.parse(g.kickoff)&&!book(g).display_only;
-    const badge=make("span",g.final?"Final":locked?"Locked":"Upcoming",
-      "fd-game-status-badge"+(g.final?" is-final":locked?" is-locked":""));
+    const live=g.live_score;
+    const badge=make("span",live?(live.stale?"Last known · "+(live.status||"In progress"):"Live · "+(live.status||"In progress")):g.started?"Awaiting score":g.final?"Final":locked?"Locked":"Upcoming",
+      "fd-game-status-badge"+(live&&!live.stale?" is-live":g.final?" is-final":locked?" is-locked":""));
     title.append(badge);
+    if(live){
+      const actual=make("span",undefined,"college-live-score");
+      actual.append(make("span",g.away+" "+(live.away.score??"—")),make("span",g.home+" "+(live.home.score??"—")));
+      actual.setAttribute?.("aria-label",live.stale?"Last known actual score":"Actual live score");
+      title.append(actual);
+    }
     const preview=make("span",undefined,"college-compact-scores");
     scorePreviews.set(card,preview);
-    title.append(preview);
+    if(!g.score_only)title.append(preview);
     const label=make("span",undefined,"college-matchup-label");
     const logos=logosFor(g);
     if(logos)label.append(logos);
     label.append(title);
     header.append(label);card.append(header);
     const panel=make("div",undefined,"college-matchup-panel");
+    if(g.score_only){
+      panel.append(make("p","Actual game score from ESPN. No saved pregame projection is available for this card.","college-source-note"));
+      card.append(panel);return card;
+    }
     const scores=make("div",undefined,"college-score-grid");
     scoreGrids.set(card,scores);
     updateScores(card,g,selector);
-    panel.append(make("h3","Score Prediction","fd-college-score-heading"),scores);
-    panel.append(make("h3","What the models predict"));
+    panel.append(make("h3",g.started?"Pregame Score Prediction":"Score Prediction","fd-college-score-heading"),scores);
+    panel.append(make("h3",g.started?"Saved pregame projections":"What the models predict"));
+    if(g.started)panel.append(make("p","These are pregame forecasts, not live predictions or live betting lines.","college-source-note"));
     panel.append(make("p","The models can favor a side even if DraftKings hasn’t posted that market. Simulation percentages show how often each pick hit.","college-source-note"));
     const l=book(g), now=Date.now();
     const sourceNotes=Object.fromEntries(markets.map(([key])=>[key,marketQuote(g,l,key).length?quoteNote(l,key,now):null]));
@@ -313,14 +325,34 @@
   const dayLabel=new Intl.DateTimeFormat("en-US",{weekday:"long",month:"short",day:"numeric",timeZone:"America/Chicago"});
   const searchKey=value=>String(value??"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"")
     .toLocaleLowerCase("en-US").replace(/[^a-z0-9]/g,"");
-  function setupFilters(games,{prefix,target,defaultRange="all",now=Date.now()}){
+  function selectBoardGames(source,generatedAt,feed,now=Date.now()){
+    const valid=r=>r&&Number.isFinite(Date.parse(r.kickoff));
+    const rows=source.filter(valid),byId=new Map(rows.map(g=>[String(g.id),g]));
+    const events=new Map((feed?.games||[]).filter(e=>e&&/^\d+$/.test(String(e.id))&&Number.isFinite(Date.parse(e.date))).map(e=>[String(e.id),e]));
+    const result=[];
+    for(const g of rows){
+      const kick=Date.parse(g.kickoff),e=events.get(String(g.id));
+      if(g.final||e?.state==="post"&&Date.parse(e.date)===kick)continue;
+      if(kick>now&&!(e?.state==="in"&&Date.parse(e.date)===kick)&&hasDkLine(g))result.push(g);
+      else if(kick<=now&&dateKey(kick)===dateKey(now)&&e?.state!=="in"&&hasDkLine(g)&&Date.parse(g.locked_at||generatedAt)<kick)result.push({...g,started:true});
+    }
+    for(const e of events.values()){
+      if(e.state!=="in"||!e.away?.name||!e.home?.name||!Number.isFinite(Date.parse(e.date)))continue;
+      const g=byId.get(String(e.id)),same=g&&Date.parse(g.kickoff)===Date.parse(e.date);
+      const saved=same&&hasDkLine(g)&&!g.final&&Date.parse(g.locked_at||generatedAt)<Date.parse(g.kickoff);
+      const base=saved?g:{id:e.id,away:same?g.away:e.away.name,home:same?g.home:e.home.name,kickoff:e.date,home_conference:same?g.home_conference:null,away_conference:same?g.away_conference:null,score_only:true};
+      result.push({...base,started:true,live_score:{...e,stale:!!(feed.stale||e.stale)}});
+    }
+    return result;
+  }
+  function setupFilters(games,{prefix,target,defaultRange="all",now=Date.now(),liveCandidates=null,generatedAt=null}){
     let selector=null,range=defaultRange;
     const cards=new Map();
     const get=name=>document.getElementById(prefix+"-"+name);
     const conference=get("conference"),from=get("date-from"),through=get("date-through"),count=get("filter-count"),team=get("team-search");
     const presets=["next","today","week","all"].map(mode=>[mode,get("range-"+mode)]).filter(([,button])=>button);
     const grid=document.getElementById(target);
-    const names=[...new Set(games.flatMap(g=>[g.home_conference,g.away_conference]).filter(Boolean))]
+    const names=[...new Set(([...games,...(liveCandidates||[])]).flatMap(g=>[g.home_conference,g.away_conference]).filter(Boolean))]
       .sort((a,b)=>a.localeCompare(b));
     const allConferences=make("option","All conferences");allConferences.value="";
     conference.replaceChildren(allConferences);
@@ -343,6 +375,7 @@
     }
     const favorite=pref?.mount(get("favorites"),prefix,apply);
     favorite?.setTeams(games.flatMap(g=>[g.away,g.home]));
+    const currentCards=new Map();
     function apply(){
       const selected=conference.value,start=from.value,end=through.value,query=searchKey(team?.value);
       const matched=games.filter(g=>(!favorite||favorite.matches(g.away,g.home))&&(!selected||g.home_conference===selected||g.away_conference===selected)&&
@@ -368,7 +401,13 @@
             dayLabel.format(new Date(game.kickoff)),"college-slate-day"));
           previousDay=day;
         }
-        if(!cards.has(game))cards.set(game,render(game,selector,publicLeanUrls.get(prefix),prefix==="cf"?"NCAAF":prefix==="ncaam"?"NCAAM":null));
+        if(!cards.has(game)){
+          const card=render(game,selector,publicLeanUrls.get(prefix),prefix==="cf"?"NCAAF":prefix==="ncaam"?"NCAAM":null);
+          const old=currentCards.get(String(game.id));
+          if(old?.open)card.open=true;
+          cards.set(game,card);
+        }
+        currentCards.set(String(game.id),cards.get(game));
         shown.push(cards.get(game));
       }
       if(!shown.length){
@@ -399,7 +438,29 @@
       conference.value="";from.value="";through.value="";if(team)team.value="";range="all";favorite?.clearFilter();apply();
     });
     apply();
-    return value=>{selector=value;for(const [game,card] of cards)updateScores(card,game,selector);};
+    if(liveCandidates&&typeof window!=="undefined"&&window.addEventListener){
+      const sport=prefix==="cf"?"ncaaf":"ncaam";
+      const enriched=new Map(games.map(g=>[String(g.id),g]));
+      const sources=liveCandidates.map(g=>enriched.get(String(g.id))||g);
+      const sync=()=>{
+        const feed=globalThis.fdCollegeLiveFeed;
+        if(!feed||feed.sport!==sport)return;
+        const previous=new Map(games.filter(g=>g.live_score).map(g=>[String(g.id),g.live_score]));
+        const events=new Map(feed.games.map(e=>[String(e.id),e]));
+        if(feed.partial)for(const [id,e] of previous)if(!events.has(id))events.set(id,{...e,stale:true});
+        const next=selectBoardGames(sources,generatedAt,{...feed,games:[...events.values()]},Date.now());
+        const oldById=new Map(games.map(g=>[String(g.id),g]));
+        games=next.map(g=>{
+          const old=oldById.get(String(g.id));
+          return old&&JSON.stringify(old)===JSON.stringify(g)?old:g;
+        });
+        for(const game of cards.keys())if(!games.includes(game))cards.delete(game);
+        favorite?.setTeams(games.flatMap(g=>[g.away,g.home]));
+        apply();
+      };
+      window.addEventListener("fd-college-live-updated",sync);sync();
+    }
+    return value=>{selector=value;for(const [game,card] of cards)if(!game.score_only)updateScores(card,game,selector);};
   }
-  globalThis.collegeMatchup={render,updateScores,hasDkLine,setupFilters};
+  globalThis.collegeMatchup={render,updateScores,hasDkLine,setupFilters,selectBoardGames};
 })();
