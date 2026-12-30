@@ -118,6 +118,28 @@
     if(key==="total"&&line!==null&&(pick==="over"||pick==="under"))return (pick==="over"?"Over ":"Under ")+line;
     return "No lean";
   }
+  // Learned basketball picks are a separate model. Only display a prediction
+  // when it belongs to the exact verified pregame market displayed on this card.
+  function learnedFor(g,key,sport){
+    if(sport!=="NCAAM"||!["winner","total"].includes(key))return null;
+    const l=book(g), learned=g.ml_learned?.[key], q=learned?.quote;
+    if(!learned||learned.market!==key||!q||l.display_only||
+       l.source!=="DraftKings via ParlayAPI"||typeof l.event_id!=="string"||
+       !l.event_id.trim()||l.event_id!==q.event_id||
+       !Number.isFinite(learned.probability)||learned.probability<0||learned.probability>1)return null;
+    const picks=key==="winner"?["home","away"]:["over","under"];
+    if(!picks.includes(learned.pick))return null;
+    const values=key==="winner"?[l.home_moneyline,l.away_moneyline]:[l.total];
+    if(key==="winner"?!values.every(validOdds):!Number.isFinite(l.total)||l.total<=0)return null;
+    if(!Array.isArray(q.values)||q.values.length!==values.length||
+       q.values.some((v,i)=>v!==values[i]))return null;
+    const field=key==="winner"?"moneyline":"total";
+    const observed=Date.parse(l.observed_at), quoted=Date.parse(l[field+"_updated_at"]), kickoff=Date.parse(g.kickoff);
+    if(!(quoted<=observed&&observed<kickoff&&observed-quoted<=7200000))return null;
+    if(q.observed!==undefined&&Date.parse(q.observed)!==observed)return null;
+    if(q.quoted!==undefined&&Date.parse(q.quoted)!==quoted)return null;
+    return learned;
+  }
   function quoteNote(l,key,now=Date.now()){
     const field=key==="winner"?"moneyline":key==="spread"?"home_spread":"total";
     const checked=Date.parse(l.observed_at), updated=Date.parse(l[field+"_updated_at"]);
@@ -242,6 +264,9 @@
     panel.append(make("h3",g.started?"Saved pregame projections":"What the models predict"));
     if(g.started)panel.append(make("p","These are pregame forecasts, not live predictions or live betting lines.","college-source-note"));
     panel.append(make("p","The models can favor a side even if DraftKings hasn’t posted that market. Simulation percentages show how often each pick hit.","college-source-note"));
+    if(["winner","total"].some(key=>learnedFor(g,key,sport)))
+      panel.append(make("p","Learned ML chances come from a separate model trained on previous games. Score simulations are separate and may favor a different side.","college-source-note"));
+    if(["winner","total"].some(key=>learnedFor(g,key,sport)))panel.append(make("p","Learned ML updates weekly from completed games. Its estimated chance is separate from the score simulations.","college-source-note"));
     const l=book(g), now=Date.now();
     const sourceNotes=Object.fromEntries(markets.map(([key])=>[key,marketQuote(g,l,key).length?quoteNote(l,key,now):null]));
     const populated=Object.values(sourceNotes).filter(Boolean);
@@ -273,7 +298,21 @@
         const forecastText=hasForecast?(key==="spread"?
           (isClose(g,model)?"Too close to call":g[projected.home_margin>0?"home":"away"]+" by "+(Math.round(Math.abs(projected.home_margin)*10)/10)):
           "Projected "+(Math.round(projected.total*10)/10)+" pts"):"Forecast unavailable";
-        const pick=displayPick(g,key,lean), sim=simFor(g,model,key,lean??(key==="winner"?winner:null));
+        const scoreLean=lean??(key==="winner"?winner:null);
+        const pick=displayPick(g,key,lean), sim=simFor(g,model,key,scoreLean);
+        const learned=model==="ml"?learnedFor(g,key,sport):null;
+        if(learned){
+          cell.append(make("span",displayPick(g,key,learned.pick),"college-model-lean"));
+          cell.append(make("small","Learned ML chance "+(100*learned.probability).toFixed(1)+"%","college-lean-chance"));
+          if(sim){
+            cell.append(make("small","Score simulation: "+displayPick(g,key,scoreLean)+" "+sim.chance,"college-lean-chance"));
+            if(sim.other)cell.append(make("small","Simulation leans "+sim.other,"college-lean-disagrees"));
+          }else if(scoreLean){
+            cell.append(make("small","Score model leans "+displayPick(g,key,scoreLean),"college-lean-chance"));
+          }
+          row.append(cell);
+          continue;
+        }
         const pointText=key==="winner"&&!lines.length?(winnerForecast?"Forecast: "+winnerForecast:
           hasForecast?"Even forecast":"Forecast unavailable"):!lines.length&&key!=="winner"?forecastText:
           pick==="No lean"&&!hasForecast?"Forecast unavailable":pick;

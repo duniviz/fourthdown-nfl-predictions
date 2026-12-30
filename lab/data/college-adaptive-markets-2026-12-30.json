@@ -1,0 +1,233 @@
+{
+  "source_sha256": "cf18001703d2429b16cae990dcc1760485f4d7e4a905106b31e72407c34e64cd",
+  "method": "Prior-only eight-hour availability guard; minimum 100 training games per market; archived locked pregame forecasts; no production changes.",
+  "markets": [
+    {
+      "market": "winner",
+      "total": 292,
+      "evaluated_variants": {
+        "baseline": 186,
+        "scoring_context_total_v1": 3
+      },
+      "summary": {
+        "all": {
+          "games": 189,
+          "hits": {
+            "regular": 137,
+            "ml": 139,
+            "equal_model": 137,
+            "ml_early": 141,
+            "draftkings": 143,
+            "logit_all_simple": 145,
+            "ridge_all_simple": 145,
+            "logit_all_context": 146,
+            "ridge_all_context": 146,
+            "logit_recent_simple": 145,
+            "ridge_recent_simple": 146,
+            "logit_recent_context": 146,
+            "ridge_recent_context": 146,
+            "adaptive_blend": 141
+          }
+        },
+        "first": {
+          "games": 82,
+          "hits": {
+            "regular": 53,
+            "ml": 53,
+            "equal_model": 53,
+            "ml_early": 54,
+            "draftkings": 53,
+            "logit_all_simple": 54,
+            "ridge_all_simple": 56,
+            "logit_all_context": 56,
+            "ridge_all_context": 54,
+            "logit_recent_simple": 54,
+            "ridge_recent_simple": 57,
+            "logit_recent_context": 56,
+            "ridge_recent_context": 54,
+            "adaptive_blend": 54
+          }
+        },
+        "second": {
+          "games": 107,
+          "hits": {
+            "regular": 84,
+            "ml": 86,
+            "equal_model": 84,
+            "ml_early": 87,
+            "draftkings": 90,
+            "logit_all_simple": 91,
+            "ridge_all_simple": 89,
+            "logit_all_context": 90,
+            "ridge_all_context": 92,
+            "logit_recent_simple": 91,
+            "ridge_recent_simple": 89,
+            "logit_recent_context": 90,
+            "ridge_recent_context": 92,
+            "adaptive_blend": 87
+          }
+        }
+      }
+    },
+    {
+      "market": "spread",
+      "total": 326,
+      "evaluated_variants": {
+        "baseline": 204,
+        "scoring_context_total_v1": 5
+      },
+      "summary": {
+        "all": {
+          "games": 209,
+          "hits": {
+            "regular": 103,
+            "ml": 104,
+            "equal_model": 107,
+            "ml_early": 103,
+            "logit_all_simple": 106,
+            "ridge_all_simple": 98,
+            "logit_all_context": 99,
+            "ridge_all_context": 93,
+            "logit_recent_simple": 106,
+            "ridge_recent_simple": 103,
+            "logit_recent_context": 103,
+            "ridge_recent_context": 89,
+            "adaptive_blend": 102
+          }
+        },
+        "first": {
+          "games": 86,
+          "hits": {
+            "regular": 40,
+            "ml": 42,
+            "equal_model": 46,
+            "ml_early": 42,
+            "logit_all_simple": 45,
+            "ridge_all_simple": 39,
+            "logit_all_context": 42,
+            "ridge_all_context": 43,
+            "logit_recent_simple": 45,
+            "ridge_recent_simple": 42,
+            "logit_recent_context": 43,
+            "ridge_recent_context": 38,
+            "adaptive_blend": 40
+          }
+        },
+        "second": {
+          "games": 123,
+          "hits": {
+            "regular": 63,
+            "ml": 62,
+            "equal_model": 61,
+            "ml_early": 61,
+            "logit_all_simple": 61,
+            "ridge_all_simple": 59,
+            "logit_all_context": 57,
+            "ridge_all_context": 50,
+            "logit_recent_simple": 61,
+            "ridge_recent_simple": 61,
+            "logit_recent_context": 60,
+            "ridge_recent_context": 51,
+            "adaptive_blend": 62
+          }
+        }
+      }
+    },
+    {
+      "market": "total",
+      "total": 327,
+      "evaluated_variants": {
+        "baseline": 205,
+        "scoring_context_total_v1": 5
+      },
+      "summary": {
+        "all": {
+          "games": 210,
+          "hits": {
+            "regular": 110,
+            "ml": 109,
+            "equal_model": 113,
+            "ml_early": 108,
+            "logit_all_simple": 110,
+            "ridge_all_simple": 113,
+            "logit_all_context": 118,
+            "ridge_all_context": 116,
+            "logit_recent_simple": 113,
+            "ridge_recent_simple": 113,
+            "logit_recent_context": 115,
+            "ridge_recent_context": 115,
+            "adaptive_blend": 109
+          }
+        },
+        "first": {
+          "games": 86,
+          "hits": {
+            "regular": 47,
+            "ml": 41,
+            "equal_model": 43,
+            "ml_early": 41,
+            "logit_all_simple": 39,
+            "ridge_all_simple": 40,
+            "logit_all_context": 42,
+            "ridge_all_context": 44,
+            "logit_recent_simple": 40,
+            "ridge_recent_simple": 41,
+            "logit_recent_context": 40,
+            "ridge_recent_context": 44,
+            "adaptive_blend": 41
+          }
+        },
+        "second": {
+          "games": 124,
+          "hits": {
+            "regular": 63,
+            "ml": 68,
+            "equal_model": 70,
+            "ml_early": 67,
+            "logit_all_simple": 71,
+            "ridge_all_simple": 73,
+            "logit_all_context": 76,
+            "ridge_all_context": 72,
+            "logit_recent_simple": 73,
+            "ridge_recent_simple": 72,
+            "logit_recent_context": 75,
+            "ridge_recent_context": 71,
+            "adaptive_blend": 68
+          }
+        }
+      }
+    }
+  ],
+  "weekly_replay": {
+    "winner": {
+      "2026-12-21T12:00:00-06:00": {
+        "games": 99,
+        "regular": 77,
+        "ml": 79,
+        "learned": 82,
+        "draftkings": 83
+      },
+      "2026-12-28T12:00:00-06:00": {
+        "games": 3,
+        "regular": 3,
+        "ml": 3,
+        "learned": 3,
+        "draftkings": 3
+      }
+    },
+    "total": {
+      "2026-12-21T12:00:00-06:00": {
+        "games": 114,
+        "regular": 58,
+        "ml": 62,
+        "learned": 65
+      },
+      "2026-12-28T12:00:00-06:00": {
+        "games": 5,
+        "regular": 2,
+        "ml": 3,
+        "learned": 2
+      }
+    }
+  }
+}

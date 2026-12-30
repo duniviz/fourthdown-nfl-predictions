@@ -138,3 +138,51 @@ assert.ok(texts(ctx.collegeMatchup.render(ctx.collegeMatchup.selectBoardGames([s
 assert.ok(texts(ctx.collegeMatchup.render(ctx.collegeMatchup.selectBoardGames([saved],"2026-12-29T16:00Z",null,now)[0],null)).includes("Awaiting score"));
 }
 console.log("Live college cards preserve pregame forecasts and separate actual scores; no DK line is invented.");
+
+// Learned ML decisions for NCAAM must not replace the underlying score, spread,
+// or 10k draw data. A mismatched quote or another sport uses the original UI.
+{
+  const learnedGame={
+    ...g,home:"Army",away:"Navy",
+    lines:{...g.lines,source:"DraftKings via ParlayAPI",event_id:"valid-event",
+      moneyline_updated_at:"2026-10-03T18:30:00Z",total_updated_at:"2026-10-03T18:45:00Z"},
+    ml_learned:{
+      winner:{market:"winner",pick:"home",probability:.637,week:"2026-10-03",
+        quote:{event_id:"valid-event",values:[-150,130],observed:"2026-10-03T19:00:00Z",quoted:"2026-10-03T18:30:00Z"}},
+      total:{market:"total",pick:"under",probability:.581,week:"2026-10-03",
+        quote:{event_id:"valid-event",values:[52.5],observed:"2026-10-03T19:00:00Z",quoted:"2026-10-03T18:45:00Z"}}
+    }
+  };
+  const render=(game,sport="NCAAM")=>ctx.collegeMatchup.render(game,null,null,sport);
+  const cell=(card,row,model=3)=>trees(card).find(n=>n.className==="college-matchup-picks").children[1].children[row].children[model];
+  const live=render(learnedGame),baseline=render({...learnedGame,ml_learned:undefined});
+  assert.deepEqual(texts(cell(live,0)),["Army","Learned ML chance 63.7%","Score simulation: Navy 47.0%","Simulation leans Army 53.0%"]);
+  assert.deepEqual(texts(cell(live,2)),["Under 52.5","Learned ML chance 58.1%","Score simulation: Over 52.5 48.0%","Simulation leans Under 52.5 52.0%"]);
+  assert.deepEqual(texts(cell(live,1)),texts(cell(baseline,1)));
+  assert.deepEqual(texts(cell(live,0,2)),texts(cell(baseline,0,2)));
+  assert.deepEqual(texts(mlTile(live)),texts(mlTile(baseline)));
+  assert.ok(texts(live).includes("Learned ML chances come from a separate model trained on previous games. Score simulations are separate and may favor a different side."));
+  assert.ok(!texts(render(learnedGame,"NCAAF")).some(t=>t.startsWith("Learned ML chance")));
+  for(const lines of [
+    {...learnedGame.lines,event_id:"other-event"},
+    {...learnedGame.lines,source:"DraftKings via ESPN"},
+    {...learnedGame.lines,display_only:true},
+    {...learnedGame.lines,observed_at:learnedGame.kickoff},
+    {...learnedGame.lines,moneyline_updated_at:"2026-10-02T12:00:00Z",total_updated_at:"2026-10-02T12:00:00Z"},
+  ])assert.ok(!texts(render({...learnedGame,lines})).some(t=>t.startsWith("Learned ML chance")));
+  assert.ok(!texts(render({...learnedGame,display_lines:{...learnedGame.lines,display_only:true}})).some(t=>t.startsWith("Learned ML chance")));
+  for(const changes of [{values:[-145,130]},{values:[-150]},{quoted:"2026-10-03T18:25:00Z"}]){
+    const x=render({...learnedGame,ml_learned:{...learnedGame.ml_learned,
+      winner:{...learnedGame.ml_learned.winner,quote:{...learnedGame.ml_learned.winner.quote,...changes}}}});
+    assert.deepEqual(texts(cell(x,0)),texts(cell(baseline,0)));
+    assert.ok(texts(cell(x,2)).includes("Learned ML chance 58.1%"));
+  }
+  for(const changes of [{probability:NaN},{probability:1.01},{probability:"0.8"},{pick:"home"},{market:"spread"},{quote:{event_id:"valid-event",values:[54.5]}}]){
+    const x=render({...learnedGame,ml_learned:{...learnedGame.ml_learned,total:{...learnedGame.ml_learned.total,...changes}}});
+    assert.deepEqual(texts(cell(x,2)),texts(cell(baseline,2)));
+  }
+  const noSim=render({...learnedGame,simulation:null});
+  assert.ok(texts(cell(noSim,0)).includes("Score model leans Navy"));
+  assert.ok(texts(cell(noSim,0)).includes("Learned ML chance 63.7%"));
+}
+console.log("Learned basketball winner/total picks require exact verified pregame lines; scores, spreads, and football remain separate.");
