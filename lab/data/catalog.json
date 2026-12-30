@@ -462,6 +462,17 @@
           "source": "./nfl-ml-totals-learning.html",
           "evidence_type": "2026 matched saved lines; future exact evidence",
           "workflow": "https://github.com/duniviz/fourthdown-nfl-predictions/actions/workflows/publish-v2.yml"
+        },
+        {
+          "title": "CatBoost and LightGBM NFL models",
+          "status": "research",
+          "date": "2026-12-30",
+          "stage": "awaiting-validation",
+          "cadence": "manual",
+          "finding": "Neither new tree model improved the 2026 scoring holdout or other prop benchmarks. CatBoost passing-yard error 62.132→62.013 (2025), 61.735→61.706 (2026); no verified O/U gain. Keep as a candidate for future exact-line validation.",
+          "sample": "508 team games in 2025–26; 50 exact archived totals; 331 passing-yard 2026 holdouts",
+          "source": "./nfl-tree-models-2026-12-30.html",
+          "evidence_type": "historical chronological holdout; prospective pending"
         }
       ]
     },

@@ -1,0 +1,460 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-30",
+  "status": "research_only",
+  "package_versions": {
+    "catboost": "1.2.10",
+    "lightgbm": "4.7.0",
+    "xgboost_cpu": "3.5.0"
+  },
+  "source_archive_sha256": "f0435489cb3cf03c754c7e6cd0da918f1074a8ae3011081f6db84852d7ceb350",
+  "method": {
+    "yard": "Full prior seasons 2016 through year-1, test year. Reconstructed prior-week player history; base and six-form feature vectors.",
+    "count": "Frozen pregame live baseline forecasts matched unique game/player/market IDs and final actuals; train weeks strictly preceding target holdout week."
+  },
+  "yard_results": [
+    {
+      "season": 2025,
+      "market": "passing_yards",
+      "features": "base",
+      "test_rows": 395,
+      "mae": {
+        "baseline": 65.139,
+        "ridge": 62.349,
+        "random_forest": 63.022,
+        "gradient_boosting": 63.29,
+        "xgboost": 62.524,
+        "catboost": 62.013,
+        "lightgbm": 62.418
+      }
+    },
+    {
+      "season": 2025,
+      "market": "passing_yards",
+      "features": "form",
+      "test_rows": 395,
+      "mae": {
+        "baseline": 65.139,
+        "ridge": 62.132,
+        "random_forest": 62.653,
+        "gradient_boosting": 63.053,
+        "xgboost": 62.498,
+        "catboost": 62.406,
+        "lightgbm": 62.43
+      }
+    },
+    {
+      "season": 2025,
+      "market": "receiving_yards",
+      "features": "base",
+      "test_rows": 1852,
+      "mae": {
+        "baseline": 22.612,
+        "ridge": 22.829,
+        "random_forest": 22.75,
+        "gradient_boosting": 22.723,
+        "xgboost": 22.73,
+        "catboost": 22.737,
+        "lightgbm": 22.72
+      }
+    },
+    {
+      "season": 2025,
+      "market": "receiving_yards",
+      "features": "form",
+      "test_rows": 1852,
+      "mae": {
+        "baseline": 22.612,
+        "ridge": 22.789,
+        "random_forest": 22.739,
+        "gradient_boosting": 22.848,
+        "xgboost": 22.793,
+        "catboost": 22.781,
+        "lightgbm": 22.782
+      }
+    },
+    {
+      "season": 2025,
+      "market": "rushing_yards",
+      "features": "base",
+      "test_rows": 873,
+      "mae": {
+        "baseline": 23.929,
+        "ridge": 23.888,
+        "random_forest": 23.906,
+        "gradient_boosting": 23.945,
+        "xgboost": 23.901,
+        "catboost": 23.826,
+        "lightgbm": 23.909
+      }
+    },
+    {
+      "season": 2025,
+      "market": "rushing_yards",
+      "features": "form",
+      "test_rows": 873,
+      "mae": {
+        "baseline": 23.929,
+        "ridge": 23.777,
+        "random_forest": 23.737,
+        "gradient_boosting": 24.019,
+        "xgboost": 23.795,
+        "catboost": 23.723,
+        "lightgbm": 23.799
+      }
+    },
+    {
+      "season": 2026,
+      "market": "passing_yards",
+      "features": "base",
+      "test_rows": 331,
+      "mae": {
+        "baseline": 63.982,
+        "ridge": 61.735,
+        "random_forest": 62.234,
+        "gradient_boosting": 62.799,
+        "xgboost": 62.169,
+        "catboost": 61.713,
+        "lightgbm": 61.948
+      }
+    },
+    {
+      "season": 2026,
+      "market": "passing_yards",
+      "features": "form",
+      "test_rows": 331,
+      "mae": {
+        "baseline": 63.982,
+        "ridge": 61.746,
+        "random_forest": 62.18,
+        "gradient_boosting": 62.898,
+        "xgboost": 62.159,
+        "catboost": 61.706,
+        "lightgbm": 61.961
+      }
+    },
+    {
+      "season": 2026,
+      "market": "receiving_yards",
+      "features": "base",
+      "test_rows": 1632,
+      "mae": {
+        "baseline": 23.996,
+        "ridge": 24.088,
+        "random_forest": 23.942,
+        "gradient_boosting": 23.927,
+        "xgboost": 23.912,
+        "catboost": 23.931,
+        "lightgbm": 23.912
+      }
+    },
+    {
+      "season": 2026,
+      "market": "receiving_yards",
+      "features": "form",
+      "test_rows": 1632,
+      "mae": {
+        "baseline": 23.996,
+        "ridge": 23.99,
+        "random_forest": 23.867,
+        "gradient_boosting": 23.897,
+        "xgboost": 23.902,
+        "catboost": 23.91,
+        "lightgbm": 23.898
+      }
+    },
+    {
+      "season": 2026,
+      "market": "rushing_yards",
+      "features": "base",
+      "test_rows": 683,
+      "mae": {
+        "baseline": 24.004,
+        "ridge": 24.291,
+        "random_forest": 24.33,
+        "gradient_boosting": 24.321,
+        "xgboost": 24.323,
+        "catboost": 24.292,
+        "lightgbm": 24.281
+      }
+    },
+    {
+      "season": 2026,
+      "market": "rushing_yards",
+      "features": "form",
+      "test_rows": 683,
+      "mae": {
+        "baseline": 24.004,
+        "ridge": 24.425,
+        "random_forest": 24.315,
+        "gradient_boosting": 24.547,
+        "xgboost": 24.496,
+        "catboost": 24.384,
+        "lightgbm": 24.518
+      }
+    }
+  ],
+  "count_results": [
+    {
+      "season": 2026,
+      "week": 14,
+      "market": "attempts",
+      "test_rows": 34,
+      "mae": {
+        "baseline": 6.653,
+        "ridge": 9.149,
+        "random_forest": 7.58,
+        "gradient_boosting": 8.084,
+        "xgboost": 8.193,
+        "catboost": 8.167,
+        "lightgbm": 8.112
+      }
+    },
+    {
+      "season": 2026,
+      "week": 14,
+      "market": "carries",
+      "test_rows": 168,
+      "mae": {
+        "baseline": 2.261,
+        "ridge": 2.394,
+        "random_forest": 2.369,
+        "gradient_boosting": 2.382,
+        "xgboost": 2.316,
+        "catboost": 2.271,
+        "lightgbm": 2.323
+      }
+    },
+    {
+      "season": 2026,
+      "week": 14,
+      "market": "completions",
+      "test_rows": 37,
+      "mae": {
+        "baseline": 5.797,
+        "ridge": 6.765,
+        "random_forest": 5.722,
+        "gradient_boosting": 6.022,
+        "xgboost": 6.24,
+        "catboost": 6.298,
+        "lightgbm": 6.199
+      }
+    },
+    {
+      "season": 2026,
+      "week": 14,
+      "market": "receptions",
+      "test_rows": 271,
+      "mae": {
+        "baseline": 1.23,
+        "ridge": 1.257,
+        "random_forest": 1.251,
+        "gradient_boosting": 1.253,
+        "xgboost": 1.261,
+        "catboost": 1.263,
+        "lightgbm": 1.26
+      }
+    },
+    {
+      "season": 2026,
+      "week": 15,
+      "market": "attempts",
+      "test_rows": 37,
+      "mae": {
+        "baseline": 5.238,
+        "ridge": 7.655,
+        "random_forest": 5.397,
+        "gradient_boosting": 5.822,
+        "xgboost": 6.017,
+        "catboost": 6.565,
+        "lightgbm": 5.973
+      }
+    },
+    {
+      "season": 2026,
+      "week": 15,
+      "market": "carries",
+      "test_rows": 182,
+      "mae": {
+        "baseline": 2.186,
+        "ridge": 2.351,
+        "random_forest": 2.257,
+        "gradient_boosting": 2.235,
+        "xgboost": 2.291,
+        "catboost": 2.327,
+        "lightgbm": 2.248
+      }
+    },
+    {
+      "season": 2026,
+      "week": 15,
+      "market": "completions",
+      "test_rows": 44,
+      "mae": {
+        "baseline": 5.077,
+        "ridge": 6.685,
+        "random_forest": 5.737,
+        "gradient_boosting": 6.055,
+        "xgboost": 6.34,
+        "catboost": 6.264,
+        "lightgbm": 6.253
+      }
+    },
+    {
+      "season": 2026,
+      "week": 15,
+      "market": "receptions",
+      "test_rows": 299,
+      "mae": {
+        "baseline": 1.239,
+        "ridge": 1.294,
+        "random_forest": 1.247,
+        "gradient_boosting": 1.254,
+        "xgboost": 1.254,
+        "catboost": 1.27,
+        "lightgbm": 1.253
+      }
+    },
+    {
+      "season": 2026,
+      "week": 16,
+      "market": "attempts",
+      "test_rows": 39,
+      "mae": {
+        "baseline": 5.931,
+        "ridge": 7.963,
+        "random_forest": 5.841,
+        "gradient_boosting": 5.341,
+        "xgboost": 6.034,
+        "catboost": 6.731,
+        "lightgbm": 6.509
+      }
+    },
+    {
+      "season": 2026,
+      "week": 16,
+      "market": "carries",
+      "test_rows": 182,
+      "mae": {
+        "baseline": 2.329,
+        "ridge": 2.461,
+        "random_forest": 2.382,
+        "gradient_boosting": 2.334,
+        "xgboost": 2.359,
+        "catboost": 2.415,
+        "lightgbm": 2.351
+      }
+    },
+    {
+      "season": 2026,
+      "week": 16,
+      "market": "completions",
+      "test_rows": 41,
+      "mae": {
+        "baseline": 4.073,
+        "ridge": 5.376,
+        "random_forest": 4.351,
+        "gradient_boosting": 4.362,
+        "xgboost": 4.558,
+        "catboost": 4.513,
+        "lightgbm": 4.642
+      }
+    },
+    {
+      "season": 2026,
+      "week": 16,
+      "market": "receptions",
+      "test_rows": 277,
+      "mae": {
+        "baseline": 1.277,
+        "ridge": 1.299,
+        "random_forest": 1.299,
+        "gradient_boosting": 1.305,
+        "xgboost": 1.295,
+        "catboost": 1.293,
+        "lightgbm": 1.293
+      }
+    }
+  ],
+  "exact_line_hit_replay": {
+    "status": "unverified",
+    "reason": "Yard archive lacks game ID/quote lineage; count shadow archive lacks direct quote binding."
+  },
+  "recommendation": "Prospective CatBoost passing yards Lab challenger. No live promotion on these MAE-only retrospective results.",
+  "odds_api_calls": 0,
+  "scoring": {
+    "method": "Prior-only expanding weekly regression on reconciled PBP features; reconstructed scoring/market outcomes, not frozen live challengers.",
+    "heldout": {
+      "2025": {
+        "totals_decisions": 272,
+        "totals_hits": {
+          "simple_score": 141,
+          "PPP": 140,
+          "Ridge": 142,
+          "GB": 132,
+          "HGB": 128,
+          "CatBoost": 128,
+          "LightGBM": 130
+        }
+      },
+      "2026": {
+        "totals_decisions": 236,
+        "totals_hits": {
+          "simple_score": 117,
+          "PPP": 116,
+          "Ridge": 111,
+          "GB": 112,
+          "HGB": 116,
+          "CatBoost": 113,
+          "LightGBM": 110
+        },
+        "winners_decisions": 234,
+        "winner_hits": {
+          "simple_score": 152,
+          "Ridge": 150,
+          "GB": 146,
+          "HGB": 148,
+          "CatBoost": 145,
+          "LightGBM": 148
+        },
+        "spread_decisions": 228,
+        "spread_hits": {
+          "simple_score": 107,
+          "Ridge": 102,
+          "GB": 100,
+          "HGB": 105,
+          "CatBoost": 104,
+          "LightGBM": 105
+        }
+      }
+    },
+    "strict_official_dk_replay": {
+      "decisions": 50,
+      "raw_GB": {
+        "hits": 22,
+        "mae": 11.615
+      },
+      "CatBoost": {
+        "hits": 21,
+        "mae": 11.407
+      },
+      "LightGBM": {
+        "hits": 22,
+        "mae": 11.384
+      },
+      "combined_catboost": {
+        "hits": 24,
+        "mae": 11.414
+      },
+      "combined_lightgbm": {
+        "hits": 24,
+        "mae": 11.403
+      },
+      "combined_ridge": {
+        "hits": 24,
+        "mae": 11.351
+      }
+    }
+  },
+  "decision": "No production promotion. CatBoost passing-yard accuracy improved marginally in both years; no exact pregame side/line evidence. Queue for prospective validation. Other markets did not beat stronger current baseline."
+}
