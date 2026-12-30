@@ -4,7 +4,7 @@
   const date = new Intl.DateTimeFormat("en-US", {month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZone:"America/Chicago",timeZoneName:"short"});
   async function draw(d) {
     const now=Date.now();
-    let upcoming=d.upcoming.filter(g=>!g.final&&now<Date.parse(g.kickoff)&&collegeMatchup.hasDkLine(g));
+    let upcoming=collegeMatchup.selectBoardGames(d.upcoming,d.generated_at,null,now);
     if(upcoming.length&&!upcoming.some(g=>g.home_conference||g.away_conference)){
       get("cf-filter-count").textContent="Loading conferences…";
       const fallback=await read("data/college-football-conferences.json").catch(()=>null);
@@ -14,9 +14,9 @@
         return {...g,home_conference:entry[3],away_conference:entry[4]};
       });
     }
-    get("cf-status").textContent="Projections updated "+date.format(new Date(d.generated_at))+
-      (upcoming.length?"":" · No DraftKings lines to show");
-    const setSelector=collegeMatchup.setupFilters(upcoming,{prefix:"cf",target:"cf-up",defaultRange:"all",now});
+    get("cf-status").textContent=d.generated_at?"Projections updated "+date.format(new Date(d.generated_at))+
+      (upcoming.length?"":" · No DraftKings lines to show"):"Forecasts unavailable · live scores still update.";
+    const setSelector=collegeMatchup.setupFilters(upcoming,{prefix:"cf",target:"cf-up",defaultRange:"all",now,liveCandidates:d.upcoming,generatedAt:d.generated_at});
     globalThis.FDCollegeBoardChanges?.mount(upcoming,{target:"cf-up",sport:"college-football",season:d.season,generatedAt:d.generated_at});
     if(upcoming.length&&typeof globalThis.FDHistoricalScoreline?.makeSelector==="function"){
       // Optional static enhancement. The board still renders if history is unavailable.
@@ -34,5 +34,5 @@
     : relative;
   const read = url => fetch(url,{cache:"no-store"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json();});
   read(primary).catch(e=>{if(primary===relative)throw e;return read(relative);})
-    .then(draw).catch(()=>{get("cf-status").textContent="College forecasts are temporarily unavailable.";});
+    .catch(()=>({upcoming:[],generated_at:null})).then(draw).catch(()=>{get("cf-status").textContent="College forecasts are temporarily unavailable.";});
 })();

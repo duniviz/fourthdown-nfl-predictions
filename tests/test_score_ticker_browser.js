@@ -24,6 +24,13 @@ for(const [file,sport,prefix] of [["college-football.html","ncaaf","FBS"],["coll
  const other=["FBS","CBB","NFL"].filter(x=>x!==prefix);
  for(const wrong of other)assert.equal(await ticker.getByText(wrong+" Away 0",{exact:true}).count(),0);
  if(sport!=="nfl"){
+  const mainCard=page.locator('.college-matchups .college-matchup[data-game-id="900000001"]');
+  await mainCard.waitFor();
+  assert.ok((await mainCard.innerText()).includes("Live · Q2 8:15"));
+  assert.ok((await mainCard.innerText()).includes(prefix+" Away 0 14"));
+  assert.ok((await mainCard.innerText()).includes(prefix+" Home 0 21"));
+  await page.evaluate(({games,sport})=>{window.fdCollegeLiveFeed={games,sport,stale:false};window.dispatchEvent(new Event("fd-college-live-updated"));},{games:fixture(prefix).map(g=>g.id==="900000001"?{...g,state:"post",status:"Final"}:g),sport});
+  await mainCard.waitFor({state:"detached"});
   assert.ok(requests.filter(x=>x.includes("/scoreboard")).every(x=>x.includes(sport==="ncaaf"?"/college-football/":"/mens-college-basketball/")));
  }
  assert.ok(await rail.evaluate(e=>e.scrollWidth>e.clientWidth));

@@ -12,10 +12,10 @@
     .then(counts=>globalThis.FDHistoricalScoreline.makeSelector(counts,{maxTotalGap:4,maxMarginGap:4,totalScale:3.0,marginScale:2.5}))
     .catch(()=>null)
   :Promise.resolve(null);
- read(primary).catch(err=>{if(primary===relative)throw err;return read(relative);}).then(async data=>{
+ read(primary).catch(err=>{if(primary===relative)throw err;return read(relative);}).catch(()=>({upcoming:[],generated_at:null})).then(async data=>{
   const status=$("ncaam-status");
-  status.textContent="Projections updated "+date.format(new Date(data.generated_at));
-  let games=data.upcoming.filter(g=>!g.final&&Date.parse(g.kickoff)>Date.now()&&collegeMatchup.hasDkLine(g));
+  status.textContent=data.generated_at?"Projections updated "+date.format(new Date(data.generated_at)):"Forecasts unavailable · live scores still update.";
+  let games=collegeMatchup.selectBoardGames(data.upcoming,data.generated_at,null);
   if(games.length&&!games.some(g=>g.home_conference||g.away_conference)){
    $("ncaam-filter-count").textContent="Loading conferences…";
    const fallback=await read("data/college-basketball-conferences.json").catch(()=>null);
@@ -25,7 +25,7 @@
     return {...g,home_conference:entry[3],away_conference:entry[4]};
    });
   }
-  const setSelector=collegeMatchup.setupFilters(games,{prefix:"ncaam",target:"ncaam-games"});
+  const setSelector=collegeMatchup.setupFilters(games,{prefix:"ncaam",target:"ncaam-games",liveCandidates:data.upcoming,generatedAt:data.generated_at});
   globalThis.FDCollegeBoardChanges?.mount(games,{target:"ncaam-games",sport:"college-basketball",season:data.season,generatedAt:data.generated_at});
   historical.then(value=>{if(value)setSelector(value);});
  }).catch(()=>{$("ncaam-status").textContent="Basketball projections are updating. Please check back soon.";});
