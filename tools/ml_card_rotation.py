@@ -9,6 +9,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from tools.count_prop_lineage import count_row_hash, publication_window_open, same_rotation_source
 from research.select_expanded_margin import apply as select_expanded, valid_selection, EFFICIENCY
+from research.select_combined_total import apply as select_combined_total, load_advanced, valid_selection as valid_combined_total, MODEL as COMBINED_TOTAL
 import numpy as np
 from scripts.freeze_game_ml_predictions import train as train_games
 from scripts.freeze_player_ml_predictions import fit as train_yards
@@ -80,6 +81,10 @@ def select(history, actual, target, versions=None):
         try:
             if identities[(str(r.get('game_id')),str(r.get('player_id')),str(r.get('market')))]!=1:continue
             week=gameweek(r['game_id']);market=r['market'];p=r['predictions']
+            # Keep raw algorithm grading independent of the post-selection score overlay.
+            if COMBINED_TOTAL in p:
+                if not valid_combined_total(r):continue
+                p={k:v for k,v in p.items() if k!=COMBINED_TOTAL}
             kick=stamp(r['kickoff_utc']);captured=stamp(r['generated_at_utc'])
             val=actual.get((str(r['game_id']),str(r['player_id']),COUNT_MAP.get(market,market)))
             expected=(versions or {}).get(market,'same-refresh-v1')
@@ -390,6 +395,7 @@ def run(now=None):
         row['selected']=decisions.get(row['market'])
     candidates=select_expanded(candidates,live,read('nfl-expanded-ml-margin.json',{}),
         read('game-official-pregame-locks.json',{}).get('records'),finished)
+    candidates=select_combined_total(candidates,live,load_advanced(),read('game-official-pregame-locks.json',{}).get('records'),finished)
     for row in candidates:
         key=(row['game_id'],row['player_id'],row['market'])
         if finished<=stamp(row['kickoff_utc'])-timedelta(minutes=15):

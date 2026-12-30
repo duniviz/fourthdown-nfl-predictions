@@ -35,6 +35,10 @@ def selected(lock, forecast, kickoff, cutoff):
                 or not e.get("source_commit")):
             return {}
         models[name] = {"candidate":value, "model":choice, "source_commit":e["source_commit"]}
+        if choice=="combined_total_v1":
+            from research.select_combined_total import valid_selection
+            if not valid_selection(e):return {}
+            models[name]["base_total"]=e["combined_total_source"]["raw_value"]
     return models
 
 

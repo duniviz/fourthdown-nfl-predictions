@@ -67,7 +67,7 @@
          const i=ev.ml_inputs?.[key], e=lock.game_ml_card_evidence?.[key];
          return i&&e&&i.model===e.selected?.model&&typeof i.source_commit==="string"&&i.source_commit.length>0&&i.source_commit===e.source_commit&&e.game_id===lock.game_id&&e.player_id==="GAME"&&e.market===key&&
            stamp(e.kickoff_utc)===k&&stamp(e.source_forecast_at_utc)===f&&f<=stamp(e.generated_at_utc)&&stamp(e.generated_at_utc)<=stamp(e.published_at_utc)&&stamp(e.published_at_utc)<=cap&&
-           eq(i.candidate,e.predictions?.[i.model]);
+           eq(i.candidate,e.predictions?.[i.model])&&(i.model!=="combined_total_v1"||eq(i.base_total,e.combined_total_source?.raw_value));
        });
        if(!valid)continue;
      }
@@ -108,18 +108,20 @@
    // Mulberry32. No network or browser entropy is required for a stable panel.
    return ()=>{h=(h+0x6d2b79f5)|0;let t=Math.imul(h^h>>>15,1|h);t=(t+Math.imul(t^t>>>7,61|t))^t;return ((t^t>>>14)>>>0)/4294967296;};
  }
- function mlSimulation(key,margin,total,market){
-   const rng=seed(key);
+ function mlSimulation(key,margin,total,market,baseTotal=total){
+   const rng=seed(key), shiftRng=seed(key+"|common-total-shift");
    const normal=()=>Math.sqrt(-2*Math.log(1-rng()))*Math.cos(2*Math.PI*rng());
-   const home=(total+margin)/2,away=(total-margin)/2,ts=[],hs=[],as=[],ms=[],pairs=new Map();
+   const home=(baseTotal+margin)/2,away=(baseTotal-margin)/2,shift=(total-baseTotal)/2,ts=[],hs=[],as=[],ms=[],pairs=new Map();
    const r={winner:{home:0,away:0,push:0}};
    if(market.home_spread!==undefined)r.spread={home:0,away:0,push:0};
    if(market.total!==undefined)r.total={over:0,under:0,push:0};
    for(let i=0;i<DRAWS;i++){
      // Reuse the widths of the existing NFL simulation, not the college distribution.
      const pace=3*normal();
-     const h=Math.max(0,Math.round(home+pace+10*normal()));
-     const a=Math.max(0,Math.round(away+pace+10*normal()));
+     let h=Math.max(0,Math.round(home+pace+10*normal()));
+     let a=Math.max(0,Math.round(away+pace+10*normal()));
+     // Independent equal integer shift preserves every original winner and spread draw.
+     if(shift){const whole=Math.floor(shift), common=Math.max(-Math.min(h,a),whole+(shiftRng()<shift-whole?1:0));h+=common;a+=common;}
      const t=h+a, m=h-a;
      ts.push(t);hs.push(h);as.push(a);ms.push(m);const key=h+","+a;pairs.set(key,(pairs.get(key)||0)+1);
      r.winner[m>0?"home":m<0?"away":"push"]++;
@@ -164,7 +166,8 @@
    const m=value(candidates?.game_margin_home?.candidate),t=value(candidates?.game_total?.candidate);
    const pregame=now<k&&!["in","post"].includes(game.state);
    if(pregame&&m!==null&&t!==null&&t>0&&Math.abs(m)<=t){
-     models.ml=mlSimulation(projection.game_id+"|"+projection.kickoff_utc+"|ml-v1",m,t,market);
+     const base=value(candidates?.game_total?.base_total);
+     models.ml=mlSimulation(projection.game_id+"|"+projection.kickoff_utc+"|ml-v1",m,t,market,base!==null&&base>0&&Math.abs(m)<=base&&Math.abs(t-base)<=4.011?base:t);
      const estimate=winnerEstimate(models.ml.winner,projection.game_id);if(estimate)models.ml.winner_estimate=estimate;
    }
    const name=x=>x.name||x.abbr;

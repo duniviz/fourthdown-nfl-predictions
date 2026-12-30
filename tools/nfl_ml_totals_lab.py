@@ -57,7 +57,7 @@ def prior_pairs(locks,finals,target,asof):
         if not kick or kick+timedelta(hours=8)>asof:continue
         card=verified_lock(r);actual=final_total(r,idx.get(r["game_id"]))
         if card and actual is not None:
-            pairs.append((r["dk_total"],card["candidate"],actual,r["game_id"]))
+            pairs.append((r["dk_total"],card.get("base_total",card["candidate"]),actual,r["game_id"]))
     return pairs
 def band(line):return 0 if line<=42 else 1 if line<=47 else 2
 def bounded(center,target,weight=.5):
@@ -107,7 +107,7 @@ def freeze(records,locks,finals,prepared,now,commit):
         if gid in out or not kick or kick<START or not kick-timedelta(minutes=30)<=now<=kick-timedelta(minutes=5):continue
         card=verified_lock(r)
         if not card or dt(r["captured_at_utc"])>now:continue
-        line=r["dk_total"];ml=round(card["candidate"],2)
+        line=r["dk_total"];ml=round(card.get("base_total",card["candidate"]),2)
         pairs=prior_pairs(locks,finals,cutoff(r),now)
         value=ppp(r);miss=miss_correction(pairs,line,ml);prob=classifier(pairs,line,ml)
         candidates={}
@@ -127,11 +127,14 @@ def freeze(records,locks,finals,prepared,now,commit):
                 if num(intercept) and num(coef):
                     logit=max(-30,min(30,intercept+coef*line))
                     candidates["advanced_ou"]={"over_probability":round(1/(1+math.exp(-logit)),8)}
+        if card["model"]=="combined_total_v1":
+            # Compare against the original selected model, never apply the new overlay twice.
+            candidates["combined_scoring"]={"total":round(card["candidate"],2)}
         if not candidates:continue
         sp=sim_probability(r,card)
         out[gid]={"game_id":gid,"season":r["season"],"week":r["week"],"kickoff_utc":r["kickoff_utc"],
           "frozen_at":now.isoformat(),"source_commit":commit,"lock_sha256":signature(r),
-          "line":line,"ml":ml,"ml_model":card["model"],"ml_probability":sp,"prior_games":len(pairs),
+          "line":line,"ml":ml,"live_selected_ml":round(card["candidate"],2),"ml_model":card["model"],"ml_probability":sp,"prior_games":len(pairs),
           "prior_sha256":digest(sorted(pairs)),"advanced_sha256":digest(adv) if any(k.startswith("advanced") or k=="combined_scoring" for k in candidates) else None,
           "candidates":candidates}
     return sorted(out.values(),key=lambda r:(r["season"],r["week"],r["game_id"]))

@@ -151,6 +151,9 @@ def nfl_archive(root):
         for key in ("game_margin_home","game_total"):
             m=g.get("game_ml_card_evidence",{}).get(key,{}) or {};sel=m.get("selected",{}).get("model");pr=number(m.get("predictions",{}).get(sel));gen=dt(m.get("generated_at_utc"));pub=dt(m.get("published_at_utc"))
             if m.get("game_id")!=g["game_id"] or m.get("player_id")!="GAME" or m.get("market")!=key or pr is None or dt(m.get("kickoff_utc"))!=kick or dt(m.get("source_forecast_at_utc"))!=src or not(gen and pub and src<=gen<=pub<=capt<kick):break
+            if sel=='combined_total_v1':
+                from research.select_combined_total import valid_selection
+                if not valid_selection(m):break
             predictions.append(pr)
         if len(predictions)!=2:continue
         for market,field in (("margin","dk_home_spread"),("total","dk_total")):
@@ -203,10 +206,13 @@ def upcoming(root,sport,now):
                 candidates=idx.get((gid,market),[])
                 if len(candidates)!=1:break
                 c=candidates[0];selected=c.get('selected',{});model=selected.get('model');when=dt(c.get('generated_at_utc'));v=number(c.get('predictions',{}).get(model))
-                if model not in ('current','ridge','random_forest','gradient_boosting','xgboost','research_efficiency_ridge_v1') or v is None or not when or not generated<=when<=now<kick or dt(c.get('kickoff_utc'))!=kick or dt(c.get('source_forecast_at_utc'))!=generated:break
+                if model not in ('current','ridge','random_forest','gradient_boosting','xgboost','research_efficiency_ridge_v1','combined_total_v1') or v is None or not when or not generated<=when<=now<kick or dt(c.get('kickoff_utc'))!=kick or dt(c.get('source_forecast_at_utc'))!=generated:break
                 if model=='research_efficiency_ridge_v1':
                     p=c.get('expanded_margin_source',{})
                     if market!='game_margin_home' or selected.get('reason')!='approved_expanded_margin' or p.get('game_id')!=gid or p.get('projected_margin_home')!=v or p.get('home')!=g['home'] or p.get('away')!=g['away'] or dt(p.get('kickoff_utc'))!=kick:break
+                if model=='combined_total_v1':
+                    from research.select_combined_total import valid_selection
+                    if not valid_selection(c):break
                 ml.append(v)
             if len(ml)!=2:continue
             rows=[q for q in odds.get('games',[]) if odds.get('bookmaker')=='draftkings' and q.get('bookmaker')=='draftkings' and q.get('home')==g['home'] and q.get('away')==g['away'] and dt(q.get('commence_time'))==kick and q.get('provider_timestamp_status')=='valid']

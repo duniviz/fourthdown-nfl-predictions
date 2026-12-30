@@ -17,12 +17,32 @@
    if(!row||Date.parse(row.kickoff_utc)<=now)return null;
    const d=row.selected;
    const expanded=d?.model==='research_efficiency_ridge_v1';
+   const combined=d?.model==='combined_total_v1';
    if(expanded){
     const proof=row.expanded_margin_source;
     if(player!=='GAME'||market!=='game_margin_home'||d.reason!=='approved_expanded_margin'||!proof||
        !Number.isInteger(d.samples)||d.samples<150||proof.training_rows!==d.samples||
        proof.game_id!==game||Date.parse(proof.kickoff_utc)!==Date.parse(row.kickoff_utc)||
        proof.projected_margin_home!==row.predictions?.[d.model])return null;
+   }else if(combined){
+    const proof=row.combined_total_source, adv=proof?.advanced, ppp=proof?.ppp_input, raw=proof?.raw_value, g=proof?.game;
+    const forecast=Date.parse(row.source_forecast_at_utc||''), batch=Date.parse(row.generated_at_utc||''),kick=Date.parse(row.kickoff_utc||'');
+    const gen=Date.parse(adv?.generated_at_utc||''),pub=Date.parse(adv?.published_at_utc||'');
+    if(player!=='GAME'||market!=='game_total'||d.reason!=='approved_combined_total'||!g||!adv||!ppp||
+       g.game_id!==game||adv.game_id!==game||ppp.game_id!==game||g.kickoff_utc!==row.kickoff_utc||
+       adv.kickoff_utc!==row.kickoff_utc||ppp.kickoff_utc!==row.kickoff_utc||
+       g.home!==adv.home||g.away!==adv.away||g.home!==ppp.home||g.away!==ppp.away||
+       Number(g.season)!==Number(live.season)||Number(g.week)!==Number(live.week)||
+       forecast!==Date.parse(live.generated_at_utc)||forecast!==Date.parse(ppp.source_forecast_at_utc)||
+       !(gen<=pub&&pub<=forecast&&forecast<=batch&&batch<=kick-30*60000)||
+       !Number.isInteger(d.samples)||d.samples<200||d.samples!==adv.training_games||
+       JSON.stringify(adv.trained_before)!==JSON.stringify([Number(live.season),Number(live.week)])||
+       ![raw,ppp.candidate_total,adv.model_total].every(v=>typeof v==='number'&&Number.isFinite(v)&&v>0&&v<100)||
+       row.predictions?.[proof.prior_model]!==raw||
+       !['current',...base].includes(proof.prior_model))return null;
+    const center=Math.round(raw*100)/100;
+    const delta=Math.max(-4,Math.min(4,.5*((ppp.candidate_total+adv.model_total)/2-center)));
+    if(Math.abs(row.predictions?.[d.model]-(center+delta))>.016)return null;
    }else if(!d||!algorithms.has(d.model)||!Number.isInteger(d.samples)||d.samples<(player==='GAME'?4:10))return null;
    if(player!=='GAME'){
     const count=String(market).startsWith('player_');
@@ -30,7 +50,7 @@
    }
    const v=row.predictions?.[d.model];
    if(typeof v!=='number'||!Number.isFinite(v))return null;
-   return {candidate:v,active:false,research_only:true,variant:d.model,comparison_week:d.week,comparison_season:d.season,samples:d.samples};
+   return {candidate:v,active:false,research_only:true,variant:d.model,comparison_week:d.week,comparison_season:d.season,samples:d.samples,...(combined?{base_total:row.combined_total_source.raw_value}: {})};
   };
  }
  root.FDMlRotation={create};

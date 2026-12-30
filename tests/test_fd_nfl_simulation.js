@@ -203,3 +203,11 @@ assert.ok(newResult.simulation.models.regular.winner_estimate);
 assert.ok(newResult.simulation.models.ml.winner_estimate);
 assert.equal(JSON.stringify(newResult.simulation.models.regular.spread),JSON.stringify(withSpread.simulation.models.regular.spread));
 assert.match(JSON.stringify(api.render({...lockedInput,lock:newReceipt})),/Final tie \(est.\)/);
+
+const baseTotal=input.candidates.game_total.candidate;
+const combinedAdjusted=api.build({...input,candidates:{...input.candidates,game_total:{candidate:baseTotal+3,base_total:baseTotal}}});
+assert.deepEqual(combinedAdjusted.simulation.models.ml.winner,built.simulation.models.ml.winner);
+assert.deepEqual(combinedAdjusted.simulation.models.ml.spread,built.simulation.models.ml.spread);
+if(ml.total)assert.ok(combinedAdjusted.simulation.models.ml.total.over>ml.total.over);
+assert.ok(combinedAdjusted.simulation.models.ml.score_draw_summary.median.total>=ml.score_draw_summary.median.total+2);
+console.log("Combined ML total shifts scores while preserving exact spread and winner draws");
