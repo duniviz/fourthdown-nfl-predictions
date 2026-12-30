@@ -1,0 +1,101 @@
+name: NFL ML totals learning (Lab only)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '19 17 * * 2'
+  push:
+    branches: [main]
+    paths:
+      - 'tools/nfl_ml_totals_lab.py'
+      - 'tools/nfl_ml_totals_features.py'
+      - 'tools/prepare_nfl_ml_totals_lab.py'
+      - '.github/workflows/nfl-ml-totals-learning.yml'
+  workflow_run:
+    workflows: [Capture pregame projections and DraftKings lines, Collect final NFL player stats]
+    types: [completed]
+  pull_request:
+    paths:
+      - 'tools/nfl_ml_totals*.py'
+      - 'tools/prepare_nfl_ml_totals_lab.py'
+      - 'tools/replay_nfl_ml_totals.py'
+      - 'tests/test_nfl_ml_totals_lab.py'
+      - '.github/workflows/nfl-ml-totals-learning.yml'
+      - 'lab/nfl-ml-totals-learning.html'
+      - 'lab/nfl-ml-totals-learning.js'
+      - 'lab/data/nfl-ml-totals-*.json'
+permissions:
+  contents: read
+concurrency:
+  group: nfl-ml-totals-research-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  test:
+    if: github.event_name != 'workflow_run'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'numpy<3' 'pandas>=2.2,<3' pyarrow scikit-learn
+      - run: |
+          python -m unittest discover -s tests -p test_nfl_ml_totals_lab.py -v
+          python -m compileall -q tools/nfl_ml_totals*.py tools/prepare_nfl_ml_totals_lab.py
+          node --check lab/nfl-ml-totals-learning.js
+  prepare:
+    needs: test
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'numpy<3' 'pandas>=2.2,<3' pyarrow scikit-learn
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/nfl-totals-pbp
+          key: nfl-totals-prior-pbp-v1
+      - name: Refit from completed prior games only
+        run: |
+          set -euo pipefail
+          python -m tools.prepare_nfl_ml_totals_lab --work-dir "$RUNNER_TEMP/nfl-totals-pbp"
+          git add lab/data/nfl-ml-totals-prepared.json
+          if ! git diff --cached --quiet; then
+            git -c user.name=github-actions -c user.email=github-actions[bot]@users.noreply.github.com commit -m 'Refit NFL total research candidates [skip ci]'
+            bash scripts/publish_with_retry.sh origin main
+          fi
+  freeze-and-grade:
+    needs: test
+    if: ${{ always() && ((needs.test.result == 'success' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')) || (needs.test.result == 'skipped' && github.event_name == 'workflow_run' && github.event.workflow_run.head_branch == 'main')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install scikit-learn
+      - name: Freeze eligible exact selected-ML receipts and append final grades
+        run: |
+          set -euo pipefail
+          git pull --ff-only origin main
+          python -m tools.nfl_ml_totals_lab
+          python -m tools.nfl_ml_totals_lab --before-publish
+          git add lab/data/nfl-ml-totals-learning.json
+          if ! git diff --cached --quiet; then
+            git -c user.name=github-actions -c user.email=github-actions[bot]@users.noreply.github.com commit -m 'Save prospective NFL total research [skip ci]'
+            # Do not retry a stale freeze or overwrite a newer ledger.
+            git push origin HEAD:main
+          fi
