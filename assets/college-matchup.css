@@ -23,6 +23,12 @@
 .college-score-team span{font-size:.85rem;font-weight:700;overflow-wrap:anywhere}
 .college-score-team b{font-size:clamp(1.35rem,4vw,1.9rem);line-height:1.1;font-variant-numeric:tabular-nums}
 .college-score-regular b{color:#d5ff9f}
+/* Margin/total fallbacks contain text, not a two-digit team score.
+   Give each value its own row so a long team name cannot crush the label. */
+.college-score-estimate{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;padding:7px 0;min-width:0}
+.college-score-estimate+.college-score-estimate{border-top:1px solid #ffffff17}
+.college-score-estimate span{font-size:.8rem;font-weight:700;line-height:1.3;overflow-wrap:normal}
+.college-score-estimate b{font-size:clamp(1.12rem,3.8vw,1.55rem);line-height:1.25;min-width:0;overflow-wrap:break-word;word-break:normal;font-variant-numeric:tabular-nums}
 .college-matchup-picks{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.83rem}
 .college-matchup-picks th,.college-matchup-picks td{text-align:left;vertical-align:top;padding:6px 4px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 .college-matchup-picks th:first-child{width:23%}

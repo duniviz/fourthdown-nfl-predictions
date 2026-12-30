@@ -86,7 +86,7 @@
       if(!score&&Number.isFinite(projected?.home_margin)&&Number.isFinite(projected?.total)){
         const m=projected.home_margin, lead=m>0?g.home:m<0?g.away:null;
         const row=(label,val)=>{
-          const r=make("div",undefined,"college-score-team");
+          const r=make("div",undefined,"college-score-estimate");
           r.append(make("span",label),make("b",val));return r;
         };
         const pts=n=>String(Math.round(n*100)/100);
