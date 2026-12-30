@@ -16,12 +16,32 @@ def stamp(value):
 MODEL="combined_total_v1"
 REASON="approved_combined_total"
 BASE_MODELS={"current","ridge","random_forest","gradient_boosting","xgboost"}
+METHODS={"base","points_per_play","advanced_scoring","combined_scoring","recent_combined","recent_bias"}
 def num(x):return type(x) in (int,float) and math.isfinite(x)
 def enabled():return os.getenv("FOURTHDOWN_ML_COMBINED_TOTAL")!="off"
 def corrected(raw,ppp,advanced):
     base=round(raw,2)
     delta=round(max(-4.,min(4.,.5*((ppp+advanced)/2-base))),2)
     return round(base+delta,2)
+def value_for(method,raw,ppp,advanced,recent=None,recent_pairs=(),target=None):
+    if method=="base":return raw
+    if method=="points_per_play":return corrected(raw,ppp,ppp)
+    if method=="advanced_scoring":return corrected(raw,advanced,advanced)
+    if method=="combined_scoring":return corrected(raw,ppp,advanced)
+    if method=="recent_combined" and num(recent):return corrected(raw,ppp,recent)
+    if method=="recent_bias":
+        from research.nfl_recent_total_bias import calculate
+        return calculate(recent_pairs,target,raw)
+    return None
+def load_method(live):
+    try:
+        p=json.loads(Path("lab/data/nfl-ml-totals-policy.json").read_text())
+        if p.get("version")!="nfl-total-guarded-promotion-v1" or p.get("method") not in METHODS:return "combined_scoring"
+        if not isinstance(p.get("effective_week"),list) or tuple(p["effective_week"])>(live["season"],live["week"]):return "combined_scoring"
+        when=stamp(p.get("evaluated_at"));fore=stamp(live.get("generated_at_utc"))
+        if not when or not fore or when>fore:return "combined_scoring"
+        return p["method"]
+    except (OSError,ValueError,KeyError,TypeError):return "combined_scoring"
 def valid_selection(row):
     try:
         from live.publish_regular_ppp import proof_valid
@@ -32,7 +52,7 @@ def valid_selection(row):
         if (row["player_id"]!="GAME" or row["market"]!="game_total" or sel["model"]!=MODEL or sel["reason"]!=REASON
             or prior not in BASE_MODELS or not all(num(x) for x in (raw,chosen,adv["model_total"],p["candidate_total"]))
             or raw!=proof["raw_value"] or not 0<raw<100 or not 0<adv["model_total"]<100 or not 0<p["candidate_total"]<100
-            or chosen!=corrected(raw,p["candidate_total"],adv["model_total"])
+            or chosen!=value_for(proof.get("method","combined_scoring"),raw,p["candidate_total"],adv["model_total"],adv.get("recent_model_total"),proof.get("recent_pairs",[]),(g["season"],g["week"]))
             or not all((fore,batch,kick,gen,pub)) or not gen<=pub<=fore<=batch<=kick-timedelta(minutes=30)
             or not isinstance(adv["training_games"],int) or adv["training_games"]<200 or sel["samples"]!=adv["training_games"]
             or not 1<=g["week"]<=18 or adv["trained_before"]!=[g["season"],g["week"]]
@@ -54,15 +74,22 @@ def load_advanced(path=Path("lab/data/nfl-ml-totals-prepared.json")):
             # Probability coefficients stay in the Lab. Only independent scoring
             # evidence is included in the live card.
             fields=("game_id","home","away","season","week","kickoff_utc","generated_at_utc","trained_before","training_games","model_total","source")
-            groups[r["game_id"]].append({**{k:r[k] for k in fields},"artifact_commit":commit,"artifact_sha256":hashlib.sha256(raw).hexdigest(),"published_at_utc":published})
+            groups[r["game_id"]].append({**{k:r[k] for k in fields},"recent_model_total":r.get("recent_model_total"),"artifact_commit":commit,"artifact_sha256":hashlib.sha256(raw).hexdigest(),"published_at_utc":published})
         return {k:v[0] for k,v in groups.items() if len(v)==1}
     except (OSError,KeyError,TypeError,ValueError,subprocess.SubprocessError):return {}
-def apply(candidates,live,advanced,locks,now):
+def apply(candidates,live,advanced,locks,now,method=None,finals=()):
     if not enabled() or not advanced or not isinstance(locks,list):return candidates
     from live.publish_regular_margin import final_ids
     from live.publish_regular_ppp import proof_valid
     stamp_at=stamp(live.get("generated_at_utc"))
     if not stamp_at or not stamp_at<=now or now-stamp_at>timedelta(minutes=45):return candidates
+    method=method or load_method(live)
+    if method not in METHODS:return candidates
+    recent_pairs=[]
+    if method=="recent_bias":
+        from tools.nfl_ml_totals_lab import prior_pairs
+        recent_pairs=[(gid,m,a) for l,m,a,gid in prior_pairs(locks,finals,(live["season"],live["week"]),now)]
+        recent_pairs=[x for x in recent_pairs if 0<=((live["season"]-int(x[0].split("_")[0]))*18+live["week"]-int(x[0].split("_")[1])-1)<6]
     blocked=final_ids(locks);games=defaultdict(list);groups=defaultdict(list)
     for g in live.get("games",[]):games[g.get("game_id")].append(g)
     for r in candidates:
@@ -82,13 +109,13 @@ def apply(candidates,live,advanced,locks,now):
             or stamp(r.get("source_forecast_at_utc"))!=stamp_at or stamp(r.get("kickoff_utc"))!=kick
             or not num(raw) or not num(margin) or not num(adv.get("model_total")) or type(adv.get("training_games")) is not int or not proof_valid(g,p,stamp_at,now)):
             out.append(r);continue
-        value=corrected(raw,p["candidate_total"],adv["model_total"])
-        if value<=abs(margin) or value<=0:
+        value=value_for(method,raw,p["candidate_total"],adv["model_total"],adv.get("recent_model_total"),recent_pairs,(g["season"],g["week"]))
+        if not num(value) or value<=abs(margin) or value<=0:
             out.append(r);continue
         sel=r.get("selected") or {}
         updated={**r,"predictions":{**r["predictions"],MODEL:value},"prior_selected":r.get("selected"),
             "selected":{"model":MODEL,"reason":REASON,"samples":adv["training_games"],"season":sel.get("season"),"week":sel.get("week")},
             "combined_total_source":{"game":{k:g[k] for k in ("game_id","home","away","season","week","kickoff_utc")},
-                 "raw_value":raw,"prior_model":prior,"ppp_input":p,"advanced":adv}}
+                 "raw_value":raw,"prior_model":prior,"method":method,"recent_pairs":recent_pairs,"ppp_input":p,"advanced":adv}}
         out.append(updated if valid_selection(updated) else r)
     return out

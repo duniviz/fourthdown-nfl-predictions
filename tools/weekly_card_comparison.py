@@ -273,7 +273,10 @@ def build(game_results, locks, player_results, snapshots, history, batches, obse
         if len(shadows)>1: continue
         incumbent=next(iter(shadows),None); batch=batch_versions.get((gid,pid,BATCH_MARKETS.get(market,market)),[])
         evidence='official_lock'
-        if s.get('count_source_sha256') and s.get('market') in COUNT_MARKETS:
+        if s.get('yard_source_sha256'):
+            from tools.yard_prop_lineage import yard_pair
+            ml=yard_pair(s,s.get('yard_ml_card_evidence'))
+        elif s.get('count_source_sha256') and s.get('market') in COUNT_MARKETS:
             # New count-feed rows carry the exact published batch frozen at capture.
             ml=count_pair(s,s.get('count_ml_card_evidence'))
         else:

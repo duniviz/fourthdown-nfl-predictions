@@ -8,6 +8,8 @@ from collections import defaultdict
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from tools.count_prop_lineage import count_row_hash, publication_window_open, same_rotation_source
+from tools.ml_recent_baselines import override as recent_baselines
+from tools.yard_prop_lineage import identity as yard_identity
 from research.select_expanded_margin import apply as select_expanded, valid_selection, EFFICIENCY
 from research.select_combined_total import apply as select_combined_total, load_advanced, valid_selection as valid_combined_total, MODEL as COMBINED_TOTAL
 import numpy as np
@@ -279,6 +281,7 @@ def run_counts(now=None):
     history=read('ml-card-batch-history.json',{}).get('rows',[])
     results=read('player-results.json',{}).get('rows',[])
     decisions={m:d for m,d in select(prior,actuals(results,[]),target).items() if m in COUNT_MAP}
+    decisions=recent_baselines(decisions,target,rotation,DATA,now,COUNT_MAP.keys())
     models=count_models(read('weekly-shadow-forecasts.json',{}).get('rows',[]),results,target)
     candidates=count_candidates(counts,{str(g.get('game_id')):g for g in live.get('games',[])},models,target,now)
     finished=datetime.now(timezone.utc) if realtime else now
@@ -319,6 +322,7 @@ def run(now=None):
     yard_rows,yard_version,yard_coverage=load_yard_training(target)
     versions={market:yard_version for market in YARDS}
     decisions=select(prior,finals,target,versions)
+    decisions=recent_baselines(decisions,target,read("ml-card-rotation.json",{}),DATA,now)
     schedule=nfl.load_schedules(list(range(2016,season+1))).to_dicts()
     _,games=train_games(schedule,season,week)
     game_models={m:{n:models['ml_'+n] for n in NAMES} for m,models in games.items()}
@@ -378,7 +382,8 @@ def run(now=None):
             if yard_version=='same-refresh-v2':
                 values.update({n+'_form':float(form[n][i]) for n in NAMES})
                 values.update({n+'_form_recent':float(form_recent[n][i]) for n in NAMES})
-            add(gid,pid,market,values,stamp(g.get('kickoff_utc')),incumbent)
+            add(gid,pid,market,values,stamp(g.get('kickoff_utc')),incumbent,{
+                'source_forecast_at_utc':players['generated_at_utc'],'yard_source_sha256':yard_identity(p,players['generated_at_utc'])})
     candidates.extend(count_candidates(counts,games_by_id,count,target,now))
     # Use the actual completion time, not the time before model training began.
     finished=datetime.now(timezone.utc) if realtime else now
@@ -395,7 +400,7 @@ def run(now=None):
         row['selected']=decisions.get(row['market'])
     candidates=select_expanded(candidates,live,read('nfl-expanded-ml-margin.json',{}),
         read('game-official-pregame-locks.json',{}).get('records'),finished)
-    candidates=select_combined_total(candidates,live,load_advanced(),read('game-official-pregame-locks.json',{}).get('records'),finished)
+    candidates=select_combined_total(candidates,live,load_advanced(),read('game-official-pregame-locks.json',{}).get('records'),finished,finals=read('game-official-results.json',{}).get('rows',[]))
     for row in candidates:
         key=(row['game_id'],row['player_id'],row['market'])
         if finished<=stamp(row['kickoff_utc'])-timedelta(minutes=15):

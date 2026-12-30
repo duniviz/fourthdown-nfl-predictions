@@ -9,6 +9,8 @@ on:
       - 'tools/nfl_ml_totals_lab.py'
       - 'tools/nfl_ml_totals_features.py'
       - 'tools/prepare_nfl_ml_totals_lab.py'
+      - 'tools/nfl_ml_total_promotion.py'
+      - 'research/nfl_recent_total_bias.py'
       - '.github/workflows/nfl-ml-totals-learning.yml'
   workflow_run:
     workflows: [Capture pregame projections and DraftKings lines, Collect final NFL player stats]
@@ -17,6 +19,8 @@ on:
     paths:
       - 'tools/nfl_ml_totals*.py'
       - 'tools/prepare_nfl_ml_totals_lab.py'
+      - 'tools/nfl_ml_total_promotion.py'
+      - 'research/nfl_recent_total_bias.py'
       - 'tools/replay_nfl_ml_totals.py'
       - 'tests/test_nfl_ml_totals_lab.py'
       - '.github/workflows/nfl-ml-totals-learning.yml'
@@ -41,10 +45,11 @@ jobs:
       - run: |
           python -m unittest discover -s tests -p test_nfl_ml_totals_lab.py -v
           python -m compileall -q tools/nfl_ml_totals*.py tools/prepare_nfl_ml_totals_lab.py
+          python -m unittest discover -s tests -p test_nfl_ml_total_promotion.py -v
           node --check lab/nfl-ml-totals-learning.js
   prepare:
-    needs: test
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push')
+    needs: [test, freeze-and-grade]
+    if: ${{ always() && needs.test.result == 'success' && (needs.freeze-and-grade.result == 'success' || needs.freeze-and-grade.result == 'skipped') && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push') }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -66,7 +71,7 @@ jobs:
         run: |
           set -euo pipefail
           python -m tools.prepare_nfl_ml_totals_lab --work-dir "$RUNNER_TEMP/nfl-totals-pbp"
-          git add lab/data/nfl-ml-totals-prepared.json
+          git add lab/data/nfl-ml-totals-prepared.json lab/data/nfl-ml-totals-policy.json
           if ! git diff --cached --quiet; then
             git -c user.name=github-actions -c user.email=github-actions[bot]@users.noreply.github.com commit -m 'Refit NFL total research candidates [skip ci]'
             bash scripts/publish_with_retry.sh origin main

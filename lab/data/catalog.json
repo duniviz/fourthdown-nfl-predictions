@@ -450,6 +450,18 @@
           "source": "./nfl-ml-totals-learning.html",
           "evidence_type": "historical reconstruction and prospective challenger learning",
           "workflow": "https://github.com/duniviz/fourthdown-nfl-predictions/actions/workflows/nfl-ml-totals-learning.yml"
+        },
+        {
+          "title": "2026 NFL ML market baselines",
+          "status": "research",
+          "date": "2026-12-30",
+          "stage": "active",
+          "cadence": "weekly",
+          "finding": "Verified recent 2026 ML baseline: current margin, gradient boosting raw game total (23/51 vs rotated 19), Ridge completions (54/107 vs 49), gradient boosting carries (87/169 vs 76). Receptions retain rotation; other yard variants await exact publication proof. Automatic recent same-line comparison each full week; no retroactive edits.",
+          "sample": "51 exact team games; 107 completions, 169 carries, 346 receptions",
+          "source": "./nfl-ml-totals-learning.html",
+          "evidence_type": "2026 matched saved lines; future exact evidence",
+          "workflow": "https://github.com/duniviz/fourthdown-nfl-predictions/actions/workflows/publish-v2.yml"
         }
       ]
     },

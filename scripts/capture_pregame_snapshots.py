@@ -9,6 +9,7 @@ from live.game_pregame_observations import committed_cards, dt
 from live.td_receipts import capture as capture_td_receipts
 from tools.count_prop_lineage import COUNT_MARKETS, count_row_hash
 from tools.weekly_card_comparison import verified_count_card
+from tools.yard_prop_lineage import YARD_MARKETS,identity as yard_identity,newest as newest_yard
 from tools.weather_adjustment_template import scenario, adjusted_projection
 from tools.player_simulation_median_review import evidence as simulation_research_evidence
 ROOT=pathlib.Path(__file__).resolve().parents[1]
@@ -68,6 +69,8 @@ def capture(existing,projections,quotes,games,now,weather_feed=None,count_batche
     except (TypeError,ValueError,KeyError,AttributeError):pass
   weather_projection=adjusted_projection(str(market),projection,wx) if wx else None
   digest=p.get("count_source_sha256")
+  yard_digest=yard_identity(p,p.get("generated_at_utc")) if market in YARD_MARKETS and finite((p.get("player_ml_shadow") or {}).get("candidate")) is not None else None
+  yard_current=(p.get("player_ml_shadow") or {}).get("candidate") if yard_digest else None
   score_context=p.get("team_scoring_context")
   rush_context=p.get("regular_rush_drive_context")
   previous=records.get(key)
@@ -82,6 +85,9 @@ def capture(existing,projections,quotes,games,now,weather_feed=None,count_batche
     projection=previous.get("projection")
     generated=prev_time
     digest=previous.get("count_source_sha256")
+    # Same published generation can supply new provenance; never reuse a later source.
+    if prev_time>dt(p.get("generated_at_utc")):
+     yard_digest=previous.get("yard_source_sha256");yard_current=previous.get("yard_ml_current")
     score_context=previous.get("team_scoring_context")
     rush_context=previous.get("regular_rush_drive_context")
    if prev_dk_time and (not next_dk_time or prev_dk_time>=next_dk_time):
@@ -119,6 +125,11 @@ def capture(existing,projections,quotes,games,now,weather_feed=None,count_batche
    proof=previous["simulation_research_evidence"]
    if all(proof.get(f)==records[key].get(f) for f in ("captured_at","dk_captured_at","dk_provider_updated_at_utc","dk_line","projection","kickoff")):
     records[key]["simulation_research_evidence"]=proof
+  if yard_digest:
+   row=records[key];row["yard_source_sha256"]=yard_digest;row["yard_ml_current"]=yard_current
+   candidates=by_player[(key[0],key[1],YARD_MARKETS[market])]+([previous["yard_ml_card_evidence"]] if previous and previous.get("yard_ml_card_evidence") else [])
+   proof=newest_yard(row,candidates)
+   if proof:row["yard_ml_card_evidence"]=proof
   if digest:
    row=records[key]
    row['count_source_sha256']=digest
