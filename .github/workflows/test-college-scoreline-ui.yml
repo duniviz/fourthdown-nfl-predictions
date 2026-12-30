@@ -10,6 +10,7 @@ on:
       - 'tools/build_college_logo_index.py'
       - 'assets/college-sim.js'
       - 'tests/test_college_matchup.js'
+      - 'tests/test_college_score_fallback_browser.js'
       - 'assets/fd-fbs-scoreline-counts.json'
       - 'college-basketball.html'
       - 'college-football.html'
@@ -32,3 +33,9 @@ jobs:
           python-version: '3.12'
       - run: node tests/test_college_football_board.js && node tests/test_fbs_scoreline_board.js && node tests/test_ncaam_historical_scoreline_board.js && node tests/test_college_matchup.js
       - run: python -m unittest discover -s tests -p 'test_ncaam_scoreline_counts.py' -v
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python -m http.server 8123 --bind 127.0.0.1 >/tmp/college-score-server.log 2>&1 &
+          curl --retry 5 --retry-connrefused --retry-delay 1 -sSf http://127.0.0.1:8123/college-football.html >/dev/null
+          node tests/test_college_score_fallback_browser.js
