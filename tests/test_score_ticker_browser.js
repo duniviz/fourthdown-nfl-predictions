@@ -44,7 +44,7 @@ for(const [file,sport,prefix] of [["college-football.html","ncaaf","FBS"],["coll
 const reduced=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:"reduce"});
 await reduced.route("https://site.api.espn.com/**",r=>r.fulfill({json:payload("FBS")}));
 await reduced.goto("http://127.0.0.1:8123/college-football.html");
-await reduced.getByText("FBS Away 0",{exact:true}).waitFor();
+await reduced.locator("[data-fd-score-ticker]").getByText("FBS Away 0",{exact:true}).waitFor();
 assert.equal(await reduced.getByRole("button",{name:"Pause automatic scrolling"}).count(),0);
 assert.equal(await reduced.locator(".fd-ticker-rail").evaluate(e=>e.scrollLeft),0);
 await reduced.close();
