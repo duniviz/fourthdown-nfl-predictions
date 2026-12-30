@@ -124,6 +124,11 @@ def nfl_input(lock, result):
                 and ev.get("game_id") == lock["game_id"] and ev.get("market") == key
                 and ts(ev.get("kickoff_utc")) == kickoff and ev.get("source_commit")):
             candidates[key] = {"candidate": v}
+            if model=="combined_total_v1":
+                from research.select_combined_total import valid_selection
+                if not valid_selection(ev):
+                    candidates.pop(key,None);continue
+                candidates[key]["base_total"]=ev["combined_total_source"]["raw_value"]
     g = {**lock, "projected_home_score": points[0], "projected_away_score": points[1]}
     odds = [{**quote,"bookmaker": "draftkings", "home":g["home"], "away":g["away"],
              "commence_time":g["kickoff_utc"]}] if quote else []

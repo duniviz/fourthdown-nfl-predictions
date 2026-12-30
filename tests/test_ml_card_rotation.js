@@ -26,3 +26,16 @@ const oneML={...rotation,candidates:[...rotation.candidates,expandedMargin]};
 assert.strictEqual(create(oneML,live,players,counts,now)('g','GAME','game_margin_home').candidate,-7.2);
 assert.strictEqual(create(oneML,live,players,counts,now)('g','p','passing_yards').candidate,245);
 assert.strictEqual(create({...oneML,candidates:[{...expandedMargin,expanded_margin_source:{...expandedMargin.expanded_margin_source,projected_margin_home:100}}]},live,players,counts,now)('g','GAME','game_margin_home'),null);
+
+const comb={game_id:'g',player_id:'GAME',market:'game_total',
+ kickoff_utc:'2026-11-19T18:00:00Z',source_forecast_at_utc:live.generated_at_utc,generated_at_utc:'2026-11-18T11:02:00Z',
+ selected:{model:'combined_total_v1',reason:'approved_combined_total',samples:1600},
+ predictions:{ridge:48.123,current:48,combined_total_v1:50.56},
+ combined_total_source:{prior_model:'ridge',raw_value:48.123,
+  game:{game_id:'g',home:'DET',away:'NYG',season:2026,week:11,kickoff_utc:'2026-11-19T18:00:00Z'},
+  ppp_input:{game_id:'g',home:'DET',away:'NYG',candidate_total:54,source_forecast_at_utc:live.generated_at_utc,kickoff_utc:'2026-11-19T18:00:00Z'},
+  advanced:{game_id:'g',home:'DET',away:'NYG',model_total:52,kickoff_utc:'2026-11-19T18:00:00Z',training_games:1600,trained_before:[2026,11],generated_at_utc:'2026-11-18T05:00:00Z',published_at_utc:'2026-11-18T06:00:00Z'}}};
+const combinedRotation={...rotation,candidates:[comb]};
+const got=create(combinedRotation,live,players,counts,now)('g','GAME','game_total');
+assert.equal(got.candidate,50.56);assert.equal(got.base_total,48.123);
+assert.equal(create({...combinedRotation,candidates:[{...comb,predictions:{...comb.predictions,combined_total_v1:80}}]},live,players,counts,now)('g','GAME','game_total'),null);

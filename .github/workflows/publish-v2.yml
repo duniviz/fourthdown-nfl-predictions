@@ -232,6 +232,8 @@ jobs:
         if: steps.schedule_guard.outputs.run == 'true'
         timeout-minutes: 5
         continue-on-error: true
+        env:
+          FOURTHDOWN_ML_COMBINED_TOTAL: ${{ vars.FOURTHDOWN_ML_COMBINED_TOTAL }}
         run: python -m tools.ml_card_rotation
       - name: Apply approved Regular rushing-drive context after ML candidate generation
         if: steps.schedule_guard.outputs.run == 'true'

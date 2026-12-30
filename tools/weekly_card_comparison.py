@@ -59,6 +59,9 @@ def batch_value(batch, incumbent, forecast_at, saved_at, kickoff):
     model = selected.get('model')
     if not model: return (current, 'Existing ML estimate') if current is not None else None
     if model == 'current': return (current, 'Existing ML estimate') if current is not None else None
+    if model == "combined_total_v1":
+        from research.select_combined_total import valid_selection as valid_combined
+        return (number(predictions[model]), "Combined scoring ML") if valid_combined(batch) else None
     if model == EFFICIENCY:
         return (number(predictions[model]), 'Expanded efficiency ridge') if valid_selection(batch) else None
     valid_models={n+s for n in ('ridge','random_forest','gradient_boosting','xgboost') for s in ('','_recent','_form','_form_recent')}
