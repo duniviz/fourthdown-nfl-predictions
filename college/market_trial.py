@@ -144,6 +144,11 @@ def capture(records, rows, games, now, time, clock=None):
                     "regular_input": row.get("regular_input", {}).get("source"),
                     "models": {m: [row[m]["home_margin"], row[m]["total"]] for m in ("regular", "ml")},
                 }
+                receipt = row.get("ml_learned", {}).get(market)
+                if receipt and market in ("winner", "total"):
+                    from college_basketball.adaptive_markets import valid_receipt
+                    if valid_receipt(receipt, market, quote, earlier_spread if market == "winner" else old, captured):
+                        record["markets"][market]["learned_ml"] = receipt
         if record["early"] or record["markets"]:
             records[g.id] = record
     for ident, record in records.items():

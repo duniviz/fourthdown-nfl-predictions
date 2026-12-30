@@ -17,6 +17,7 @@ from college import simulate as sim
 from college.simulation_receipts import preserve as save_simulations
 from college_basketball import postseason as post
 from college_basketball import scoring_context as sc
+from college_basketball import adaptive_markets as adaptive
 
 RESULTS_URL = "https://media.githubusercontent.com/media/Nate-Cheney/March-Machine-Learning-Mania-2026/master/raw_data/MRegularSeasonCompactResults.csv"
 TOURNEY_URL = "https://media.githubusercontent.com/media/Nate-Cheney/March-Machine-Learning-Mania-2026/master/raw_data/MNCAATourneyCompactResults.csv"
@@ -421,7 +422,7 @@ def regular_forecast(game, base, opponent, ratings, dates, now, *, mismatch_marg
     return base,{"source":REGULAR_BASELINE}
 
 
-def publish(now, live=None, records=None, clock=None, display=None):
+def publish(now, live=None, records=None, clock=None, display=None, previous_policy=None):
     fetch=lambda u:get(u)
     teams_raw=fetch(TEAMS_URL)
     hist=historical(fetch(RESULTS_URL),fetch(TOURNEY_URL),teams_raw,fetch(SEASONS_URL))
@@ -525,8 +526,25 @@ def publish(now, live=None, records=None, clock=None, display=None):
         if row["lines"] and links[row["lines"].get("event_id")]>1:
             row["lines"]={}
             row["picks"]={m:pick(row[m],{}) for m in ("regular","ml")}
-    summary=trial.capture(records if records is not None else {},upcoming,live,observed,lambda g:g.date,clock)
     games_by_id={g.id:g for g in live}
+    policy = None
+    enabled = os.environ.get("FOURTHDOWN_NCAAM_WEEKLY_MARKETS", "").strip().lower() not in {"off","false","0"}
+    if enabled and records is not None:
+        # Grade newly available finals before the first weekly fit; no new lock yet.
+        trial.capture(records, [], live, observed, lambda g:g.date, clock)
+        try:
+            policy = adaptive.prepare(records, previous_policy, observed, season)
+            for row in upcoming:
+                learned = adaptive.recommend(row, records.get(row["id"]), games_by_id[row["id"]], policy, observed)
+                if learned:
+                    row["ml_learned"] = learned
+        except (ValueError, KeyError, TypeError, ArithmeticError) as exc:
+            print(f"NCAAM weekly learner unavailable ({type(exc).__name__})")
+            policy = None
+            for row in upcoming:
+                row.pop("ml_learned", None)
+    summary=trial.capture(records if records is not None else {},upcoming,live,observed,lambda g:g.date,clock)
+    learned_report = adaptive.summarize(records or {})
     for row in upcoming:
         fallback=(display or {}).get(row["id"],{})
         stamp=trial.timestamp(fallback.get("observed_at"))
@@ -549,7 +567,7 @@ def publish(now, live=None, records=None, clock=None, display=None):
     print(f"T-Rank: {active}/{len(upcoming)} Regular matchups; {adjusted} use the mismatch margin adjustment")
     oldest=min(g.season for g,_,_ in finished)
     latest=max(g.date for g,_,_ in finished)
-    return {"league":"NCAAM","model_version":MODEL_VERSION,"market_trial":summary,"odds_coverage":verified_coverage,"training_inputs":{"trank_regular_games":active,"trank_mismatch_margin_games":adjusted,"scoring_context_total_games":sum(row.get("ml_variant")=="scoring_context_total_v1" for row in upcoming)},"season":season,"generated_at":now.isoformat(),"training_games":len(finished),"training":{"first_season":oldest,"latest_season":max(g.season for g,_,_ in finished),"latest_completed_kickoff":latest.isoformat(),"half_life_seasons":HALF_LIFE},"upcoming":upcoming}
+    return {"league":"NCAAM","model_version":MODEL_VERSION,"adaptive_ml":{"enabled":enabled,"policy":policy,"results":learned_report,"weekly_results":adaptive.weekly_results(records or {}),"active_games":sum(bool(r.get("ml_learned")) for r in upcoming)},"market_trial":summary,"odds_coverage":verified_coverage,"training_inputs":{"trank_regular_games":active,"trank_mismatch_margin_games":adjusted,"scoring_context_total_games":sum(row.get("ml_variant")=="scoring_context_total_v1" for row in upcoming)},"season":season,"generated_at":now.isoformat(),"training_games":len(finished),"training":{"first_season":oldest,"latest_season":max(g.season for g,_,_ in finished),"latest_completed_kickoff":latest.isoformat(),"half_life_seasons":HALF_LIFE},"upcoming":upcoming}
 
 def weekday_odds_refresh_due(now, prior):
     """Refresh once in the weekday afternoon, even without a due tipoff."""
@@ -591,11 +609,11 @@ def main():
     if post.tournament_window(now):
         snapshots.extend(post.load_snapshots(season,now,lambda url:get(url,timeout=12),clock,True))
         live,display=post.supplement(live,snapshots,season,now,Game,dt)
-    data=publish(now,live,records,clock,display)
+    data=publish(now,live,records,clock,display,saved.get("adaptive_policy"))
     sim.attach(data)
     if records or saved:
         save_simulations(data,records,now,clock())
-        trial.write(archive,{"season":season,"records":records})
+        trial.write(archive,{"season":season,"records":records,"adaptive_policy":data["adaptive_ml"]["policy"] or saved.get("adaptive_policy")})
     trial.write(path,data)
     print(f"NCAAM season {data['season']}: {len(data['upcoming'])} games, {data['training_games']:,} historical games ({data['training']['first_season']}–{data['training']['latest_season']}) -> {path}")
 if __name__=="__main__":main()

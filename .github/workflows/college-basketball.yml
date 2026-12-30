@@ -15,9 +15,9 @@ on:
     - cron: '19 20-22 * * 1-5'
   push:
     branches: [main]
-    paths: ['college/simulation-errors.json','college_basketball/project.py','college_basketball/scoring_context.py','college/simulate.py','tools/ncaam_torvik_shadow.py','tools/ncaam_external_ratings.py']
+    paths: ['college/simulation-errors.json','college_basketball/project.py','college_basketball/scoring_context.py','college_basketball/adaptive_markets.py','college/market_trial.py','college/simulate.py','tools/ncaam_torvik_shadow.py','tools/ncaam_external_ratings.py']
   pull_request:
-    paths: ['.github/workflows/college-basketball-backup.yml','assets/college-sim.js','assets/college-sim.css','college/simulate.py','college/simulation-errors.json','tests/test_college_simulate.py','tests/test_college_simulate_board.js','college/market_trial.py','assets/college-record.js','tests/test_college_market_trial.py','tests/test_college_football_board.js','college_basketball/**','assets/college-basketball.js','college-basketball.html','.github/workflows/college-basketball.yml','live/parlay_budget.py','tests/test_parlay_budget.py','tests/test_college_basketball.py','tests/test_ncaam_scoring_context.py','tests/test_ncaam_live_trank.py','tests/test_ncaam_postseason.py','tests/test_ncaam_postseason_board.js','tools/ncaam_external_ratings.py','tools/ncaa_opponent_study.py','tools/ncaam_torvik_shadow.py','tests/test_ncaam_torvik_shadow.py','lab/lab.js']
+    paths: ['.github/workflows/college-basketball-backup.yml','assets/college-sim.js','assets/college-sim.css','college/simulate.py','college/simulation-errors.json','tests/test_college_simulate.py','tests/test_college_simulate_board.js','college/market_trial.py','assets/college-record.js','tests/test_college_market_trial.py','tests/test_college_football_board.js','college_basketball/**','assets/college-basketball.js','college-basketball.html','.github/workflows/college-basketball.yml','live/parlay_budget.py','tests/test_parlay_budget.py','tests/test_college_basketball.py','tests/test_ncaam_scoring_context.py','tests/test_ncaam_adaptive_markets.py','tests/test_ncaam_live_trank.py','tests/test_ncaam_postseason.py','tests/test_ncaam_postseason_board.js','tools/ncaam_external_ratings.py','tools/ncaa_opponent_study.py','tools/ncaam_torvik_shadow.py','tests/test_ncaam_torvik_shadow.py','lab/lab.js']
 permissions:
   contents: read
 concurrency:
@@ -35,6 +35,7 @@ jobs:
       - run: pip install -r college_basketball/requirements.txt
       - run: python -m unittest discover -s tests -p test_parlay_budget.py -v
       - run: python -m unittest discover -s tests -p test_ncaam_scoring_context.py -v
+      - run: python -m unittest discover -s tests -p test_ncaam_adaptive_markets.py -v
       - run: python -m unittest discover -s tests -p test_college_basketball.py -v
       - run: python -m unittest discover -s tests -p test_ncaam_live_trank.py -v
       - run: python -m unittest discover -s tests -p test_ncaam_external_ratings.py -v
@@ -66,6 +67,7 @@ jobs:
         env:
           MODE: ${{ github.event_name }}
           BACKUP: ${{ inputs.backup || false }}
+          FOURTHDOWN_NCAAM_WEEKLY_MARKETS: ${{ vars.FOURTHDOWN_NCAAM_WEEKLY_MARKETS }}
           FOURTHDOWN_NCAAM_SCORING_CONTEXT: ${{ vars.FOURTHDOWN_NCAAM_SCORING_CONTEXT }}
           FOURTHDOWN_NCAAM_TRANK_MISMATCH: ${{ vars.FOURTHDOWN_NCAAM_TRANK_MISMATCH }}
           PARLAY_API_KEY: ${{ secrets.PARLAY_API_KEY }}
