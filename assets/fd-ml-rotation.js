@@ -40,17 +40,34 @@
        ![raw,ppp.candidate_total,adv.model_total].every(v=>typeof v==='number'&&Number.isFinite(v)&&v>0&&v<100)||
        row.predictions?.[proof.prior_model]!==raw||
        !['current',...base].includes(proof.prior_model))return null;
-    const center=Math.round(raw*100)/100;
-    const delta=Math.max(-4,Math.min(4,.5*((ppp.candidate_total+adv.model_total)/2-center)));
-    if(Math.abs(row.predictions?.[d.model]-(center+delta))>.016)return null;
-   }else if(!d||!algorithms.has(d.model)||!Number.isInteger(d.samples)||d.samples<(player==='GAME'?4:10))return null;
+    const center=Math.round(raw*100)/100, method=proof.method||"combined_scoring";
+    let target=(ppp.candidate_total+adv.model_total)/2, expected;
+    if(method==="base")expected=raw;
+    else if(method==="points_per_play")target=ppp.candidate_total;
+    else if(method==="advanced_scoring")target=adv.model_total;
+    else if(method==="recent_combined"){
+      if(typeof adv.recent_model_total!=="number"||!Number.isFinite(adv.recent_model_total))return null;
+      target=(ppp.candidate_total+adv.recent_model_total)/2;
+    }else if(method==="recent_bias"){
+      const pairs=proof.recent_pairs||[],ids=new Set();let sum=0,weight=0,n=0;
+      for(const [id,m,a] of pairs){
+        if(ids.has(id)||![m,a].every(v=>typeof v==="number"&&Number.isFinite(v)))return null;ids.add(id);
+        const bits=id.split("_"),age=(Number(live.season)-Number(bits[0]))*18+Number(live.week)-Number(bits[1])-1;
+        if(age>=0&&age<6){const w=.85**age;weight+=w;sum+=w*(a-m);n++;}
+      }
+      if(n<8)return null;
+      expected=center+Math.max(-4,Math.min(4,sum/(weight+12)));
+    }else if(method!=="combined_scoring")return null;
+    if(expected===undefined)expected=center+Math.max(-4,Math.min(4,.5*(target-center)));
+    if(Math.abs(row.predictions?.[d.model]-expected)>.016)return null;
+   }else if(!d||!(algorithms.has(d.model)||d.model==='current'&&(player==='GAME'||!String(market).startsWith('player_')))||!Number.isInteger(d.samples)||d.samples<(player==='GAME'?4:10))return null;
    if(player!=='GAME'){
     const count=String(market).startsWith('player_');
     if(count ? rotation.count_generated_at_utc!==counts?.generated_at_utc : rotation.player_generated_at_utc!==players?.generated_at_utc)return null;
    }
    const v=row.predictions?.[d.model];
    if(typeof v!=='number'||!Number.isFinite(v))return null;
-   return {candidate:v,active:false,research_only:true,variant:d.model,comparison_week:d.week,comparison_season:d.season,samples:d.samples,...(combined?{base_total:row.combined_total_source.raw_value}: {})};
+   return {candidate:v,active:false,research_only:true,variant:d.model,comparison_week:d.week,comparison_range:d.comparison_range,comparison_season:d.season,samples:d.samples,...(combined?{base_total:row.combined_total_source.raw_value}: {})};
   };
  }
  root.FDMlRotation={create};

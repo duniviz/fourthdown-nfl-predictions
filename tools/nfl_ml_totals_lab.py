@@ -11,7 +11,7 @@ from live.pregame_capture_guard import QUOTE_MAX_AGE, LOCK_LEAD, LOCK_TOLERANCE
 START=datetime(2026,12,30,18,tzinfo=timezone.utc)
 PATH=Path("lab/data/nfl-ml-totals-learning.json")
 VERSION="nfl-ml-totals-learning-v1"
-METHODS=("points_per_play","learned_miss","direct_ou","advanced_scoring","combined_scoring","advanced_ou")
+METHODS=("base","points_per_play","learned_miss","direct_ou","advanced_scoring","combined_scoring","advanced_ou","recent_combined","recent_bias","recent_advanced_ou")
 def num(x):return type(x) in (int,float) and math.isfinite(x)
 def read(path,default):return json.loads(path.read_text()) if path.exists() else default
 def digest(x):return hashlib.sha256(json.dumps(x,sort_keys=True,separators=(",",":"),allow_nan=False).encode()).hexdigest()
@@ -110,7 +110,10 @@ def freeze(records,locks,finals,prepared,now,commit):
         line=r["dk_total"];ml=round(card.get("base_total",card["candidate"]),2)
         pairs=prior_pairs(locks,finals,cutoff(r),now)
         value=ppp(r);miss=miss_correction(pairs,line,ml);prob=classifier(pairs,line,ml)
+        from research.nfl_recent_total_bias import calculate
+        bias=calculate([(gid,m,a) for l,m,a,gid in pairs],cutoff(r),ml)
         candidates={}
+        if bias is not None:candidates["recent_bias"]={"total":bias}
         if value is not None:candidates["points_per_play"]={"total":bounded(ml,value)}
         if miss is not None:candidates["learned_miss"]={"total":miss}
         if prob is not None:candidates["direct_ou"]={"over_probability":round(prob,8)}
@@ -123,18 +126,25 @@ def freeze(records,locks,finals,prepared,now,commit):
                 if num(prediction) and 0<prediction<100:
                     candidates["advanced_scoring"]={"total":bounded(ml,prediction)}
                     if value is not None:candidates["combined_scoring"]={"total":bounded(ml,(value+prediction)/2)}
+                recent=adv.get("recent_model_total")
+                if num(recent) and 0<recent<100 and value is not None:candidates["recent_combined"]={"total":bounded(ml,(value+recent)/2)}
+                ri,rc=adv.get("recent_ou_intercept"),adv.get("recent_ou_line_coefficient")
+                if num(ri) and num(rc):
+                    z=max(-30,min(30,ri+rc*line));candidates["recent_advanced_ou"]={"over_probability":round(1/(1+math.exp(-z)),8)}
                 intercept,coef=adv.get("ou_intercept"),adv.get("ou_line_coefficient")
                 if num(intercept) and num(coef):
                     logit=max(-30,min(30,intercept+coef*line))
                     candidates["advanced_ou"]={"over_probability":round(1/(1+math.exp(-logit)),8)}
         if card["model"]=="combined_total_v1":
             # Compare against the original selected model, never apply the new overlay twice.
-            candidates["combined_scoring"]={"total":round(card["candidate"],2)}
+            method=(r.get("game_ml_card_evidence",{}).get("game_total",{}).get("combined_total_source",{}).get("method") or "combined_scoring")
+            candidates[method]={"total":round(card["candidate"],2)}
         if not candidates:continue
+        candidates["base"]={"total":ml}
         sp=sim_probability(r,card)
         out[gid]={"game_id":gid,"season":r["season"],"week":r["week"],"kickoff_utc":r["kickoff_utc"],
           "frozen_at":now.isoformat(),"source_commit":commit,"lock_sha256":signature(r),
-          "line":line,"ml":ml,"live_selected_ml":round(card["candidate"],2),"ml_model":card["model"],"ml_probability":sp,"prior_games":len(pairs),
+          "line":line,"ml":ml,"live_selected_ml":round(card["candidate"],2),"live_selected_method":(method if card["model"]=="combined_total_v1" else None),"ml_model":card["model"],"ml_probability":sp,"prior_games":len(pairs),
           "prior_sha256":digest(sorted(pairs)),"advanced_sha256":digest(adv) if any(k.startswith("advanced") or k=="combined_scoring" for k in candidates) else None,
           "candidates":candidates}
     return sorted(out.values(),key=lambda r:(r["season"],r["week"],r["game_id"]))

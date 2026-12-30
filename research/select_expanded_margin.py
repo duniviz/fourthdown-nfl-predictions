@@ -66,6 +66,7 @@ def apply(candidates, live, preview, locked, now):
         proof = by_id.get(gid)
         totals = groups[gid, TOTAL]
         if (row.get("player_id") != "GAME" or row.get("market") != MARKET or not proof or gid in blocked
+                or (row.get("selected") or {}).get("selection_reason")=="verified-season-baseline-v1"
                 or len(groups[gid, MARKET]) != 1 or len(totals) != 1
                 or stamp(row.get("kickoff_utc")) != stamp(proof["kickoff_utc"])
                 or stamp(row.get("source_forecast_at_utc")) != stamp(live["generated_at_utc"])):

@@ -1,6 +1,6 @@
 "use strict";
 (async()=>{
- const labels={points_per_play:"Plays × points per play",learned_miss:"Learn from ML scoring misses",direct_ou:"Direct ML line probability",advanced_scoring:"Drive & matchup scoring",combined_scoring:"Combined scoring",advanced_ou:"Advanced Over/Under probability"};
+ const labels={base:"Original raw ML",recent_combined:"Recent-weighted combined scoring",recent_bias:"Recent weekly miss feedback",recent_advanced_ou:"Recent-weighted Over/Under probability",points_per_play:"Plays × points per play",learned_miss:"Learn from ML scoring misses",direct_ou:"Direct ML line probability",advanced_scoring:"Drive & matchup scoring",combined_scoring:"Combined scoring",advanced_ou:"Advanced Over/Under probability"};
  const el=(tag,txt,cls)=>{const n=document.createElement(tag);n.textContent=txt;if(cls)n.className=cls;return n};
  const render=(target,summary,historical=false)=>{for(const [key,label] of Object.entries(labels)){
   const x=summary?.[key];if(!x)continue;

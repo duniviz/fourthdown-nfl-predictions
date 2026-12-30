@@ -83,13 +83,18 @@ def prob_x(rows,line=None):
     result['line']=rows.line if line is None else line
     result['score_gap']=result.base-result.line
     return result
-def fit(rows,season,week,alpha=30.,penalty=.1):
+def fit(rows,season,week,alpha=30.,penalty=.1,half_life=None):
     prior=rows[((rows.season<season)|((rows.season==season)&(rows.week<week)))&(rows.season>=2021)&rows.actual.notna()]
     if len(prior)<200: raise ValueError('insufficient prior games')
-    reg=make_pipeline(StandardScaler(),Ridge(alpha=alpha)).fit(score_x(prior),prior.actual-prior.base)
+    def weight(frame):
+        age=(season-frame.season)*18+week-frame.week-1
+        return np.maximum(.10,.5**(age/half_life)) if half_life else np.ones(len(frame))
+    reg=make_pipeline(StandardScaler(),Ridge(alpha=alpha)).fit(score_x(prior),prior.actual-prior.base,
+        standardscaler__sample_weight=weight(prior),ridge__sample_weight=weight(prior))
     decisions=prior[prior.line.notna()&(prior.actual!=prior.line)]
     if len(decisions)<200: raise ValueError('insufficient prior non-push lines')
-    clf=make_pipeline(StandardScaler(),LogisticRegression(C=penalty,max_iter=1000)).fit(prob_x(decisions),(decisions.actual>decisions.line).astype(int))
+    clf=make_pipeline(StandardScaler(),LogisticRegression(C=penalty,max_iter=1000)).fit(prob_x(decisions),(decisions.actual>decisions.line).astype(int),
+        standardscaler__sample_weight=weight(decisions),logisticregression__sample_weight=weight(decisions))
     return reg,clf
 def predict(rows,models,line=None):
     reg,clf=models
