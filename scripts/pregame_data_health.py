@@ -6,6 +6,8 @@ from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from live.parlay_budget import HOLD_UNTIL, hold
+
 DATA = Path(__file__).resolve().parents[1] / "data"
 FILES = {
     "nfl": "live-v2.json", "nfl_dk": "dk-game-odds.json",
@@ -64,6 +66,21 @@ def fresh(report, label, stamp, now, age=FEED_AGE):
     d = ts(stamp)
     if not d or d > now or now-d > age:
         issue(report, "stale_feed", label, "missing, future-dated or too-old generation timestamp")
+
+
+def planned_odds_pause(report, label):
+    issue(report, "odds_budget_hold", label,
+          f"ParlayAPI intentionally paused until {HOLD_UNTIL.isoformat()}; "
+          "no fresh verified quote is implied")
+
+
+def stale_paused_snapshot(feed, stamp, now):
+    # Only dated, known primary snapshots are excused during the actual pause.
+    # Malformed/missing/future-dated feeds, other providers and post-reset
+    # staleness retain the normal diagnostics.
+    d = ts(stamp)
+    return (hold(now) and obj(feed).get("source") == "ParlayAPI"
+            and d is not None and now-d > FEED_AGE)
 
 
 def projection_valid(values, names):
@@ -133,7 +150,10 @@ def inspect_nfl(slate, dk, schedule, ml, now, report):
         expected.append((teams["home"], teams["away"], k))
     if live or expected:
         fresh(report, "NFL projections", obj(slate).get("generated_at_utc"), now)
-        fresh(report, "NFL odds", obj(dk).get("snapshot_date_utc"), now)
+        if stale_paused_snapshot(dk, obj(dk).get("snapshot_date_utc"), now):
+            planned_odds_pause(report, "NFL odds")
+        else:
+            fresh(report, "NFL odds", obj(dk).get("snapshot_date_utc"), now)
         fresh(report, "NFL scoreboard", obj(schedule).get("updated_at_utc"), now)
     if live and not expected:
         issue(report, "schedule_unavailable", "NFL scoreboard", "no independent upcoming games; cannot verify slate completeness")
@@ -199,7 +219,10 @@ def inspect_college(doc, now, report):
     coverage=obj(obj(doc).get("odds_coverage"))
     if live:
         fresh(report,"college projections",obj(doc).get("generated_at"),now)
-        if (obj(doc).get("odds_state") or coverage.get("status")) != "checked":
+        odds_state = obj(doc).get("odds_state") or coverage.get("status")
+        if odds_state == "budget_skipped" and hold(now):
+            planned_odds_pause(report, "college odds")
+        elif odds_state != "checked":
             issue(report,"unchecked_odds","college odds","last forecast generation did not check odds; inspect actual saved quote ages")
     if finite(coverage.get("unmatched_events")) and coverage["unmatched_events"]>0:
         issue(report,"unmatched_odds","provider coverage",f'{coverage["unmatched_events"]} provider events unmatched across published source; individual identities not available')
@@ -255,7 +278,9 @@ def inspect_nfl_props(data, now, report):
             if missing:issue(report,"missing_player_projection",label,f"{len(missing)} future games lack a projection row")
     odds=obj(data.get("nfl_prop_dk"))
     stamp=ts(odds.get("generated_at_utc"))
-    if not stamp or stamp>now or now-stamp>FEED_AGE or odds.get("bookmaker")!="draftkings":
+    if odds.get("bookmaker") == "draftkings" and stale_paused_snapshot(odds, odds.get("generated_at_utc"), now):
+        planned_odds_pause(report, "NFL prop odds")
+    elif not stamp or stamp>now or now-stamp>FEED_AGE or odds.get("bookmaker")!="draftkings":
         issue(report,"stale_player_feed","NFL prop odds","missing or stale verified DraftKings snapshot")
 
 
@@ -269,6 +294,11 @@ def inspect(data, now):
         else: inspect_college(data.get("fbs" if sport=="NCAAF" else "ncaam"),now,r)
         report[sport]=r
     return report
+
+
+def blocking_issues(report):
+    return any(i["kind"] in ("invalid_feed","invalid_identity","missing_projection","missing_ml","stale_feed")
+               for r in report.values() for i in r["issues"])
 
 
 def main():
@@ -291,10 +321,10 @@ def main():
                     f.write(f'- **{i["kind"]}** {i["game"]}: {i["detail"]}\n')
     for sport,r in report.items():
         for i in r["issues"]:
-            print(f'::warning::{sport} {i["kind"]} {i["game"]}: {i["detail"]}')
+            level = "notice" if i["kind"] == "odds_budget_hold" else "warning"
+            print(f'::{level}::{sport} {i["kind"]} {i["game"]}: {i["detail"]}')
     # Flag genuinely broken forecast/feed/identity checks; market absence is informational.
-    return int(any(i["kind"] in ("invalid_feed","invalid_identity","missing_projection","missing_ml","stale_feed")
-                   for r in report.values() for i in r["issues"]))
+    return int(blocking_issues(report))
 
 
 if __name__=="__main__":

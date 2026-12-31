@@ -1,22 +1,24 @@
 import unittest
 from datetime import datetime, timedelta, timezone
-from scripts.pregame_data_health import inspect
+from scripts.pregame_data_health import inspect, blocking_issues
+from live.parlay_budget import HOLD_UNTIL
 
 NOW=datetime(2026,12,22,17,0,tzinfo=timezone.utc)
 KICK=NOW+timedelta(hours=1)
 def iso(d): return d.isoformat()
 
-def fixture():
-    game={"game_id":"g","home":"LA","away":"WAS","kickoff_utc":iso(KICK),"projected_home_score":22,"projected_away_score":20,"projected_total":42,"projected_margin_home":2}
-    stamp=iso(NOW-timedelta(minutes=5))
-    q={"game_id":"provider","home":"LA","away":"WAS","bookmaker":"draftkings","provider_timestamp_status":"valid","commence_time":iso(KICK),"observed_at_utc":stamp,"home_spread":-2,"total":44,"home_moneyline_price":-130,"away_moneyline_price":115}
+def fixture(now=NOW):
+    kick=now+timedelta(hours=1)
+    game={"game_id":"g","home":"LA","away":"WAS","kickoff_utc":iso(kick),"projected_home_score":22,"projected_away_score":20,"projected_total":42,"projected_margin_home":2}
+    stamp=iso(now-timedelta(minutes=5))
+    q={"game_id":"provider","home":"LA","away":"WAS","bookmaker":"draftkings","provider_timestamp_status":"valid","commence_time":iso(kick),"observed_at_utc":stamp,"home_spread":-2,"total":44,"home_moneyline_price":-130,"away_moneyline_price":115}
     for field in ("home_spread","total","home_moneyline_price","away_moneyline_price"):
         q[field+"_last_verified_at_utc"]=stamp
         q[field+"_observed_at_utc"]=stamp
-    candidates=[{"game_id":"g","market":mk,"player_id":"GAME","kickoff_utc":iso(KICK),"source_forecast_at_utc":stamp,"generated_at_utc":stamp,"selected":{"model":"ridge"},"predictions":{"ridge":value}} for mk,value in [("game_margin_home",2),("game_total",42)]]
-    schedule={"updated_at_utc":stamp,"events":[{"id":"espn","date":iso(KICK),"status":{"type":{"state":"pre"}},"competitions":[{"competitors":[{"homeAway":"home","team":{"abbreviation":"LAR"}},{"homeAway":"away","team":{"abbreviation":"WSH"}}]}]}]}
+    candidates=[{"game_id":"g","market":mk,"player_id":"GAME","kickoff_utc":iso(kick),"source_forecast_at_utc":stamp,"generated_at_utc":stamp,"selected":{"model":"ridge"},"predictions":{"ridge":value}} for mk,value in [("game_margin_home",2),("game_total",42)]]
+    schedule={"updated_at_utc":stamp,"events":[{"id":"espn","date":iso(kick),"status":{"type":{"state":"pre"}},"competitions":[{"competitors":[{"homeAway":"home","team":{"abbreviation":"LAR"}},{"homeAway":"away","team":{"abbreviation":"WSH"}}]}]}]}
     projection={"home_margin":2,"total":42,"home_points":22,"away_points":20}
-    college={"generated_at":stamp,"odds_coverage":{"status":"checked","unmatched_events":0},"upcoming":[{"id":"c","home":"Home","away":"Away","kickoff":iso(KICK),"regular":projection,"ml":dict(projection),"lines":{}}]}
+    college={"generated_at":stamp,"odds_coverage":{"status":"checked","unmatched_events":0},"upcoming":[{"id":"c","home":"Home","away":"Away","kickoff":iso(kick),"regular":projection,"ml":dict(projection),"lines":{}}]}
     return {"nfl":{"season":2026,"week":16,"generated_at_utc":stamp,"games":[game]},"nfl_dk":{"snapshot_date_utc":stamp,"games":[q]},"nfl_schedule":schedule,"nfl_ml":{"candidates":candidates},"fbs":college,"ncaam":college,
       "nfl_players":{"season":2026,"week":16,"generated_at_utc":stamp,"players":[{"game_id":"g","projection":40}]},
       "nfl_counts":{"season":2026,"week":16,"generated_at_utc":stamp,"players":[{"game_id":"g","projection":4}]},
@@ -102,6 +104,36 @@ class DataHealthTest(unittest.TestCase):
     def test_malformed_and_missing_feeds(self):
         self.assertIn("invalid_feed",self.kinds("NFL",{}))
         self.assertIn("invalid_feed",self.kinds("NCAAF",{}))
+
+    def test_expired_parlay_snapshot_during_hold_and_at_reset(self):
+        for now in (HOLD_UNTIL-timedelta(seconds=1), HOLD_UNTIL):
+            x=fixture(now)
+            x["nfl_dk"].update(source="ParlayAPI",snapshot_date_utc=iso(now-timedelta(days=3)),games=[])
+            x["nfl_prop_dk"].update(source="ParlayAPI",generated_at_utc=iso(now-timedelta(days=3)))
+            x["fbs"]["odds_coverage"]["status"]="budget_skipped"
+            r=inspect(x,now)
+            self.assertEqual(r["NFL"]["counts"]["verified_markets"],0)
+            self.assertIn("no_quote",[i["kind"] for i in r["NFL"]["issues"]])
+            self.assertEqual(blocking_issues(r),now>=HOLD_UNTIL)
+            self.assertEqual(any(i["kind"]=="odds_budget_hold" for i in r["NFL"]["issues"]),now<HOLD_UNTIL)
+            self.assertEqual(any(i["kind"]=="odds_budget_hold" for i in r["NCAAM"]["issues"]),now<HOLD_UNTIL)
+
+    def test_hold_does_not_hide_corrupt_or_other_stale_feeds(self):
+        now=HOLD_UNTIL-timedelta(hours=1)
+        for bad in (None,"invalid",iso(now+timedelta(minutes=1))):
+            x=fixture(now)
+            x["nfl_dk"].update(source="ParlayAPI",snapshot_date_utc=bad)
+            self.assertTrue(blocking_issues(inspect(x,now)))
+        x=fixture(now)
+        x["nfl_dk"].update(source="SportsGameOdds",snapshot_date_utc=iso(now-timedelta(days=3)))
+        self.assertTrue(blocking_issues(inspect(x,now)))
+        x=fixture(now)
+        x["nfl_dk"].update(source="ParlayAPI",snapshot_date_utc=iso(now-timedelta(days=3)),games=None)
+        self.assertTrue(blocking_issues(inspect(x,now)))
+        x=fixture(now)
+        x["nfl_dk"].update(source="ParlayAPI",snapshot_date_utc=iso(now-timedelta(days=3)))
+        x["nfl"]["generated_at_utc"]=iso(now-timedelta(days=3))
+        self.assertTrue(blocking_issues(inspect(x,now)))
 
     def test_college_partial_market_not_a_loss(self):
         x=fixture();g=x["fbs"]["upcoming"][0];stamp=iso(NOW)
