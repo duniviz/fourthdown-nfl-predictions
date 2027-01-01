@@ -1,6 +1,104 @@
 {
-  "generated_at_utc": "2027-01-01T08:20:09.498836+00:00",
+  "generated_at_utc": "2027-01-01T12:42:06.478091+00:00",
   "weeks": [
+    {
+      "season": 2026,
+      "week": 17,
+      "markets": [
+        {
+          "market": "game_margin_home",
+          "label": "Game margin",
+          "samples": 1,
+          "regular_mae": 0.19,
+          "ml_mae": 5.01,
+          "winner": "regular",
+          "regular_wins": 1,
+          "ml_wins": 0,
+          "ties": 0,
+          "regular_hits": {
+            "hits": 1,
+            "misses": 0,
+            "pushes": 0,
+            "no_picks": 0,
+            "unavailable": 0,
+            "hit_pct": 100.0
+          },
+          "ml_hits": {
+            "hits": 1,
+            "misses": 0,
+            "pushes": 0,
+            "no_picks": 0,
+            "unavailable": 0,
+            "hit_pct": 100.0
+          },
+          "details": [
+            {
+              "game_id": "2026_17_BAL_CIN",
+              "market": "game_margin_home",
+              "label": "BAL @ CIN",
+              "actual": 7.0,
+              "regular": 7.19,
+              "ml": 1.99,
+              "regular_error": 0.19,
+              "ml_error": 5.01,
+              "winner": "regular",
+              "ml_model": "Existing ML estimate",
+              "dk_line": -10.5,
+              "evidence_source": "official_lock",
+              "position": null,
+              "regular_pick_result": "hit",
+              "ml_pick_result": "hit"
+            }
+          ]
+        },
+        {
+          "market": "game_total",
+          "label": "Game total",
+          "samples": 1,
+          "regular_mae": 19.84,
+          "ml_mae": 19.22,
+          "winner": "ml",
+          "regular_wins": 0,
+          "ml_wins": 1,
+          "ties": 0,
+          "regular_hits": {
+            "hits": 0,
+            "misses": 1,
+            "pushes": 0,
+            "no_picks": 0,
+            "unavailable": 0,
+            "hit_pct": 0.0
+          },
+          "ml_hits": {
+            "hits": 0,
+            "misses": 1,
+            "pushes": 0,
+            "no_picks": 0,
+            "unavailable": 0,
+            "hit_pct": 0.0
+          },
+          "details": [
+            {
+              "game_id": "2026_17_BAL_CIN",
+              "market": "game_total",
+              "label": "BAL @ CIN",
+              "actual": 67.0,
+              "regular": 47.16,
+              "ml": 47.78,
+              "regular_error": 19.84,
+              "ml_error": 19.22,
+              "winner": "ml",
+              "ml_model": "Combined scoring ML",
+              "dk_line": 51.5,
+              "evidence_source": "official_lock",
+              "position": null,
+              "regular_pick_result": "miss",
+              "ml_pick_result": "miss"
+            }
+          ]
+        }
+      ]
+    },
     {
       "season": 2026,
       "week": 16,
@@ -53228,6 +53326,50 @@
     }
   ],
   "game_shadow_comparisons": [
+    {
+      "season": 2026,
+      "week": 17,
+      "markets": [
+        {
+          "market": "game_margin_home",
+          "samples": 1,
+          "regular_mae": 0.19,
+          "shadow_mae": 5.01,
+          "details": [
+            {
+              "game_id": "2026_17_BAL_CIN",
+              "market": "game_margin_home",
+              "actual": 7.0,
+              "regular": 7.19,
+              "shadow": 1.99,
+              "regular_error": 0.19,
+              "shadow_error": 5.01,
+              "lock_status": "official",
+              "captured_at_utc": "2027-01-01T00:45:01.486123+00:00"
+            }
+          ]
+        },
+        {
+          "market": "game_total",
+          "samples": 1,
+          "regular_mae": 19.84,
+          "shadow_mae": 20.48,
+          "details": [
+            {
+              "game_id": "2026_17_BAL_CIN",
+              "market": "game_total",
+              "actual": 67.0,
+              "regular": 47.16,
+              "shadow": 46.52,
+              "regular_error": 19.84,
+              "shadow_error": 20.48,
+              "lock_status": "official",
+              "captured_at_utc": "2027-01-01T00:45:01.486123+00:00"
+            }
+          ]
+        }
+      ]
+    },
     {
       "season": 2026,
       "week": 16,
