@@ -86,8 +86,8 @@ def build_history(pbp,snaps,players,schedule,season,week,asof):
     n=n[["season","week","game_id","posteam","player","offense_pct","offense_snaps"]]
     if n.duplicated(["game_id","posteam","player"]).any() or set(zip(n.game_id,n.posteam))!=expected:return None
     if n[["offense_pct","offense_snaps"]].isna().any().any():return None
-    # All attempted QB plays should join to the qualified offensive snap rows.
-    if not set(zip(q.game_id,q.posteam,q.player)).issubset(set(zip(n.game_id,n.posteam,n.player))):return None
+    # Non-QB trick-play passers need not have QB snap rows. Preserve their
+    # attempts in team volume, but only train the QB player cohort.
     x=n.merge(q,on=["game_id","posteam","player"],how="left",validate="one_to_one")
     x[["count","yards","complete"]]=x[["count","yards","complete"]].fillna(0)
     x=x.merge(team,on=["season","week","game_id","posteam"],validate="many_to_one").sort_values(["season","week","game_id"])
