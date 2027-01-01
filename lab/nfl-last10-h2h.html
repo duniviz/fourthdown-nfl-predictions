@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last-ten & matchup trial | FourthDown Lab</title>
+<style>body{margin:0;background:#111b2b;color:#e8edf3;font:16px/1.55 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:22px}a{color:#ff8859}header{border-bottom:1px solid #425166}h1,h2{line-height:1.2}small{color:#c1ccda}.panel{background:#223047;border:1px solid #425166;border-radius:12px;padding:16px;margin:16px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}table{width:100%;border-collapse:collapse}td,th{padding:8px 4px;text-align:left;border-bottom:1px solid #425166}.scroll{overflow:auto}.number{font-size:1.5em;font-weight:700;color:#ff8859}</style></head>
+<body><main><header><a href="./">← FourthDown Lab</a><h1>Recent form + head-to-head</h1><p>Regular NFL model shadow test • Live picks unchanged</p></header>
+<div class="panel"><h2>What we’re testing</h2><p>Can a team's last ten games, combined with past meetings against the opponent, help the model pick winners and game totals? This trial makes its own prediction before kickoff, then grades it against the same saved DraftKings line and final score as our existing prediction. It never changes the live cards or old results.</p><small>Past meetings are weighted lightly, especially when only a few are available. Winner results are straight-up, not moneyline value. Pushes or no picks are excluded from paired hit rates.</small></div>
+<h2>New pregame predictions</h2><p id="status" role="status">Loading research results…</p><div id="summary" class="grid"></div>
+<div class="panel scroll"><h2>By week</h2><table><thead><tr><th>Week</th><th>Market</th><th>Regular</th><th>Challenger</th><th>Pending</th></tr></thead><tbody id="weekly"></tbody></table></div>
+<div class="panel"><h2>Historical replay (not a live track record)</h2><p>On 76 previously frozen games, game-total hits improved from 27 to 31 and winners from 51/75 to 54/75. The late-season holdout went from 9/29 to 11/29 totals. Score error was mixed; the sample is small. This trial is intended to see whether performance holds up on future games.</p><p><a href="https://github.com/duniviz/fourthdown-nfl-predictions/blob/main/research/nfl/last10-h2h/README.md">Study methods and numbers</a></p></div>
+</main>
+<script>
+const status=document.querySelector('#status'),summary=document.querySelector('#summary'),tbody=document.querySelector('#weekly');
+const hits=(s,k)=>s.paired_decisions? s[k+'_hits']+'/'+s.paired_decisions :'—';
+function add(parent,type,text){const e=document.createElement(type);e.textContent=text;parent.append(e);return e;}
+fetch('data/nfl-last10-h2h.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(d=>{
+status.textContent=d.records.length?d.records.length+' verified frozen games, only after activation.':'No eligible new games frozen yet.';
+for(const [market,s] of Object.entries(d.summary)){const panel=add(summary,'section','');panel.className='panel';add(panel,'h3',market==='total'?'Totals':'Winners');add(panel,'p','Regular: '+hits(s,'regular')).className='number';add(panel,'p','Challenger: '+hits(s,'candidate')).className='number';add(panel,'p',s.pending+' pending, '+s.pushes+' pushes');add(panel,'small','Average score/margin error: '+(s.regular_mae??'—')+' vs '+(s.candidate_mae??'—'))}
+for(const w of d.weekly){for(const [market,s] of Object.entries(w.summary)){const tr=add(tbody,'tr','');for(const text of [w.season+' W'+w.week,market,hits(s,'regular'),hits(s,'candidate'),String(s.pending)])add(tr,'td',text)}}
+if(!d.weekly.length){const td=add(add(tbody,'tr',''),'td','No graded weeks yet.');td.colSpan=5}
+}).catch(()=>{status.textContent='Research report unavailable; no results inferred.'});
+</script></body></html>

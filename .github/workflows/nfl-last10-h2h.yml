@@ -1,0 +1,58 @@
+name: NFL last-ten matchup challenger (Lab only)
+on:
+  workflow_run:
+    workflows: [Capture pregame projections and DraftKings lines, Collect final NFL player stats]
+    types: [completed]
+  schedule:
+    - cron: '47 17 * * 2'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'tools/nfl_last10_h2h.py'
+      - 'tests/test_nfl_last10_h2h.py'
+      - '.github/workflows/nfl-last10-h2h.yml'
+      - 'lab/nfl-last10-h2h.html'
+      - 'lab/data/nfl-last10-h2h.json'
+permissions:
+  contents: read
+concurrency:
+  group: nfl-last10-h2h-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  test:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'numpy<3' 'pandas>=2.2,<3' scikit-learn
+      - run: python -m unittest discover -s tests -p test_nfl_last10_h2h.py -v
+  freeze-and-grade:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.conclusion == 'success'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'numpy<3' 'pandas>=2.2,<3' scikit-learn
+      - name: Freeze research only and append exact final grades
+        run: |
+          set -euo pipefail
+          git pull --ff-only origin main
+          python -m tools.nfl_last10_h2h
+          python -m tools.nfl_last10_h2h --before-publish
+          git add lab/data/nfl-last10-h2h.json
+          if ! git diff --cached --quiet; then
+            git -c user.name=github-actions -c user.email=github-actions[bot]@users.noreply.github.com commit -m 'Save prospective last-ten matchup research [skip ci]'
+            # Never retry a stale pregame write or overwrite another publication.
+            git push origin HEAD:main
+          fi
