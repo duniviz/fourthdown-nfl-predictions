@@ -31,7 +31,7 @@ class CompletionSnapTest(unittest.TestCase):
         starters={"generated_at_utc":t(50),"players":[{**row,"position":"QB","starter_status":"confirmed_starter","availability_status":"active","starter_source":"ESPN","starter_source_url":"https://example.com/depth"}]}
         batch={"game_id":gid,"player_id":pid,"market":c.MARKET,"kickoff_utc":kick.isoformat(),"source_forecast_at_utc":t(55),"generated_at_utc":t(50),"published_at_utc":t(45),"source_commit":"a"*40,"count_source_sha256":count_row_hash(row),"predictions":{"ridge":20.0},"selected":{"model":"ridge","samples":50}}
         snap={**{k:v for k,v in row.items() if k!="market_key"},"market":c.MARKET,"kickoff":kick.isoformat(),"captured_at":t(55),"saved_at_utc":t(22),"dk_captured_at":t(30),"dk_provider_updated_at_utc":t(31),"dk_line":21.5,"count_source_sha256":count_row_hash(row),"count_ml_card_evidence":batch}
-        odds={"bookmaker":"draftkings","rows":[{"bookmaker":"draftkings","player":"Patrick Mahomes","market_key":c.MARKET,"away_team":"BUF","home_team":"KC","commence_time":kick.isoformat(),"observed_at_utc":t(30),"last_update":t(31),"line":21.5}]}
+        odds={"bookmaker":"draftkings","rows":[{"bookmaker":"draftkings","source_provider":"ParlayAPI","player":"Patrick Mahomes","market_key":c.MARKET,"away_team":"BUF","home_team":"KC","commence_time":kick.isoformat(),"observed_at_utc":t(30),"last_update":t(31),"line":21.5}]}
         model={"trained_through_season":2025,"training_rows":2000,"models":{"form":{"features":c.FORM,"coefficients":[0]*len(c.FORM),"intercept":15},"extended":{"features":c.FEATURES,"coefficients":[0]*len(c.FEATURES),"intercept":24}}}
         artifact={"version":c.VERSION,"research_only":True,"season":2026,"week":17,"history_cutoff":{"season":2026,"strictly_before_week":17},"generated_at":t(90),"model":model,"sources":{"snap_counts":"hash"},"source_commit":"b"*40,
             "rows":[{"game_id":gid,"player_id":pid,"market":c.MARKET,"team":"KC","opponent":"BUF","kickoff":kick.isoformat(),"features":{f:1.0 for f in c.FEATURES},"player_prior_games":["2026_16_BUF_KC"]}]}
@@ -47,13 +47,14 @@ class CompletionSnapTest(unittest.TestCase):
         self.assertEqual(result[0]["line"],21.5)
         a[0]=result
         self.assertEqual(c.freeze(*a,verify_batch=lambda _:True),result)
-        for change in ("unconfirmed","wrong_line","bad_digest","late","bad_batch","stale"):
+        for change in ("unconfirmed","wrong_line","bad_digest","late","bad_batch","stale","fallback"):
             a=self.fixture();verify=lambda _:True
             if change=="unconfirmed":a[3]["players"][0]["availability_status"]="unconfirmed"
             if change=="wrong_line":a[5]["rows"][0]["line"]=22.5
             if change=="bad_digest":a[6]["rows"][0]["features"]["count5"]=44
             if change=="late":a[7]+=timedelta(minutes=20)
             if change=="bad_batch":verify=lambda _:False
+            if change=="fallback":a[5]["rows"][0]["source_provider"]="SportsGameOdds"
             if change=="stale":a[1][0]["dk_provider_updated_at_utc"]="2026-12-31T00:00:00+00:00"
             self.assertEqual(c.freeze(*a,verify_batch=verify),[],change)
 
