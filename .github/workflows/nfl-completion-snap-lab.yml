@@ -1,0 +1,73 @@
+name: NFL completion workload and snap challenger (Lab only)
+on:
+  workflow_run:
+    workflows: [Publish weekly v2 forecasts, Capture pregame projections and DraftKings lines, Capture last pregame projections and DK lines, Collect final NFL player stats]
+    types: [completed]
+  schedule:
+    - cron: '24 13 * * 2'
+  push:
+    branches: [main]
+    paths:
+      - 'tools/nfl_completion_snap_challenger.py'
+      - '.github/workflows/nfl-completion-snap-lab.yml'
+  pull_request:
+    paths:
+      - 'tools/nfl_completion_snap_challenger.py'
+      - 'tests/test_nfl_completion_snap_challenger.py'
+      - '.github/workflows/nfl-completion-snap-lab.yml'
+permissions:
+  contents: read
+concurrency:
+  group: nfl-completion-snap-lab-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  test:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy>=1.26,<3' 'pandas>=2.2,<3' pyarrow 'scikit-learn>=1.5,<2'
+      - run: python -m unittest discover -s tests -p test_nfl_completion_snap_challenger.py -v
+      - run: python -m tools.nfl_completion_snap_challenger --dry-run
+  research:
+    if: github.event_name != 'pull_request' && (github.event_name != 'workflow_run' || (github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.conclusion == 'success'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy>=1.26,<3' 'pandas>=2.2,<3' pyarrow 'scikit-learn>=1.5,<2'
+      - run: python -m unittest discover -s tests -p test_nfl_completion_snap_challenger.py -v
+      - name: Prepare prior-only input archive outside capture workflow
+        if: github.event_name == 'schedule' || github.event_name == 'push' || github.event.workflow_run.name == 'Publish weekly v2 forecasts'
+        run: |
+          git pull --ff-only origin main
+          python -m tools.nfl_completion_snap_challenger --prepare
+      - name: Capture or grade exact pregame comparison
+        if: github.event_name == 'workflow_run' && github.event.workflow_run.name != 'Publish weekly v2 forecasts'
+        run: |
+          git pull --ff-only origin main
+          python -m tools.nfl_completion_snap_challenger
+      - name: Publish Lab-only immutable evidence
+        run: |
+          set -euo pipefail
+          if test -f lab/data/nfl-completion-snap-challenger.json; then
+            python -m tools.nfl_completion_snap_challenger --before-publish
+            git add lab/data/nfl-completion-snap-challenger.json
+          fi
+          if test -f lab/data/nfl-completion-snap-inputs.json; then
+            git add lab/data/nfl-completion-snap-inputs.json
+          fi
+          git diff --cached --quiet && exit 0
+          git -c user.name=github-actions -c user.email=github-actions[bot]@users.noreply.github.com commit -m "Save prospective completion snap research [skip ci]"
+          git push origin HEAD:main
