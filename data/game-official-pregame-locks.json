@@ -10457,6 +10457,868 @@
           }
         }
       }
+    },
+    {
+      "game_id": "2026_17_BAL_CIN",
+      "season": 2026,
+      "week": 17,
+      "home": "CIN",
+      "away": "BAL",
+      "kickoff_utc": "2027-01-01T01:15:00+00:00",
+      "forecast_at_utc": "2026-12-31T23:21:48.779192+00:00",
+      "dk_at_utc": "2027-01-01T00:33:19.748680+00:00",
+      "captured_at_utc": "2027-01-01T00:45:01.486123+00:00",
+      "predicted_winner": "CIN",
+      "projected_margin_home": 7.19,
+      "projected_total": 47.16,
+      "dk_home_spread": -10.5,
+      "dk_total": 51.5,
+      "dk_home_spread_updated_at_utc": "2027-01-01T00:33:11.334000+00:00",
+      "dk_total_updated_at_utc": "2027-01-01T00:33:11.334000+00:00",
+      "dk_home_spread_observed_at_utc": "2027-01-01T00:33:19.748680+00:00",
+      "dk_total_observed_at_utc": "2027-01-01T00:33:19.748680+00:00",
+      "source": "SportsGameOdds",
+      "projected_home_score": 27.2,
+      "projected_away_score": 20.1,
+      "game_ml_shadow": {
+        "family": "game-score-ridge-v1",
+        "markets": {
+          "game_margin_home": {
+            "baseline": 4.31,
+            "candidate": 1.99,
+            "active": false,
+            "trained_season": 2026,
+            "trained_week": 16
+          },
+          "game_total": {
+            "baseline": 45.29,
+            "candidate": 46.52,
+            "active": false,
+            "trained_season": 2026,
+            "trained_week": 16
+          }
+        }
+      },
+      "regular_qbr_calibration": {
+        "version": "regular-qbr-total-v1",
+        "base_total": 45.29,
+        "base_home_score": 26.2,
+        "base_away_score": 19.1,
+        "delta": -0.27,
+        "input": {
+          "version": "regular-qbr-total-v1",
+          "source": "nflverse weekly ESPN QBR + score-reconciled NFLverse PBP",
+          "artifact_sha256": "5d4072e4e2dd2c011fb12bf8b1d2b7065bd3fee77be8e07228d835e263c8492f",
+          "game_id": "2026_17_BAL_CIN",
+          "home": "CIN",
+          "away": "BAL",
+          "kickoff_utc": "2027-01-01T01:15:00+00:00",
+          "season": 2026,
+          "week": 17,
+          "source_forecast_at_utc": "2026-12-31T23:21:48.779192+00:00",
+          "source_checked_at_utc": "2026-12-31T23:21:49.887962+00:00",
+          "trained_through_season": 2025,
+          "training_rows": 1651,
+          "prior_games": {
+            "CIN": {
+              "prior_game_ids": [
+                "2026_12_NO_CIN",
+                "2026_13_CIN_CLE",
+                "2026_14_KC_CIN",
+                "2026_15_CIN_CAR",
+                "2026_16_CIN_IND"
+              ],
+              "latest_game_id": "2026_16_CIN_IND"
+            },
+            "BAL": {
+              "prior_game_ids": [
+                "2026_11_BAL_CAR",
+                "2026_12_BAL_HOU",
+                "2026_14_TB_BAL",
+                "2026_15_BAL_PIT",
+                "2026_16_CLE_BAL"
+              ],
+              "latest_game_id": "2026_16_CLE_BAL"
+            }
+          },
+          "feature_vector": [
+            17.0,
+            24.0,
+            24.8,
+            0.009860756672894991,
+            0.45505624719778526,
+            60.6,
+            0.5568773532157428,
+            0.037129197689653684,
+            -0.019839279646447515,
+            0.048207339977497196,
+            0.07934376269305816,
+            0.02924553412368508,
+            0.20025717318934225,
+            2.3108672137096655,
+            24.8,
+            25.4,
+            -0.05705934121697408,
+            0.4082670737373067,
+            62.0,
+            0.5696641667219751,
+            -0.043345856997295304,
+            -0.06636121862228359,
+            -0.012117147650818338,
+            -0.0007500174850364639,
+            -0.04498334676900072,
+            0.11266542775602309,
+            -3.3757226521794097,
+            54.879999999999995,
+            51.1,
+            0.003714521413250995,
+            38.8,
+            61.42,
+            58.61999999999999,
+            0.054877346683354186,
+            39.6,
+            1.0,
+            51.739999999999995,
+            46.620000000000005,
+            -0.015874458874458874,
+            38.6,
+            48.160000000000004,
+            49.019999999999996,
+            -0.0032515804301518625,
+            47.8,
+            1.0
+          ],
+          "rich_baseline_total": 45.145486427357426,
+          "qbr_candidate_total": 44.87694324829024,
+          "raw_delta": -0.26854317906718705,
+          "delta": -0.27
+        }
+      },
+      "regular_ppp_calibration": {
+        "version": "regular-ppp-total-v1",
+        "blend": 0.5,
+        "base_total": 45.02,
+        "base_home_score": 26.1,
+        "base_away_score": 19.0,
+        "delta": 2.14,
+        "input": {
+          "game_id": "2026_17_BAL_CIN",
+          "season": 2026,
+          "week": 17,
+          "home": "CIN",
+          "away": "BAL",
+          "kickoff_utc": "2027-01-01T01:15:00+00:00",
+          "version": "regular-ppp-total-v1",
+          "source": "score-reconciled nflverse regular-season PBP and schedule",
+          "source_forecast_at_utc": "2026-12-31T23:21:48.779192+00:00",
+          "source_checked_at_utc": "2026-12-31T23:21:50.123893+00:00",
+          "prior_games": {
+            "CIN": [
+              {
+                "game_id": "2026_04_JAX_CIN",
+                "season": 2026,
+                "week": 4,
+                "kickoff_utc": "2026-10-04T17:00:00+00:00",
+                "points_for": 17,
+                "points_against": 22,
+                "plays_for": 71,
+                "plays_against": 55
+              },
+              {
+                "game_id": "2026_05_CIN_MIA",
+                "season": 2026,
+                "week": 5,
+                "kickoff_utc": "2026-10-11T17:00:00+00:00",
+                "points_for": 31,
+                "points_against": 24,
+                "plays_for": 63,
+                "plays_against": 65
+              },
+              {
+                "game_id": "2026_07_CIN_BAL",
+                "season": 2026,
+                "week": 7,
+                "kickoff_utc": "2026-10-25T17:00:00+00:00",
+                "points_for": 35,
+                "points_against": 13,
+                "plays_for": 51,
+                "plays_against": 65
+              },
+              {
+                "game_id": "2026_08_TEN_CIN",
+                "season": 2026,
+                "week": 8,
+                "kickoff_utc": "2026-11-01T18:00:00+00:00",
+                "points_for": 43,
+                "points_against": 36,
+                "plays_for": 71,
+                "plays_against": 72
+              },
+              {
+                "game_id": "2026_09_CIN_ATL",
+                "season": 2026,
+                "week": 9,
+                "kickoff_utc": "2026-11-08T14:30:00+00:00",
+                "points_for": 34,
+                "points_against": 17,
+                "plays_for": 55,
+                "plays_against": 55
+              },
+              {
+                "game_id": "2026_10_PIT_CIN",
+                "season": 2026,
+                "week": 10,
+                "kickoff_utc": "2026-11-16T01:20:00+00:00",
+                "points_for": 38,
+                "points_against": 18,
+                "plays_for": 65,
+                "plays_against": 59
+              },
+              {
+                "game_id": "2026_11_CIN_WAS",
+                "season": 2026,
+                "week": 11,
+                "kickoff_utc": "2026-11-24T01:15:00+00:00",
+                "points_for": 20,
+                "points_against": 22,
+                "plays_for": 57,
+                "plays_against": 64
+              },
+              {
+                "game_id": "2026_12_NO_CIN",
+                "season": 2026,
+                "week": 12,
+                "kickoff_utc": "2026-11-29T18:00:00+00:00",
+                "points_for": 19,
+                "points_against": 9,
+                "plays_for": 55,
+                "plays_against": 68
+              },
+              {
+                "game_id": "2026_13_CIN_CLE",
+                "season": 2026,
+                "week": 13,
+                "kickoff_utc": "2026-12-06T18:00:00+00:00",
+                "points_for": 10,
+                "points_against": 27,
+                "plays_for": 69,
+                "plays_against": 54
+              },
+              {
+                "game_id": "2026_14_KC_CIN",
+                "season": 2026,
+                "week": 14,
+                "kickoff_utc": "2026-12-13T18:00:00+00:00",
+                "points_for": 30,
+                "points_against": 20,
+                "plays_for": 64,
+                "plays_against": 60
+              },
+              {
+                "game_id": "2026_15_CIN_CAR",
+                "season": 2026,
+                "week": 15,
+                "kickoff_utc": "2026-12-20T18:00:00+00:00",
+                "points_for": 20,
+                "points_against": 45,
+                "plays_for": 62,
+                "plays_against": 66
+              },
+              {
+                "game_id": "2026_16_CIN_IND",
+                "season": 2026,
+                "week": 16,
+                "kickoff_utc": "2026-12-26T21:30:00+00:00",
+                "points_for": 41,
+                "points_against": 23,
+                "plays_for": 58,
+                "plays_against": 65
+              }
+            ],
+            "BAL": [
+              {
+                "game_id": "2026_04_TEN_BAL",
+                "season": 2026,
+                "week": 4,
+                "kickoff_utc": "2026-10-04T17:00:00+00:00",
+                "points_for": 24,
+                "points_against": 18,
+                "plays_for": 61,
+                "plays_against": 59
+              },
+              {
+                "game_id": "2026_05_BAL_ATL",
+                "season": 2026,
+                "week": 5,
+                "kickoff_utc": "2026-10-12T00:20:00+00:00",
+                "points_for": 30,
+                "points_against": 23,
+                "plays_for": 73,
+                "plays_against": 64
+              },
+              {
+                "game_id": "2026_06_BAL_CLE",
+                "season": 2026,
+                "week": 6,
+                "kickoff_utc": "2026-10-18T17:00:00+00:00",
+                "points_for": 10,
+                "points_against": 13,
+                "plays_for": 57,
+                "plays_against": 60
+              },
+              {
+                "game_id": "2026_07_CIN_BAL",
+                "season": 2026,
+                "week": 7,
+                "kickoff_utc": "2026-10-25T17:00:00+00:00",
+                "points_for": 13,
+                "points_against": 35,
+                "plays_for": 65,
+                "plays_against": 51
+              },
+              {
+                "game_id": "2026_08_BAL_BUF",
+                "season": 2026,
+                "week": 8,
+                "kickoff_utc": "2026-11-01T18:00:00+00:00",
+                "points_for": 10,
+                "points_against": 36,
+                "plays_for": 49,
+                "plays_against": 77
+              },
+              {
+                "game_id": "2026_09_JAX_BAL",
+                "season": 2026,
+                "week": 9,
+                "kickoff_utc": "2026-11-06T01:15:00+00:00",
+                "points_for": 10,
+                "points_against": 33,
+                "plays_for": 54,
+                "plays_against": 56
+              },
+              {
+                "game_id": "2026_10_LAC_BAL",
+                "season": 2026,
+                "week": 10,
+                "kickoff_utc": "2026-11-17T01:15:00+00:00",
+                "points_for": 20,
+                "points_against": 23,
+                "plays_for": 66,
+                "plays_against": 54
+              },
+              {
+                "game_id": "2026_11_BAL_CAR",
+                "season": 2026,
+                "week": 11,
+                "kickoff_utc": "2026-11-22T18:00:00+00:00",
+                "points_for": 33,
+                "points_against": 35,
+                "plays_for": 61,
+                "plays_against": 69
+              },
+              {
+                "game_id": "2026_12_BAL_HOU",
+                "season": 2026,
+                "week": 12,
+                "kickoff_utc": "2026-11-29T18:00:00+00:00",
+                "points_for": 23,
+                "points_against": 26,
+                "plays_for": 61,
+                "plays_against": 76
+              },
+              {
+                "game_id": "2026_14_TB_BAL",
+                "season": 2026,
+                "week": 14,
+                "kickoff_utc": "2026-12-13T18:00:00+00:00",
+                "points_for": 32,
+                "points_against": 33,
+                "plays_for": 53,
+                "plays_against": 74
+              },
+              {
+                "game_id": "2026_15_BAL_PIT",
+                "season": 2026,
+                "week": 15,
+                "kickoff_utc": "2026-12-20T18:00:00+00:00",
+                "points_for": 13,
+                "points_against": 13,
+                "plays_for": 62,
+                "plays_against": 78
+              },
+              {
+                "game_id": "2026_16_CLE_BAL",
+                "season": 2026,
+                "week": 16,
+                "kickoff_utc": "2026-12-27T18:00:00+00:00",
+                "points_for": 23,
+                "points_against": 20,
+                "plays_for": 77,
+                "plays_against": 66
+              }
+            ]
+          },
+          "home_plays": 64.65068616412186,
+          "away_plays": 62.62378505753635,
+          "home_points_per_play": 0.410576985775161,
+          "away_points_per_play": 0.36352600079767683,
+          "candidate_total": 49.30945799034056
+        }
+      },
+      "game_ml_card_evidence": {
+        "game_margin_home": {
+          "game_id": "2026_17_BAL_CIN",
+          "player_id": "GAME",
+          "market": "game_margin_home",
+          "predictions": {
+            "ridge": 1.992,
+            "random_forest": -0.491,
+            "gradient_boosting": 2.736,
+            "xgboost": 1.405,
+            "current": 1.99
+          },
+          "generated_at_utc": "2026-12-31T23:35:28.079663+00:00",
+          "kickoff_utc": "2027-01-01T01:15:00+00:00",
+          "source_forecast_at_utc": "2026-12-31T23:21:48.779192+00:00",
+          "model_version": "same-refresh-v1",
+          "training_archive_sha256": null,
+          "selected": {
+            "model": "current",
+            "samples": 50,
+            "season": 2026,
+            "week": 16,
+            "mae": 9.951,
+            "hits": 24,
+            "weighted_hit_rate": 0.476572,
+            "comparison_range": "weeks 13\u201316",
+            "selection_reason": "verified-season-baseline-v1"
+          },
+          "source_commit": "2c10e50ac5fb953e1c01ff9c05fbdf0a4eda74e6",
+          "published_at_utc": "2026-12-31T23:54:00Z"
+        },
+        "game_total": {
+          "game_id": "2026_17_BAL_CIN",
+          "player_id": "GAME",
+          "market": "game_total",
+          "predictions": {
+            "ridge": 46.519,
+            "random_forest": 49.197,
+            "gradient_boosting": 48.386,
+            "xgboost": 48.75,
+            "current": 46.52,
+            "combined_total_v1": 47.78
+          },
+          "generated_at_utc": "2026-12-31T23:35:28.079663+00:00",
+          "kickoff_utc": "2027-01-01T01:15:00+00:00",
+          "source_forecast_at_utc": "2026-12-31T23:21:48.779192+00:00",
+          "model_version": "same-refresh-v1",
+          "training_archive_sha256": null,
+          "selected": {
+            "model": "combined_total_v1",
+            "reason": "approved_combined_total",
+            "samples": 1599,
+            "season": 2026,
+            "week": 16
+          },
+          "prior_selected": {
+            "model": "gradient_boosting",
+            "samples": 51,
+            "season": 2026,
+            "week": 16,
+            "mae": 11.445,
+            "hits": 23,
+            "weighted_hit_rate": 0.443269,
+            "comparison_range": "weeks 13\u201316",
+            "selection_reason": "verified-season-baseline-v1"
+          },
+          "combined_total_source": {
+            "game": {
+              "game_id": "2026_17_BAL_CIN",
+              "home": "CIN",
+              "away": "BAL",
+              "season": 2026,
+              "week": 17,
+              "kickoff_utc": "2027-01-01T01:15:00+00:00"
+            },
+            "raw_value": 48.386,
+            "prior_model": "gradient_boosting",
+            "method": "combined_scoring",
+            "recent_pairs": [],
+            "ppp_input": {
+              "game_id": "2026_17_BAL_CIN",
+              "season": 2026,
+              "week": 17,
+              "home": "CIN",
+              "away": "BAL",
+              "kickoff_utc": "2027-01-01T01:15:00+00:00",
+              "version": "regular-ppp-total-v1",
+              "source": "score-reconciled nflverse regular-season PBP and schedule",
+              "source_forecast_at_utc": "2026-12-31T23:21:48.779192+00:00",
+              "source_checked_at_utc": "2026-12-31T23:21:50.123893+00:00",
+              "prior_games": {
+                "CIN": [
+                  {
+                    "game_id": "2026_04_JAX_CIN",
+                    "season": 2026,
+                    "week": 4,
+                    "kickoff_utc": "2026-10-04T17:00:00+00:00",
+                    "points_for": 17,
+                    "points_against": 22,
+                    "plays_for": 71,
+                    "plays_against": 55
+                  },
+                  {
+                    "game_id": "2026_05_CIN_MIA",
+                    "season": 2026,
+                    "week": 5,
+                    "kickoff_utc": "2026-10-11T17:00:00+00:00",
+                    "points_for": 31,
+                    "points_against": 24,
+                    "plays_for": 63,
+                    "plays_against": 65
+                  },
+                  {
+                    "game_id": "2026_07_CIN_BAL",
+                    "season": 2026,
+                    "week": 7,
+                    "kickoff_utc": "2026-10-25T17:00:00+00:00",
+                    "points_for": 35,
+                    "points_against": 13,
+                    "plays_for": 51,
+                    "plays_against": 65
+                  },
+                  {
+                    "game_id": "2026_08_TEN_CIN",
+                    "season": 2026,
+                    "week": 8,
+                    "kickoff_utc": "2026-11-01T18:00:00+00:00",
+                    "points_for": 43,
+                    "points_against": 36,
+                    "plays_for": 71,
+                    "plays_against": 72
+                  },
+                  {
+                    "game_id": "2026_09_CIN_ATL",
+                    "season": 2026,
+                    "week": 9,
+                    "kickoff_utc": "2026-11-08T14:30:00+00:00",
+                    "points_for": 34,
+                    "points_against": 17,
+                    "plays_for": 55,
+                    "plays_against": 55
+                  },
+                  {
+                    "game_id": "2026_10_PIT_CIN",
+                    "season": 2026,
+                    "week": 10,
+                    "kickoff_utc": "2026-11-16T01:20:00+00:00",
+                    "points_for": 38,
+                    "points_against": 18,
+                    "plays_for": 65,
+                    "plays_against": 59
+                  },
+                  {
+                    "game_id": "2026_11_CIN_WAS",
+                    "season": 2026,
+                    "week": 11,
+                    "kickoff_utc": "2026-11-24T01:15:00+00:00",
+                    "points_for": 20,
+                    "points_against": 22,
+                    "plays_for": 57,
+                    "plays_against": 64
+                  },
+                  {
+                    "game_id": "2026_12_NO_CIN",
+                    "season": 2026,
+                    "week": 12,
+                    "kickoff_utc": "2026-11-29T18:00:00+00:00",
+                    "points_for": 19,
+                    "points_against": 9,
+                    "plays_for": 55,
+                    "plays_against": 68
+                  },
+                  {
+                    "game_id": "2026_13_CIN_CLE",
+                    "season": 2026,
+                    "week": 13,
+                    "kickoff_utc": "2026-12-06T18:00:00+00:00",
+                    "points_for": 10,
+                    "points_against": 27,
+                    "plays_for": 69,
+                    "plays_against": 54
+                  },
+                  {
+                    "game_id": "2026_14_KC_CIN",
+                    "season": 2026,
+                    "week": 14,
+                    "kickoff_utc": "2026-12-13T18:00:00+00:00",
+                    "points_for": 30,
+                    "points_against": 20,
+                    "plays_for": 64,
+                    "plays_against": 60
+                  },
+                  {
+                    "game_id": "2026_15_CIN_CAR",
+                    "season": 2026,
+                    "week": 15,
+                    "kickoff_utc": "2026-12-20T18:00:00+00:00",
+                    "points_for": 20,
+                    "points_against": 45,
+                    "plays_for": 62,
+                    "plays_against": 66
+                  },
+                  {
+                    "game_id": "2026_16_CIN_IND",
+                    "season": 2026,
+                    "week": 16,
+                    "kickoff_utc": "2026-12-26T21:30:00+00:00",
+                    "points_for": 41,
+                    "points_against": 23,
+                    "plays_for": 58,
+                    "plays_against": 65
+                  }
+                ],
+                "BAL": [
+                  {
+                    "game_id": "2026_04_TEN_BAL",
+                    "season": 2026,
+                    "week": 4,
+                    "kickoff_utc": "2026-10-04T17:00:00+00:00",
+                    "points_for": 24,
+                    "points_against": 18,
+                    "plays_for": 61,
+                    "plays_against": 59
+                  },
+                  {
+                    "game_id": "2026_05_BAL_ATL",
+                    "season": 2026,
+                    "week": 5,
+                    "kickoff_utc": "2026-10-12T00:20:00+00:00",
+                    "points_for": 30,
+                    "points_against": 23,
+                    "plays_for": 73,
+                    "plays_against": 64
+                  },
+                  {
+                    "game_id": "2026_06_BAL_CLE",
+                    "season": 2026,
+                    "week": 6,
+                    "kickoff_utc": "2026-10-18T17:00:00+00:00",
+                    "points_for": 10,
+                    "points_against": 13,
+                    "plays_for": 57,
+                    "plays_against": 60
+                  },
+                  {
+                    "game_id": "2026_07_CIN_BAL",
+                    "season": 2026,
+                    "week": 7,
+                    "kickoff_utc": "2026-10-25T17:00:00+00:00",
+                    "points_for": 13,
+                    "points_against": 35,
+                    "plays_for": 65,
+                    "plays_against": 51
+                  },
+                  {
+                    "game_id": "2026_08_BAL_BUF",
+                    "season": 2026,
+                    "week": 8,
+                    "kickoff_utc": "2026-11-01T18:00:00+00:00",
+                    "points_for": 10,
+                    "points_against": 36,
+                    "plays_for": 49,
+                    "plays_against": 77
+                  },
+                  {
+                    "game_id": "2026_09_JAX_BAL",
+                    "season": 2026,
+                    "week": 9,
+                    "kickoff_utc": "2026-11-06T01:15:00+00:00",
+                    "points_for": 10,
+                    "points_against": 33,
+                    "plays_for": 54,
+                    "plays_against": 56
+                  },
+                  {
+                    "game_id": "2026_10_LAC_BAL",
+                    "season": 2026,
+                    "week": 10,
+                    "kickoff_utc": "2026-11-17T01:15:00+00:00",
+                    "points_for": 20,
+                    "points_against": 23,
+                    "plays_for": 66,
+                    "plays_against": 54
+                  },
+                  {
+                    "game_id": "2026_11_BAL_CAR",
+                    "season": 2026,
+                    "week": 11,
+                    "kickoff_utc": "2026-11-22T18:00:00+00:00",
+                    "points_for": 33,
+                    "points_against": 35,
+                    "plays_for": 61,
+                    "plays_against": 69
+                  },
+                  {
+                    "game_id": "2026_12_BAL_HOU",
+                    "season": 2026,
+                    "week": 12,
+                    "kickoff_utc": "2026-11-29T18:00:00+00:00",
+                    "points_for": 23,
+                    "points_against": 26,
+                    "plays_for": 61,
+                    "plays_against": 76
+                  },
+                  {
+                    "game_id": "2026_14_TB_BAL",
+                    "season": 2026,
+                    "week": 14,
+                    "kickoff_utc": "2026-12-13T18:00:00+00:00",
+                    "points_for": 32,
+                    "points_against": 33,
+                    "plays_for": 53,
+                    "plays_against": 74
+                  },
+                  {
+                    "game_id": "2026_15_BAL_PIT",
+                    "season": 2026,
+                    "week": 15,
+                    "kickoff_utc": "2026-12-20T18:00:00+00:00",
+                    "points_for": 13,
+                    "points_against": 13,
+                    "plays_for": 62,
+                    "plays_against": 78
+                  },
+                  {
+                    "game_id": "2026_16_CLE_BAL",
+                    "season": 2026,
+                    "week": 16,
+                    "kickoff_utc": "2026-12-27T18:00:00+00:00",
+                    "points_for": 23,
+                    "points_against": 20,
+                    "plays_for": 77,
+                    "plays_against": 66
+                  }
+                ]
+              },
+              "home_plays": 64.65068616412186,
+              "away_plays": 62.62378505753635,
+              "home_points_per_play": 0.410576985775161,
+              "away_points_per_play": 0.36352600079767683,
+              "candidate_total": 49.30945799034056
+            },
+            "advanced": {
+              "game_id": "2026_17_BAL_CIN",
+              "home": "CIN",
+              "away": "BAL",
+              "season": 2026,
+              "week": 17,
+              "kickoff_utc": "2027-01-01T01:15:00+00:00",
+              "generated_at_utc": "2026-12-30T18:34:31.874459+00:00",
+              "trained_before": [
+                2026,
+                17
+              ],
+              "training_games": 1599,
+              "model_total": 45.0504145755496,
+              "source": {
+                "schedule_sha256": "5442d397feb862ea15c2b40f02ff27b82b1c1e912cf185731b2c3a14015ae9d9",
+                "pbp_2020_sha256": "05542194fdf3eed4b99d52847bba784bea3bea77448efa3b3acd6b640b5ab554",
+                "pbp_2021_sha256": "4fa691f7e5db3c4ddb61b244f221e993779380166ed6cd20da7673a5bf3cc176",
+                "pbp_2022_sha256": "0016adff5a7aa07463042cabea026fd2e002d2fa013f54ee7a4650b90181e59f",
+                "pbp_2023_sha256": "9e829a9dc15d240de5254e4c1dc965507a980bc30db59ec80293505c09c0005f",
+                "pbp_2024_sha256": "21965d501d33380e2f20a0b3330be18317c0111eb22e0b58e06f58c8dbc628d9",
+                "pbp_2025_sha256": "2630195f81ef6ddbcc163fd9167eff2ea7a6a0a2bfc38fefbaaa59e7f5897321",
+                "pbp_2026_sha256": "4a91413ae0260de2cd3b40ddbe369207aadd519440bfa4042548a7a67cb79c45"
+              },
+              "recent_model_total": 45.57097388039791,
+              "artifact_commit": "a64518af1ce2ece3253d6753c396919d2fc2c3c0",
+              "artifact_sha256": "64ff7a3f863bf24db6b3201a8b9929402a110512fb49493c8a0e8530742c7a82",
+              "published_at_utc": "2026-12-31T21:31:33Z"
+            }
+          },
+          "source_commit": "2c10e50ac5fb953e1c01ff9c05fbdf0a4eda74e6",
+          "published_at_utc": "2026-12-31T23:54:00Z"
+        }
+      },
+      "lock_cutoff_utc": "2027-01-01T00:45:00+00:00",
+      "lock_status": "official",
+      "pregame_simulation": {
+        "draws": 10000,
+        "method": "nfl-matchup-panel-v1",
+        "forecast_at": "2026-12-31T23:21:48.779192+00:00",
+        "regular_simulated_at": "2026-12-31T23:35:58.276663+00:00",
+        "saved_at": "2027-01-01T00:45:01.969017+00:00",
+        "quotes": {},
+        "models": {
+          "regular": {
+            "winner": {
+              "home": 6769,
+              "away": 2987,
+              "push": 244
+            }
+          },
+          "ml": {
+            "winner": {
+              "home": 5391,
+              "away": 4295,
+              "push": 314
+            }
+          }
+        },
+        "winner_estimate_method": "nfl-ot-winner-v1",
+        "score_draw_summaries": {
+          "regular": {
+            "median": {
+              "home": 27.0,
+              "away": 20.0,
+              "margin": 7.0,
+              "total": 47.0
+            },
+            "mode": {
+              "home": 25,
+              "away": 23,
+              "margin": 11,
+              "total": null
+            },
+            "score_pair_mode": [
+              25,
+              18
+            ]
+          },
+          "ml": {
+            "median": {
+              "home": 25,
+              "away": 23,
+              "margin": 2,
+              "total": 48
+            },
+            "mode": {
+              "home": 24,
+              "away": 20,
+              "margin": 0,
+              "total": 50
+            },
+            "score_pair_mode": [
+              30,
+              25
+            ]
+          }
+        },
+        "ml_inputs": {
+          "game_margin_home": {
+            "candidate": 1.99,
+            "model": "current",
+            "source_commit": "2c10e50ac5fb953e1c01ff9c05fbdf0a4eda74e6"
+          },
+          "game_total": {
+            "candidate": 47.78,
+            "model": "combined_total_v1",
+            "source_commit": "2c10e50ac5fb953e1c01ff9c05fbdf0a4eda74e6",
+            "base_total": 48.386
+          }
+        }
+      }
     }
   ]
 }
