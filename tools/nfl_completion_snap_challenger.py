@@ -233,14 +233,14 @@ def freeze(records,snapshots,live,players,counts,odds,artifact,at,source_commit,
         quote=idx.find({"player":r.get("player"),"team":r.get("team"),"opponent":r.get("opponent"),"market_key":MARKET},kick)
         if not quote:continue
         qobs,q,_,qline=quote
-        if qobs!=obs or qline!=line or stamp(q.get("last_update"))!=qtime or q.get("provider_timestamp_status") not in (None,"valid"):continue
+        if qobs!=obs or qline!=line or stamp(q.get("last_update"))!=qtime or q.get("provider_timestamp_status") not in (None,"valid") or str(q.get("source_provider","")).casefold()!="parlayapi":continue
         if any(canonical_player(z.get("player"))!=canonical_player(r.get("player")) for z in (p,s)):continue
         d=residual(artifact["model"],f["features"]);inc=finite(value[0])
         if d is None or inc is None or inc<0:continue
         out[k]={"version":VERSION,"game_id":k[0],"player_id":k[1],"market":MARKET,"player":r["player"],"team":r["team"],"opponent":r["opponent"],"kickoff":kick.isoformat(),"frozen_at":at.isoformat(),
             "source_commit":source_commit,"source_forecast_at":r["captured_at"],"source_count_sha256":r["count_source_sha256"],"snapshot_saved_at":r["saved_at_utc"],"snapshot_sha256":digest(r),
             "starter":{"status":s["starter_status"],"availability":s["availability_status"],"source":s["starter_source"],"url":s["starter_source_url"],"forecast_at":players["generated_at_utc"]},
-            "quote":{"player":q.get("player"),"market_key":MARKET,"away_team":q.get("away_team"),"home_team":q.get("home_team"),"commence_time":q.get("commence_time"),"line":line,"bookmaker":"draftkings","observed_at":r["dk_captured_at"],"provider_updated_at":r["dk_provider_updated_at_utc"]},
+            "quote":{"player":q.get("player"),"market_key":MARKET,"away_team":q.get("away_team"),"home_team":q.get("home_team"),"commence_time":q.get("commence_time"),"line":line,"bookmaker":"draftkings","source_provider":q["source_provider"],"observed_at":r["dk_captured_at"],"provider_updated_at":r["dk_provider_updated_at_utc"]},
             "artifact_sha256":artifact["artifact_sha256"],"artifact_source_commit":artifact["source_commit"],"history_cutoff":artifact["history_cutoff"],"training_source_hashes":artifact["sources"],"input_sha256":digest(f),"input":f,
             "incumbent_model":value[1],"incumbent":inc,"incumbent_batch":batch,"regular":regular,"line":line,"delta":round(d,8),"candidate":round(max(0,inc+d),8)}
     return sorted(out.values(),key=key)
