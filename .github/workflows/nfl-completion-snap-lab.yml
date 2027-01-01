@@ -5,6 +5,11 @@ on:
     types: [completed]
   schedule:
     - cron: '24 13 * * 2'
+  push:
+    branches: [main]
+    paths:
+      - 'tools/nfl_completion_snap_challenger.py'
+      - '.github/workflows/nfl-completion-snap-lab.yml'
   pull_request:
     paths:
       - 'tools/nfl_completion_snap_challenger.py'
@@ -28,7 +33,7 @@ jobs:
       - run: python -m unittest discover -s tests -p test_nfl_completion_snap_challenger.py -v
       - run: python -m tools.nfl_completion_snap_challenger --dry-run
   research:
-    if: github.event_name != 'pull_request' && (github.event_name != 'workflow_run' || (github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.conclusion == 'success'))
+    if: github.event_name != 'pull_request' && (github.event_name != 'workflow_run' || (github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.conclusion == 'success'))
     runs-on: ubuntu-latest
     timeout-minutes: 25
     permissions:
@@ -44,7 +49,7 @@ jobs:
       - run: pip install 'numpy>=1.26,<3' 'pandas>=2.2,<3' pyarrow 'scikit-learn>=1.5,<2'
       - run: python -m unittest discover -s tests -p test_nfl_completion_snap_challenger.py -v
       - name: Prepare prior-only input archive outside capture workflow
-        if: github.event_name == 'schedule' || github.event.workflow_run.name == 'Publish weekly v2 forecasts'
+        if: github.event_name == 'schedule' || github.event_name == 'push' || github.event.workflow_run.name == 'Publish weekly v2 forecasts'
         run: |
           git pull --ff-only origin main
           python -m tools.nfl_completion_snap_challenger --prepare
